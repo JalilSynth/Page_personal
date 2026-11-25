@@ -1,0 +1,44 @@
+# Página personal de Jalil — manual para Claude
+
+Sitio web (astro) creado el 2026-11-25 con la plantilla de `PROYECTOS\PROYECTO_sistema\desarrollo_web`.
+
+## Antes que nada
+Lee `CONTEXTO.md` (propósito, secciones, stack, decisiones) y `CUENTAS_Y_ACCESOS.md`
+(nunca usar el correo institucional; sin Azure). Nada se construye sin plan aprobado en `docs/plans/`.
+
+## Reglas
+1. **Reutiliza antes de escribir.** Consulta la skill `feature-library-index`; si existe una
+   feature con estado `probada` o `viable`, intégrala siguiendo su SKILL.md en vez de
+   reinventarla. Registra la reutilización en `docs/features/`.
+2. **Toda feature nueva se documenta** en `docs/features/AAAA-MM-DD-<slug>.md` (plantilla en
+   `docs/features/LEEME.md`) y deja una línea en `docs/CHANGELOG.md`. El hook `Stop` lo exige.
+3. **Agentes nuevos**: nunca escribas en `.claude/agents/` directo. El agente `agent-factory`
+   deja propuestas en `.agent-proposals/`; Jalil las aprueba desde Telegram.
+4. Deploy: Cloudflare **Workers + Static Assets** (`wrangler.jsonc`). `wrangler deploy` y
+   `git push` los ejecuta Jalil o el bot con confirmación, nunca el agente.
+5. Saltos de línea LF. Español mexicano, directo, sin relleno.
+
+## Comandos
+```
+npm run dev      # servidor local
+npm run build    # build de producción
+npx wrangler deploy   # solo Jalil/bot con confirmación
+```
+
+## Dónde está cada cosa
+| Qué | Dónde |
+|---|---|
+| Features implementadas | `docs/features/` |
+| Decisiones de arquitectura | `docs/adr/` |
+| Biblioteca reutilizable | `.claude/skills/web-features/` (junction a `PROYECTOS\PROYECTO_sistema\desarrollo_web\web-features`) |
+| Propuestas de agentes | `.agent-proposals/` |
+
+## Organización y política de modelos (regla global de Jalil)
+
+- Este proyecto vive en `C:\Users\majaa\Documents\PAGINAS\PAGINA_personal`. Convención: proyectos en
+  `Documents\PROYECTOS\PROYECTO_<nombre>`, páginas web en `Documents\PAGINAS\PAGINA_<nombre>`.
+- **Modelos por tarea (ahorro de tokens):** haiku = tareas mecánicas (renombrar, formatear,
+  fichas, resúmenes cortos) · sonnet = desarrollo normal (default) · opus = arquitectura,
+  debugging difícil y decisiones de diseño. Los subagentes declaran `model:` en su frontmatter.
+- Si Jalil pide **«potencia máxima»**: recomiéndale explícitamente cambiar a los modelos más
+  potentes disponibles (Opus / Fable) y úsalos para esa tarea.

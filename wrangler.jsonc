@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers + Static Assets (lo recomendado hoy en lugar de Pages)
+  "name": "personal",
+  "compatibility_date": "2026-11-25",
+  "assets": {
+    "directory": "./dist"
+    // Para SPA: "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+.claude/session-changes.jsonl
+.productividad/
+
+# Repo PUBLICO: esto nunca se sube
+CUENTAS_Y_ACCESOS.md
+referencias/
+ops/
