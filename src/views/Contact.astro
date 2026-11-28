@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Button3D from '../components/Button3D.astro';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { links } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang} title={t('contact.title')}>
+  <div class="wrap page">
+    <h1>{t('contact.title')}</h1>
+    <p class="lead prose-ui">{t('contact.lead')}</p>
+    <div class="ctas" data-light>
+      <Button3D href={links.github} external>GitHub</Button3D>
+      {links.linkedin && <Button3D href={links.linkedin} variant="accent" external>LinkedIn</Button3D>}
+      {links.jaltus && <Button3D href={links.jaltus} variant="outline" external>Jaltus</Button3D>}
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-16); }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+</style>

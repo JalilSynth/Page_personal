@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { nowUpdated } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang} title={t('now.title')}>
+  <div class="wrap page">
+    <h1>{t('now.title')}</h1>
+    <p class="lead prose-ui">{t('now.lead')}</p>
+    <p class="hud">{t('now.updated')}: <b><time datetime={nowUpdated}>{nowUpdated}</time></b></p>
+    <ol class="items">{t('now.items').map((i) => <li>{i}</li>)}</ol>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-16); }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  .hud { margin-top: var(--space-4); }
+  .items { margin-top: var(--space-12); padding: 0; list-style: none; counter-reset: n; display: grid; gap: var(--space-6); max-width: var(--measure); }
+  .items li { counter-increment: n; display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); }
+  .items li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-mono); color: var(--color-accent); }
+</style>

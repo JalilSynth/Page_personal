@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import '@fontsource/saira/latin-400.css';
+@import '@fontsource/saira/latin-600.css';
+@import '@fontsource/saira-condensed/latin-600.css';
+@import '@fontsource/saira-condensed/latin-700.css';
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: 1.6;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--text-h1); }
+  h2 { font-size: var(--text-h2); }
+  h3 { font-size: 1.25rem; font-weight: 600; }
+  p { text-wrap: pretty; }
+  a { color: var(--color-primary); text-underline-offset: 0.2em; }
+  a:hover { color: var(--color-text); }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  ::selection { background: var(--color-primary); color: var(--color-primary-ink); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2 * var(--space-6), 72rem); margin-inline: auto; }
+  .hud {
+    font-family: var(--font-mono);
+    font-size: var(--text-hud);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .hud b { color: var(--color-primary); font-weight: 400; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-hud);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .plate {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    clip-path: polygon(var(--cut-lg) 0, 100% 0, 100% calc(100% - var(--cut-lg)), calc(100% - var(--cut-lg)) 100%, 0 100%, 0 var(--cut-lg));
+  }
+  .prose-ui { max-width: var(--measure); }
+  .prose-ui > * + * { margin-top: var(--space-4); }
+  .skip {
+    position: absolute; left: var(--space-4); top: -4rem; z-index: 50;
+    background: var(--color-primary); color: var(--color-primary-ink);
+    padding: var(--space-2) var(--space-4);
+  }
+  .skip:focus { top: var(--space-4); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

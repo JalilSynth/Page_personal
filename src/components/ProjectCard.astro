@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { p: CollectionEntry<'projects'>; lang: Lang; full?: boolean; level?: 2 | 3 }
+const { p, lang, full = false, level = 3 } = Astro.props;
+const d = p.data;
+const t = useT(lang);
+const H = `h${level}` as 'h2' | 'h3';
+---
+<article class="card plate">
+  <header>
+    <span class={`chip chip--${d.status}`}>{t(`status.${d.status}`)}</span>
+    <H class="name">{d.title}</H>
+    <p class="tag">{d.tagline[lang]}</p>
+  </header>
+  {full && (
+    <dl>
+      <dt class="eyebrow">{t('projects.problem')}</dt><dd>{d.problem[lang]}</dd>
+      <dt class="eyebrow">{t('projects.approach')}</dt><dd>{d.approach[lang]}</dd>
+      {d.role && <><dt class="eyebrow">{t('projects.role')}</dt><dd>{d.role[lang]}</dd></>}
+    </dl>
+  )}
+  <ul class="stack" aria-label={t('projects.stack')}>
+    {d.stack.map((s) => <li>{s}</li>)}
+  </ul>
+  {d.links.length > 0 && (
+    <p class="links">
+      {d.links.map((l) => <a href={l.url} rel="noopener">{t(`link.${l.kind}`)} <span aria-hidden="true">↗</span></a>)}
+    </p>
+  )}
+</article>
+<style>
+  .card { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); height: 100%; }
+  .name { margin-top: var(--space-2); font-size: 1.5rem; }
+  .tag { color: var(--color-text-2); margin-top: var(--space-2); }
+  .chip { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border: 1px solid currentColor; }
+  .chip--active { color: var(--color-primary); }
+  .chip--research { color: var(--color-accent); }
+  .chip--production { color: var(--color-success); }
+  .chip--archived { color: var(--color-text-2); }
+  dl { display: grid; gap: var(--space-1); }
+  dd { margin: 0 0 var(--space-3); }
+  .stack { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: auto 0 0; }
+  .stack li { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-2); background: var(--color-surface-2); padding: 2px 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; }
+</style>

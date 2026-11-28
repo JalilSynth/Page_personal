@@ -70,7 +70,7 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 | Pieza | Propuesta | Nota |
 |---|---|---|
 | Framework | Astro (estático, islas), TypeScript estricto, Tailwind 4, MDX | El mismo de Ciencia que Fluye |
-| Animación | GSAP y canvas | Mismo presupuesto: 60 fps en móvil, ≤ 150 KB gz |
+| Animación | CSS y GSAP para la interfaz; **three.js (solo núcleo, WebGL2)** para el hero y los juegos | JS inicial ≤ 60 KB gz. three.js va en un chunk aparte (≤ 140 KB gz) que se carga después del primer render y solo si hace falta. 60 fps en móvil |
 | Búsqueda | Pagefind | Índice estático, sin servidor |
 | Hosting | Cloudflare Workers con Static Assets (recomendado; Cloudflare ya sugiere Workers en lugar de Pages para proyectos nuevos) | Gratis, sin tarjeta, admite `_headers` para la CSP; la misma cuenta y plataforma que Ciencia que Fluye. GitHub Pages solo si el repo es público y se acepta no tener cabeceras propias |
 | Dominio | Subdominio gratuito al inicio (`*.github.io` o `*.pages.dev`) | Dominio propio después, si Jalil quiere pagarlo |
@@ -89,14 +89,44 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 3. **Identidad visual propia**, distinta de Ciencia que Fluye; se reutilizan componentes (carrusel, posts, Pagefind) pero no el look.
 4. **Contacto con formulario** (Cloudflare Worker + Turnstile; correo personal oculto) y **CV descargable en PDF** (uno por idioma disponible; al inicio en/es).
 
+## Decisiones tomadas (2026-11-26)
+
+1. **Dirección de arte: UNSC** (consola táctica: azul frío, cian y oro). Detalle, paleta y reglas en `docs/design/2026-11-26-direccion-unsc.md`. «UNSC» es nombre interno; no aparece en el sitio ni se usan recursos de ninguna obra.
+2. **Botones 3D** con canto, inclinación hacia el cursor y hundimiento al presionar (spec en el mismo documento).
+3. **Hero con asteroides** que el cursor atrae con gravedad newtoniana y que giran como cuerpos rígidos libres; pocos cuerpos, estado inicial aleatorio con semilla fija. Viable y comprobado en prototipo (conserva energía y momento angular).
+4. **three.js r187, solo núcleo, WebGLRenderer** (sin WebGPU ni addons), como chunk perezoso detrás de un póster estático. Sin `<ClientRouter />`: transiciones con View Transitions nativas, porque la CSP integrada de Astro 6 no lo admite.
+5. **Cielo estrellado fijo** detrás de los asteroides, con centelleo, estrellas variables y sucesos raros (meteoro, satélite, bólido, cometa, nova, supernova) cuya frecuencia sigue el orden de su rareza real; asteroides con cráteres; botones que reciben la luz del cursor.
+6. **Sistema solar de fondo**, visto desde dentro del cinturón de asteroides: 1 día terrestre = 1 min, períodos reales de órbita y giro, un solo plano, sentido horario, una paleta por planeta, planetas exteriores visibles solo al otro lado del Sol. El cinturón lejano es animación fijada y solo las rocas de primer plano tienen física y sienten el cursor.
+7. **Herramienta de paletas**: `Documents\paleta-studio` (ver paletas sobre diseños, extraer la paleta de cualquier URL, exportar tokens). Los bocetos nuevos se prueban ahí antes de pasar a tokens.
+
+## Decisiones tomadas (2026-11-26, sesión de construcción)
+
+1. Fase 0 = base + hero estático; el sistema solar en three.js pasa a la fase 1.
+2. Reloj del sistema solar: **1 día terrestre = 10 s**.
+3. **Solo modo oscuro** y **sin sonido** en la v1.
+4. Las propuestas de agentes siguen sin activar; la fase 0 se construyó en la sesión principal.
+
 ## Decisiones pendientes
 
 - Nombre del sitio y del repo; dominio (¿propio o `*.workers.dev`?).
 - Qué proyectos se muestran y en qué orden; enlaces exactos (URL del canal Jaltus, LinkedIn).
 - Primeros juegos (máximo 2 para la versión 1).
+- URL de LinkedIn y del canal Jaltus (van en `src/lib/site.ts`; mientras estén en `null` no se muestran) y enlace público de Ciencia que Fluye.
 - Categorías de las publicaciones y cuáles tipos de post se quedan.
+- Parámetros de la simulación a ojo (μ, número de cuerpos, tope de rapidez) y si el hero lleva lectura HUD visible.
 
 ## Estado
 
 - 2026-11-23: carpeta creada con este contexto y las referencias de Ciencia que Fluye. Nada construido.
 - 2026-11-25: movida a `Documents\PAGINAS\PAGINA_personal`; plantilla de desarrollo_web montada (agentes base, hooks de documentación, biblioteca de features).
+- 2026-11-26: dirección UNSC elegida; prototipo de botones 3D y asteroides en Paleta Studio; contexto y propuestas de agentes (`disenador`, `motion`, `qa`) actualizados. Falta que Jalil apruebe las propuestas.
+- 2026-11-26 (cierre): diseño aprobado por Jalil («todo luce increíble»); siguiente paso, construir. Para el próximo chat:
+  1. Leer `docs/design/2026-11-26-direccion-unsc.md` (fuente de verdad del look, el hero y la física) y abrir `Documents\paleta-studio\dist\index.html`, diseño «Inicio UNSC», como referencia de comportamiento.
+  2. Aprobar o ajustar las propuestas de agentes en `.agent-proposals/` antes de construir (siguen sin activar).
+  3. Pendiente de Jalil: reloj del sistema solar (1 día = 1 min deja las órbitas casi quietas; alternativa 1 día = 1 s), modo claro sí/no, sonido, y crear el repo vacío `JalilSynth/paleta-studio` para subir la herramienta (4 commits locales).
+  4. Los cambios de hoy en este repo no tienen commit (`CONTEXTO.md`, `docs/CHANGELOG.md`, `docs/design/`, `.agent-proposals/`).
+- 2026-11-26 (construcción): **fase 0 construida** en Astro 7 (no 6): en/es, tokens UNSC, botón 3D con luz, póster del hero calculado en el build, 6 páginas por idioma + 404, CSP con hashes, `_headers`, CI. `npm run build`: 0 errores, 0 warnings, 11 páginas. Fichas en `docs/features/`. Pendiente:
+  1. Jalil: `npm install` en Windows y `npm run dev` para revisarlo; luego commit en una rama `fase-0` y crear el repo público.
+  2. `dist/` tiene CSS viejos sobrantes (la carpeta no permite borrar desde el agente); se limpian solos con el siguiente build en Windows.
+  3. Siguiente: fase 1 (hero three.js sobre el póster, caso GridForecast, formulario con Turnstile, CV en/es).
+- 2026-11-27: botones rediseñados como piezas de nave NASA-punk con linterna (el cursor los ilumina y los despierta). Spec en «Botones de nave» del documento de dirección; propuesta de `motion` actualizada. El historial de git local de `paleta-studio` se rehízo en un solo commit.

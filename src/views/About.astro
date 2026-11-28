@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const stack = [
+  ['Data & ML', ['Python', 'pandas', 'scikit-learn', 'Prophet', 'PySpark', 'SQL']],
+  ['Platforms', ['Snowflake', 'Azure Machine Learning', 'Azure AI Foundry', 'Azure OpenAI', 'AWS']],
+  ['Engineering', ['Git / GitHub', 'C++', 'LaTeX', 'Astro / TypeScript']],
+] as const;
+---
+<Base lang={lang} title={t('about.title')}>
+  <div class="wrap page">
+    <h1>{t('about.title')}</h1>
+    <p class="lead prose-ui">{t('about.lead')}</p>
+
+    <section>
+      <h2>{t('about.experience')}</h2>
+      <p class="prose-ui">{t('about.experience.body')}</p>
+    </section>
+    <section>
+      <h2>{t('about.education')}</h2>
+      <p class="prose-ui">{t('about.education.body')}</p>
+    </section>
+    <section>
+      <h2>{t('about.stack')}</h2>
+      <dl class="stack">
+        {stack.map(([group, items]) => (
+          <div class="plate">
+            <dt class="eyebrow">{group}</dt>
+            <dd><ul>{items.map((i) => <li>{i}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section>
+      <h2>{t('about.languages')}</h2>
+      <p>{t('about.languages.body')}</p>
+      <p class="hud">{t('about.cv')}</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-16); }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  section { margin-top: var(--space-12); }
+  section h2 { margin-bottom: var(--space-4); }
+  .stack { display: grid; gap: var(--space-4); }
+  @media (min-width: 768px) { .stack { grid-template-columns: repeat(3, 1fr); } }
+  .stack > div { padding: var(--space-6); }
+  .stack dd { margin: var(--space-3) 0 0; }
+  .stack ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-1); font-family: var(--font-mono); font-size: 0.875rem; }
+  .hud { margin-top: var(--space-4); }
+</style>

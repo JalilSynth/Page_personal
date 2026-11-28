@@ -5,6 +5,7 @@ Sitio web (astro) creado el 2026-11-25 con la plantilla de `PROYECTOS\PROYECTO_s
 ## Antes que nada
 Lee `CONTEXTO.md` (propósito, secciones, stack, decisiones) y `CUENTAS_Y_ACCESOS.md`
 (nunca usar el correo institucional; sin Azure). Nada se construye sin plan aprobado en `docs/plans/`.
+Si existe `ops/ENCARGO_BOT.md`, ese es tu encargo pendiente: léelo y síguelo en orden.
 
 ## Reglas
 1. **Reutiliza antes de escribir.** Consulta la skill `feature-library-index`; si existe una

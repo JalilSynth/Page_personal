@@ -1,3 +1,8 @@
 # Changelog de Personal
 
 - 2026-11-25 · scaffold · Sitio creado desde la plantilla de desarrollo_web.
+- 2026-11-26 · diseño · Dirección de arte UNSC, spec de botones 3D y hero de asteroides (`docs/design/2026-11-26-direccion-unsc.md`); propuestas de `disenador`, `motion` y `qa` actualizadas.
+- 2026-11-26 · diseño · Spec de cielo con sucesos por rareza, cráteres e iluminación de botones añadida a la dirección UNSC; propuesta de `motion` actualizada.
+- 2026-11-26 · diseño · Spec del sistema solar de fondo (reloj 1 día = 1 min, paletas por planeta, cinturón fijado + plano de interacción); propuesta de `motion` actualizada.
+- 2026-11-26 · fase 0 · Sitio base en Astro 7 (en/es, tokens UNSC, Inicio/Sobre mí/Proyectos/Ahora/Contacto/404), botón 3D con luz de cursor, póster del hero calculado en el build, CSP con hashes, CI. Fichas en `docs/features/2026-11-26-*`.
+- 2026-11-27 · diseño · Botones de nave con linterna: spec en la dirección UNSC y propuesta de `motion` actualizada.

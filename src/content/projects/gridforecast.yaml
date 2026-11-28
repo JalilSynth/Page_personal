@@ -1,0 +1,20 @@
+order: 1
+featured: true
+status: active
+kind: ml
+title: GridForecast
+tagline:
+  en: Probabilistic forecasting of electricity demand and renewable generation.
+  es: Pronóstico probabilístico de demanda eléctrica y generación renovable.
+problem:
+  en: Grid operators need forecasts that say how sure they are, not just a single number, and models that keep working when the data shifts.
+  es: Los operadores de red necesitan pronósticos que digan qué tan seguros están, no solo un número, y modelos que sigan funcionando cuando cambian los datos.
+approach:
+  en: Live ingestion from ENTSO-E, calibrated prediction intervals with conformal prediction, backtesting, drift monitoring, automatic retraining, a dashboard and an LLM reporting layer.
+  es: Ingesta en vivo de ENTSO-E, intervalos de predicción calibrados con conformal prediction, backtesting, monitoreo de drift, reentrenamiento automático, dashboard y una capa de reportes con LLM.
+role:
+  en: Team of three. I lead Data & Infrastructure and Modeling, and I own the budget. Two-week sprints on a GitHub Kanban board.
+  es: Equipo de tres. Llevo Datos e Infraestructura y Modelado, y soy dueño del presupuesto. Sprints de dos semanas en un Kanban de GitHub.
+stack: [Python, Conformal prediction, ENTSO-E, Backtesting, Drift monitoring, LLM reports]
+links:
+  - { kind: repo, url: 'https://github.com/GridForecast/GridForecast' }

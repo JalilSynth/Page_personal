@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Button3D from '../components/Button3D.astro';
+import { useT, href } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+// Gráfica de pronóstico con banda de 95 % y la observación «404» fuera de ella
+const xs = Array.from({ length: 41 }, (_, i) => i);
+const mean = (x: number) => 120 - 30 * Math.sin(x / 6);
+const band = (x: number) => 12 + x * 0.9;
+const up = xs.map((x) => `${x * 15},${mean(x) - band(x)}`).join(' ');
+const lo = xs.slice().reverse().map((x) => `${x * 15},${mean(x) + band(x)}`).join(' ');
+const line = xs.map((x) => `${x * 15},${mean(x)}`).join(' ');
+---
+<Base lang={lang} title={t('404.title')} noindex>
+  <div class="wrap page">
+    <svg viewBox="0 0 640 260" aria-hidden="true" class="chart">
+      <polygon class="band" points={`${up} ${lo}`} />
+      <polyline class="mean" points={line} />
+      <circle class="obs" cx="600" cy="20" r="6" />
+      <text class="lbl" x="560" y="24" text-anchor="end">404</text>
+    </svg>
+    <h1>{t('404.title')}</h1>
+    <p class="lead prose-ui">{t('404.body')}</p>
+    <div class="ctas" data-light><Button3D href={href(lang, '/')}>{t('404.home')}</Button3D></div>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-16); }
+  .chart { width: 100%; max-width: 40rem; height: auto; margin-bottom: var(--space-8); }
+  .band { fill: color-mix(in oklab, var(--color-accent) 22%, transparent); }
+  .mean { fill: none; stroke: var(--color-primary); stroke-width: 2; }
+  .obs { fill: var(--color-error); }
+  .lbl { fill: var(--color-error); font-family: var(--font-mono); font-size: 16px; }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  .ctas { margin-top: var(--space-8); }
+</style>

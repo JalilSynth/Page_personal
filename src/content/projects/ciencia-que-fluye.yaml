@@ -1,0 +1,16 @@
+order: 4
+status: active
+kind: outreach
+title: Ciencia que Fluye
+tagline:
+  en: Website for research laboratories at the UAEMex Faculty of Sciences, built with a workflow of AI agents.
+  es: Sitio web de laboratorios de la Facultad de Ciencias de la UAEMex, construido con un flujo de agentes de IA.
+problem:
+  en: The labs needed a place to publish news, videos and calls for students without depending on a dedicated web team.
+  es: Los laboratorios necesitaban un lugar para publicar noticias, videos y convocatorias sin depender de un equipo web dedicado.
+approach:
+  en: A static Astro site with a typed post system, featured carousel and static search, developed by specialized AI agents with human review at every merge.
+  es: Un sitio estático en Astro con sistema de posts tipado, carrusel de destacados y búsqueda estática, desarrollado por agentes de IA especializados con revisión humana en cada merge.
+stack: [Astro, TypeScript, MDX, Pagefind, Claude agents]
+# Enlace al sitio pendiente: se agrega cuando termine la migración a Cloudflare.
+links: []

@@ -1,0 +1,92 @@
+---
+/**
+ * Botón 3D (spec UNSC): cara que flota sobre su canto, se inclina hacia el
+ * cursor y se hunde al presionar. La luz del cursor la calcula light.ts para
+ * todos los botones dentro de un contenedor [data-light].
+ * Solo transform/opacity y degradados: sin cambio de layout.
+ */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'accent' | 'outline';
+  external?: boolean;
+}
+const { href, variant = 'primary', external = false } = Astro.props;
+---
+<a
+  class={`b3d b3d--${variant}`}
+  href={href}
+  {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
+>
+  <span class="b3d__edge" aria-hidden="true"></span>
+  <span class="b3d__face"><slot /></span>
+</a>
+
+<script>
+  import { initLight } from '../lib/light';
+  initLight();
+</script>
+
+<style>
+  .b3d {
+    --c: var(--color-primary);
+    --ink: var(--color-primary-ink);
+    --lift: var(--btn-lift-rest);
+    --rx: 0deg; --ry: 0deg;
+    --near: 0; --lx: 50%; --ly: 50%; --nx: 0; --ny: 0; --edge-a: 180deg;
+    position: relative;
+    display: inline-grid;
+    min-height: 48px;
+    padding-bottom: var(--btn-depth);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: perspective(600px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform var(--dur-mid) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .b3d--accent { --c: var(--color-accent); --ink: var(--color-accent-ink); }
+  .b3d--outline { --c: var(--color-surface-2); --ink: var(--color-text); }
+
+  .b3d__edge,
+  .b3d__face {
+    grid-area: 1 / 1;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  }
+  /* Canto: el color del botón mezclado con el fondo; el lado que mira al cursor se aclara */
+  .b3d__edge {
+    transform: translateY(var(--btn-depth));
+    background:
+      linear-gradient(var(--edge-a), color-mix(in oklab, white calc(var(--near) * 22%), transparent), transparent 60%),
+      color-mix(in oklab, var(--c) 45%, var(--color-bg));
+  }
+  .b3d__face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    color: var(--ink);
+    background:
+      radial-gradient(circle 70px at var(--lx) var(--ly), color-mix(in oklab, white calc(var(--near) * 38%), transparent), transparent),
+      var(--c);
+    /* Filo iluminado del lado del cursor */
+    box-shadow: inset calc(var(--nx) * -2px) calc(var(--ny) * -2px) 0 color-mix(in oklab, white calc(var(--near) * 70%), transparent);
+    transform: translateY(var(--lift));
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .b3d--outline .b3d__face { outline: 1px solid var(--color-line-strong); outline-offset: -1px; }
+  .b3d--outline .b3d__edge { background: var(--color-line); }
+
+  .b3d:hover, .b3d:focus-visible { --lift: var(--btn-lift-hover); }
+  .b3d:focus-visible { --near: 1; outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .b3d:active { --lift: var(--btn-lift-press); --near: calc(var(--near) * 0.4); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b3d { transform: none; transition: none; }
+    .b3d__face { transition: none; }
+  }
+</style>

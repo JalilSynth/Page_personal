@@ -1,0 +1,208 @@
+---
+/**
+ * Póster estático del hero (fase 0): sistema solar interior visto desde el
+ * cinturón de asteroides, calculado en el build. En la fase 1 la escena
+ * three.js se monta encima de este mismo póster.
+ * Fuera de escala, declarado: r = 6·UA^0.55, tamaños ∝ R^0.55, vista oblicua.
+ */
+import { starCatalog, meanLongitude, compressR, AU, rng } from '../lib/sky';
+
+interface Props { date: Date; alt: string }
+const { date, alt } = Astro.props;
+
+const W = 1600, H = 900;
+const SUN = { x: 1190, y: 420, r: 70 };
+const S = 50;          // px por unidad comprimida
+const K = 0.3;         // aplastamiento de la vista oblicua
+const R_BELT = compressR(2.7);
+// La cámara está en el cinturón, del lado opuesto a Júpiter (que así queda
+// detrás del Sol, como pide la spec para los planetas exteriores).
+const CAM = (meanLongitude('jupiter', date) + 180 + 10) % 360;
+
+const rad = (d: number) => (d * Math.PI) / 180;
+/** Vista desde el sur de la eclíptica: todo gira en sentido horario. */
+function project(lonDeg: number, r: number) {
+  const psi = rad(lonDeg - CAM);
+  return {
+    x: SUN.x - S * r * Math.sin(psi),
+    y: SUN.y + S * K * r * Math.cos(psi),
+    near: Math.cos(psi), // 1 = hacia la cámara, -1 = detrás del Sol
+  };
+}
+const f = (n: number) => Math.round(n * 10) / 10;
+
+// Estrellas (150, semilla fija), fuera del disco solar
+const stars = starCatalog(150).map((s, i) => ({
+  i,
+  x: f(s.x * W),
+  y: f(s.y * H),
+  r: f(Math.max(0.5, 1.7 - 0.24 * (s.mag - 1))),
+  o: f(Math.max(0.25, 1 - 0.14 * (s.mag - 1))),
+  tone: s.tone,
+})).filter((s) => Math.hypot(s.x - SUN.x, s.y - SUN.y) > SUN.r * 2.2);
+
+// Órbitas
+const orbits = (['mercury', 'venus', 'earth', 'mars'] as const).map((p) => ({
+  rx: f(S * compressR(AU[p]!)),
+  ry: f(S * K * compressR(AU[p]!)),
+}));
+
+// Planetas: radio ∝ R^0.55 con el Sol en 1.1 (la Tierra mide 1/8 del Sol)
+const RADII = { mercury: 0.383, venus: 0.949, earth: 1, mars: 0.532, jupiter: 11.21 };
+type P = keyof typeof RADII;
+const planets = (Object.keys(RADII) as P[])
+  .map((p) => {
+    const pos = project(meanLongitude(p, date), compressR(AU[p]!));
+    const depth = 1 + 0.18 * pos.near;
+    const r = f(((SUN.r * 0.14) / 1.1) * RADII[p] ** 0.55 * depth);
+    const dx = SUN.x - pos.x, dy = SUN.y - pos.y, d = Math.hypot(dx, dy) || 1;
+    // Fase: los que están entre la cámara y el Sol se ven en creciente
+    const off = r * (0.35 + 0.85 * Math.max(0, pos.near));
+    return {
+      id: p,
+      x: f(pos.x), y: f(pos.y), r,
+      lx: f(pos.x + (dx / d) * off), ly: f(pos.y + (dy / d) * off),
+      visible: p !== 'jupiter' || pos.near < -0.2,
+      front: pos.near > 0,
+    };
+  })
+  .filter((p) => p.visible);
+
+// Cinturón lejano: 220 rocas en su anillo; las cercanas a la cámara se
+// encogen entre 6 y 4.4 unidades y desaparecen (spec).
+const rb = rng(2718);
+const camXY = { x: R_BELT, y: 0 };
+const belt = Array.from({ length: 220 }, () => {
+  const lon = rb() * 360;
+  const r = R_BELT + (rb() - 0.5) * 1.6;
+  const psi = rad(lon - CAM);
+  const dist = Math.hypot(r * Math.cos(psi) - camXY.x, r * Math.sin(psi) - camXY.y);
+  const fade = Math.min(1, Math.max(0, (dist - 4.4) / 1.6));
+  const p = project(lon, r);
+  const base = 1.1 + 2.2 * (0.5 + 0.5 * p.near);
+  return { x: f(p.x), y: f(p.y + (rb() - 0.5) * 10), r: f(base * fade), front: p.near > 0 };
+}).filter((b) => b.r > 0.4);
+
+// Plano de interacción: 7 rocas de primer plano con cráteres (en la fase 1
+// estas son las que sienten el cursor). Más abajo = más cerca y más grande.
+const rf = rng(31415);
+const lanes = [0.72, 0.78, 0.83, 0.87, 0.91, 0.95, 0.99];
+const rocks = lanes.map((ly, i) => {
+  const size = 10 + (ly - 0.7) * 120 * (0.8 + rf() * 0.4);
+  const cx = 520 + ((i * 0.61803 + rf() * 0.2) % 1) * 1000;
+  const cy = ly * H;
+  const n = 9;
+  const pts = Array.from({ length: n }, (_, k) => {
+    const a = (k / n) * Math.PI * 2;
+    const rr = size * (0.78 + rf() * 0.3);
+    return `${f(cx + Math.cos(a) * rr * 1.25)},${f(cy + Math.sin(a) * rr * 0.9)}`;
+  }).join(' ');
+  const craters = Array.from({ length: 3 + Math.floor(rf() * 3) }, () => ({
+    x: f(cx + (rf() - 0.5) * size * 1.2),
+    y: f(cy + (rf() - 0.5) * size * 0.8),
+    r: f(size * (0.12 + rf() * 0.14)),
+  }));
+  // Luz desde el Sol (arriba a la derecha): el lado iluminado se desplaza hacia él
+  const dx = SUN.x - cx, dy = SUN.y - cy, d = Math.hypot(dx, dy);
+  return { id: i, pts, craters, cx: f(cx), cy: f(cy), lx: f((dx / d) * size * 0.35), ly: f((dy / d) * size * 0.35), size: f(size) };
+});
+---
+<svg
+  class="poster"
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label={alt}
+>
+  <defs>
+    {planets.map((p) => <clipPath id={`cp-${p.id}`}><circle cx={p.x} cy={p.y} r={p.r} /></clipPath>)}
+    {rocks.map((k) => <clipPath id={`cr-${k.id}`}><polygon points={k.pts} /></clipPath>)}
+    <clipPath id="cp-sun"><circle cx={SUN.x} cy={SUN.y} r={SUN.r} /></clipPath>
+  </defs>
+
+  <rect class="sky" width={W} height={H} />
+  <g>{stars.map((s) => <circle class={`star ${s.tone}`} cx={s.x} cy={s.y} r={s.r} opacity={s.o} />)}</g>
+
+  <g class="orbits">
+    {orbits.map((o) => <ellipse cx={SUN.x} cy={SUN.y} rx={o.rx} ry={o.ry} />)}
+  </g>
+
+  <!-- Detrás del Sol -->
+  <g>{belt.filter((b) => !b.front).map((b) => <circle class="belt" cx={b.x} cy={b.y} r={b.r} />)}</g>
+  {planets.filter((p) => !p.front).map((p) => (
+    <g class={`planet ${p.id}`}>
+      <circle class="shade" cx={p.x} cy={p.y} r={p.r} />
+      <circle class="lit" cx={p.lx} cy={p.ly} r={p.r * 1.05} clip-path={`url(#cp-${p.id})`} />
+      {p.id === 'jupiter' && <rect class="band" x={p.x - p.r} y={p.y - p.r * 0.18} width={p.r * 2} height={p.r * 0.22} clip-path={`url(#cp-${p.id})`} />}
+      <circle class="ink" cx={p.x} cy={p.y} r={p.r} />
+    </g>
+  ))}
+
+  <g class="sun">
+    <circle class="rim" cx={SUN.x} cy={SUN.y} r={SUN.r + 6} />
+    <circle class="disc" cx={SUN.x} cy={SUN.y} r={SUN.r} />
+    <g clip-path="url(#cp-sun)">
+      <circle class="spot" cx={SUN.x - 22} cy={SUN.y - 14} r="7" />
+      <circle class="spot" cx={SUN.x + 18} cy={SUN.y + 20} r="4.5" />
+      <circle class="spot" cx={SUN.x + 30} cy={SUN.y - 26} r="3" />
+    </g>
+  </g>
+
+  <!-- Delante del Sol -->
+  {planets.filter((p) => p.front).map((p) => (
+    <g class={`planet ${p.id}`}>
+      <circle class="shade" cx={p.x} cy={p.y} r={p.r} />
+      <circle class="lit" cx={p.lx} cy={p.ly} r={p.r * 1.05} clip-path={`url(#cp-${p.id})`} />
+      {p.id === 'earth' && <circle class="land" cx={p.lx} cy={p.ly - p.r * 0.2} r={p.r * 0.45} clip-path={`url(#cp-${p.id})`} />}
+      <circle class="ink" cx={p.x} cy={p.y} r={p.r} />
+    </g>
+  ))}
+  <g>{belt.filter((b) => b.front).map((b) => <circle class="belt" cx={b.x} cy={b.y} r={b.r} />)}</g>
+
+  <!-- Plano de interacción -->
+  {rocks.map((k) => (
+    <g class="rock">
+      <polygon class="rock-shade" points={k.pts} />
+      <g clip-path={`url(#cr-${k.id})`}>
+        <polygon class="rock-lit" points={k.pts} transform={`translate(${k.lx} ${k.ly})`} />
+        {k.craters.map((c) => (
+          <g>
+            <circle class="crater-rim" cx={c.x} cy={c.y} r={c.r} />
+            <circle class="crater" cx={f(c.x + c.r * 0.18)} cy={f(c.y + c.r * 0.12)} r={f(c.r * 0.78)} />
+          </g>
+        ))}
+      </g>
+      <polygon class="rock-ink" points={k.pts} />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Móvil: el póster ocupa la franja superior, anclado para que el Sol quede en cuadro */
+  @media (max-width: 767px) {
+    .poster { inset: 0 -30% auto auto; width: auto; height: 440px; aspect-ratio: 16 / 9; }
+  }
+  .sky { fill: var(--color-bg); }
+  .star.white { fill: var(--star-white); }
+  .star.blue { fill: var(--star-blue); }
+  .star.gold { fill: var(--star-gold); }
+  .orbits ellipse { fill: none; stroke: var(--scene-orbit); stroke-width: 1; stroke-dasharray: 2 6; }
+  .belt { fill: var(--scene-rock); opacity: 0.55; }
+  .sun .rim { fill: var(--scene-sun-rim); }
+  .sun .disc { fill: var(--scene-sun); stroke: var(--scene-ink); stroke-width: 3; }
+  .sun .spot { fill: var(--scene-sun-spot); }
+  .planet .ink { fill: none; stroke: var(--scene-ink); stroke-width: 2; }
+  .mercury .shade { fill: var(--scene-mercury-shade); } .mercury .lit { fill: var(--scene-mercury); }
+  .venus .shade { fill: var(--scene-venus-shade); } .venus .lit { fill: var(--scene-venus); }
+  .earth .shade { fill: var(--scene-earth-shade); } .earth .lit { fill: var(--scene-earth); }
+  .earth .land { fill: var(--scene-earth-land); }
+  .mars .shade { fill: var(--scene-mars-shade); } .mars .lit { fill: var(--scene-mars); }
+  .jupiter .shade { fill: var(--scene-jupiter-shade); } .jupiter .lit { fill: var(--scene-jupiter); }
+  .jupiter .band { fill: var(--scene-jupiter-band); opacity: 0.8; }
+  .rock-shade { fill: var(--scene-rock-shade); }
+  .rock-lit { fill: var(--scene-rock); }
+  .crater-rim { fill: var(--scene-rock); }
+  .crater { fill: var(--scene-rock-shade); }
+  .rock-ink { fill: none; stroke: var(--scene-ink); stroke-width: 3; stroke-linejoin: round; }
+</style>

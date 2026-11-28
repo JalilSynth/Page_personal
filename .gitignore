@@ -8,3 +8,6 @@ dist/
 CUENTAS_Y_ACCESOS.md
 referencias/
 ops/
+
+# Generado por Astro
+.astro/

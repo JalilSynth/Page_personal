@@ -1,0 +1,18 @@
+order: 2
+featured: true
+status: research
+kind: physics
+title: Atmospheric water harvesting with PINNs
+tagline:
+  en: Physics-informed neural networks for capturing water from the air. UAEMex research seedbed grant, 2026.
+  es: Redes neuronales informadas por física para captar agua del aire. Beca Semillero de Investigación UAEMex, 2026.
+problem:
+  en: Modeling how a surface collects water from humid air involves capillarity and transport equations that are expensive to solve and hard to fit to sparse measurements.
+  es: Modelar cómo una superficie capta agua del aire húmedo implica capilaridad y ecuaciones de transporte costosas de resolver y difíciles de ajustar a mediciones escasas.
+approach:
+  en: A neural network trained on data and on the physical equations at the same time, so the prediction respects the physics. Explained in the video «From capillarity to inference».
+  es: Una red neuronal entrenada con datos y con las ecuaciones físicas a la vez, para que la predicción respete la física. Explicado en el video «De la capilaridad a la inferencia».
+stack: [Python, PINN, Scientific ML]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/captacion-agua-atmosferica-pinn' }
+  - { kind: video, url: 'https://youtu.be/Xv43rGTReNI' }
