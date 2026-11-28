@@ -1,7 +1,7 @@
 /** Enlaces externos. Los que estén en null no se muestran hasta que Jalil los confirme. */
 export const links = {
   github: 'https://github.com/JalilSynth',
-  linkedin: null as string | null,
+  linkedin: 'https://www.linkedin.com/in/jalil-munoz-robles' as string | null,
   jaltus: null as string | null,
 } as const;
 
