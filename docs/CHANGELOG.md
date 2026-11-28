@@ -6,3 +6,4 @@
 - 2026-11-26 · diseño · Spec del sistema solar de fondo (reloj 1 día = 1 min, paletas por planeta, cinturón fijado + plano de interacción); propuesta de `motion` actualizada.
 - 2026-11-26 · fase 0 · Sitio base en Astro 7 (en/es, tokens UNSC, Inicio/Sobre mí/Proyectos/Ahora/Contacto/404), botón 3D con luz de cursor, póster del hero calculado en el build, CSP con hashes, CI. Fichas en `docs/features/2026-11-26-*`.
 - 2026-11-27 · diseño · Botones de nave con linterna: spec en la dirección UNSC y propuesta de `motion` actualizada.
+- 2026-11-28 · repo · Commit de la fase 0 en la rama `fase-0`; `.astro/` ignorado y `.gitattributes` con `eol=lf`. Plan de la fase 1 propuesto (`docs/plans/2026-11-28-fase-1.md`).
