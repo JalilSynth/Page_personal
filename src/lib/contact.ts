@@ -1,0 +1,133 @@
+/**
+ * Formulario de contacto (fase 1c): lógica pura del Worker, sin dependencias
+ * de Cloudflare para poder probarla con Vitest.
+ *
+ * Flujo: POST /api/contact → honeypot → validación → Turnstile (servidor) →
+ * Resend → 303 a /contact/sent (o /es/contact/sent). Con JS el formulario pide
+ * JSON y no recarga la página.
+ *
+ * El correo de destino (CONTACT_TO) y las claves viven solo como secretos del
+ * Worker (`wrangler secret put`): nunca en el repo, el HTML ni el JS.
+ */
+
+export interface ContactEnv {
+  TURNSTILE_SECRET: string;
+  RESEND_API_KEY: string;
+  /** Correo personal de Jalil. Nunca el institucional. */
+  CONTACT_TO: string;
+  /** Remitente; sin dominio propio, Resend solo permite onboarding@resend.dev. */
+  CONTACT_FROM?: string;
+  /** Límite de tasa de Cloudflare (opcional). */
+  RATE_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
+}
+
+export const LIMITS = { name: 100, email: 254, message: 5000, minMessage: 10 } as const;
+
+export type ContactError = 'invalid' | 'captcha' | 'rate' | 'send' | 'method';
+
+export interface ContactInput {
+  name: string;
+  email: string;
+  message: string;
+  lang: 'en' | 'es';
+  token: string;
+  honeypot: string;
+}
+
+const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
+
+export function parse(form: FormData): ContactInput {
+  const s = (k: string) => {
+    const v = form.get(k);
+    return typeof v === 'string' ? v.trim() : '';
+  };
+  return {
+    name: s('name'),
+    email: s('email'),
+    message: s('message'),
+    lang: s('lang') === 'es' ? 'es' : 'en',
+    token: s('cf-turnstile-response'),
+    honeypot: s('website'),
+  };
+}
+
+export function validate(i: ContactInput): boolean {
+  return (
+    i.name.length > 0 &&
+    i.name.length <= LIMITS.name &&
+    !/[\r\n]/.test(i.name) &&
+    i.email.length <= LIMITS.email &&
+    EMAIL.test(i.email) &&
+    i.message.length >= LIMITS.minMessage &&
+    i.message.length <= LIMITS.message
+  );
+}
+
+type Fetch = typeof fetch;
+
+export async function verifyTurnstile(token: string, secret: string, ip: string | null, f: Fetch = fetch): Promise<boolean> {
+  if (!token) return false;
+  const body = new FormData();
+  body.set('secret', secret);
+  body.set('response', token);
+  if (ip) body.set('remoteip', ip);
+  try {
+    const r = await f('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+    const j = (await r.json()) as { success?: boolean };
+    return j.success === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function sendMail(i: ContactInput, env: ContactEnv, f: Fetch = fetch): Promise<boolean> {
+  try {
+    const r = await f('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        from: env.CONTACT_FROM ?? 'Sitio personal <onboarding@resend.dev>',
+        to: [env.CONTACT_TO],
+        reply_to: i.email,
+        subject: `[sitio] ${i.name}`,
+        text: `${i.message}\n\n— ${i.name} <${i.email}> · ${i.lang}`,
+      }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+const page = (lang: 'en' | 'es', status: 'sent' | 'error', err?: ContactError) =>
+  `${lang === 'es' ? '/es' : ''}/contact/${status}/${err ? `?e=${err}` : ''}`;
+
+export async function handleContact(req: Request, env: ContactEnv, f: Fetch = fetch): Promise<Response> {
+  const wantsJson = (req.headers.get('accept') ?? '').includes('application/json');
+  const reply = (lang: 'en' | 'es', ok: boolean, err?: ContactError, status = ok ? 200 : 400) =>
+    wantsJson
+      ? Response.json({ ok, error: err ?? null }, { status, headers: { 'cache-control': 'no-store' } })
+      : new Response(null, { status: 303, headers: { location: page(lang, ok ? 'sent' : 'error', err), 'cache-control': 'no-store' } });
+
+  if (req.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
+
+  const len = Number(req.headers.get('content-length') ?? 0);
+  if (len > 20_000) return reply('en', false, 'invalid', 413);
+
+  let form: FormData;
+  try {
+    form = await req.formData();
+  } catch {
+    return reply('en', false, 'invalid');
+  }
+  const input = parse(form);
+  // Honeypot lleno: respondemos como si se hubiera enviado y no mandamos nada.
+  if (input.honeypot) return reply(input.lang, true);
+  if (!validate(input)) return reply(input.lang, false, 'invalid');
+
+  const ip = req.headers.get('cf-connecting-ip');
+  if (env.RATE_LIMIT && !(await env.RATE_LIMIT.limit({ key: ip ?? 'anon' })).success) return reply(input.lang, false, 'rate', 429);
+  if (!(await verifyTurnstile(input.token, env.TURNSTILE_SECRET, ip, f))) return reply(input.lang, false, 'captcha', 403);
+  if (!(await sendMail(input, env, f))) return reply(input.lang, false, 'send', 502);
+  return reply(input.lang, true);
+}

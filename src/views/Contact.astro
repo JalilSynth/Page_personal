@@ -3,15 +3,60 @@ import Base from '../layouts/Base.astro';
 import Button3D from '../components/Button3D.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
-import { links } from '../lib/site';
+import { LIMITS } from '../lib/contact';
+import { links, turnstileSiteKey } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+
+// CSP solo de esta página: el widget de Turnstile (script + iframe).
+const TS = 'https://challenges.cloudflare.com';
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource(TS);
+Astro.csp?.insertDirective(`frame-src ${TS}`);
+
+const messages = {
+  sending: t('contact.sending'),
+  sent: t('contact.sent.body'),
+  invalid: t('contact.error.invalid'),
+  captcha: t('contact.error.captcha'),
+  rate: t('contact.error.rate'),
+  send: t('contact.error.send'),
+};
 ---
 <Base lang={lang} title={t('contact.title')}>
   <div class="wrap page">
     <h1>{t('contact.title')}</h1>
     <p class="lead prose-ui">{t('contact.lead')}</p>
+
+    <form class="form plate" method="post" action="/api/contact" data-contact data-messages={JSON.stringify(messages)}>
+      <input type="hidden" name="lang" value={lang} />
+      <div class="field">
+        <label for="c-name">{t('contact.name')}</label>
+        <input id="c-name" name="name" type="text" required maxlength={LIMITS.name} autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="c-email">{t('contact.email')}</label>
+        <input id="c-email" name="email" type="email" required maxlength={LIMITS.email} autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="c-message">{t('contact.message')}</label>
+        <textarea id="c-message" name="message" required minlength={LIMITS.minMessage} maxlength={LIMITS.message} rows="7"></textarea>
+      </div>
+      <!-- Trampa para bots: invisible para personas y lectores de pantalla. -->
+      <div class="hp" aria-hidden="true">
+        <label for="c-website">{t('contact.honeypot')}</label>
+        <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" data-language={lang} data-size="flexible"></div>
+      <p class="privacy">{t('contact.privacy')}</p>
+      <div class="actions" data-light>
+        <Button3D type="submit">{t('contact.send')}</Button3D>
+        <p class="status hud" role="status" aria-live="polite" data-status></p>
+      </div>
+    </form>
+
+    <h2 class="sub">{t('contact.elsewhere')}</h2>
     <div class="ctas" data-light>
       <Button3D href={links.github} external>GitHub</Button3D>
       {links.linkedin && <Button3D href={links.linkedin} variant="accent" external>LinkedIn</Button3D>}
@@ -19,8 +64,28 @@ const t = useT(lang);
     </div>
   </div>
 </Base>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  import { enhanceContact } from '../scripts/contact-form';
+  enhanceContact();
+</script>
+
 <style>
-  .page { padding-top: var(--space-16); }
+  .page { padding-top: var(--space-16); padding-bottom: var(--space-16); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
-  .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+  .form { display: grid; gap: var(--space-6); margin-top: var(--space-8); max-width: 40rem; padding: var(--space-8) var(--space-6); background: var(--color-surface); border: 1px solid var(--color-line); }
+  .field { display: grid; gap: var(--space-2); }
+  label { font-family: var(--font-mono); font-size: var(--text-hud); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-2); }
+  input, textarea { font: inherit; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-line-strong); padding: var(--space-3); min-height: 44px; width: 100%; }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .privacy { font-size: 0.875rem; color: var(--color-text-2); max-width: var(--measure); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  .status:empty { display: none; }
+  .status[data-kind='ok'] { color: var(--color-success); }
+  .status[data-kind='error'] { color: var(--color-error); }
+  .sub { margin-top: var(--space-16); font-size: var(--text-h2); }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-6); }
 </style>

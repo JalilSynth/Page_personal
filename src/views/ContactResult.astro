@@ -1,0 +1,44 @@
+---
+/** Destino del formulario sin JS: /contact/sent y /contact/error (?e=motivo). */
+import Base from '../layouts/Base.astro';
+import Button3D from '../components/Button3D.astro';
+import { useT, href } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; status: 'sent' | 'error' }
+const { lang, status } = Astro.props;
+const t = useT(lang);
+const reasons = {
+  invalid: t('contact.error.invalid'),
+  captcha: t('contact.error.captcha'),
+  rate: t('contact.error.rate'),
+  send: t('contact.error.send'),
+};
+const title = status === 'sent' ? t('contact.sent.title') : t('contact.error.title');
+---
+<Base lang={lang} title={title} noindex>
+  <div class="wrap page">
+    <h1>{title}</h1>
+    {status === 'sent' ? (
+      <p class="lead">{t('contact.sent.body')}</p>
+    ) : (
+      <ul class="lead reasons">{Object.entries(reasons).map(([k, v]) => <li data-reason={k}>{v}</li>)}</ul>
+    )}
+    <div class="ctas" data-light>
+      <Button3D href={href(lang, '/contact')} variant="outline">{t('contact.back')}</Button3D>
+    </div>
+  </div>
+</Base>
+{status === 'error' && (
+  <script>
+    // Con JS se resalta solo el motivo que mandó el Worker; sin JS se ven todos.
+    const e = new URLSearchParams(location.search).get('e');
+    const items = document.querySelectorAll<HTMLElement>('[data-reason]');
+    if (e && [...items].some((i) => i.dataset.reason === e)) items.forEach((i) => { i.hidden = i.dataset.reason !== e; });
+  </script>
+)}
+<style>
+  .page { padding-top: var(--space-16); padding-bottom: var(--space-16); }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  .reasons { padding-left: var(--space-6); display: grid; gap: var(--space-2); }
+  .ctas { margin-top: var(--space-8); }
+</style>

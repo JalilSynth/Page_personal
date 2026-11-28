@@ -6,20 +6,29 @@
  * Solo transform/opacity y degradados: sin cambio de layout.
  */
 interface Props {
-  href: string;
+  /** Con href es un enlace; sin href, un <button> real. */
+  href?: string;
+  type?: 'button' | 'submit';
   variant?: 'primary' | 'accent' | 'outline';
   external?: boolean;
 }
-const { href, variant = 'primary', external = false } = Astro.props;
+const { href, type = 'button', variant = 'primary', external = false } = Astro.props;
 ---
-<a
-  class={`b3d b3d--${variant}`}
-  href={href}
-  {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
->
-  <span class="b3d__edge" aria-hidden="true"></span>
-  <span class="b3d__face"><slot /></span>
-</a>
+{href ? (
+  <a
+    class={`b3d b3d--${variant}`}
+    href={href}
+    {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
+  >
+    <span class="b3d__edge" aria-hidden="true"></span>
+    <span class="b3d__face"><slot /></span>
+  </a>
+) : (
+  <button class={`b3d b3d--${variant}`} type={type}>
+    <span class="b3d__edge" aria-hidden="true"></span>
+    <span class="b3d__face"><slot /></span>
+  </button>
+)}
 
 <script>
   import { initLight } from '../lib/light';
@@ -46,6 +55,8 @@ const { href, variant = 'primary', external = false } = Astro.props;
     transform: perspective(600px) rotateX(var(--rx)) rotateY(var(--ry));
     transition: transform var(--dur-mid) var(--ease-out);
     -webkit-tap-highlight-color: transparent;
+    /* Reset de <button> */
+    border: 0; background: none; color: inherit; cursor: pointer; text-align: inherit;
   }
   .b3d--accent { --c: var(--color-accent); --ink: var(--color-accent-ink); }
   .b3d--outline { --c: var(--color-surface-2); --ink: var(--color-text); }

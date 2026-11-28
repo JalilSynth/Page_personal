@@ -1,0 +1,88 @@
+import { describe, expect, it, vi } from 'vitest';
+import { handleContact, validate, parse, type ContactEnv } from './contact';
+
+const env: ContactEnv = { TURNSTILE_SECRET: 'ts', RESEND_API_KEY: 'rk', CONTACT_TO: 'destino@example.com' };
+
+const form = (o: Record<string, string> = {}) => {
+  const f = new FormData();
+  const base = { name: 'Ada', email: 'ada@example.com', message: 'Hola, me interesa tu perfil.', lang: 'es', 'cf-turnstile-response': 'tok', website: '' };
+  for (const [k, v] of Object.entries({ ...base, ...o })) f.set(k, v);
+  return f;
+};
+const req = (f: FormData, json = false) =>
+  new Request('https://x.dev/api/contact', { method: 'POST', body: f, headers: json ? { accept: 'application/json' } : {} });
+
+/** fetch falso: Turnstile y Resend responden según los flags. */
+const fakeFetch = (captcha = true, send = true) =>
+  vi.fn(async (url: string | URL | Request) => {
+    const u = String(url);
+    if (u.includes('turnstile')) return Response.json({ success: captcha });
+    if (u.includes('resend')) return new Response('{}', { status: send ? 200 : 500 });
+    throw new Error('url inesperada');
+  }) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
+
+describe('validación', () => {
+  it('acepta un mensaje normal', () => expect(validate(parse(form()))).toBe(true));
+  it('rechaza correo inválido, mensaje corto o nombre con saltos de línea', () => {
+    expect(validate(parse(form({ email: 'no-es-correo' })))).toBe(false);
+    expect(validate(parse(form({ message: 'hola' })))).toBe(false);
+    expect(validate(parse(form({ name: 'Ada\r\nBcc: x@y.z' })))).toBe(false);
+    expect(validate(parse(form({ message: 'x'.repeat(5001) })))).toBe(false);
+  });
+});
+
+describe('handleContact', () => {
+  it('envía y redirige a la página de enviado en el idioma correcto', async () => {
+    const f = fakeFetch();
+    const r = await handleContact(req(form()), env, f);
+    expect(r.status).toBe(303);
+    expect(r.headers.get('location')).toBe('/es/contact/sent/');
+    expect(f).toHaveBeenCalledTimes(2);
+    const body = JSON.parse((f.mock.calls[1]![1] as RequestInit).body as string);
+    expect(body.to).toEqual(['destino@example.com']);
+    expect(body.reply_to).toBe('ada@example.com');
+  });
+
+  it('sin Turnstile válido no se envía nada', async () => {
+    const f = fakeFetch(false);
+    const r = await handleContact(req(form(), true), env, f);
+    expect(r.status).toBe(403);
+    expect(await r.json()).toEqual({ ok: false, error: 'captcha' });
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it('sin token ni siquiera consulta a Turnstile', async () => {
+    const f = fakeFetch();
+    const r = await handleContact(req(form({ 'cf-turnstile-response': '' }), true), env, f);
+    expect(r.status).toBe(403);
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it('honeypot lleno: responde éxito y no envía', async () => {
+    const f = fakeFetch();
+    const r = await handleContact(req(form({ website: 'spam.example' }), true), env, f);
+    expect(await r.json()).toEqual({ ok: true, error: null });
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it('datos inválidos: 303 a la página de error en inglés', async () => {
+    const r = await handleContact(req(form({ email: 'x', lang: 'en' })), env, fakeFetch());
+    expect(r.headers.get('location')).toBe('/contact/error/?e=invalid');
+  });
+
+  it('falla de Resend: 502 sin filtrar detalles', async () => {
+    const r = await handleContact(req(form(), true), env, fakeFetch(true, false));
+    expect(r.status).toBe(502);
+    expect(await r.json()).toEqual({ ok: false, error: 'send' });
+  });
+
+  it('límite de tasa', async () => {
+    const r = await handleContact(req(form(), true), { ...env, RATE_LIMIT: { limit: async () => ({ success: false }) } }, fakeFetch());
+    expect(r.status).toBe(429);
+  });
+
+  it('solo POST', async () => {
+    const r = await handleContact(new Request('https://x.dev/api/contact'), env, fakeFetch());
+    expect(r.status).toBe(405);
+  });
+});

@@ -2,8 +2,20 @@
   // Cloudflare Workers + Static Assets (lo recomendado hoy en lugar de Pages)
   "name": "personal",
   "compatibility_date": "2026-11-25",
+  // Fase 1c: el Worker solo corre para /api/*; lo demás son assets estáticos.
+  "main": "worker/index.ts",
   "assets": {
-    "directory": "./dist"
-    // Para SPA: "not_found_handling": "single-page-application"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Límite de tasa del formulario: 5 envíos por minuto por IP.
+  "ratelimits": [
+    { "name": "RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ]
+  // Secretos (los pone Jalil, nunca en el repo):
+  //   npx wrangler secret put TURNSTILE_SECRET
+  //   npx wrangler secret put RESEND_API_KEY
+  //   npx wrangler secret put CONTACT_TO        (correo personal; nunca el institucional)
+  // Clave pública de Turnstile: PUBLIC_TURNSTILE_SITE_KEY en el entorno del build.
 }
