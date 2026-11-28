@@ -1,0 +1,660 @@
+/**
+ * Hero en three.js (fase 1a): el sistema solar visto desde dentro del cinturón
+ * de asteroides. Chunk perezoso: solo lo importa src/scripts/hero-boot.ts.
+ * Spec: docs/design/2026-11-26-direccion-unsc.md (con el reloj 1 día = 10 s).
+ *
+ * Tres capas, cada una con su escena y su cámara:
+ *   1. Cielo (ortográfica): catálogo fijo de estrellas (sky.ts) y sucesos raros (skyEvents.ts).
+ *   2. Sistema solar (perspectiva): Sol, planetas (orbits.ts) y cinturón lejano fijado de antemano.
+ *   3. Plano de interacción (ortográfica): rocas con física (sim.ts), las únicas que sienten el cursor.
+ * Las rocas del cinturón que se acercan a la cámara se encogen hasta desaparecer
+ * justo donde empiezan las de primer plano.
+ *
+ * Colores: todos salen de tokens.css (--scene-*, --star-*, --color-*).
+ */
+import {
+  BackSide,
+  BufferGeometry,
+  CircleGeometry,
+  Color,
+  DoubleSide,
+  Float32BufferAttribute,
+  Group,
+  IcosahedronGeometry,
+  InstancedMesh,
+  Line,
+  LineBasicMaterial,
+  MathUtils,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  OrthographicCamera,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Points,
+  Quaternion,
+  RingGeometry,
+  Scene,
+  ShaderMaterial,
+  SphereGeometry,
+  Vector3,
+  WebGLRenderer,
+  type Material,
+} from 'three';
+import { rng, starCatalog } from '../lib/sky';
+import { BELT_W0, CAM_AU, PLANETS, SUN_R, SUN_ROT_DAYS, dayAt, dist, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
+import { DEFAULTS, Stepper, createBodies, type Body, type Lane, type Vec2 } from '../lib/sim';
+import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
+
+export interface HeroOptions {
+  canvas: HTMLCanvasElement;
+  /** Elemento que recibe el cursor (la sección del hero). */
+  host: HTMLElement;
+  /** Fecha de arranque (la misma del póster). */
+  start: Date;
+  /** Apaga los sucesos del cielo (capturas deterministas). */
+  still?: boolean;
+  /** Recibe la lectura HUD unas 4 veces por segundo. */
+  onReadout?: (r: Readout) => void;
+  /** Primer frame dibujado: momento de fundir el canvas sobre el póster. */
+  onReady?: () => void;
+  /** El contexto WebGL se perdió: hay que volver al póster. */
+  onLost?: () => void;
+}
+
+export interface Readout {
+  bodies: number;
+  /** Distancia del cuerpo más cercano al cursor (u) y su rapidez (u/s); null sin cursor. */
+  nearest: number | null;
+  speed: number | null;
+  /** Fecha simulada. */
+  date: Date;
+  lastEvent: SkyEventId | null;
+}
+
+export interface HeroHandle {
+  destroy(): void;
+  /** Dispara un suceso a mano (pruebas). */
+  fire(id: SkyEventId): void;
+}
+
+const H = 10;
+const CAM_H = 2.6;
+const FOV = 38;
+const NEAR0 = 4.4;
+const NEAR1 = 6;
+
+export function mountHero(o: HeroOptions): HeroHandle {
+  const { canvas, host } = o;
+  const css = getComputedStyle(document.documentElement);
+  const tok = (name: string) => css.getPropertyValue(name).trim();
+  const col = (name: string) => new Color(tok(name) || '#ff00ff');
+  const pal = (name: string) => tok(name).split(/\s+/).filter(Boolean).map((h) => new Color(h));
+
+  const small = canvas.clientWidth < 640;
+  const N = small ? 4 : 7;
+  const BELT = small ? 120 : 220;
+  const STARS = small ? 80 : 150;
+  const rand = rng(20261126);
+  const rr = (a: number, b: number) => a + (b - a) * rand();
+
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+  renderer.autoClear = false;
+  renderer.setClearColor(0x000000, 0);
+
+  const skyScene = new Scene();
+  const solar = new Scene();
+  const fg = new Scene();
+  const cam = new OrthographicCamera(-8, 8, 5, -5, -30, 30);
+  const RC = dist(CAM_AU);
+  const pcam = new PerspectiveCamera(FOV, 16 / 10, 0.3, 200);
+
+  /** Sombra: misma luz a la mitad, con el tono corrido hacia el violeta. */
+  const shadeOf = (c: Color) => {
+    const h = { h: 0, s: 0, l: 0 };
+    c.getHSL(h);
+    const dh = ((0.72 - h.h + 1.5) % 1) - 0.5;
+    return new Color().setHSL((h.h + 0.07 * Math.sign(dh) * Math.min(1, Math.abs(dh) * 6) + 1) % 1, Math.min(1, h.s * 1.1), h.l * 0.5);
+  };
+
+  // Material toon: dos tonos por vértice según de qué lado queda el Sol.
+  const sunWorld = { value: new Vector3() };
+  const sunOrtho = { value: new Vector3(3, 2, -14) };
+  const cel = (sun: { value: Vector3 }, thr = 0) =>
+    new ShaderMaterial({
+      uniforms: { uSun: sun, uThr: { value: thr } },
+      vertexShader: /* glsl */ `attribute vec3 aLit, aShade; varying vec3 vL, vS, vN, vP;
+        void main() { mat4 m = modelMatrix;
+          #ifdef USE_INSTANCING
+          m = m * instanceMatrix;
+          #endif
+          vec4 wp = m * vec4(position, 1.); vP = wp.xyz; vN = mat3(m) * normal; vL = aLit; vS = aShade;
+          gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: /* glsl */ `uniform vec3 uSun; uniform float uThr; varying vec3 vL, vS, vN, vP;
+        void main() { float d = dot(normalize(vN), normalize(uSun - vP)); gl_FragColor = vec4(d > uThr ? vL : vS, 1.);
+          #include <colorspace_fragment>
+        }`,
+    });
+  const celSolar = cel(sunWorld);
+  const celRock = cel(sunOrtho, -0.12);
+  const ink = new MeshBasicMaterial({ side: BackSide, color: col('--scene-ink') });
+  const flat = new MeshBasicMaterial({ vertexColors: true });
+
+  const setPal = (g: BufferGeometry, fn: (n: Vector3) => Color) => {
+    const p = g.attributes.position!;
+    const L: number[] = [];
+    const S: number[] = [];
+    const n = new Vector3();
+    for (let i = 0; i < p.count; i++) {
+      n.fromBufferAttribute(p, i).normalize();
+      const c = fn(n);
+      const sh = shadeOf(c);
+      L.push(c.r, c.g, c.b);
+      S.push(sh.r, sh.g, sh.b);
+    }
+    g.setAttribute('aLit', new Float32BufferAttribute(L, 3));
+    g.setAttribute('aShade', new Float32BufferAttribute(S, 3));
+    return g;
+  };
+  const hull = (mesh: Mesh, k: number) => {
+    const h = new Mesh(mesh.geometry, ink);
+    h.scale.setScalar(k);
+    mesh.add(h);
+    return mesh;
+  };
+
+  // ---------- Sol y planetas ----------
+  const sunGeo = new SphereGeometry(SUN_R, 72, 48);
+  {
+    const p = sunGeo.attributes.position!;
+    const c: number[] = [];
+    const n = new Vector3();
+    const spots = Array.from({ length: 5 }, () => new Vector3(rr(-1, 1), rr(-0.35, 0.35), rr(-1, 1)).normalize());
+    const a = col('--scene-sun');
+    const b = col('--scene-sun-spot');
+    for (let i = 0; i < p.count; i++) {
+      n.fromBufferAttribute(p, i).normalize();
+      const k = spots.some((q) => n.dot(q) > 0.985) ? b : a;
+      c.push(k.r, k.g, k.b);
+    }
+    sunGeo.setAttribute('color', new Float32BufferAttribute(c, 3));
+  }
+  const sunMesh = new Mesh(sunGeo, flat);
+  const sunRim = new Mesh(new SphereGeometry(SUN_R * 1.09, 40, 28), new MeshBasicMaterial({ color: col('--scene-sun-rim'), side: BackSide }));
+  const sunInk = new Mesh(sunGeo, ink);
+  sunInk.scale.setScalar(1.13);
+  solar.add(sunRim, sunInk, sunMesh);
+
+  const looks: Record<Look, (n: Vector3, P: Color[]) => Color> = {
+    smooth: (n, P) => (Math.abs(n.y) < 0.12 ? P[1]! : P[0]!),
+    bands: (n, P) => P[Math.abs(Math.floor((n.y * 0.5 + 0.5 + 0.03 * Math.sin(n.x * 9 + n.z * 7)) * 9)) % P.length]!,
+    mottled: (n, P) => (Math.sin(n.x * 11 + 1) * Math.sin(n.y * 13 + 2) * Math.sin(n.z * 12) > 0.3 ? P[1]! : P[0]!),
+    earth: (n, P) =>
+      Math.abs(n.y) > 0.9 ? P[2]! : Math.sin(n.x * 4.1 + 0.6) * Math.cos(n.z * 3.7 - 1) + 0.5 * Math.sin(n.y * 6 + n.x * 5) > 0.42 ? P[1]! : P[0]!,
+    mars: (n, P) => (Math.abs(n.y) > 0.92 ? P[2]! : Math.sin(n.x * 3.3 + 2) * Math.cos(n.z * 4.4) + 0.4 * Math.sin(n.y * 5) > 0.5 ? P[1]! : P[0]!),
+  };
+
+  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; orbit: Line }
+  const placed: Placed[] = [];
+  const orbitMat = new LineBasicMaterial({ color: col('--scene-orbit'), transparent: true, opacity: 0.9 });
+  for (const p of PLANETS) {
+    const P = pal(`--scene-pal-${p.id}`);
+    const spot = p.spot ? { c: col(`--scene-spot-${p.id}`), at: new Vector3(0.75, -0.35, 0.56).normalize() } : null;
+    const r = size(p.R);
+    const geo = setPal(new SphereGeometry(1, 40, 28), (n) => (spot && n.dot(spot.at) > 0.955 ? spot.c : looks[p.look](n, P)));
+    const spin = hull(new Mesh(geo, celSolar), 1 + Math.min(0.2, 0.012 / r));
+    const axis = new Group();
+    axis.add(spin);
+    axis.rotation.z = MathUtils.degToRad(p.tilt);
+    axis.scale.setScalar(r);
+    if (p.ring) {
+      const [a, b] = pal(`--scene-ring-${p.id}`);
+      const rg = new RingGeometry(1.3, 2.25, 56, 3);
+      const pos = rg.attributes.position!;
+      const c: number[] = [];
+      for (let i = 0; i < pos.count; i++) {
+        const d = Math.hypot(pos.getX(i), pos.getY(i));
+        const k = (d > 1.72 && d < 1.86) || d > 2.05 ? b! : a!;
+        c.push(k.r, k.g, k.b);
+      }
+      rg.setAttribute('color', new Float32BufferAttribute(c, 3));
+      const ring = new Mesh(rg, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }));
+      ring.rotation.x = Math.PI / 2;
+      axis.add(ring);
+    }
+    const R = dist(p.a);
+    const pts: number[] = [];
+    for (let k = 0; k <= 128; k++) {
+      const t = (k / 128) * 2 * Math.PI;
+      pts.push(R * Math.sin(t), 0, R * Math.cos(t));
+    }
+    const og = new BufferGeometry();
+    og.setAttribute('position', new Float32BufferAttribute(pts, 3));
+    const orbit = new Line(og, orbitMat);
+    solar.add(axis, orbit);
+    placed.push({ p, r: R, axis, spin, orbit });
+  }
+
+  let seconds = 0;
+  const placePlanets = () => {
+    const d = dayAt(o.start, seconds);
+    for (const q of placed) {
+      const th = orbitAngle(q.p, d);
+      q.axis.position.set(q.r * Math.sin(th), 0, q.r * Math.cos(th));
+      q.spin.rotation.y = spinAngle(q.p, d);
+    }
+    sunMesh.rotation.y = (-2 * Math.PI * d) / SUN_ROT_DAYS;
+  };
+
+  // ---------- rocas: esfera deformada con cráteres ----------
+  interface Crater { c: Vector3; R: number; d: number }
+  const lump = (seed: number, detail: number, craters: Crater[]) => {
+    const surf = (n: Vector3, out: Vector3) => {
+      let k = 1 + 0.2 * Math.sin(n.x * 3.1 + seed) * Math.cos(n.y * 2.7 - seed * 1.3) + 0.1 * Math.sin(n.z * 5.3 + seed * 2.1);
+      for (const cr of craters) {
+        const x = Math.acos(Math.min(1, n.dot(cr.c))) / cr.R;
+        if (x < 1.6) k += x < 1 ? -cr.d * (1 - x * x) + 0.25 * cr.d * x ** 6 : 0.25 * cr.d * Math.exp(-(((x - 1) / 0.22) ** 2));
+      }
+      return out.copy(n).multiplyScalar(k);
+    };
+    const g = new IcosahedronGeometry(1, detail);
+    const p = g.attributes.position!;
+    const nm = g.attributes.normal!;
+    const n = new Vector3(), t1 = new Vector3(), t2 = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3(), q = new Vector3();
+    const e = 0.02;
+    const tone: number[] = [];
+    for (let i = 0; i < p.count; i++) {
+      n.fromBufferAttribute(p, i).normalize();
+      t1.set(n.y, -n.x, 0);
+      if (t1.lengthSq() < 1e-4) t1.set(0, n.z, -n.y);
+      t1.normalize();
+      t2.crossVectors(n, t1);
+      // Normales de la misma función de superficie: la sombra toon dibuja la media luna del cráter.
+      surf(n, a);
+      surf(q.copy(n).addScaledVector(t1, e).normalize(), b);
+      surf(q.copy(n).addScaledVector(t2, e).normalize(), c);
+      b.sub(a);
+      c.sub(a);
+      q.crossVectors(b, c).normalize();
+      if (q.dot(n) < 0) q.negate();
+      p.setXYZ(i, a.x, a.y, a.z);
+      nm.setXYZ(i, q.x, q.y, q.z);
+      tone.push(craters.some((cr) => Math.acos(Math.min(1, n.dot(cr.c))) / cr.R < 0.82) ? 0.62 : 1); // suelo del cráter más oscuro
+    }
+    const lit = col('--scene-rock');
+    const sh = shadeOf(lit);
+    const L: number[] = [];
+    const S: number[] = [];
+    for (const k of tone) {
+      L.push(lit.r * k, lit.g * k, lit.b * k);
+      S.push(sh.r * k, sh.g * k, sh.b * k);
+    }
+    g.setAttribute('aLit', new Float32BufferAttribute(L, 3));
+    g.setAttribute('aShade', new Float32BufferAttribute(S, 3));
+    return g;
+  };
+
+  // ---------- cinturón lejano: animación fijada ----------
+  const beltGeo = lump(3.3, 1, []);
+  const beltMesh = new InstancedMesh(beltGeo, celSolar, BELT);
+  const beltInk = new InstancedMesh(beltGeo, ink, BELT);
+  beltMesh.frustumCulled = beltInk.frustumCulled = false;
+  solar.add(beltInk, beltMesh);
+  const belt = Array.from({ length: BELT }, () => {
+    const r = dist(rr(2.15, 3.3));
+    return {
+      r,
+      th: rr(0, 2 * Math.PI),
+      y: rr(-0.22, 0.22) * (1 + rand()),
+      size: rr(0.022, 0.06),
+      w: BELT_W0 * (r / RC) ** -1.5, // tercera ley de Kepler
+      ax: new Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(),
+      spin: rr(0.3, 1.4),
+      sq: new Vector3(rr(0.75, 1.25), rr(0.75, 1.25), rr(0.75, 1.25)),
+    };
+  });
+  const M = new Matrix4(), Q = new Quaternion(), V = new Vector3(), SC = new Vector3();
+  const placeBelt = () => {
+    for (let i = 0; i < BELT; i++) {
+      const b = belt[i]!;
+      const th = b.th - b.w * seconds;
+      V.set(b.r * Math.sin(th), b.y, b.r * Math.cos(th));
+      const k = b.size * MathUtils.smoothstep(V.distanceTo(pcam.position), NEAR0, NEAR1);
+      Q.setFromAxisAngle(b.ax, b.spin * seconds);
+      M.compose(V, Q, SC.copy(b.sq).multiplyScalar(k));
+      beltMesh.setMatrixAt(i, M);
+      M.compose(V, Q, SC.multiplyScalar(1 + (0.012 / Math.max(k, 0.012)) * 0.9));
+      beltInk.setMatrixAt(i, M);
+    }
+    beltMesh.instanceMatrix.needsUpdate = beltInk.instanceMatrix.needsUpdate = true;
+  };
+
+  // ---------- estrellas (mismo catálogo que el póster) ----------
+  const cat = starCatalog(STARS);
+  const sp: number[] = [];
+  const attrs: Record<string, number[]> = { aSize: [], aBase: [], aPhase: [], aFreq: [], aAmp: [], aTint: [], aPeriod: [] };
+  for (const s of cat) {
+    const k = 1 - (s.mag - 1) / 5;
+    sp.push(s.x - 0.5, 0.5 - s.y, -12);
+    attrs.aSize!.push(1.3 + 3 * k * k);
+    attrs.aBase!.push(0.3 + 0.7 * k ** 1.5);
+    attrs.aPhase!.push(rand() * 2 * Math.PI);
+    attrs.aFreq!.push(rr(2.5, 6)); // < 3 parpadeos por segundo
+    attrs.aAmp!.push(rr(0.06, 0.16));
+    attrs.aTint!.push(s.tone === 'white' ? 0 : s.tone === 'blue' ? 1 : 2);
+    attrs.aPeriod!.push(rand() < 0.03 ? rr(6, 16) : 0); // ~3 % variables
+  }
+  const sg = new BufferGeometry();
+  sg.setAttribute('position', new Float32BufferAttribute(sp, 3));
+  for (const [n, a] of Object.entries(attrs)) sg.setAttribute(n, new Float32BufferAttribute(a, 1));
+  const starMat = new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { uTime: { value: 0 }, uPix: { value: 1 }, uA: { value: col('--star-white') }, uB: { value: col('--star-blue') }, uC: { value: col('--star-gold') } },
+    vertexShader: /* glsl */ `attribute float aSize, aBase, aPhase, aFreq, aAmp, aTint, aPeriod; uniform float uTime, uPix; varying float vA, vTint;
+      void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+        float horizon = 1. + 1.5 * clamp(.5 - position.y, 0., 1.);
+        float tw = aAmp * horizon * (.6 * sin(uTime * aFreq + aPhase) + .4 * sin(uTime * aFreq * 1.7 + aPhase * 2.3));
+        float v = 0.; if (aPeriod > 0.) { float ph = fract(uTime / aPeriod + aPhase); v = (ph < .25 ? ph / .25 : 1. - (ph - .25) / .75) - .5; }
+        vA = clamp(aBase * (1. + tw + .9 * v), .05, 1.); vTint = aTint; gl_PointSize = aSize * uPix * (1. + .3 * v); }`,
+    fragmentShader: /* glsl */ `uniform vec3 uA, uB, uC; varying float vA, vTint;
+      void main() { if (length(gl_PointCoord - .5) > .5) discard; vec3 c = vTint < .5 ? uA : (vTint < 1.5 ? uB : uC); gl_FragColor = vec4(c, vA);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const stars = new Points(sg, starMat);
+  stars.frustumCulled = false;
+  skyScene.add(stars);
+
+  // ---------- sucesos del cielo ----------
+  const text = col('--color-text');
+  const accent = col('--color-accent');
+  const primaryMix = text.clone().lerp(col('--color-primary'), 0.5);
+  const streakMat = () =>
+    new ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { uColor: { value: new Color() }, uAlpha: { value: 0 } },
+      vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+      fragmentShader: /* glsl */ `uniform vec3 uColor; uniform float uAlpha; varying vec2 vUv;
+        void main() { float a = vUv.x * vUv.x * (1. - abs(vUv.y - .5) * 2.); gl_FragColor = vec4(uColor, a * uAlpha); }`,
+    });
+  const plane = new PlaneGeometry(1, 1).translate(-0.5, 0, 0);
+  const disc = new CircleGeometry(1, 20);
+  const dotMat = () => new MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0 });
+  const streak = new Mesh(plane, streakMat());
+  const sat = new Mesh(disc, dotMat());
+  const nova = new Mesh(disc, dotMat());
+  const comet = new Group();
+  const cTail = new Mesh(plane, streakMat());
+  const cHead = new Mesh(disc, dotMat());
+  comet.add(cTail, cHead);
+  cHead.scale.setScalar(0.07);
+  cTail.scale.set(2, 0.55, 1);
+  for (const m of [streak, sat, nova, comet]) {
+    m.position.z = -8;
+    m.visible = false;
+    skyScene.add(m);
+  }
+  const uni = (m: Mesh) => (m.material as ShaderMaterial).uniforms;
+  const basic = (m: Mesh) => m.material as MeshBasicMaterial;
+
+  let W = 16;
+  let clock = 0;
+  let lastEvent: SkyEventId | null = null;
+  const sched = new SkyScheduler();
+  type Streak = { t0: number; dur: number; fx: number; fy: number; dx: number; dy: number; speed: number; peak: number };
+  const active: { streak?: Streak; sat?: { t0: number; y: number; vx: number; x0: number; shadow: number }; comet?: { t0: number }; nova?: { t0: number; rise: number; hold: number; tau: number; peak: number } } = {};
+
+  function fire(id: SkyEventId) {
+    const t0 = clock;
+    lastEvent = id;
+    if (id === 'meteor' || id === 'bolide') {
+      const big = id === 'bolide';
+      const ang = rr(-2.6, -0.5);
+      active.streak = { t0, dur: big ? 1.3 : 0.55, fx: rr(-0.4, 0.4) * W, fy: rr(0, 0.45) * H, dx: Math.cos(ang), dy: Math.sin(ang), speed: big ? 9 : 14, peak: big ? 1 : 0.8 };
+      uni(streak).uColor!.value.copy(big ? accent : text);
+      streak.scale.set(big ? 3.4 : 2.1, big ? 0.13 : 0.05, 1);
+      streak.rotation.z = ang;
+    } else if (id === 'satellite') {
+      const left = rand() < 0.5;
+      active.sat = { t0, y: rr(-0.1, 0.45) * H, vx: (left ? 1 : -1) * 1.4, x0: (left ? -1 : 1) * (W / 2 + 0.5), shadow: rr(0.35, 0.9) };
+      sat.scale.setScalar(0.045);
+      basic(sat).color.copy(text);
+    } else if (id === 'comet') {
+      active.comet = { t0 };
+      comet.position.set(rr(-0.4, 0.1) * W, rr(0.15, 0.42) * H, -8);
+      // La cola apunta lejos del Sol.
+      cTail.rotation.z = Math.atan2(sunOrtho.value.y - comet.position.y, sunOrtho.value.x - comet.position.x);
+      basic(cHead).color.copy(text);
+      uni(cTail).uColor!.value.copy(primaryMix);
+    } else {
+      const sn = id === 'supernova';
+      const i = Math.floor(rand() * cat.length);
+      active.nova = { t0, rise: sn ? 2 : 1.5, hold: sn ? 20 : 0, tau: sn ? 25 : 12, peak: sn ? 1 : 0.85 };
+      nova.position.set(sp[i * 3]! * W, sp[i * 3 + 1]! * H, -8);
+      nova.scale.setScalar(sn ? 0.12 : 0.07);
+      basic(nova).color.copy(text);
+    }
+  }
+
+  function sky(dt: number) {
+    clock += dt;
+    starMat.uniforms.uTime!.value = clock;
+    if (!o.still) for (const id of sched.tick(dt)) fire(id);
+    const s = active.streak;
+    streak.visible = !!s;
+    if (s) {
+      const u = (clock - s.t0) / s.dur;
+      if (u >= 1) delete active.streak;
+      else {
+        const t = clock - s.t0;
+        streak.position.set(s.fx + s.dx * s.speed * t, s.fy + s.dy * s.speed * t, -8);
+        uni(streak).uAlpha!.value = s.peak * Math.sin(Math.PI * u);
+      }
+    }
+    const a = active.sat;
+    sat.visible = !!a;
+    if (a) {
+      const x = a.x0 + a.vx * (clock - a.t0);
+      const u = Math.abs(x - a.x0) / (W + 1);
+      if (u >= 1) delete active.sat;
+      else {
+        sat.position.set(x, a.y, -8);
+        // Se apaga al entrar en la sombra de la Tierra.
+        basic(sat).opacity = 0.75 * Math.min(1, Math.max(0, (a.shadow - u) / 0.06));
+      }
+    }
+    const c = active.comet;
+    comet.visible = !!c;
+    if (c) {
+      const t = clock - c.t0;
+      const env = Math.min(1, t / 6, Math.max(0, (49 - t) / 8));
+      if (t >= 49) delete active.comet;
+      else {
+        basic(cHead).opacity = 0.9 * env;
+        uni(cTail).uAlpha!.value = 0.55 * env;
+        comet.position.x += 0.012 * dt;
+      }
+    }
+    const n = active.nova;
+    nova.visible = !!n;
+    if (n) {
+      const t = clock - n.t0;
+      const k = t < n.rise ? t / n.rise : t < n.rise + n.hold ? 1 : Math.exp(-(t - n.rise - n.hold) / n.tau);
+      if (t > n.rise + n.hold + 4 * n.tau) delete active.nova;
+      else basic(nova).opacity = n.peak * k;
+    }
+  }
+
+  // ---------- plano de interacción ----------
+  const well = new Mesh(new RingGeometry(0.1, 0.14, 32), new MeshBasicMaterial({ color: col('--color-primary') }));
+  well.visible = false;
+  fg.add(well);
+  const K = H / (2 * Math.tan(MathUtils.degToRad(FOV / 2))); // unidades de pantalla por unidad de escena a distancia 1
+  const PITCH = Math.atan2(CAM_H + 1.2, RC);
+  const lanes: Lane[] = [];
+  const sizes: number[] = [];
+  for (let i = 0; i < N; i++) {
+    // Más abajo en pantalla = más cerca = más grande y más rápida.
+    const depth = MathUtils.lerp(5.4, 3.5, (i + rr(0.1, 0.9)) / N);
+    sizes.push((rr(0.035, 0.06) * K) / depth);
+    lanes.push({ y: -K * Math.tan(Math.atan2(CAM_H, depth) - PITCH), vx: (-BELT_W0 * RC * K) / depth });
+  }
+  const params = { ...DEFAULTS };
+  let bodies: Body[] = [];
+  let stepper: Stepper | null = null;
+  const rockMeshes: Mesh[] = [];
+
+  const makeRocks = () => {
+    params.width = W;
+    bodies = createBodies(N, 4242, params, lanes);
+    stepper = new Stepper(bodies, params);
+    bodies.forEach((b, i) => {
+      const s = sizes[i]!;
+      const craters = Array.from({ length: 3 + Math.floor(rand() * 4) }, () => ({
+        c: new Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(),
+        R: rr(0.25, 0.52),
+        d: rr(0.16, 0.28),
+      }));
+      const m = hull(new Mesh(lump(i * 7.3, 4, craters), celRock), 1 + 0.022 / s);
+      m.scale.set(b.axes[0] * s, b.axes[1] * s, b.axes[2] * s);
+      fg.add(m);
+      rockMeshes.push(m);
+    });
+  };
+
+  let cursor: Vec2 | null = null;
+  const draw = () => {
+    placePlanets();
+    placeBelt();
+    bodies.forEach((b, i) => {
+      const m = rockMeshes[i]!;
+      m.position.set(b.r.x, b.r.y, 0);
+      m.quaternion.set(b.q[1], b.q[2], b.q[3], b.q[0]);
+    });
+    well.visible = !!cursor;
+    if (cursor) well.position.set(cursor.x, cursor.y, 5);
+    renderer.clear();
+    renderer.render(skyScene, cam);
+    renderer.clearDepth();
+    renderer.render(solar, pcam);
+    renderer.clearDepth();
+    renderer.render(fg, cam);
+  };
+
+  const readout = () => {
+    let best: Body | null = null;
+    let bd = Infinity;
+    if (cursor) for (const b of bodies) {
+      const d = Math.hypot(b.r.x - cursor.x, b.r.y - cursor.y);
+      if (d < bd) { bd = d; best = b; }
+    }
+    o.onReadout?.({
+      bodies: bodies.length,
+      nearest: best ? bd : null,
+      speed: best ? Math.hypot(best.v.x, best.v.y) : null,
+      date: new Date(o.start.getTime() + (seconds / 10) * 864e5),
+      lastEvent,
+    });
+  };
+
+  const fit = () => {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(devicePixelRatio, small ? 1.5 : 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    W = (H * w) / h;
+    params.width = W;
+    cam.left = -W / 2;
+    cam.right = W / 2;
+    cam.top = H / 2;
+    cam.bottom = -H / 2;
+    cam.updateProjectionMatrix();
+    stars.scale.set(W, H, 1);
+    starMat.uniforms.uPix!.value = dpr;
+    pcam.aspect = w / h;
+    pcam.position.set(0, CAM_H, RC);
+    // El Sol queda a la derecha, lejos del texto.
+    const half = Math.atan((Math.tan(MathUtils.degToRad(FOV / 2)) * w) / h);
+    pcam.lookAt(-RC * Math.tan(half * (w > h ? 0.52 : 0.1)), -1.2, 0);
+    pcam.updateProjectionMatrix();
+    pcam.updateMatrixWorld();
+    V.set(0, 0, 0).project(pcam);
+    sunOrtho.value.set((V.x * W) / 2, (V.y * H) / 2, -14);
+    if (!stepper) makeRocks();
+    draw();
+  };
+
+  // ---------- bucle ----------
+  let visible = true;
+  let running = false;
+  let prev = 0;
+  let tick = 0;
+  let raf = 0;
+  let ready = false;
+  const loop = (ms: number) => {
+    if (!visible || document.hidden) { running = false; return; }
+    const t = ms / 1000;
+    const dt = Math.min(t - prev, 0.05);
+    prev = t;
+    seconds += dt;
+    stepper?.advance(dt, cursor);
+    sky(dt);
+    draw();
+    if (!ready) { ready = true; o.onReady?.(); }
+    if (++tick % 15 === 0) readout();
+    raf = requestAnimationFrame(loop);
+  };
+  const start = () => {
+    if (running || !visible || document.hidden) return;
+    running = true;
+    prev = performance.now() / 1000;
+    raf = requestAnimationFrame(loop);
+  };
+
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') return;
+    const r = canvas.getBoundingClientRect();
+    cursor = { x: ((e.clientX - r.left) / r.width - 0.5) * W, y: (0.5 - (e.clientY - r.top) / r.height) * H };
+  };
+  const onLeave = () => { cursor = null; };
+  const onVis = () => start();
+  const onLost = (e: Event) => { e.preventDefault(); cancelAnimationFrame(raf); running = false; o.onLost?.(); };
+  host.addEventListener('pointermove', onMove);
+  host.addEventListener('pointerleave', onLeave);
+  document.addEventListener('visibilitychange', onVis);
+  canvas.addEventListener('webglcontextlost', onLost);
+  const io = new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; if (visible) start(); });
+  io.observe(host);
+  const ro = new ResizeObserver(fit);
+  ro.observe(canvas);
+
+  fit();
+  readout();
+  start();
+
+  return {
+    fire,
+    destroy() {
+      cancelAnimationFrame(raf);
+      running = false;
+      io.disconnect();
+      ro.disconnect();
+      host.removeEventListener('pointermove', onMove);
+      host.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('visibilitychange', onVis);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      for (const s of [skyScene, solar, fg]) s.traverse((x) => {
+        const m = x as Mesh;
+        m.geometry?.dispose();
+        const mat = m.material as Material | Material[] | undefined;
+        (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((k) => k.dispose());
+      });
+      renderer.dispose();
+    },
+  };
+}
+

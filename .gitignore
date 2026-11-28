@@ -11,3 +11,5 @@ ops/
 
 # Generado por Astro
 .astro/
+test-results/
+playwright-report/

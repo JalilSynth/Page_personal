@@ -89,6 +89,20 @@
   --scene-jupiter: #e3b98a;
   --scene-jupiter-band: #b9764f;
   --scene-jupiter-shade: #7a5a6e;
+
+  /* Escena three.js (fase 1): paleta por planeta, colores iluminados separados
+     por espacios; la sombra se deriva en la escena corriendo el tono al violeta. */
+  --scene-pal-mercury: #b9b2a6 #8f877c;
+  --scene-pal-venus: #e9c46a #f3dda0 #d9a44e;
+  --scene-pal-earth: #3a86c8 #5faf6b #f2f4f0;
+  --scene-pal-mars: #d0603a #9e4630 #f3e9dc;
+  --scene-pal-jupiter: #e3b98a #f2e3c6 #b9764f;
+  --scene-pal-saturn: #e8d08a #f1e2b0 #cbaa6a;
+  --scene-pal-uranus: #9adbd9 #b8e8e2;
+  --scene-pal-neptune: #4f6fe0 #7fa0f0 #4660c8;
+  --scene-spot-jupiter: #c8483a;
+  --scene-spot-neptune: #2a2f6e;
+  --scene-ring-saturn: #d9c79a #a89270;
 }
 
 @media (prefers-reduced-motion: reduce) {

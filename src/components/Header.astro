@@ -28,7 +28,7 @@ const alt = other(lang);
         ))}
       </ul>
     </nav>
-    <a class="lang" href={href(alt, path)} hreflang={alt} lang={alt} aria-label={`${t('lang.label')}: ${t('lang.switch')}`}>
+    <a class="lang" href={href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${t('lang.label')}: ${t('lang.switch')}`}>
       {alt.toUpperCase()}
     </a>
   </div>

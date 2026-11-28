@@ -16,10 +16,16 @@ const iso = date.toISOString().slice(0, 10);
 const earth = meanLongitude('earth', date).toFixed(1);
 const projects = (await getCollection('projects')).filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
 const now = t('now.items').slice(0, 3);
+const labels = {
+  idle: t('hero.hud.idle'),
+  waiting: t('hero.hud.waiting'),
+  events: Object.fromEntries((['meteor', 'satellite', 'bolide', 'comet', 'nova', 'supernova'] as const).map((k) => [k, t(`sky.${k}`)])),
+};
 ---
 <Base lang={lang}>
-  <section class="hero" data-light>
+  <section class="hero" data-light data-hero data-start={date.toISOString()}>
     <HeroPoster date={date} alt={t('hero.alt')} />
+    <canvas class="hero__canvas" data-hero-canvas aria-hidden="true" data-labels={JSON.stringify(labels)}></canvas>
     <div class="wrap hero__inner">
       <div class="hero__plate plate">
         <p class="eyebrow">{t('home.eyebrow')}</p>
@@ -31,9 +37,13 @@ const now = t('now.items').slice(0, 3);
         </div>
       </div>
       <dl class="hero__hud hud">
-        <div><dt>{t('hero.hud.date')}</dt><dd><b>{iso}</b></dd></div>
+        <div><dt>{t('hero.hud.date')}</dt><dd><b data-r="date">{iso}</b></dd></div>
         <div><dt>{t('hero.hud.earth')}</dt><dd><b>{earth}°</b></dd></div>
         <div><dt>{t('hero.hud.stars')}</dt><dd><b>{starCatalog(150).length}</b></dd></div>
+        <div class="live"><dt>{t('hero.hud.bodies')}</dt><dd><b data-r="bodies">—</b></dd></div>
+        <div class="live"><dt>{t('hero.hud.nearest')}</dt><dd><b data-r="nearest">—</b></dd></div>
+        <div class="live"><dt>{t('hero.hud.speed')}</dt><dd><b data-r="speed">—</b></dd></div>
+        <div class="live"><dt>{t('hero.hud.event')}</dt><dd><b data-r="event">—</b></dd></div>
       </dl>
     </div>
   </section>
@@ -61,7 +71,22 @@ const now = t('now.items').slice(0, 3);
   </section>
 </Base>
 
+<script>
+  import { bootHero } from '../scripts/hero-boot';
+  bootHero();
+</script>
+
 <style>
+  .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 600ms var(--ease-out); pointer-events: none; }
+  .hero.is-live .hero__canvas { opacity: 1; }
+  .hero :global(.poster) { transition: opacity 600ms var(--ease-out); }
+  .hero.is-live :global(.poster) { opacity: 0; }
+  /* Móvil: misma franja superior que el póster, para que el cambio no salte. */
+  @media (max-width: 767px) { .hero__canvas { inset: 0 0 auto 0; height: 440px; } }
+  /* Las lecturas en vivo solo aparecen cuando la escena corre (sin JS, sin WebGL o con reduced-motion no hay datos que mostrar). */
+  .hero__hud .live { display: none; }
+  .hero.is-live .hero__hud .live { display: flex; }
+  .hero__hud b { font-variant-numeric: tabular-nums; }
   .hero { position: relative; overflow: hidden; min-height: min(92svh, 820px); display: flex; align-items: flex-end; border-bottom: 1px solid var(--color-line); }
   .hero__inner { position: relative; display: grid; gap: var(--space-6); padding-block: var(--space-16) var(--space-8); }
   .hero__plate { max-width: 40rem; padding: var(--space-8) var(--space-6); background: var(--color-surface); }

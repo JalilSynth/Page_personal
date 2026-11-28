@@ -10,3 +10,4 @@
 - 2026-11-28 · contenido · Enlace de LinkedIn en pie y Contacto (`src/lib/site.ts`); plan de la fase 1 aprobado.
 - 2026-11-28 · contenido · Enlace del canal Jaltus en pie y Contacto.
 - 2026-11-28 · fase 1e · Física del hero en `src/lib/sim.ts` con pruebas de Vitest (conservación de energía y momento angular, determinismo); `npm test` en CI. Ficha `docs/features/2026-11-28-sim-hero.md`.
+- 2026-11-28 · fase 1a · Hero en three.js r187 sobre el póster (chunk perezoso 138.9 KB gz), reloj 1 día = 10 s, sucesos del cielo, HUD en vivo; Playwright + axe en CI; arreglo de nombre accesible del selector de idioma. Ficha `docs/features/2026-11-28-hero-3d.md`.
