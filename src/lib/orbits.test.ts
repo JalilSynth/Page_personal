@@ -32,18 +32,20 @@ describe('reloj del sistema solar (1 día terrestre = 10 s)', () => {
 
 describe('sucesos del cielo', () => {
   it('la media en pantalla respeta el orden de rareza real', () => {
-    const means = SKY_EVENTS.map((e) => screenMean(e.realMinutes));
-    expect(means[0]).toBeCloseTo(20, 6);
+    expect(screenMean(8)).toBeCloseTo(20, 6);
+    const sorted = [...SKY_EVENTS].sort((a, b) => a.realMinutes - b.realMinutes);
+    const means = sorted.map((e) => screenMean(e.realMinutes));
     for (let i = 1; i < means.length; i++) expect(means[i]!).toBeGreaterThan(means[i - 1]!);
   });
 
   it('la frecuencia simulada se acerca a 1/media (Poisson)', () => {
     const s = new SkyScheduler(7);
     let meteors = 0;
-    const T = 20 * 2000;
+    const T = 21 * 2000;
     for (let t = 0; t < T; t += 0.5) meteors += s.tick(0.5).filter((e) => e === 'meteor').length;
-    expect(meteors / (T / 20)).toBeGreaterThan(0.9);
-    expect(meteors / (T / 20)).toBeLessThan(1.1);
+    const mean = screenMean(SKY_EVENTS.find((e) => e.id === 'meteor')!.realMinutes);
+    expect(meteors / (T / mean)).toBeGreaterThan(0.9);
+    expect(meteors / (T / mean)).toBeLessThan(1.1);
   });
 
   it('misma semilla, mismos sucesos', () => {

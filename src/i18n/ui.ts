@@ -44,6 +44,13 @@ export const ui = {
     'sky.comet': 'comet',
     'sky.nova': 'nova',
     'sky.supernova': 'supernova',
+    'sky.real.satellite': '10–20 an hour after dusk',
+    'sky.real.meteor': '~6 an hour on a dark night',
+    'sky.real.bolide': '~1 every 200 h of watching',
+    'sky.real.comet': '~1 a year, faint',
+    'sky.real.nova': '~1 every 2 years',
+    'sky.real.supernova': '5 seen in the last 1000 years',
+    'hero.hud.real': 'real',
     'hero.alt':
       'Illustration: the inner solar system seen from the asteroid belt, with the planets placed at their real mean longitudes for the date shown.',
 
@@ -154,6 +161,13 @@ export const ui = {
     'sky.comet': 'cometa',
     'sky.nova': 'nova',
     'sky.supernova': 'supernova',
+    'sky.real.satellite': '10–20 por hora tras el anochecer',
+    'sky.real.meteor': '~6 por hora en noche oscura',
+    'sky.real.bolide': '~1 cada 200 h de observación',
+    'sky.real.comet': '~1 al año, tenue',
+    'sky.real.nova': '~1 cada 2 años',
+    'sky.real.supernova': '5 vistas en el último milenio',
+    'hero.hud.real': 'real',
     'hero.alt':
       'Ilustración: el sistema solar interior visto desde el cinturón de asteroides, con los planetas en sus longitudes medias reales para la fecha indicada.',
 

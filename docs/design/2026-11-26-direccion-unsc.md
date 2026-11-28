@@ -100,7 +100,7 @@ Fondo fijo detrás de los asteroides. No es un campo de puntos aleatorio que se 
 | Nova | ~1 cada año y medio | ~6 min | Una estrella se enciende y decae en medio minuto |
 | Supernova | ~1 cada 300 años en la galaxia | ~22 min | Punto muy brillante que dura más de un minuto |
 
-Las rarezas reales son órdenes de magnitud tomados de memoria; `arquitecto` debe confirmarlas con fuentes antes de mostrarlas en el sitio. La lectura HUD nombra el último suceso y su rareza real.
+Las rarezas reales son órdenes de magnitud tomados de memoria; `arquitecto` debe confirmarlas con fuentes antes de mostrarlas en el sitio. **Actualizado 2026-11-28:** confirmadas y corregidas con fuentes en `docs/features/2026-11-28-hero-3d.md` (esa tabla prevalece). La lectura HUD nombra el último suceso y su rareza real.
 
 - Sin bloom ni resplandor: los trazos son planos con degradado de opacidad.
 - Con `prefers-reduced-motion` el cielo es una imagen fija sin sucesos. En modo `?still=1` los sucesos están apagados para que las capturas sean deterministas.

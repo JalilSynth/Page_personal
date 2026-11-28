@@ -19,7 +19,7 @@ const now = t('now.items').slice(0, 3);
 const labels = {
   idle: t('hero.hud.idle'),
   waiting: t('hero.hud.waiting'),
-  events: Object.fromEntries((['meteor', 'satellite', 'bolide', 'comet', 'nova', 'supernova'] as const).map((k) => [k, t(`sky.${k}`)])),
+  events: Object.fromEntries((['meteor', 'satellite', 'bolide', 'comet', 'nova', 'supernova'] as const).map((k) => [k, `${t(`sky.${k}`)} · ${t('hero.hud.real')}: ${t(`sky.real.${k}`)}`])),
 };
 ---
 <Base lang={lang}>

@@ -3,9 +3,9 @@
  * El intervalo medio en pantalla comprime la rareza real sin cambiar el orden:
  *   T_pantalla = 20 s · (T_real / 8 min)^0.25
  *
- * Las rarezas reales son órdenes de magnitud de la spec y están pendientes de
- * confirmar con fuentes (docs/features/2026-11-28-hero-3d.md); por eso el HUD
- * solo nombra el suceso y todavía no muestra su rareza real.
+ * Rarezas reales (a simple vista, cielo oscuro), con fuentes en
+ * docs/features/2026-11-28-hero-3d.md. Son órdenes de magnitud: varían con el
+ * sitio, la hora y la temporada.
  */
 import { rng } from './sky';
 
@@ -21,12 +21,12 @@ const HOUR = 60;
 const YEAR = 365.25 * 24 * HOUR;
 
 export const SKY_EVENTS: SkyEvent[] = [
-  { id: 'meteor', realMinutes: 8 },
-  { id: 'satellite', realMinutes: 15 },
-  { id: 'bolide', realMinutes: 200 * HOUR },
-  { id: 'comet', realMinutes: YEAR },
-  { id: 'nova', realMinutes: 1.5 * YEAR },
-  { id: 'supernova', realMinutes: 300 * YEAR },
+  { id: 'satellite', realMinutes: 4 }, // 10–20 por hora tras el anochecer (Sky & Telescope)
+  { id: 'meteor', realMinutes: 10 }, // ~6 esporádicos por hora (IMO: 3–9 según la hora)
+  { id: 'bolide', realMinutes: 200 * HOUR }, // magnitud −6 o más brillante: ~1 cada 200 h (AMS)
+  { id: 'comet', realMinutes: YEAR }, // cometas tenues a simple vista: casi uno al año (Astronomy)
+  { id: 'nova', realMinutes: 2 * YEAR }, // 47 novas a simple vista en 112 años (Space.com)
+  { id: 'supernova', realMinutes: 200 * YEAR }, // 5 vistas en el último milenio (Universe Today)
 ];
 
 export const screenMean = (realMinutes: number) => 20 * (realMinutes / 8) ** 0.25;
