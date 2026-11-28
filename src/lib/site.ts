@@ -2,7 +2,7 @@
 export const links = {
   github: 'https://github.com/JalilSynth',
   linkedin: 'https://www.linkedin.com/in/jalil-munoz-robles' as string | null,
-  jaltus: null as string | null,
+  jaltus: 'https://www.youtube.com/@jaltus' as string | null,
 } as const;
 
 /** Fecha de la última revisión de la página /now (AAAA-MM-DD). */

@@ -8,3 +8,4 @@
 - 2026-11-27 · diseño · Botones de nave con linterna: spec en la dirección UNSC y propuesta de `motion` actualizada.
 - 2026-11-28 · repo · Commit de la fase 0 en la rama `fase-0`; `.astro/` ignorado y `.gitattributes` con `eol=lf`. Plan de la fase 1 propuesto (`docs/plans/2026-11-28-fase-1.md`).
 - 2026-11-28 · contenido · Enlace de LinkedIn en pie y Contacto (`src/lib/site.ts`); plan de la fase 1 aprobado.
+- 2026-11-28 · contenido · Enlace del canal Jaltus en pie y Contacto.
