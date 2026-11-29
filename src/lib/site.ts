@@ -10,8 +10,11 @@ export const nowUpdated = '2026-11-26';
 
 /**
  * Clave pública de Turnstile (se puede ver en el HTML; la secreta vive en el Worker).
- * Sin PUBLIC_TURNSTILE_SITE_KEY en el build se usa la clave de prueba de
- * Cloudflare, que siempre pasa y solo funciona con el secreto de prueba.
+ * Build de producción → clave real del sitio. `npm run dev` → clave de prueba de
+ * Cloudflare (siempre pasa, solo con el secreto de prueba de .dev.vars).
+ * PUBLIC_TURNSTILE_SITE_KEY en el entorno manda sobre ambas.
  */
 export const TURNSTILE_TEST_KEY = '1x00000000000000000000AA';
-export const turnstileSiteKey: string = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_TEST_KEY;
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGX2IIhcWQBmnF4m';
+export const turnstileSiteKey: string =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.PROD ? TURNSTILE_SITE_KEY : TURNSTILE_TEST_KEY);

@@ -14,3 +14,4 @@
 - 2026-11-28 · fase 1c · Formulario de contacto: Worker `/api/contact` + Turnstile + Resend, sin JS y con JS, CSP de Turnstile solo en Contacto, límite de tasa; Button3D como `<button>`. Ficha `docs/features/2026-11-28-contacto.md`.
 - 2026-11-28 · fase 1a · Rarezas reales de los sucesos del cielo confirmadas con fuentes y mostradas en el HUD (satélites y supernova corregidos).
 - 2026-11-28 · contacto · Llave de Resend desde Cloudflare Secrets Store (binding `secrets_store_secrets`) en vez de `wrangler secret`.
+- 2026-11-28 · contacto · Clave pública real de Turnstile en el build de producción (dev sigue con la de prueba).
