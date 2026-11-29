@@ -13,3 +13,4 @@
 - 2026-11-28 · fase 1a · Hero en three.js r187 sobre el póster (chunk perezoso 138.9 KB gz), reloj 1 día = 10 s, sucesos del cielo, HUD en vivo; Playwright + axe en CI; arreglo de nombre accesible del selector de idioma. Ficha `docs/features/2026-11-28-hero-3d.md`.
 - 2026-11-28 · fase 1c · Formulario de contacto: Worker `/api/contact` + Turnstile + Resend, sin JS y con JS, CSP de Turnstile solo en Contacto, límite de tasa; Button3D como `<button>`. Ficha `docs/features/2026-11-28-contacto.md`.
 - 2026-11-28 · fase 1a · Rarezas reales de los sucesos del cielo confirmadas con fuentes y mostradas en el HUD (satélites y supernova corregidos).
+- 2026-11-28 · contacto · Llave de Resend desde Cloudflare Secrets Store (binding `secrets_store_secrets`) en vez de `wrangler secret`.

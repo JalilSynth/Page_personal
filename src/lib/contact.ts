@@ -6,13 +6,20 @@
  * Resend → 303 a /contact/sent (o /es/contact/sent). Con JS el formulario pide
  * JSON y no recarga la página.
  *
- * El correo de destino (CONTACT_TO) y las claves viven solo como secretos del
- * Worker (`wrangler secret put`): nunca en el repo, el HTML ni el JS.
+ * El correo de destino (CONTACT_TO) y TURNSTILE_SECRET son secretos del Worker
+ * (`wrangler secret put`); la llave de Resend vive en Cloudflare Secrets Store
+ * (binding `secrets_store_secrets`, se lee con `await env.RESEND_API_KEY.get()`).
+ * Nada de eso va en el repo, el HTML ni el JS.
  */
+
+/** Binding de Secrets Store; en local (.dev.vars) puede llegar como texto. */
+export type SecretRef = string | { get(): Promise<string> };
+
+export const readSecret = async (s: SecretRef) => (typeof s === 'string' ? s : s.get());
 
 export interface ContactEnv {
   TURNSTILE_SECRET: string;
-  RESEND_API_KEY: string;
+  RESEND_API_KEY: SecretRef;
   /** Correo personal de Jalil. Nunca el institucional. */
   CONTACT_TO: string;
   /** Remitente; sin dominio propio, Resend solo permite onboarding@resend.dev. */
@@ -82,9 +89,10 @@ export async function verifyTurnstile(token: string, secret: string, ip: string 
 
 export async function sendMail(i: ContactInput, env: ContactEnv, f: Fetch = fetch): Promise<boolean> {
   try {
+    const key = await readSecret(env.RESEND_API_KEY);
     const r = await f('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         from: env.CONTACT_FROM ?? 'Sitio personal <onboarding@resend.dev>',
         to: [env.CONTACT_TO],

@@ -86,3 +86,23 @@ describe('handleContact', () => {
     expect(r.status).toBe(405);
   });
 });
+
+describe('llave de Resend desde Secrets Store', () => {
+  it('lee el binding con get() y la pone en la cabecera', async () => {
+    const f = fakeFetch();
+    const get = vi.fn(async () => 'rk-store');
+    const r = await handleContact(req(form(), true), { ...env, RESEND_API_KEY: { get } }, f);
+    expect(r.status).toBe(200);
+    expect(get).toHaveBeenCalledOnce();
+    const headers = (f.mock.calls[1]![1] as RequestInit).headers as Record<string, string>;
+    expect(headers.authorization).toBe('Bearer rk-store');
+  });
+
+  it('si el store falla, 502 sin enviar', async () => {
+    const f = fakeFetch();
+    const get = async () => { throw new Error('store'); };
+    const r = await handleContact(req(form(), true), { ...env, RESEND_API_KEY: { get } }, f);
+    expect(r.status).toBe(502);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+});
