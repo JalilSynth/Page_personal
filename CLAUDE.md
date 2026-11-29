@@ -16,7 +16,7 @@ Si existe `ops/ENCARGO_BOT.md`, ese es tu encargo pendiente: léelo y síguelo e
 3. **Agentes nuevos**: nunca escribas en `.claude/agents/` directo. El agente `agent-factory`
    deja propuestas en `.agent-proposals/`; Jalil las aprueba desde Telegram.
 4. Deploy: Cloudflare **Workers + Static Assets** (`wrangler.jsonc`). `wrangler deploy` y
-   `git push` los ejecuta Jalil o el bot con confirmación, nunca el agente.
+   `git push` los puede correr el agente solo con confirmación explícita de Jalil en el chat.
 5. Saltos de línea LF. Español mexicano, directo, sin relleno.
 
 ## Comandos
