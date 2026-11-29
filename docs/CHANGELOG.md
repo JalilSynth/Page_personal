@@ -15,3 +15,4 @@
 - 2026-11-28 · fase 1a · Rarezas reales de los sucesos del cielo confirmadas con fuentes y mostradas en el HUD (satélites y supernova corregidos).
 - 2026-11-28 · contacto · Llave de Resend desde Cloudflare Secrets Store (binding `secrets_store_secrets`) en vez de `wrangler secret`.
 - 2026-11-28 · contacto · Clave pública real de Turnstile en el build de producción (dev sigue con la de prueba).
+- 2026-11-29 · hero · Sol animado (granulación que hierve, limbo oscuro, manchas que giran, llamaradas y halo opaco que tapa lo que pasa detrás), luz cálida del Sol y sombreado de 3 tonos (día, terminador, noche) en planetas y rocas; rocas iluminadas de lado. Tokens nuevos: `--scene-sun-core`, `--scene-corona`, `--scene-sun-light`.

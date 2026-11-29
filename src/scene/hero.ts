@@ -109,12 +109,12 @@ export function mountHero(o: HeroOptions): HeroHandle {
   const RC = dist(CAM_AU);
   const pcam = new PerspectiveCamera(FOV, 16 / 10, 0.3, 200);
 
-  /** Sombra: misma luz a la mitad, con el tono corrido hacia el violeta. */
+  /** Sombra (lado de noche): un tercio de la luz, con el tono corrido hacia el violeta. */
   const shadeOf = (c: Color) => {
     const h = { h: 0, s: 0, l: 0 };
     c.getHSL(h);
     const dh = ((0.72 - h.h + 1.5) % 1) - 0.5;
-    return new Color().setHSL((h.h + 0.07 * Math.sign(dh) * Math.min(1, Math.abs(dh) * 6) + 1) % 1, Math.min(1, h.s * 1.1), h.l * 0.5);
+    return new Color().setHSL((h.h + 0.07 * Math.sign(dh) * Math.min(1, Math.abs(dh) * 6) + 1) % 1, Math.min(1, h.s * 1.1), h.l * 0.34);
   };
 
   // Material toon: dos tonos por vértice según de qué lado queda el Sol.
@@ -122,7 +122,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
   const sunOrtho = { value: new Vector3(3, 2, -14) };
   const cel = (sun: { value: Vector3 }, thr = 0) =>
     new ShaderMaterial({
-      uniforms: { uSun: sun, uThr: { value: thr } },
+      uniforms: { uSun: sun, uThr: { value: thr }, uTint: { value: col('--scene-sun-light') } },
       vertexShader: /* glsl */ `attribute vec3 aLit, aShade; varying vec3 vL, vS, vN, vP;
         void main() { mat4 m = modelMatrix;
           #ifdef USE_INSTANCING
@@ -130,15 +130,19 @@ export function mountHero(o: HeroOptions): HeroHandle {
           #endif
           vec4 wp = m * vec4(position, 1.); vP = wp.xyz; vN = mat3(m) * normal; vL = aLit; vS = aShade;
           gl_Position = projectionMatrix * viewMatrix * wp; }`,
-      fragmentShader: /* glsl */ `uniform vec3 uSun; uniform float uThr; varying vec3 vL, vS, vN, vP;
-        void main() { float d = dot(normalize(vN), normalize(uSun - vP)); gl_FragColor = vec4(d > uThr ? vL : vS, 1.);
+      // Toon de 3 tonos: día (con tinte cálido del Sol), franja del terminador y noche.
+      fragmentShader: /* glsl */ `uniform vec3 uSun, uTint; uniform float uThr; varying vec3 vL, vS, vN, vP;
+        void main() { float d = dot(normalize(vN), normalize(uSun - vP));
+          vec3 day = mix(vL, vL * uTint, 0.22);
+          if (d > uThr + 0.82) day = mix(day, uTint, 0.18);
+          vec3 c = d > uThr + 0.18 ? day : d > uThr - 0.04 ? mix(vS, vL, 0.55) : vS;
+          gl_FragColor = vec4(c, 1.);
           #include <colorspace_fragment>
         }`,
     });
   const celSolar = cel(sunWorld);
   const celRock = cel(sunOrtho, -0.12);
   const ink = new MeshBasicMaterial({ side: BackSide, color: col('--scene-ink') });
-  const flat = new MeshBasicMaterial({ vertexColors: true });
 
   const setPal = (g: BufferGeometry, fn: (n: Vector3) => Color) => {
     const p = g.attributes.position!;
@@ -164,26 +168,77 @@ export function mountHero(o: HeroOptions): HeroHandle {
   };
 
   // ---------- Sol y planetas ----------
-  const sunGeo = new SphereGeometry(SUN_R, 72, 48);
-  {
-    const p = sunGeo.attributes.position!;
-    const c: number[] = [];
-    const n = new Vector3();
-    const spots = Array.from({ length: 5 }, () => new Vector3(rr(-1, 1), rr(-0.35, 0.35), rr(-1, 1)).normalize());
-    const a = col('--scene-sun');
-    const b = col('--scene-sun-spot');
-    for (let i = 0; i < p.count; i++) {
-      n.fromBufferAttribute(p, i).normalize();
-      const k = spots.some((q) => n.dot(q) > 0.985) ? b : a;
-      c.push(k.r, k.g, k.b);
-    }
-    sunGeo.setAttribute('color', new Float32BufferAttribute(c, 3));
-  }
-  const sunMesh = new Mesh(sunGeo, flat);
-  const sunRim = new Mesh(new SphereGeometry(SUN_R * 1.09, 40, 28), new MeshBasicMaterial({ color: col('--scene-sun-rim'), side: BackSide }));
-  const sunInk = new Mesh(sunGeo, ink);
-  sunInk.scale.setScalar(1.13);
-  solar.add(sunRim, sunInk, sunMesh);
+  // Sol: granulación que hierve, oscurecimiento del limbo, manchas que giran con él,
+  // y una corona con llamaradas en un plano que siempre mira a la cámara. Toon por
+  // bandas (sin bloom ni posproceso): la luz se dibuja, no se simula en pantalla.
+  const sunTime = { value: 0 };
+  const NOISE = /* glsl */ `
+    float h3(vec3 p) { p = fract(p * 0.3183099 + .1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+    float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+      return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+                 mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+    float fbm(vec3 p) { float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * n3(p); p *= 2.03; a *= .5; } return s; }`;
+  const spots = Array.from({ length: 5 }, () => new Vector3(rr(-1, 1), rr(-0.35, 0.35), rr(-1, 1)).normalize());
+  const sunMat = new ShaderMaterial({
+    uniforms: {
+      uTime: sunTime,
+      uCore: { value: col('--scene-sun-core') },
+      uSun: { value: col('--scene-sun') },
+      uEdge: { value: col('--scene-sun-rim') },
+      uSpot: { value: col('--scene-sun-spot') },
+      uSpots: { value: spots },
+    },
+    vertexShader: /* glsl */ `varying vec3 vO, vV;
+      void main() { vO = normalize(position); vV = normalize(normalMatrix * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uCore, uSun, uEdge, uSpot, uSpots[5]; varying vec3 vO, vV;
+      ${NOISE}
+      void main() {
+        float mu = clamp(vV.z, 0., 1.);                       // 1 al centro del disco, 0 en el limbo
+        float g = fbm(vO * 13. + vec3(0., uTime * .12, uTime * .07)); // granulación que hierve
+        float b = fbm(vO * 3.2 - vec3(uTime * .03));                  // supergránulos
+        // disco: limbo más oscuro y granulación en punteado fino que hierve
+        vec3 c = mu > .32 ? uSun : uEdge;
+        if (mu > .5 && g + .25 * b > .78) c = uCore;
+        if (mu > .2 && mu <= .32 && g > .7) c = uSun;
+        float sp = 0.;
+        for (int i = 0; i < 5; i++) sp = max(sp, dot(vO, uSpots[i]));
+        if (sp > .988) c = uSpot * .7; else if (sp > .978) c = uSpot;
+        gl_FragColor = vec4(c, 1.);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const sunMesh = new Mesh(new SphereGeometry(SUN_R, 72, 48), sunMat);
+  // Opaca: tapa órbitas y rocas que pasan detrás del Sol, igual que el disco.
+  const coronaMat = new ShaderMaterial({
+    uniforms: { uTime: sunTime, uIn: { value: col('--scene-sun-light') }, uOut: { value: col('--scene-corona') }, uFlame: { value: col('--scene-sun') }, uFlame2: { value: col('--scene-sun-rim') } },
+    vertexShader: /* glsl */ `varying vec2 vU; void main() { vU = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uIn, uOut, uFlame, uFlame2; varying vec2 vU;
+      ${NOISE}
+      void main() {
+        float r = length(vU) * 2.1;                           // en radios solares
+        float a = atan(vU.y, vU.x);
+        vec3 ring = vec3(cos(a), sin(a), 0.) * 2.2;
+        // llamaradas: lenguas que crecen y se apagan en el limbo
+        float f = fbm(ring + vec3(0., 0., uTime * .35));
+        float flame = 1. + .55 * pow(f, 3.);
+        vec3 c;
+        if (r < flame) c = r < 1. + .5 * (flame - 1.) ? uFlame : uFlame2;
+        else {
+          // corona: rayos lentos y una caída por bandas (sin difuminado)
+          float rays = .7 + .6 * fbm(ring * .7 + vec3(0., 0., uTime * .05));
+          float k = rays / (r * r) * (.92 + .08 * sin(uTime * .8));
+          if (k < .5) discard;
+          c = k > .78 ? uIn * .7 + uOut * .2 : uOut * .55;
+        }
+        // sin return temprano: las llamaradas también pasan por la conversión de color
+        gl_FragColor = vec4(c, 1.);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const corona = new Mesh(new PlaneGeometry(SUN_R * 4.2, SUN_R * 4.2), coronaMat);
+  corona.renderOrder = -1;
+  solar.add(corona, sunMesh);
 
   const looks: Record<Look, (n: Vector3, P: Color[]) => Color> = {
     smooth: (n, P) => (Math.abs(n.y) < 0.12 ? P[1]! : P[0]!),
@@ -582,8 +637,10 @@ export function mountHero(o: HeroOptions): HeroHandle {
     pcam.lookAt(-RC * Math.tan(half * (w > h ? 0.52 : 0.1)), -1.2, 0);
     pcam.updateProjectionMatrix();
     pcam.updateMatrixWorld();
+    corona.quaternion.copy(pcam.quaternion);
     V.set(0, 0, 0).project(pcam);
-    sunOrtho.value.set((V.x * W) / 2, (V.y * H) / 2, -14);
+    // Luz desde el Sol en pantalla y algo de lado (no desde atrás), para que se lea día y noche en cada roca.
+    sunOrtho.value.set((V.x * W) / 2, (V.y * H) / 2, -4);
     if (!stepper) makeRocks();
     draw();
   };
@@ -601,6 +658,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
     const dt = Math.min(t - prev, 0.05);
     prev = t;
     seconds += dt;
+    sunTime.value = t;
     stepper?.advance(dt, cursor);
     sky(dt);
     draw();

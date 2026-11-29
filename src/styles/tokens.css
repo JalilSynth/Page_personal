@@ -77,6 +77,9 @@
   --scene-sun: #ffc83d;
   --scene-sun-spot: #f08a24;
   --scene-sun-rim: #ff9b2e;
+  --scene-sun-core: #fff3c4;     /* centro del disco, granulación caliente */
+  --scene-corona: #ff9e3d;       /* halo de la corona (se suma al fondo: debe ser saturado) */
+  --scene-sun-light: #ffe2a8;    /* tinte de la luz del Sol sobre planetas y rocas */
   --scene-mercury: #b9b2a6;
   --scene-mercury-shade: #5f586a;
   --scene-venus: #e9c46a;
