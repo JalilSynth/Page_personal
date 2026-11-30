@@ -5,7 +5,7 @@ Sitio web (astro) creado el 2026-11-25 con la plantilla de `PROYECTOS\PROYECTO_s
 ## Antes que nada
 Lee `CONTEXTO.md` (propósito, secciones, stack, decisiones) y `CUENTAS_Y_ACCESOS.md`
 (nunca usar el correo institucional; sin Azure). Nada se construye sin plan aprobado en `docs/plans/`.
-Si existe `ops/ENCARGO_BOT.md`, ese es tu encargo pendiente: léelo y síguelo en orden.
+Si existe `ops/ENCARGO_BOT.md` y no dice «COMPLETADO», ese es tu encargo pendiente: léelo y síguelo en orden.
 
 ## Reglas
 1. **Reutiliza antes de escribir.** Consulta la skill `feature-library-index`; si existe una
@@ -33,6 +33,7 @@ npx wrangler deploy   # solo Jalil/bot con confirmación
 | Decisiones de arquitectura | `docs/adr/` |
 | Biblioteca reutilizable | `.claude/skills/web-features/` (junction a `PROYECTOS\PROYECTO_sistema\desarrollo_web\web-features`) |
 | Propuestas de agentes | `.agent-proposals/` |
+| Herramientas gratuitas (repos, skills, conectores) | `Documents\HERRAMIENTAS_gratuitas\README.md` |
 
 ## Organización y política de modelos (regla global de Jalil)
 
@@ -43,3 +44,5 @@ npx wrangler deploy   # solo Jalil/bot con confirmación
   debugging difícil y decisiones de diseño. Los subagentes declaran `model:` en su frontmatter.
 - Si Jalil pide **«potencia máxima»**: recomiéndale explícitamente cambiar a los modelos más
   potentes disponibles (Opus / Fable) y úsalos para esa tarea.
+- **Herramientas gratuitas** (repos, skills, conectores, herramientas por servicio): antes de proponer una, busca en
+  `C:\Users\majaa\Documents\HERRAMIENTAS_gratuitas\README.md`. Solo herramientas gratuitas u open source; revisa `licencias.md` antes de usarla con un cliente.
