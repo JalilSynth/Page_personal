@@ -1,8 +1,8 @@
 ---
 plan: servicios
 fecha: 2026-11-29
-estado: propuesto   # propuesto | aprobado | en-curso | hecho
-aprobado:
+estado: aprobado   # propuesto | aprobado | en-curso | hecho
+aprobado: 2026-11-30 (Jalil, chat de claude.ai; decisiones 1–3; 4 y 5 quedan con la propuesta)
 autor: Claude (chat de claude.ai, con investigación)
 ---
 # Servicios: catálogo, precios, demos y marketing personalizado
@@ -23,6 +23,18 @@ y catálogo `Documents\HERRAMIENTAS_gratuitas\`. Look: `docs/design/2026-11-26-d
 | 3 | ¿Precios públicos? | Sí, con la etiqueta «desde» y «+ IVA» en MXN. Toggle MXN/USD. Los paquetes con comisión dicen «cotización» |
 | 4 | Cobro | Mercado Pago (MXN) y Stripe (USD) por link de pago. Nada de checkout en el sitio para la v1: el botón lleva al formulario de contacto con el paquete ya elegido |
 | 5 | Fiscal | Alta en RESICO antes del primer cobro. Confirmar con contador: IVA 0 % por exportación y la reforma de 2027 |
+
+## Respuestas de Jalil (2026-11-30)
+
+| # | Tema | Decisión |
+|---|---|---|
+| 1 | Mismo sitio | **Sí**: `/services` aparte; Inicio, Sobre mí y Proyectos siguen como portafolio |
+| 2 | Primera ola | **Datos e IA + Web**: forecasting, dashboards-kpi, ml-custom, data-engineering, marketing-measurement, chatbots, websites, seo, digital-products |
+| 3 | Precios | **Públicos**: «desde» + IVA en MXN, toggle MXN/USD; los de comisión dicen «cotización» |
+| 4 | Cobro | Se queda la propuesta (sin checkout en v1; links de Mercado Pago/Stripe) |
+| 5 | RESICO | Pendiente personal de Jalil; no bloquea la construcción |
+
+Contenido y Crecimiento (olas 2 y 3) se construyen en la colección pero quedan **sin publicar** (`draft: true`) hasta que Jalil los active.
 
 ## 1. Estructura: 4 divisiones, 16 servicios
 

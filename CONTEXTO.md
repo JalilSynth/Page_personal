@@ -106,10 +106,15 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 3. **Solo modo oscuro** y **sin sonido** en la v1.
 4. Las propuestas de agentes siguen sin activar; la fase 0 se construyó en la sesión principal.
 
+## Decisiones tomadas (2026-11-30)
+
+1. **Plan de servicios aprobado** (`docs/plans/2026-11-29-servicios.md`): servicios en `/services` dentro del mismo sitio; primera ola Datos e IA + Web; precios públicos «desde» + IVA con toggle MXN/USD. Contenido y Crecimiento se construyen como borrador.
+2. **Planetas: física real y se acepta ~5 % de sombra.** Se gira el encuadre (longitud de la cámara) para poner a Júpiter lo más lejos del Sol que quepa en cuadro: con FOV 38° da ~26–28° de fase en escritorio y ~0 en móvil. FOV y composición no cambian. Se quita de la spec la regla «exteriores solo al otro lado del Sol».
+
+3. **Presentación**: bajo el nombre va «I make AI and data work in the real world.» / «Hago que la IA y los datos funcionen en el mundo real.» en lugar del eyebrow de títulos. Los títulos de puesto van en meta, SEO, Sobre mí y en cada CV, adaptados a cada vacante. Sin encasillarse solo en data science (perfil applied AI / forward deployed).
+
 ## Decisiones pendientes
 
-- **Plan de servicios** (2026-11-29): `docs/plans/2026-11-29-servicios.md`, estado propuesto. Faltan las 5 decisiones de su sección 0. Incluye la división Datos e IA (forecasting, KPIs, ML, ingeniería de datos, medición de marketing).
-- **Iluminación de los planetas** (2026-11-29): hoy es física real (luz desde el Sol), así que los que quedan detrás del Sol, como Júpiter, se ven casi llenos. Jalil eligió (2026-11-29) física real + cambiar el encuadre (quitar «exteriores solo tras el Sol»). Falta que confirme al saber el tope físico: desde 2.7 UA la fase máxima es 44° en Júpiter (~86 % iluminado), 30° en Saturno, ~15–20° en Urano y Neptuno; alternativa híbrida = luz lateral solo en exteriores con nota en el HUD.
 - Fusionar la rama `hero-sol` (Sol animado) a `main` y desplegar, después de que Jalil la vea en `npm run dev`.
 - Nombre definitivo del sitio (el Worker se llama `personal`; el repo, `Page_personal`) y dominio propio (por ahora `personal.jalilsynth.workers.dev`).
 - 1b (caso GridForecast) cuando GridForecast esté listo; 1d (CV en/es) pospuesta.
