@@ -42,7 +42,7 @@ import {
   type Material,
 } from 'three';
 import { rng, starCatalog } from '../lib/sky';
-import { BELT_W0, CAM_AU, PLANETS, SUN_R, SUN_ROT_DAYS, dayAt, dist, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
+import { BELT_W0, CAM_AU, PLANETS, frameElongation, SUN_R, SUN_ROT_DAYS, dayAt, dist, longitude, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
 import { DEFAULTS, Stepper, createBodies, type Body, type Lane, type Vec2 } from '../lib/sim';
 import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
 
@@ -291,10 +291,42 @@ export function mountHero(o: HeroOptions): HeroHandle {
   }
 
   let seconds = 0;
+  /** Longitud eclíptica de la cámara (grados); la fija frameJupiter. */
+  let camLon = 0;
+
+  /**
+   * Gira la cámara sobre su órbita (sin moverla de radio ni cambiar el FOV) para
+   * encuadrar a Júpiter a la izquierda del Sol con la regla de frameElongation
+   * (tope 90 % de la elongación visible, un radio de margen con la placa).
+   * La fase que resulta es la física (sin α = r_cam/r_J · sin ε).
+   */
+  const JUP = placed.find((q) => q.p.id === 'jupiter')!;
+  const jp = new Vector3(), toSun = new Vector3(), toJ = new Vector3();
+  const plateEl = host.querySelector<HTMLElement>('.hero__plate');
+  const frameJupiter = (w: number, h: number) => {
+    const c = canvas.getBoundingClientRect();
+    const b = plateEl?.getBoundingClientRect();
+    const plate = b && b.width ? { x: b.left - c.left, y: b.top - c.top, w: b.width, h: b.height } : null;
+    const pxPerUnit = h / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
+    const rJ = size(JUP.p.R);
+    // e = 0: Júpiter detrás del Sol; e > 0 lo corre hacia la izquierda de la pantalla.
+    const probe = (e: number) => {
+      jp.set(JUP.r * Math.sin(Math.PI + e), 0, JUP.r * Math.cos(Math.PI + e));
+      toJ.copy(jp).sub(pcam.position);
+      const eps = toSun.copy(pcam.position).negate().angleTo(toJ);
+      const r = (rJ / toJ.length()) * pxPerUnit;
+      jp.project(pcam);
+      return { eps, inside: Math.abs(jp.x) <= 1 && Math.abs(jp.y) <= 1, x: ((jp.x + 1) / 2) * w, y: ((1 - jp.y) / 2) * h, r };
+    };
+    const e = frameElongation(probe, plate);
+    // θ = −(L − camLon) ⇒ camLon = L + θ
+    camLon = longitude(JUP.p, dayAt(o.start, seconds)) + MathUtils.radToDeg(Math.PI + e);
+  };
+
   const placePlanets = () => {
     const d = dayAt(o.start, seconds);
     for (const q of placed) {
-      const th = orbitAngle(q.p, d);
+      const th = orbitAngle(q.p, d, camLon);
       q.axis.position.set(q.r * Math.sin(th), 0, q.r * Math.cos(th));
       q.spin.rotation.y = spinAngle(q.p, d);
     }
@@ -637,6 +669,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
     pcam.lookAt(-RC * Math.tan(half * (w > h ? 0.52 : 0.1)), -1.2, 0);
     pcam.updateProjectionMatrix();
     pcam.updateMatrixWorld();
+    frameJupiter(w, h);
     corona.quaternion.copy(pcam.quaternion);
     V.set(0, 0, 0).project(pcam);
     // Luz desde el Sol en pantalla y algo de lado (no desde atrás), para que se lea día y noche en cada roca.
@@ -689,6 +722,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
   io.observe(host);
   const ro = new ResizeObserver(fit);
   ro.observe(canvas);
+  if (plateEl) ro.observe(plateEl); // la placa cambia de alto al reacomodar el texto
 
   fit();
   readout();

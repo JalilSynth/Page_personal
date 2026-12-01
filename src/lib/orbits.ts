@@ -65,12 +65,74 @@ export const simDays = (seconds: number) => seconds / DAY_SECONDS;
 /** Día juliano relativo a J2000 al arrancar + días simulados. */
 export const dayAt = (start: Date, seconds: number) => daysSinceJ2000(start) + simDays(seconds);
 
+/** Longitud media (grados, sin normalizar) de un planeta en un día relativo a J2000. */
+export const longitude = (p: Planet, day: number) => p.L0 + (360 * day) / p.P;
+
 /**
  * Ángulo θ de un planeta en la escena (radianes). θ = 0 es el punto de la
  * órbita más cercano a la cámara; θ decrece con el tiempo (sentido horario).
+ * `camLon` es la longitud eclíptica de la cámara (grados).
  */
-export function orbitAngle(p: Planet, day: number): number {
-  return -((p.L0 + (360 * day) / p.P) * Math.PI) / 180;
+export function orbitAngle(p: Planet, day: number, camLon = 0): number {
+  return -((longitude(p, day) - camLon) * Math.PI) / 180;
+}
+
+/**
+ * Ángulo de fase α (Sol–planeta–cámara, radianes) de un planeta exterior visto
+ * a una elongación ε desde la cámara: sin α = (r_cam / r) · sin ε.
+ * La fracción del disco en sombra es (1 − cos α) / 2.
+ */
+export const phaseAngle = (eps: number, rCam: number, r: number) => Math.asin((rCam / r) * Math.sin(eps));
+
+/** Tope del encuadre de Júpiter: fracción de la elongación máxima visible. */
+export const JUPITER_FRAME = 0.9;
+
+/** Rectángulo en px de pantalla. */
+export interface Rect { x: number; y: number; w: number; h: number }
+
+/** Dónde cae Júpiter en pantalla para un desplazamiento e (0 = detrás del Sol). */
+export interface FrameProbe {
+  /** Elongación desde la cámara (rad). */
+  eps: number;
+  /** Centro dentro del cuadro visible. */
+  inside: boolean;
+  /** Centro y radio en px de pantalla. */
+  x: number;
+  y: number;
+  r: number;
+}
+
+/** Distancia (px) de un punto a un rectángulo; 0 si está dentro. */
+export const distToRect = (x: number, y: number, b: Rect) =>
+  Math.hypot(Math.max(b.x - x, 0, x - (b.x + b.w)), Math.max(b.y - y, 0, y - (b.y + b.h)));
+
+/**
+ * Encuadre de Júpiter (decisión de Jalil, 2026-11-30): tope en JUPITER_FRAME de la
+ * elongación máxima visible y, si con eso su borde queda a menos de un radio suyo
+ * de la placa del texto, se acerca al Sol hasta cumplir ese margen.
+ * `probe(e)` describe a Júpiter para e ≥ 0 creciente hacia el borde; devuelve e.
+ */
+export function frameElongation(probe: (e: number) => FrameProbe, plate: Rect | null, eLimit = Math.PI * 0.95): number {
+  const step = 0.002;
+  let eMax = 0;
+  for (let e = step; e < eLimit; e += step) {
+    if (!probe(e).inside) break;
+    eMax = e;
+  }
+  const target = JUPITER_FRAME * probe(eMax).eps;
+  let lo = 0, hi = eMax;
+  for (let k = 0; k < 30; k++) {
+    const mid = (lo + hi) / 2;
+    if (probe(mid).eps < target) lo = mid;
+    else hi = mid;
+  }
+  if (!plate) return lo;
+  const clear = (e: number) => {
+    const j = probe(e);
+    return distToRect(j.x, j.y, plate) - j.r >= j.r;
+  };
+  for (let e = lo; e > 0; e -= step) if (clear(e)) return e;
+  return 0;
 }
 
 /** Ángulo de giro propio (radianes); los retrógrados giran al revés. */

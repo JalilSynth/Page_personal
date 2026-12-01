@@ -16,3 +16,4 @@
 - 2026-11-28 · contacto · Llave de Resend desde Cloudflare Secrets Store (binding `secrets_store_secrets`) en vez de `wrangler secret`.
 - 2026-11-28 · contacto · Clave pública real de Turnstile en el build de producción (dev sigue con la de prueba).
 - 2026-11-29 · hero · Sol animado (granulación que hierve, limbo oscuro, manchas que giran, llamaradas y halo opaco que tapa lo que pasa detrás), luz cálida del Sol y sombreado de 3 tonos (día, terminador, noche) en planetas y rocas; rocas iluminadas de lado. Tokens nuevos: `--scene-sun-core`, `--scene-corona`, `--scene-sun-light`.
+- 2026-11-30 · hero · Encuadre de Júpiter: la cámara gira sobre el cinturón; tope 90 % de la elongación visible y un radio de margen con la placa, al cargar y al redimensionar (escena y póster); fase física. Ficha `docs/features/2026-11-30-encuadre-jupiter.md`.

@@ -119,7 +119,7 @@ El hero es una vista del sistema solar desde dentro del cinturón de asteroides,
 - 1 día terrestre = 60 s. Años y días de cada planeta con sus valores reales bajo ese reloj (Tierra: gira en 60 s, año de 6 h 5 min; Mercurio: año de 88 min; Júpiter: gira en 25 s, año de 72 h; Venus y Urano giran al revés).
 - Posiciones iniciales: longitudes medias reales para la fecha de hoy; la lectura HUD muestra la fecha simulada.
 - Todos los planetas en un mismo plano, órbitas circulares. Al orbitar se acercan y se alejan de la cámara.
-- Los planetas exteriores nunca pasan por delante del cinturón: solo se ven al otro lado del Sol; de este lado quedan detrás de la cámara.
+- Encuadre (2026-11-30, reemplaza «exteriores solo al otro lado del Sol»): la cámara se gira sobre su órbita en el cinturón, sin cambiar radio ni FOV, para dejar a Júpiter a la izquierda del Sol. Tope: 90 % de la elongación máxima visible; si así su borde queda a menos de un radio suyo (px de pantalla) de la placa del texto, se acerca al Sol hasta cumplirlo. Se calcula al cargar y al redimensionar, en la escena y en el póster. La fase es la física: sin α = (r_cam / r_J) · sin ε (16:10: ε ≈ 34°, ~4 % de sombra; 16:9: ε ≈ 46°, ~7 %; 3:2 y móvil: casi llena). La luz no se toca.
 
 **Fuera de escala, declarado**
 - Distancias comprimidas `r = 6·UA^0.55`; tamaños `R = 0.14·R_Tierra^0.55` con el Sol en 1.1 (la Tierra mide un octavo del Sol).
