@@ -4,9 +4,9 @@ export const defaultLang: Lang = 'en';
 
 export const ui = {
   en: {
-    'meta.title': 'Jalil Muñoz Robles · Physicist & data scientist',
+    'meta.title': 'Jalil Muñoz Robles · Physicist, data scientist & ML/AI engineer',
     'meta.description':
-      'Physicist and data scientist in Toluca, Mexico. Probabilistic forecasting, machine learning in production and data engineering.',
+      'Physicist, data scientist and ML/AI engineer in Toluca, Mexico. Probabilistic forecasting, machine learning in production and data engineering.',
     'nav.label': 'Main',
     'nav.home': 'Home',
     'nav.about': 'About',
@@ -17,7 +17,7 @@ export const ui = {
     'lang.label': 'Language',
     'lang.switch': 'Español',
 
-    'home.eyebrow': 'Physicist · Data scientist',
+    'home.subtitle': 'I make AI and data work in the real world.',
     'home.title': 'Jalil Muñoz Robles',
     'home.lead':
       'I build probabilistic forecasts and machine-learning systems that run in production: from the physics of the problem to the pipeline that keeps it honest.',
@@ -55,6 +55,7 @@ export const ui = {
       'Illustration: the inner solar system seen from the asteroid belt, with the planets placed at their real mean longitudes for the date shown.',
 
     'about.title': 'About',
+    'about.roles': 'Physicist · Data scientist · ML/AI engineer',
     'about.lead':
       'Physicist by training, data scientist by trade. I like problems where uncertainty matters and models have to survive contact with real data.',
     'about.education': 'Education',
@@ -121,9 +122,9 @@ export const ui = {
     '404.home': 'Back to home',
   },
   es: {
-    'meta.title': 'Jalil Muñoz Robles · Físico y científico de datos',
+    'meta.title': 'Jalil Muñoz Robles · Físico, científico de datos e ingeniero de ML/IA',
     'meta.description':
-      'Físico y científico de datos en Toluca, México. Pronóstico probabilístico, machine learning en producción e ingeniería de datos.',
+      'Físico, científico de datos e ingeniero de ML/IA en Toluca, México. Pronóstico probabilístico, machine learning en producción e ingeniería de datos.',
     'nav.label': 'Principal',
     'nav.home': 'Inicio',
     'nav.about': 'Sobre mí',
@@ -134,7 +135,7 @@ export const ui = {
     'lang.label': 'Idioma',
     'lang.switch': 'English',
 
-    'home.eyebrow': 'Físico · Científico de datos',
+    'home.subtitle': 'Hago que la IA y los datos funcionen en el mundo real.',
     'home.title': 'Jalil Muñoz Robles',
     'home.lead':
       'Construyo pronósticos probabilísticos y sistemas de machine learning que corren en producción: desde la física del problema hasta el pipeline que lo mantiene honesto.',
@@ -172,6 +173,7 @@ export const ui = {
       'Ilustración: el sistema solar interior visto desde el cinturón de asteroides, con los planetas en sus longitudes medias reales para la fecha indicada.',
 
     'about.title': 'Sobre mí',
+    'about.roles': 'Físico · Científico de datos · Ingeniero de ML/IA',
     'about.lead':
       'Físico de formación y científico de datos de oficio. Me gustan los problemas donde la incertidumbre importa y los modelos tienen que aguantar datos reales.',
     'about.education': 'Formación',
