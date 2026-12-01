@@ -7,6 +7,9 @@
   --color-bg: #070b12;
   --color-surface: #0f1824;
   --color-surface-2: #142132;
+  /* Vidrio de la placa del hero: 86 % de --color-surface. Con un fondo blanco detrás
+     (peor caso: núcleo del Sol) el texto da 9.9:1 y el acento 4.9:1 (AA). */
+  --surface-glass: rgb(15 24 36 / 0.86);
   --color-line: #24364a;          /* bordes decorativos */
   --color-line-strong: #5d7a94;   /* bordes de componentes, 3:1+ contra superficie */
   --color-text: #e4ecf2;

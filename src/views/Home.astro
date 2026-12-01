@@ -90,6 +90,14 @@ const labels = {
   .hero { position: relative; overflow: hidden; min-height: min(92svh, 820px); display: flex; align-items: flex-end; border-bottom: 1px solid var(--color-line); }
   .hero__inner { position: relative; display: grid; gap: var(--space-6); padding-block: var(--space-16) var(--space-8); }
   .hero__plate { max-width: 40rem; padding: var(--space-8) var(--space-6); background: var(--color-surface); }
+  /* Panel de vidrio sobre la escena: lo que pasa detrás (el Sol, un planeta) se ve
+     difuminado. Respaldo opaco sin backdrop-filter o con prefers-reduced-transparency. */
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .hero__plate { background: var(--surface-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .hero__plate { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
   .hero__plate h1 { margin-top: var(--space-2); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text); max-width: 34rem; }
   .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
