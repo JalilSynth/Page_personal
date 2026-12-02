@@ -2,6 +2,13 @@
 
 Sitio web (astro) creado el 2026-11-25 con la plantilla de `PROYECTOS\PROYECTO_sistema\desarrollo_web`.
 
+## Coordinación (léela primero)
+
+Al empezar y cuando Jalil diga «revisa coordinación», lee `ops/COORDINACION.md`. Ahí están las tareas, las
+preguntas abiertas y lo que espera aprobación. Sus reglas: lo más nuevo ARRIBA en Reportes y Bitácora, < 6 KB y nunca secretos.
+La compacta cada noche la tarea `MCP-Compactar-Coordinaciones` (`PROYECTO_sistema\scripts\coordinaciones.py`), que
+también la crea si el proyecto está en `proyectos.yaml` y aún no la tiene.
+
 ## Antes que nada
 Lee `CONTEXTO.md` (propósito, secciones, stack, decisiones) y `CUENTAS_Y_ACCESOS.md`
 (nunca usar el correo institucional; sin Azure). Nada se construye sin plan aprobado en `docs/plans/`.
