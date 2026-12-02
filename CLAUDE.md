@@ -24,13 +24,14 @@ Si existe `ops/ENCARGO_BOT.md` y no dice «COMPLETADO», ese es tu encargo pendi
    deja propuestas en `.agent-proposals/`; Jalil las aprueba desde Telegram.
 4. Deploy: Cloudflare **Workers + Static Assets** (`wrangler.jsonc`). `wrangler deploy` y
    `git push` los puede correr el agente solo con confirmación explícita de Jalil en el chat.
+   Desde 2026-12-01, **push a `main` = deploy** (GitHub Actions, tras pasar las pruebas).
 5. Saltos de línea LF. Español mexicano, directo, sin relleno.
 
 ## Comandos
 ```
 npm run dev      # servidor local
 npm run build    # build de producción
-npx wrangler deploy   # solo Jalil/bot con confirmación
+git push origin main  # = deploy (GitHub Actions); solo con confirmación de Jalil
 ```
 
 ## Dónde está cada cosa

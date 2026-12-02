@@ -129,9 +129,9 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 ## Operación (cómo se trabaja este repo)
 
 - **Repo**: `github.com/JalilSynth/Page_personal` (público). Rama principal `main`; un feature por rama.
-- **Sitio en línea**: https://personal.jalilsynth.workers.dev (Worker `personal`, Cloudflare Workers + Static Assets). Deploy: `npm run build && npx wrangler deploy`.
+- **Sitio en línea**: https://personal.jalilsynth.workers.dev (Worker `personal`, Cloudflare Workers + Static Assets). Deploy: **push a `main` = deploy** (job `deploy` de GitHub Actions con `cloudflare/wrangler-action`, solo si pasan las pruebas; desde 2026-12-01). Sin Workers Builds.
 - **Bot de Telegram**: @jalil_dev_bot. Se abre en una pestaña nueva de PowerShell/Warp con `dev personal` (función del perfil en OneDrive; fija `TELEGRAM_STATE_DIR` a `~\.claude\channels\telegram-dev` y su token). `pagina personal` abre sin Telegram. Si contesta el bot de Jaltus, la sesión se abrió sin `dev`: cerrar con `/exit` y abrir con `dev personal` en pestaña nueva. Nunca `/telegram:configure` ni `/telegram:access`.
-- **Permisos del bot**: desde el 2026-11-28 (commit `fb5ff2e`) puede hacer `git push` y `wrangler deploy` **solo con confirmación explícita de Jalil en el chat**. El cambio a `.claude/settings.json` (quitar esas reglas del `deny`) está en la carpeta sin commit.
+- **Permisos del bot**: desde el 2026-11-28 (commit `fb5ff2e`) puede hacer `git push` y `wrangler deploy` **solo con confirmación explícita de Jalil en el chat**. Desde 2026-12-01 un push a `main` ya despliega: pedir confirmación antes de empujar a `main`.
 - **Secretos** (nunca en el repo, que es público; nunca en Telegram):
   - `RESEND_API_KEY`: Cloudflare Secrets Store (store `6e376bf3a1884dd2b641a2896d76bca0`, scope Workers), permiso *Sending access* en Resend. Binding `secrets_store_secrets` en `wrangler.jsonc`.
   - `TURNSTILE_SECRET` y `CONTACT_TO`: secretos del Worker (`npx wrangler secret put …`). `CONTACT_TO` = correo personal de la cuenta de Resend (sin dominio propio, Resend solo entrega ahí; nunca el institucional).
