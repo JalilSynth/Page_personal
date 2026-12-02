@@ -28,8 +28,8 @@ const labels = {
     <canvas class="hero__canvas" data-hero-canvas aria-hidden="true" data-labels={JSON.stringify(labels)}></canvas>
     <div class="wrap hero__inner">
       <div class="hero__plate plate">
-        <p class="eyebrow">{t('home.eyebrow')}</p>
         <h1>{t('home.title')}</h1>
+        <p class="subtitle">{t('home.subtitle')}</p>
         <p class="lead">{t('home.lead')}</p>
         <div class="ctas">
           <Button3D href={href(lang, '/projects')}>{t('home.cta.projects')}</Button3D>
@@ -49,7 +49,7 @@ const labels = {
   </section>
 
   <section class="wrap open" aria-label={t('home.open')}>
-    <p class="hud"><span class="dot" aria-hidden="true"></span> {t('home.open')}</p>
+    <p class="hud hud--text"><span class="dot" aria-hidden="true"></span> {t('home.open')}</p>
   </section>
 
   <section class="wrap block">
@@ -87,10 +87,10 @@ const labels = {
   .hero__hud .live { display: none; }
   .hero.is-live .hero__hud .live { display: flex; }
   .hero__hud b { font-variant-numeric: tabular-nums; }
-  .hero { position: relative; overflow: hidden; min-height: min(92svh, 820px); display: flex; align-items: flex-end; border-bottom: 1px solid var(--color-line); }
+  .hero { position: relative; overflow: hidden; min-height: min(92svh, 820px); display: flex; align-items: flex-end; padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-line); }
   .hero__inner { position: relative; display: grid; gap: var(--space-6); padding-block: var(--space-16) var(--space-8); }
   .hero__plate { max-width: 40rem; padding: var(--space-8) var(--space-6); background: var(--color-surface); }
-  .hero__plate h1 { margin-top: var(--space-2); }
+  .subtitle { margin-top: var(--space-3); font-family: var(--font-sans); font-size: var(--text-lead); font-weight: 600; color: var(--color-accent); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text); max-width: 34rem; }
   .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
   .hero__hud { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); background: var(--color-bg); padding: var(--space-2) var(--space-3); justify-self: start; border: 1px solid var(--color-line); }

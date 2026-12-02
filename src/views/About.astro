@@ -14,6 +14,7 @@ const stack = [
 <Base lang={lang} title={t('about.title')}>
   <div class="wrap page">
     <h1>{t('about.title')}</h1>
+    <p class="roles">{t('about.roles')}</p>
     <p class="lead prose-ui">{t('about.lead')}</p>
 
     <section>
@@ -38,12 +39,13 @@ const stack = [
     <section>
       <h2>{t('about.languages')}</h2>
       <p>{t('about.languages.body')}</p>
-      <p class="hud">{t('about.cv')}</p>
+      <p class="hud hud--text">{t('about.cv')}</p>
     </section>
   </div>
 </Base>
 <style>
   .page { padding-top: var(--space-16); }
+  .roles { margin-top: var(--space-2); font-size: var(--text-lead); color: var(--color-text-2); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
   section { margin-top: var(--space-12); }
   section h2 { margin-bottom: var(--space-4); }

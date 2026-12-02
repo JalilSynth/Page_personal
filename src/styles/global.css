@@ -14,7 +14,11 @@
     line-height: 1.6;
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    /* El header es sticky: el foco y los anclas no deben quedar debajo (WCAG 2.4.11).
+       Alto del header: ~113 px en móvil (nav en dos filas), ~61 px desde 768 px. */
+    scroll-padding-top: 8rem;
   }
+  @media (min-width: 768px) { html { scroll-padding-top: 5rem; } }
   body { min-height: 100dvh; display: flex; flex-direction: column; }
   main { flex: 1; }
   h1, h2, h3 {
@@ -45,6 +49,8 @@
     color: var(--color-text-2);
   }
   .hud b { color: var(--color-primary); font-weight: 400; }
+  /* Mayúsculas solo en etiquetas cortas (hasta ~4 palabras); frases y el pie van en caja normal. */
+  .hud--text { text-transform: none; letter-spacing: 0.02em; }
   .eyebrow {
     font-family: var(--font-mono);
     font-size: var(--text-hud);
@@ -64,6 +70,7 @@
     background: var(--color-primary); color: var(--color-primary-ink);
     padding: var(--space-2) var(--space-4);
   }
+  .skip:hover { color: var(--color-primary-ink); }
   .skip:focus { top: var(--space-4); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
