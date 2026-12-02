@@ -113,6 +113,10 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 
 3. **Presentación**: bajo el nombre va «I make AI and data work in the real world.» / «Hago que la IA y los datos funcionen en el mundo real.» en lugar del eyebrow de títulos. Los títulos de puesto van en meta, SEO, Sobre mí y en cada CV, adaptados a cada vacante. Sin encasillarse solo en data science (perfil applied AI / forward deployed).
 
+## Decisiones tomadas (2026-12-01)
+
+1. **Halo del Sol aceptado** con límites: la regla «sin bloom» pasa a «sin bloom, excepto el halo del Sol». Radio corto, nunca sobre la placa ni el texto, AA intacto, estático con reduced-motion y reducido en móvil. Detalle en `docs/design/2026-11-26-direccion-unsc.md` («Halo del Sol»).
+
 ## Decisiones pendientes
 
 - Fusionar la rama `hero-sol` (Sol animado) a `main` y desplegar, después de que Jalil la vea en `npm run dev`.

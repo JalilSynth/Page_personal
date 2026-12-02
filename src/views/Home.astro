@@ -91,6 +91,14 @@ const labels = {
   .hero__inner { position: relative; display: grid; gap: var(--space-6); padding-block: var(--space-16) var(--space-8); }
   .hero__plate { max-width: 40rem; padding: var(--space-8) var(--space-6); background: var(--color-surface); }
   .subtitle { margin-top: var(--space-3); font-family: var(--font-sans); font-size: var(--text-lead); font-weight: 600; color: var(--color-accent); }
+  /* Panel de vidrio sobre la escena: lo que pasa detrás (el Sol, un planeta) se ve
+     difuminado. Respaldo opaco sin backdrop-filter o con prefers-reduced-transparency. */
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .hero__plate { background: var(--surface-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .hero__plate { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text); max-width: 34rem; }
   .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
   .hero__hud { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); background: var(--color-bg); padding: var(--space-2) var(--space-3); justify-self: start; border: 1px solid var(--color-line); }
