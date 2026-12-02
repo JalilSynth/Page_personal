@@ -17,7 +17,12 @@
   // secreto; el valor nunca sale de Cloudflare. Se lee con await env.RESEND_API_KEY.get().
   "secrets_store_secrets": [
     { "binding": "RESEND_API_KEY", "store_id": "6e376bf3a1884dd2b641a2896d76bca0", "secret_name": "RESEND_API_KEY" }
-  ]
+  ],
+  // Variables de texto: ninguna. Producción (verificado 2026-12-01) solo tiene ASSETS,
+  // RATE_LIMIT, RESEND_API_KEY (Secrets Store) y los secretos de abajo; el deploy desde
+  // GitHub Actions no los toca. Si algún día hace falta una var no secreta (p. ej.
+  // CONTACT_FROM), va aquí en "vars", nunca solo en el panel: el deploy la borraría.
+  "vars": {}
   // Secretos del Worker (los pone Jalil, nunca en el repo):
   //   npx wrangler secret put TURNSTILE_SECRET
   //   npx wrangler secret put CONTACT_TO        (correo personal; nunca el institucional)

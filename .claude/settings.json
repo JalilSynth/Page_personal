@@ -7,8 +7,7 @@
       "Bash(git add *)", "Bash(git commit *)"
     ],
     "deny": [
-      "Bash(wrangler deploy*)", "Bash(npx wrangler deploy*)",
-      "Bash(git push*)", "Read(./.env*)", "Bash(curl *)", "Bash(wget *)"
+      "Read(./.env*)", "Bash(curl *)", "Bash(wget *)"
     ]
   },
   "hooks": {

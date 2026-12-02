@@ -18,9 +18,29 @@ jobs:
       - run: npm test        # Vitest (física del hero)
       - run: npm run build   # astro check + astro build
       - name: Ningún correo en el sitio publicado (el destino vive solo como secreto)
-        run: "! grep -rIlE '[A-Za-z0-9._%+-]+@(gmail|hotmail|outlook|yahoo|uaemex)\.' dist"
+        run: |
+          ! grep -rIlE '[A-Za-z0-9._%+-]+@(gmail|hotmail|outlook|yahoo|uaemex)\.' dist
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e       # Playwright + axe sobre el build
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Deploy a Cloudflare Workers: solo en push a main y solo si `build` pasó.
+  # Secrets del repo: CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID. No usa Workers Builds.
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: { group: deploy-production, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

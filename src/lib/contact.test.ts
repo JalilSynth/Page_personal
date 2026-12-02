@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { handleContact, validate, parse, type ContactEnv } from './contact';
+import { handleContact, validate, parse, verifyTurnstile, TURNSTILE_HOSTNAME, type ContactEnv } from './contact';
 
 const env: ContactEnv = { TURNSTILE_SECRET: 'ts', RESEND_API_KEY: 'rk', CONTACT_TO: 'destino@example.com' };
 
@@ -13,10 +13,10 @@ const req = (f: FormData, json = false) =>
   new Request('https://x.dev/api/contact', { method: 'POST', body: f, headers: json ? { accept: 'application/json' } : {} });
 
 /** fetch falso: Turnstile y Resend responden según los flags. */
-const fakeFetch = (captcha = true, send = true) =>
+const fakeFetch = (captcha = true, send = true, hostname: string | null = TURNSTILE_HOSTNAME) =>
   vi.fn(async (url: string | URL | Request) => {
     const u = String(url);
-    if (u.includes('turnstile')) return Response.json({ success: captcha });
+    if (u.includes('turnstile')) return Response.json({ success: captcha, hostname });
     if (u.includes('resend')) return new Response('{}', { status: send ? 200 : 500 });
     throw new Error('url inesperada');
   }) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
@@ -28,6 +28,19 @@ describe('validación', () => {
     expect(validate(parse(form({ message: 'hola' })))).toBe(false);
     expect(validate(parse(form({ name: 'Ada\r\nBcc: x@y.z' })))).toBe(false);
     expect(validate(parse(form({ message: 'x'.repeat(5001) })))).toBe(false);
+  });
+});
+
+describe('verifyTurnstile', () => {
+  it('acepta solo success con el hostname del sitio', async () => {
+    expect(await verifyTurnstile('tok', 's', null, fakeFetch())).toBe(true);
+  });
+  it('rechaza un token emitido en otro hostname', async () => {
+    expect(await verifyTurnstile('tok', 's', null, fakeFetch(true, true, 'otro-sitio.example'))).toBe(false);
+  });
+  it('rechaza si falta el hostname o success no es true', async () => {
+    expect(await verifyTurnstile('tok', 's', null, fakeFetch(true, true, null))).toBe(false);
+    expect(await verifyTurnstile('tok', 's', null, fakeFetch(false))).toBe(false);
   });
 });
 
@@ -49,6 +62,20 @@ describe('handleContact', () => {
     expect(r.status).toBe(403);
     expect(await r.json()).toEqual({ ok: false, error: 'captcha' });
     expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it('token de otro hostname: 403 y no se envía nada', async () => {
+    const f = fakeFetch(true, true, 'otro-sitio.example');
+    const r = await handleContact(req(form(), true), env, f);
+    expect(r.status).toBe(403);
+    expect(await r.json()).toEqual({ ok: false, error: 'captcha' });
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it('TURNSTILE_HOSTNAME del entorno sustituye al del sitio (pruebas locales)', async () => {
+    const f = fakeFetch(true, true, 'example.com');
+    const r = await handleContact(req(form(), true), { ...env, TURNSTILE_HOSTNAME: 'example.com' }, f);
+    expect(await r.json()).toEqual({ ok: true, error: null });
   });
 
   it('sin token ni siquiera consulta a Turnstile', async () => {

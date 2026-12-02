@@ -65,7 +65,7 @@ El cursor funciona como lámpara para todos los botones del hero, no solo para e
 
 ## Fondo de asteroides (hero)
 
-Pocos cuerpos con física (7 en escritorio, 4 en móvil; ver «Sistema solar de fondo») en estilo tinta y toon: material de dos tonos, contorno por casco invertido, una sola luz lateral. Sin bloom ni brillo. El cielo de fondo es el catálogo fijo descrito abajo.
+Pocos cuerpos con física (7 en escritorio, 4 en móvil; ver «Sistema solar de fondo») en estilo tinta y toon: material de dos tonos, contorno por casco invertido, una sola luz lateral. Sin bloom ni brillo, excepto el halo del Sol (ver «Halo del Sol» abajo). El cielo de fondo es el catálogo fijo descrito abajo.
 
 **Física (es parte del mensaje del sitio, no decoración):**
 
@@ -103,6 +103,12 @@ Fondo fijo detrás de los asteroides. No es un campo de puntos aleatorio que se 
 Las rarezas reales son órdenes de magnitud tomados de memoria; `arquitecto` debe confirmarlas con fuentes antes de mostrarlas en el sitio. **Actualizado 2026-11-28:** confirmadas y corregidas con fuentes en `docs/features/2026-11-28-hero-3d.md` (esa tabla prevalece). La lectura HUD nombra el último suceso y su rareza real.
 
 - Sin bloom ni resplandor: los trazos son planos con degradado de opacidad.
+- **Halo del Sol (2026-12-01, única excepción a «sin bloom»; decisión de Jalil).** La corona se dibuja por bandas en el shader, sin posproceso. Límites, verificados en `src/scene/hero.ts` (`HALO_*`, `fitHalo`):
+  - Radio corto y caída rápida: alcance máximo 1.6 radios solares (corte k = rayos/r² ≥ 0.5).
+  - Nunca sobre el texto ni la placa: si el borde del halo queda a menos de 16 px de `.hero__plate`, se encoge; si ni así cabe (el disco ya toca la placa), queda solo el disco con sus llamaradas. Se recalcula al redimensionar y cuando la placa cambia de alto.
+  - No baja el AA de la placa: medido con el halo encendido sobre su píxel más claro (`#ffe9a3`) bajo el vidrio al 86 %: texto 10.4:1, acento 5.2:1, primary 6.2:1, text-2 4.8:1.
+  - `prefers-reduced-motion`: la escena no carga (se queda el póster); si la preferencia cambia con la escena abierta, el halo deja de pulsar y el Sol se congela.
+  - Pantallas < 640 px: alcance 1.4 radios (uScale 1.5) para que no compita con el nombre.
 - Con `prefers-reduced-motion` el cielo es una imagen fija sin sucesos. En modo `?still=1` los sucesos están apagados para que las capturas sean deterministas.
 - Para pruebas: `fire(id)` dispara un suceso a mano.
 
@@ -119,7 +125,7 @@ El hero es una vista del sistema solar desde dentro del cinturón de asteroides,
 - 1 día terrestre = 60 s. Años y días de cada planeta con sus valores reales bajo ese reloj (Tierra: gira en 60 s, año de 6 h 5 min; Mercurio: año de 88 min; Júpiter: gira en 25 s, año de 72 h; Venus y Urano giran al revés).
 - Posiciones iniciales: longitudes medias reales para la fecha de hoy; la lectura HUD muestra la fecha simulada.
 - Todos los planetas en un mismo plano, órbitas circulares. Al orbitar se acercan y se alejan de la cámara.
-- Los planetas exteriores nunca pasan por delante del cinturón: solo se ven al otro lado del Sol; de este lado quedan detrás de la cámara.
+- Encuadre (2026-11-30, reemplaza «exteriores solo al otro lado del Sol»): la cámara se gira sobre su órbita en el cinturón, sin cambiar radio ni FOV, para dejar a Júpiter a la izquierda del Sol. Tope: 90 % de la elongación máxima visible; si así su borde queda a menos de un radio suyo (px de pantalla) de la placa del texto, se acerca al Sol hasta cumplirlo. Se calcula al cargar y al redimensionar, en la escena y en el póster. La fase es la física: sin α = (r_cam / r_J) · sin ε (16:10: ε ≈ 34°, ~4 % de sombra; 16:9: ε ≈ 46°, ~7 %; 3:2 y móvil: casi llena). La luz no se toca.
 
 **Fuera de escala, declarado**
 - Distancias comprimidas `r = 6·UA^0.55`; tamaños `R = 0.14·R_Tierra^0.55` con el Sol en 1.1 (la Tierra mide un octavo del Sol).
@@ -151,5 +157,5 @@ El hero es una vista del sistema solar desde dentro del cinturón de asteroides,
 
 - Cada elemento de interfaz tipo HUD muestra un dato real (simulación, proyecto, sitio).
 - Un solo momento de movimiento orquestado por página; el glow solo en el elemento activo.
-- Prohibido: degradados morado/índigo, glassmorphism, emojis como iconos, hero centrado con tres tarjetas, bloom, partículas moradas, radios y sombras uniformes.
+- Prohibido: degradados morado/índigo, glassmorphism, emojis como iconos, hero centrado con tres tarjetas, bloom (salvo el halo del Sol), partículas moradas, radios y sombras uniformes.
 - Texto sobre el fondo animado siempre con una placa sólida debajo.

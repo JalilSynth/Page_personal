@@ -106,14 +106,37 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 3. **Solo modo oscuro** y **sin sonido** en la v1.
 4. Las propuestas de agentes siguen sin activar; la fase 0 se construyó en la sesión principal.
 
+## Decisiones tomadas (2026-11-30)
+
+1. **Plan de servicios aprobado** (`docs/plans/2026-11-29-servicios.md`): servicios en `/services` dentro del mismo sitio; primera ola Datos e IA + Web; precios públicos «desde» + IVA con toggle MXN/USD. Contenido y Crecimiento se construyen como borrador.
+2. **Planetas: física real y se acepta ~5 % de sombra.** Se gira el encuadre (longitud de la cámara) para poner a Júpiter lo más lejos del Sol que quepa en cuadro: con FOV 38° da ~26–28° de fase en escritorio y ~0 en móvil. FOV y composición no cambian. Se quita de la spec la regla «exteriores solo al otro lado del Sol».
+
+3. **Presentación**: bajo el nombre va «I make AI and data work in the real world.» / «Hago que la IA y los datos funcionen en el mundo real.» en lugar del eyebrow de títulos. Los títulos de puesto van en meta, SEO, Sobre mí y en cada CV, adaptados a cada vacante. Sin encasillarse solo en data science (perfil applied AI / forward deployed).
+
+## Decisiones tomadas (2026-12-01)
+
+1. **Halo del Sol aceptado** con límites: la regla «sin bloom» pasa a «sin bloom, excepto el halo del Sol». Radio corto, nunca sobre la placa ni el texto, AA intacto, estático con reduced-motion y reducido en móvil. Detalle en `docs/design/2026-11-26-direccion-unsc.md` («Halo del Sol»).
+
 ## Decisiones pendientes
 
-- Nombre del sitio y del repo; dominio (¿propio o `*.workers.dev`?).
-- Qué proyectos se muestran y en qué orden; enlaces exactos (URL del canal Jaltus, LinkedIn).
-- Primeros juegos (máximo 2 para la versión 1).
-- URL de LinkedIn y del canal Jaltus (van en `src/lib/site.ts`; mientras estén en `null` no se muestran) y enlace público de Ciencia que Fluye.
-- Categorías de las publicaciones y cuáles tipos de post se quedan.
-- Parámetros de la simulación a ojo (μ, número de cuerpos, tope de rapidez) y si el hero lleva lectura HUD visible.
+- Fusionar la rama `hero-sol` (Sol animado) a `main` y desplegar, después de que Jalil la vea en `npm run dev`.
+- Nombre definitivo del sitio (el Worker se llama `personal`; el repo, `Page_personal`) y dominio propio (por ahora `personal.jalilsynth.workers.dev`).
+- 1b (caso GridForecast) cuando GridForecast esté listo; 1d (CV en/es) pospuesta.
+- Primeros juegos (máximo 2 para la v1); categorías y tipos de post de las publicaciones.
+- Parámetros finos de la simulación (μ, número de cuerpos, tope de rapidez).
+- Enlace público de Ciencia que Fluye (cuando termine su migración a Cloudflare).
+
+## Operación (cómo se trabaja este repo)
+
+- **Repo**: `github.com/JalilSynth/Page_personal` (público). Rama principal `main`; un feature por rama.
+- **Sitio en línea**: https://personal.jalilsynth.workers.dev (Worker `personal`, Cloudflare Workers + Static Assets). Deploy: **push a `main` = deploy** (job `deploy` de GitHub Actions con `cloudflare/wrangler-action`, solo si pasan las pruebas; desde 2026-12-01). Sin Workers Builds.
+- **Bot de Telegram**: @jalil_dev_bot. Se abre en una pestaña nueva de PowerShell/Warp con `dev personal` (función del perfil en OneDrive; fija `TELEGRAM_STATE_DIR` a `~\.claude\channels\telegram-dev` y su token). `pagina personal` abre sin Telegram. Si contesta el bot de Jaltus, la sesión se abrió sin `dev`: cerrar con `/exit` y abrir con `dev personal` en pestaña nueva. Nunca `/telegram:configure` ni `/telegram:access`.
+- **Permisos del bot**: desde el 2026-11-28 (commit `fb5ff2e`) puede hacer `git push` y `wrangler deploy` **solo con confirmación explícita de Jalil en el chat**. Desde 2026-12-01 un push a `main` ya despliega: pedir confirmación antes de empujar a `main`.
+- **Secretos** (nunca en el repo, que es público; nunca en Telegram):
+  - `RESEND_API_KEY`: Cloudflare Secrets Store (store `6e376bf3a1884dd2b641a2896d76bca0`, scope Workers), permiso *Sending access* en Resend. Binding `secrets_store_secrets` en `wrangler.jsonc`.
+  - `TURNSTILE_SECRET` y `CONTACT_TO`: secretos del Worker (`npx wrangler secret put …`). `CONTACT_TO` = correo personal de la cuenta de Resend (sin dominio propio, Resend solo entrega ahí; nunca el institucional).
+  - Site key de Turnstile: pública, en el build. El hostname del widget debe ser `personal.jalilsynth.workers.dev` (o el dominio final).
+- **Agentes desde chat (claude.ai)**: la sesión con acceso a esta carpeta no puede borrar archivos ni hacer operaciones de git que borren (locks); trabaja en una copia en la VM y copia con `cp`, y deja commits al bot o a Jalil. `ops/_preview_dist.tgz` es un build de prueba de esa sesión: se puede borrar.
 
 ## Estado
 
@@ -134,3 +157,6 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 - 2026-11-28 (bot, 2): LinkedIn y Jaltus en `site.ts` (rama `fase-0`, `3527d07`). 1e hecha en rama `fase-1e` (`1346154`): `src/lib/sim.ts` + 8 pruebas Vitest en verde. Push pendiente: lo corre Jalil (`git push -u origin fase-0` y `fase-1e`). Siguiente: 1a hero three.js.
 - 2026-11-28 (bot, 3): 1a construida en rama `fase-1a` (hero three.js, HUD en vivo, e2e + axe). Falta medir 60 fps y Lighthouse en un teléfono real; chunk a 1 KB del presupuesto.
 - 2026-11-28 (bot, 4): 1c construida en rama `fase-1c` (sobre `fase-1a`). Falta que Jalil cree Resend y Turnstile, ponga los 3 secretos y despliegue; el Worker real no se probó con wrangler dev.
+- 2026-11-28 (deploy): repo `JalilSynth/Page_personal` creado; `main` con todo hasta `5f09cd3` (gitleaks sin fugas en 13 commits). Secretos puestos (Resend en Secrets Store; `TURNSTILE_SECRET` y `CONTACT_TO` en el Worker). **Sitio en línea** en https://personal.jalilsynth.workers.dev (versión `115e5dbf`). Falta: confirmar hostname de Turnstile y que el bot pruebe el formulario de punta a punta.
+- 2026-11-29: Sol rediseñado (granulación animada, limbo, manchas que giran, llamaradas y halo opaco), luz cálida del Sol y sombreado de 3 tonos en planetas y rocas. Commit `e0ba4f1` en la rama **`hero-sol`**, sin fusionar ni desplegar. Tokens nuevos `--scene-sun-core`, `--scene-corona`, `--scene-sun-light`. El halo rompe la regla «sin bloom ni brillo» de la spec UNSC (es toon por bandas, sin posproceso): actualizar la spec si Jalil lo aprueba. Pendiente la decisión sobre la iluminación de los planetas (ver «Decisiones pendientes»).
+- 2026-11-29 (chat): catálogo `Documents\HERRAMIENTAS_gratuitas` creado (Anatomy y 5 skills de diseño clonados, con licencias); puntero en `CLAUDE.md`. Plan de servicios propuesto en `docs/plans/2026-11-29-servicios.md`. Sin código tocado.

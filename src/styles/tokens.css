@@ -7,6 +7,9 @@
   --color-bg: #070b12;
   --color-surface: #0f1824;
   --color-surface-2: #142132;
+  /* Vidrio de la placa del hero: 86 % de --color-surface. Con un fondo blanco detrás
+     (peor caso: núcleo del Sol) el texto da 9.9:1 y el acento 4.9:1 (AA). */
+  --surface-glass: rgb(15 24 36 / 0.86);
   --color-line: #24364a;          /* bordes decorativos */
   --color-line-strong: #5d7a94;   /* bordes de componentes, 3:1+ contra superficie */
   --color-text: #e4ecf2;
@@ -36,7 +39,7 @@
   --text-lead: clamp(1.0625rem, 0.9rem + 0.5vw, 1.25rem);
   --text-h2: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
   --text-h1: clamp(2.5rem, 1.4rem + 4.4vw, 5rem);
-  --measure: 68ch;
+  --measure: 56ch; /* en Saira 1ch (el «0») es más ancho que la letra promedio: 56ch ≈ 75 caracteres */
 
   /* Espaciado */
   --space-1: 0.25rem;

@@ -52,7 +52,7 @@ const messages = {
       <p class="privacy">{t('contact.privacy')}</p>
       <div class="actions" data-light>
         <Button3D type="submit">{t('contact.send')}</Button3D>
-        <p class="status hud" role="status" aria-live="polite" data-status></p>
+        <p class="status hud hud--text" role="status" aria-live="polite" data-status></p>
       </div>
     </form>
 
@@ -76,6 +76,8 @@ const messages = {
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
   .form { display: grid; gap: var(--space-6); margin-top: var(--space-8); max-width: 40rem; padding: var(--space-8) var(--space-6); background: var(--color-surface); border: 1px solid var(--color-line); }
   .field { display: grid; gap: var(--space-2); }
+  /* Turnstile (flexible) mide mínimo 300 px: en pantallas angostas el formulario ocupa todo el ancho (WCAG 1.4.10). */
+  @media (max-width: 380px) { .form { margin-inline: calc(-1 * var(--space-6)); padding-inline: var(--space-2); } }
   label { font-family: var(--font-mono); font-size: var(--text-hud); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-2); }
   input, textarea { font: inherit; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-line-strong); padding: var(--space-3); min-height: 44px; width: 100%; }
   textarea { resize: vertical; }
