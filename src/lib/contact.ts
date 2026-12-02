@@ -15,6 +15,13 @@
 /** Binding de Secrets Store; en local (.dev.vars) puede llegar como texto. */
 export type SecretRef = string | { get(): Promise<string> };
 
+/**
+ * Único hostname desde el que se acepta un token de Turnstile (siteverify lo devuelve
+ * en `hostname`). Cambia aquí si el sitio pasa a dominio propio. En local con la clave
+ * de prueba se puede sustituir con TURNSTILE_HOSTNAME en .dev.vars.
+ */
+export const TURNSTILE_HOSTNAME = 'personal.jalilsynth.workers.dev';
+
 export const readSecret = async (s: SecretRef) => (typeof s === 'string' ? s : s.get());
 
 export interface ContactEnv {
@@ -24,6 +31,8 @@ export interface ContactEnv {
   CONTACT_TO: string;
   /** Remitente; sin dominio propio, Resend solo permite onboarding@resend.dev. */
   CONTACT_FROM?: string;
+  /** Solo para pruebas locales: sustituye a TURNSTILE_HOSTNAME. */
+  TURNSTILE_HOSTNAME?: string;
   /** Límite de tasa de Cloudflare (opcional). */
   RATE_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
 }
@@ -72,7 +81,14 @@ export function validate(i: ContactInput): boolean {
 
 type Fetch = typeof fetch;
 
-export async function verifyTurnstile(token: string, secret: string, ip: string | null, f: Fetch = fetch): Promise<boolean> {
+/** Válido solo si siteverify dice success y el token se emitió en el hostname esperado. */
+export async function verifyTurnstile(
+  token: string,
+  secret: string,
+  ip: string | null,
+  f: Fetch = fetch,
+  hostname: string = TURNSTILE_HOSTNAME,
+): Promise<boolean> {
   if (!token) return false;
   const body = new FormData();
   body.set('secret', secret);
@@ -80,8 +96,8 @@ export async function verifyTurnstile(token: string, secret: string, ip: string 
   if (ip) body.set('remoteip', ip);
   try {
     const r = await f('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
-    const j = (await r.json()) as { success?: boolean };
-    return j.success === true;
+    const j = (await r.json()) as { success?: boolean; hostname?: string };
+    return j.success === true && j.hostname === hostname;
   } catch {
     return false;
   }
@@ -135,7 +151,7 @@ export async function handleContact(req: Request, env: ContactEnv, f: Fetch = fe
 
   const ip = req.headers.get('cf-connecting-ip');
   if (env.RATE_LIMIT && !(await env.RATE_LIMIT.limit({ key: ip ?? 'anon' })).success) return reply(input.lang, false, 'rate', 429);
-  if (!(await verifyTurnstile(input.token, env.TURNSTILE_SECRET, ip, f))) return reply(input.lang, false, 'captcha', 403);
+  if (!(await verifyTurnstile(input.token, env.TURNSTILE_SECRET, ip, f, env.TURNSTILE_HOSTNAME || TURNSTILE_HOSTNAME))) return reply(input.lang, false, 'captcha', 403);
   if (!(await sendMail(input, env, f))) return reply(input.lang, false, 'send', 502);
   return reply(input.lang, true);
 }

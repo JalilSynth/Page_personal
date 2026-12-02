@@ -21,3 +21,4 @@
 - 2026-11-30 · hero · Placa del hero como panel de vidrio (`--surface-glass` 86 % + `backdrop-filter: blur(10px)`), respaldo opaco sin soporte o con `prefers-reduced-transparency`; AA con el Sol detrás. Ficha `docs/features/2026-11-30-placa-vidrio.md`.
 - 2026-12-01 · hero · Halo del Sol aceptado como única excepción a «sin bloom»: alcance corto, nunca sobre la placa, AA medido, sin pulso con reduced-motion y reducido en móvil. Ficha `docs/features/2026-12-01-halo-sol.md`.
 - 2026-12-01 · fix-audit · `--measure` de 68ch a 56ch: largo de línea ≤ ~75 caracteres en Sobre mí y Contacto (detector completo).
+- 2026-12-01 · contacto · Turnstile: el Worker exige también el `hostname` de siteverify (`TURNSTILE_HOSTNAME` en `src/lib/contact.ts`). Ficha `docs/features/2026-12-01-turnstile-hostname.md`.
