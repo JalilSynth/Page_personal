@@ -23,3 +23,4 @@
 - 2026-12-01 · fix-audit · `--measure` de 68ch a 56ch: largo de línea ≤ ~75 caracteres en Sobre mí y Contacto (detector completo).
 - 2026-12-01 · contacto · Turnstile: el Worker exige también el `hostname` de siteverify (`TURNSTILE_HOSTNAME` en `src/lib/contact.ts`). Ficha `docs/features/2026-12-01-turnstile-hostname.md`.
 - 2026-12-01 · deploy · Push a `main` = deploy: job `deploy` en GitHub Actions (wrangler-action, tras `build`); workflow reparado (YAML inválido, nunca había corrido). Ficha `docs/features/2026-12-01-deploy-actions.md`.
+- 2026-12-01 · contacto · Turnstile con widget propio de la página personal (site key `0x4AAAAAAGb8A5zwNIuU_BYI`; antes compartía el de CQF). Secreto nuevo puesto por Jalil.
