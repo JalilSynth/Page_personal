@@ -81,6 +81,12 @@ export interface HeroHandle {
 const H = 10;
 const CAM_H = 2.6;
 const FOV = 38;
+/** Halo del Sol: alcance máximo en radios solares (rayos ≤ 1.26, corte k ≥ 0.5 ⇒ r ≤ 1.6). */
+const HALO_REACH = 1.6;
+/** En pantallas < 640 px el halo se encoge: alcance 1 + 0.6 / 1.5 = 1.4 radios. */
+const HALO_SCALE_SMALL = 1.5;
+/** Margen mínimo (px) entre el borde del halo y la placa del texto. */
+const HALO_GAP = 16;
 const NEAR0 = 4.4;
 const NEAR1 = 6;
 
@@ -210,13 +216,23 @@ export function mountHero(o: HeroOptions): HeroHandle {
   });
   const sunMesh = new Mesh(new SphereGeometry(SUN_R, 72, 48), sunMat);
   // Opaca: tapa órbitas y rocas que pasan detrás del Sol, igual que el disco.
+  // Halo (única excepción a «sin bloom», 2026-12-01): radio corto y caída rápida.
+  // Alcance HALO_REACH radios solares; uScale > 1 lo encoge (móvil y cerca de la placa).
+  // uPulse = 0 con prefers-reduced-motion: sin pulso y sin hervor.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const haloScale = { value: small ? HALO_SCALE_SMALL : 1 };
+  const haloPulse = { value: reduceMotion.matches ? 0 : 1 };
+  const onReduce = () => { haloPulse.value = reduceMotion.matches ? 0 : 1; };
+  reduceMotion.addEventListener('change', onReduce);
   const coronaMat = new ShaderMaterial({
-    uniforms: { uTime: sunTime, uIn: { value: col('--scene-sun-light') }, uOut: { value: col('--scene-corona') }, uFlame: { value: col('--scene-sun') }, uFlame2: { value: col('--scene-sun-rim') } },
+    uniforms: { uTime: sunTime, uScale: haloScale, uPulse: haloPulse, uIn: { value: col('--scene-sun-light') }, uOut: { value: col('--scene-corona') }, uFlame: { value: col('--scene-sun') }, uFlame2: { value: col('--scene-sun-rim') } },
     vertexShader: /* glsl */ `varying vec2 vU; void main() { vU = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uIn, uOut, uFlame, uFlame2; varying vec2 vU;
+    fragmentShader: /* glsl */ `uniform float uTime, uScale, uPulse; uniform vec3 uIn, uOut, uFlame, uFlame2; varying vec2 vU;
       ${NOISE}
       void main() {
         float r = length(vU) * 2.1;                           // en radios solares
+        // fuera del disco el halo se encoge con uScale (en el disco, r queda igual)
+        if (r > 1.) r = 1. + (r - 1.) * uScale;
         float a = atan(vU.y, vU.x);
         vec3 ring = vec3(cos(a), sin(a), 0.) * 2.2;
         // llamaradas: lenguas que crecen y se apagan en el limbo
@@ -227,7 +243,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
         else {
           // corona: rayos lentos y una caída por bandas (sin difuminado)
           float rays = .7 + .6 * fbm(ring * .7 + vec3(0., 0., uTime * .05));
-          float k = rays / (r * r) * (.92 + .08 * sin(uTime * .8));
+          float k = rays / (r * r) * (.92 + .08 * uPulse * sin(uTime * .8));
           if (k < .5) discard;
           c = k > .78 ? uIn * .7 + uOut * .2 : uOut * .55;
         }
@@ -646,6 +662,25 @@ export function mountHero(o: HeroOptions): HeroHandle {
     });
   };
 
+  /**
+   * El halo nunca entra a la placa: si su borde quedaría a menos de HALO_GAP px,
+   * se encoge (uScale) hasta cumplirlo; si ni así cabe, se reduce a las llamaradas.
+   * Requiere V = centro del Sol ya proyectado.
+   */
+  const fitHalo = (w: number, h: number) => {
+    const base = small ? HALO_SCALE_SMALL : 1;
+    const c = canvas.getBoundingClientRect();
+    const b = plateEl?.getBoundingClientRect();
+    if (!b || !b.width) { haloScale.value = base; return; }
+    const sx = ((V.x + 1) / 2) * w, sy = ((1 - V.y) / 2) * h;
+    const px = (h / 2 / Math.tan(MathUtils.degToRad(FOV / 2))) * (SUN_R / pcam.position.length());
+    const x0 = b.left - c.left, y0 = b.top - c.top;
+    const d = Math.hypot(Math.max(x0 - sx, 0, sx - (x0 + b.width)), Math.max(y0 - sy, 0, sy - (y0 + b.height)));
+    const room = d - HALO_GAP - px; // px libres más allá del disco
+    const need = (HALO_REACH - 1) * px; // alcance del halo fuera del disco con uScale = 1
+    haloScale.value = room <= 0 ? 8 : Math.max(base, need / room);
+  };
+
   const fit = () => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
@@ -672,6 +707,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
     frameJupiter(w, h);
     corona.quaternion.copy(pcam.quaternion);
     V.set(0, 0, 0).project(pcam);
+    fitHalo(w, h);
     // Luz desde el Sol en pantalla y algo de lado (no desde atrás), para que se lea día y noche en cada roca.
     sunOrtho.value.set((V.x * W) / 2, (V.y * H) / 2, -4);
     if (!stepper) makeRocks();
@@ -691,7 +727,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
     const dt = Math.min(t - prev, 0.05);
     prev = t;
     seconds += dt;
-    sunTime.value = t;
+    if (haloPulse.value) sunTime.value = t; // con reduced-motion el Sol queda quieto
     stepper?.advance(dt, cursor);
     sky(dt);
     draw();
@@ -739,6 +775,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
       host.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', onVis);
       canvas.removeEventListener('webglcontextlost', onLost);
+      reduceMotion.removeEventListener('change', onReduce);
       for (const s of [skyScene, solar, fg]) s.traverse((x) => {
         const m = x as Mesh;
         m.geometry?.dispose();

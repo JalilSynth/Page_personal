@@ -106,6 +106,10 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 3. **Solo modo oscuro** y **sin sonido** en la v1.
 4. Las propuestas de agentes siguen sin activar; la fase 0 se construyó en la sesión principal.
 
+## Decisiones tomadas (2026-12-01)
+
+1. **Halo del Sol aceptado** con límites: la regla «sin bloom» pasa a «sin bloom, excepto el halo del Sol». Radio corto, nunca sobre la placa ni el texto, AA intacto, estático con reduced-motion y reducido en móvil. Detalle en `docs/design/2026-11-26-direccion-unsc.md` («Halo del Sol»).
+
 ## Decisiones pendientes
 
 - Nombre del sitio y del repo; dominio (¿propio o `*.workers.dev`?).
