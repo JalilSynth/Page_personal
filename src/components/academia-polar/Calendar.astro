@@ -1,0 +1,23 @@
+---
+import { courseBySlug, dayMonth, groupLabel, groups, monthName } from '../../lib/academia-polar';
+const sorted = [...groups].sort((a, b) => a.start.localeCompare(b.start));
+const months = [...new Set(sorted.map((g) => g.start.slice(0, 7)))];
+---
+<div class="cal">
+  {months.map((m) => (
+    <section aria-labelledby={`cal-${m}`}>
+      <h3 id={`cal-${m}`}>{monthName(`${m}-01`)}</h3>
+      <ul>
+        {sorted.filter((g) => g.start.startsWith(m)).map((g) => {
+          const dm = dayMonth(g.start);
+          return (
+            <li>
+              <time class="cal__date" datetime={g.start}><b>{dm.d}</b><span>{dm.m}</span></time>
+              <div><p>{courseBySlug(g.course).name}</p><p>Inicia el grupo · {groupLabel(g)}</p></div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</div>
