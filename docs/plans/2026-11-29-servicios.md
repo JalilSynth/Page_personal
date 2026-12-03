@@ -217,3 +217,32 @@ Cada fase deja su ficha en `docs/features/` y una línea en `docs/CHANGELOG.md`.
 - Checkout real en el sitio, cuentas de clientes, CRM propio.
 - Pagos o registros en cualquier servicio: los hace Jalil.
 - Precios definitivos: se ajustan con las primeras ventas.
+
+## 10. Cambios de Jalil (2026-12-03)
+
+1. **Precios.**
+   - «Lanzamiento» (digital-products) pierde el «+ 15 %»: queda «desde $14,900 MXN + IVA» / «USD 900».
+   - Siempre el código de moneda junto a la cifra («$14,900 MXN», «USD 850», «$990 MXN/mes»); nunca solo «$» ni «MX$». Todos los precios MXN llevan «+ IVA».
+   - Moneda por defecto con JS: MXN en español, USD en inglés.
+   - Dashboards: el «desde» del índice y de la ficha es el Diagnóstico (desde USD 290 / $4,900 MXN). El Monitoreo mensual es un complemento (`addon: true`): se muestra aparte como «Monitoreo desde USD 210/mes» / «Monitoreo desde $3,500 MXN/mes». Regla general: los paquetes addon nunca definen el «desde».
+2. **Bloque GEO/AEO** visible en las fichas `websites` y `digital-products` (es y en): título «Que te encuentren en Google… y en ChatGPT, Gemini, Perplexity y Copilot», texto, lista de 5 puntos y nota legal de que nadie garantiza apariciones. Campo `geo: true` en el esquema y componente `GeoBlock`. Cada paquete de `websites` suma la línea «Optimización para buscadores de IA (GEO/AEO)».
+3. **Servicio nuevo «Auditoría de visibilidad en IA»** (`ai-visibility`, división Web, publicado). Un paquete con precio «Cotización» (por definir); no entra en el cálculo «desde». Incluye la misma nota legal.
+4. **Barra delgada** fija en las demos de datos (`kpi-dashboard`, `forecast-lab`) en lugar del banner «Demo — built by Jalil»: «Sitio de muestra de J. Muñoz Robles · Volver» (en: «Sample site by J. Muñoz Robles · Back»), con enlace de idioma. «Volver» lleva a la ficha del servicio. Componente reutilizable `SampleBar`.
+
+### Sitios de muestra (reemplaza a S3 y S5 del §8)
+
+Sección nueva «Sitios de muestra»: `/samples` y `/es/muestras`, con redirección `/muestras` → `/es/muestras` y créditos en `/es/muestras/creditos`. Demos: Tierra Alta, Café Nebulosa, Clínica Alba, Grupo Basalto, Rivera & Ochoa, Academia Polar y, opcional, Habitat Toluca.
+
+Reglas de cada sitio de muestra:
+
+- Marcas 100 % ficticias.
+- «Ejemplo» en testimonios, precios y cifras.
+- Responsive.
+- Lighthouse ≥ 90.
+- schema.org del giro.
+- FAQ.
+- Botón de WhatsApp.
+- Recuadro «Qué incluye este sitio».
+- Recursos con licencia libre comercial, registrados en los créditos.
+
+No se construye en este cambio: queda como fase pendiente de plan.
