@@ -44,6 +44,17 @@ export const samples: Sample[] = [
     url: '/es/muestras/grupo-basalto',
     tags: { es: ['Portafolio con filtros', 'Cotización simulada', 'schema.org', 'llms.txt'], en: ['Filterable portfolio', 'Simulated quote', 'schema.org', 'llms.txt'] },
   },
+  {
+    slug: 'rivera-ochoa',
+    name: 'Rivera & Ochoa',
+    sector: { es: 'Despacho contable y legal', en: 'Accounting and law firm' },
+    blurb: {
+      es: 'Despacho ficticio para PyMEs: áreas de práctica, equipo de ejemplo, calculadora ilustrativa, blog, agenda simulada y preguntas frecuentes.',
+      en: 'Fictional firm for small businesses: practice areas, example team, illustrative calculator, blog, simulated booking and FAQ.',
+    },
+    url: '/es/muestras/rivera-ochoa',
+    tags: { es: ['Calculadora', 'Blog', 'Agenda simulada', 'schema.org', 'llms.txt'], en: ['Calculator', 'Blog', 'Simulated booking', 'schema.org', 'llms.txt'] },
+  },
 ];
 
 export interface Credit {
@@ -121,12 +132,36 @@ export const credits: Credit[] = [
     use: { es: 'Portada y proyectos de Grupo Basalto; no son fotos de obras reales', en: 'Grupo Basalto hero and projects; they are not photos of real buildings' },
   },
   {
+    resource: { es: 'Libre Caslon Text (400, 400 cursiva y 700), subconjunto latino', en: 'Libre Caslon Text (400, 400 italic and 700), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Impallari Type (Pablo Impallari, Rodrigo Fuenzalida)',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/impallari/Libre-Caslon-Text',
+    use: { es: 'Títulos de Rivera & Ochoa, vía @fontsource/libre-caslon-text', en: 'Rivera & Ochoa headings, via @fontsource/libre-caslon-text' },
+  },
+  {
+    resource: { es: 'Source Sans 3 (400 y 600), subconjunto latino', en: 'Source Sans 3 (400 and 600), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Paul D. Hunt para Adobe',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/adobe-fonts/source-sans',
+    use: { es: 'Texto de Rivera & Ochoa, vía @fontsource/source-sans-3', en: 'Rivera & Ochoa body text, via @fontsource/source-sans-3' },
+  },
+  {
+    resource: { es: 'Ilustraciones de Rivera & Ochoa (portada, marca, 6 íconos de área y 4 monogramas)', en: 'Rivera & Ochoa illustrations (hero, brand mark, 6 area icons and 4 monograms)' },
+    type: { es: 'Ilustración (SVG)', en: 'Illustration (SVG)' },
+    author: 'J. Muñoz Robles (generadas por código)',
+    license: 'Propias, sin restricciones (CC0)',
+    url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/lib/rivera-ochoa-art.ts',
+    use: { es: 'Portada, áreas y equipo de Rivera & Ochoa; los monogramas no son fotos de personas', en: 'Rivera & Ochoa hero, areas and team; monograms are not photos of people' },
+  },
+  {
     resource: { es: 'Íconos de marca y de WhatsApp (burbuja de chat)', en: 'Brand and WhatsApp (chat bubble) icons' },
     type: { es: 'Ícono (SVG en línea)', en: 'Icon (inline SVG)' },
     author: 'J. Muñoz Robles',
     license: 'Propios, sin restricciones (CC0)',
     url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/layouts/TierraAlta.astro',
-    use: { es: 'Cabecera y botón flotante de Tierra Alta, Clínica Alba y Grupo Basalto; no usan el logotipo de WhatsApp', en: 'Tierra Alta, Clínica Alba and Grupo Basalto header and floating button; they do not use the WhatsApp logo' },
+    use: { es: 'Cabecera y botón flotante de Tierra Alta, Clínica Alba, Grupo Basalto y Rivera & Ochoa; no usan el logotipo de WhatsApp', en: 'Tierra Alta, Clínica Alba, Grupo Basalto and Rivera & Ochoa header and floating button; they do not use the WhatsApp logo' },
   },
   {
     resource: { es: 'Capturas de las tarjetas de este índice', en: 'Card screenshots on this index' },
