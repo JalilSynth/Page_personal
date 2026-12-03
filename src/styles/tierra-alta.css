@@ -83,7 +83,7 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 .filters[hidden] { display: none; }
 @media (min-width: 640px) { .filters { grid-template-columns: repeat(3, 1fr) auto; align-items: end; } }
 .count { margin-bottom: 1rem; font-size: 0.9375rem; color: var(--muted); }
-.products { display: grid; gap: 2.25rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.products { display: grid; gap: 2.25rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
 .products > li[hidden] { display: none; }
 .pcard { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; }
 .pcard .art { overflow: hidden; border-radius: 2px; position: relative; }

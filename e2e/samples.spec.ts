@@ -1,0 +1,157 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+const TA = '/es/muestras/tierra-alta';
+const noOverflow = (page: import('@playwright/test').Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+test.describe('indice de muestras', () => {
+  for (const [lang, path, h1, btn] of [['en', '/samples', 'Sample sites', 'View demo'], ['es', '/es/muestras', 'Sitios de muestra', 'Ver demo']] as const) {
+    test(`${path}: tarjeta con captura, giro, nombre y boton`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
+      const card = page.locator('article.card').first();
+      await expect(card.locator('img')).toBeVisible();
+      await expect(card.getByRole('heading', { name: 'Tierra Alta' })).toBeVisible();
+      await expect(card.getByRole('link', { name: new RegExp(btn) })).toHaveAttribute('href', TA);
+      expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+    });
+    test(`${path}: navegacion y axe`, async ({ page }) => {
+      await page.goto(path);
+      const nav = page.getByRole('navigation', { name: lang === 'es' ? 'Principal' : 'Main' });
+      await expect(nav.getByRole('link', { name: lang === 'es' ? 'Muestras' : 'Samples' })).toHaveAttribute('aria-current', 'page');
+      const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+  test('alternos de idioma apuntan a la otra ruta', async ({ page }) => {
+    await page.goto('/samples');
+    await expect(page.locator('a.lang')).toHaveAttribute('href', '/es/muestras');
+    await page.goto('/es/muestras/creditos');
+    await expect(page.locator('a.lang')).toHaveAttribute('href', '/samples/credits');
+  });
+  test('/muestras redirige a /es/muestras', async ({ page }) => {
+    await page.goto('/muestras');
+    await page.waitForURL('**/es/muestras');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sitios de muestra');
+  });
+  test('la ficha websites enlaza a las muestras', async ({ page }) => {
+    await page.goto('/es/services/websites');
+    await expect(page.getByRole('link', { name: 'Ver los sitios de muestra' })).toHaveAttribute('href', '/es/muestras');
+  });
+});
+
+test.describe('creditos', () => {
+  for (const path of ['/es/muestras/creditos', '/samples/credits']) {
+    test(`${path}: tabla con autor, licencia y URL, sin recursos externos cargados`, async ({ page }) => {
+      const ext: string[] = [];
+      page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) ext.push(r.url()); });
+      await page.goto(path);
+      const rows = page.locator('tbody tr');
+      expect(await rows.count()).toBeGreaterThanOrEqual(6);
+      await expect(page.locator('tbody')).toContainText('SIL Open Font License 1.1');
+      await expect(page.locator('tbody a').first()).toHaveAttribute('href', /^https:\/\//);
+      expect(ext).toEqual([]);
+      expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+      const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+});
+
+test.describe('Tierra Alta', () => {
+  test('SampleBar, WhatsApp de ejemplo, sin desborde', async ({ page }) => {
+    await page.goto(TA);
+    await expect(page.locator('.samplebar__text')).toHaveText(/Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/);
+    await expect(page.locator('.samplebar').getByRole('link', { name: 'Volver' })).toHaveAttribute('href', '/es/muestras');
+    const wa = page.locator('a.wa');
+    await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/5215550000000/);
+    await expect(wa).toContainText('Ejemplo');
+    await expect(page.getByRole('complementary', { name: 'Qué incluye este sitio' })).toContainText('llms.txt');
+    expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+  });
+
+  test('filtros por categoria, precio y tecnica', async ({ page }) => {
+    await page.goto(TA);
+    const visible = page.locator('[data-product]:not([hidden])');
+    await expect(page.locator('form[data-filters]')).toBeVisible();
+    await expect(visible).toHaveCount(12);
+    await page.getByLabel('Categoría').selectOption('textiles');
+    await expect(visible).toHaveCount(5);
+    await page.getByLabel('Precio').selectOption('500-1000');
+    await expect(visible).toHaveCount(2);
+    await expect(page.locator('[data-count]')).toContainText('Mostrando 2 de 12');
+    await page.getByLabel('Categoría').selectOption('');
+    await page.getByLabel('Precio').selectOption('all');
+    await page.getByLabel('Técnica').selectOption('Barro bruñido');
+    await expect(visible).toHaveCount(2);
+    await page.getByLabel('Categoría').selectOption('cesteria');
+    await expect(page.locator('[data-empty]')).toBeVisible();
+    await page.getByRole('button', { name: 'Limpiar filtros' }).click();
+    await expect(visible).toHaveCount(12);
+  });
+
+  test('ficha, carrito, cantidades, persistencia y pago de prueba', async ({ page }) => {
+    await page.goto(TA);
+    await page.getByRole('link', { name: 'Jarrón Ceniza' }).first().click();
+    await expect(page).toHaveURL(`${TA}/producto/jarron-ceniza`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jarrón Ceniza');
+    await expect(page.locator('.pdp__price')).toContainText('$1,280 MXN');
+    await expect(page.locator('.pdp__price')).toContainText('Precio de ejemplo');
+    await page.getByRole('button', { name: 'Agregar al carrito' }).click();
+    await expect(page.locator('[data-added]')).toContainText('se agregó');
+    await page.getByRole('button', { name: 'Agregar al carrito' }).click();
+    await expect(page.locator('[data-cart-count]')).toContainText('2');
+    await page.goto(`${TA}/producto/cuenco-maiz`);
+    await page.getByRole('button', { name: 'Agregar al carrito' }).click();
+    await page.goto(`${TA}/carrito`);
+    await expect(page.locator('.line')).toHaveCount(2);
+    await expect(page.locator('[data-sub]')).toHaveText('$2,980 MXN');
+    await expect(page.locator('[data-ship]')).toHaveText('Gratis');
+    await page.getByRole('button', { name: 'Quitar una unidad de Jarrón Ceniza' }).click();
+    await expect(page.locator('[data-sub]')).toHaveText('$1,700 MXN');
+    await page.getByRole('button', { name: 'Quitar Jarrón Ceniza' }).click();
+    await expect(page.locator('.line')).toHaveCount(1);
+    await expect(page.locator('[data-ship]')).toHaveText('$150 MXN');
+    await expect(page.locator('[data-total]')).toHaveText('$570 MXN');
+    await page.reload();
+    await expect(page.locator('.line')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Ir al pago de prueba' }).click();
+    await expect(page.locator('[data-checkout]')).toContainText('no escribas datos reales');
+    await page.getByLabel('Nombre (cualquiera)').fill('Prueba');
+    await page.getByLabel('Correo (inventado)').fill('a@ejemplo.com');
+    await page.getByRole('button', { name: 'Simular pedido' }).click();
+    await expect(page.locator('[data-done]')).toContainText('No se cobró nada');
+    await expect(page.locator('[data-cart-count]')).toContainText('0');
+    expect(await page.evaluate(() => localStorage.getItem('ta-cart-v1'))).toBe('[]');
+  });
+
+  test('JSON-LD valido: Organization, FAQPage y Product', async ({ page, request }) => {
+    const read = async (url: string) => {
+      await page.goto(url);
+      return (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    };
+    const home = await read(TA);
+    const graph = home.find((o) => o['@graph'])['@graph'];
+    expect(graph.map((n: { '@type': string }) => n['@type'])).toEqual(['Organization', 'WebSite']);
+    const faq = home.find((o) => o['@type'] === 'FAQPage');
+    expect(faq.mainEntity.length).toBeGreaterThanOrEqual(6);
+    expect(faq.mainEntity[0]).toMatchObject({ '@type': 'Question', acceptedAnswer: { '@type': 'Answer' } });
+    const prod = (await read(`${TA}/producto/rebozo-alba`))[0];
+    expect(prod).toMatchObject({ '@type': 'Product', name: 'Rebozo Alba', offers: { '@type': 'Offer', price: '2400', priceCurrency: 'MXN' } });
+    expect((await request.get(new URL(prod.image).pathname)).headers()['content-type']).toContain('image/svg+xml');
+    const llms = await request.get(`${TA}/llms.txt`);
+    expect(llms.ok()).toBe(true);
+    expect(await llms.text()).toContain('EJEMPLO');
+  });
+
+  for (const path of [TA, `${TA}/producto/jarron-ceniza`, `${TA}/carrito`]) {
+    test(`${path}: axe sin violaciones AA y sin desborde`, async ({ page }) => {
+      await page.goto(path);
+      expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+      const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+});
