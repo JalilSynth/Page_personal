@@ -41,8 +41,8 @@ test.describe('página de servicio', () => {
   test('en: secciones en el orden del plan y CTA a /contact con parámetros', async ({ page }) => {
     await page.goto('/services/forecasting?still=1');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Forecasting');
-    await expect(page.locator('main h2')).toHaveText(['The problem', 'How it works', 'The number I track', 'Packages', 'Tools, all free', 'Questions', 'Not sure which package fits?']);
-    await expect(page.locator('#s-demo')).toHaveCount(0);
+    await expect(page.locator('main h2')).toHaveText(['The problem', 'How it works', 'The number I track', 'Packages', 'See it working', 'Tools, all free', 'Questions', 'Not sure which package fits?']);
+    await expect(page.locator('#s-demo')).toHaveCount(1);
     await expect(page.locator('.pkg')).toHaveCount(3);
     const cta = page.locator('.pkg').nth(1).getByRole('link', { name: /Choose/ });
     await expect(cta).toHaveAttribute('href', '/contact?service=forecasting&package=standard');
@@ -51,7 +51,7 @@ test.describe('página de servicio', () => {
 
   test('es: secciones, precios exactos y CTA a /es/contact', async ({ page }) => {
     await page.goto('/es/services/forecasting?still=1');
-    await expect(page.locator('main h2')).toHaveText(['El problema', 'Cómo funciona', 'El número que rastreo', 'Paquetes', 'Herramientas, todas gratuitas', 'Preguntas', '¿No sabes qué paquete te conviene?']);
+    await expect(page.locator('main h2')).toHaveText(['El problema', 'Cómo funciona', 'El número que rastreo', 'Paquetes', 'Míralo funcionando', 'Herramientas, todas gratuitas', 'Preguntas', '¿No sabes qué paquete te conviene?']);
     await expect(page.locator('.pkg').nth(0)).toContainText('$8,900');
     await expect(page.locator('.pkg').nth(2)).toContainText('$34,900 + $2,900/mes');
     await expect(page.locator('.pkg').nth(0)).toContainText('+ IVA');

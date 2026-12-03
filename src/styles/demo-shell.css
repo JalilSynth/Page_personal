@@ -9,7 +9,7 @@ main { flex: 1; outline: none; }
 a { color: var(--link); text-underline-offset: 0.2em; }
 a:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr-only { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; }
 .skip:focus { top: 1rem; }
 .skip:hover { color: var(--bg); }

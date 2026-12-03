@@ -55,7 +55,7 @@
 .seg input:checked + span { background: var(--ink); color: var(--bg); }
 .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.stage { display: grid; gap: 1.5rem; align-items: start; }
+.stage { display: grid; gap: 1.5rem; align-items: start; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) { .stage { grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); } }
 
 .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.8125rem; margin-bottom: 0.5rem; }
