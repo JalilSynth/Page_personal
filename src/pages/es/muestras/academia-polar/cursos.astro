@@ -29,7 +29,7 @@ const site = Astro.site!.origin;
     </form>
     <p class="count" data-count aria-hidden="true">Mostrando {courses.length} cursos.</p>
     <ul class="courses" data-courses>
-      {courses.map((c) => <CourseCard course={c} />)}
+      {courses.map((c) => <CourseCard course={c} tag="h2" />)}
     </ul>
     <p class="notice" data-empty hidden>Ningún curso con esos filtros. Prueba con otro nivel o con «Todas» las materias.</p>
   </div>

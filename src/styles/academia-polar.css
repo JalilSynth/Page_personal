@@ -125,7 +125,7 @@
 .course__subject { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
 .badge { display: inline-block; padding: 0.1rem 0.7rem; border-radius: 99px; background: var(--ink); color: #fff7e8; font-size: 0.8rem; font-weight: 600; }
 .course__body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; flex: 1; }
-.course__body h3 { font-size: 1.25rem; }
+.course__body :is(h2, h3) { font-size: 1.25rem; }
 .course__topics { display: grid; gap: 0.25rem; font-size: 0.95rem; }
 .course__topics li { display: flex; gap: 0.5rem; }
 .course__topics li::before { content: ''; flex: none; width: 0.55rem; height: 0.55rem; margin-top: 0.55rem; border-radius: 50%; background: var(--pink); }
