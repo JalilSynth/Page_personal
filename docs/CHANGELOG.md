@@ -26,3 +26,4 @@
 - 2026-12-01 · contacto · Turnstile con widget propio de la página personal (site key `0x4AAAAAAGb8A5zwNIuU_BYI`; antes compartía el de CQF). Secreto nuevo puesto por Jalil.
 - 2026-12-02 · contacto · El Worker valida `CONTACT_TO` (no vacío, forma de correo) antes de Resend; si falla, log `contact: CONTACT_TO inválido` sin el valor y 502. Ficha `docs/features/2026-12-02-contact-to-validacion.md`.
 - 2026-11-30 · servicios S0 · Skills anti-slop en `.claude/skills/` (frontend-design, impeccable, taste-skill sin assets en git, 12 de Emil), `impeccable detect` en CI e informe `/impeccable audit` en `docs/audits/`. Ficha `docs/features/2026-11-30-skills-anti-slop.md`.
+- 2026-12-02 · servicios S1 · Colección `services` (16 fichas en/es; 7 de Contenido y Crecimiento en borrador), índice `/services`, plantilla por servicio, toggle MXN/USD, `pricing.json` generado en el build y prefill de `/contact?service=&package=`. Ficha `docs/features/2026-12-02-servicios-catalogo.md`.
