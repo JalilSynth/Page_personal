@@ -199,6 +199,28 @@ Trafficker: la pauta va aparte, con un mínimo recomendado de $6,000 MXN/mes. Se
 operator: contrato escrito con % sobre lo **efectivamente cobrado**, plazo, reembolsos y acceso
 a métricas.
 
+## 7b. Proceso con el cliente (servicio `websites`)
+
+Mismo patrón técnico que este sitio (push a `main` → pruebas → deploy); cambian los dueños y quién
+aprueba. Referencia: `PROYECTO_sistema\sistema_claude\guias\01-bot-telegram-nuevo-proyecto.md`, paso 8.
+
+1. **Cuentas a nombre del cliente desde el día uno:** dominio, Cloudflare y facturación. Repo en su
+   GitHub (o en el de Jalil y se transfiere al final). Nunca se piden contraseñas.
+2. **Llamada de alta guiada (30 min):** el cliente crea sus cuentas, activa 2FA y guarda sus
+   contraseñas; luego invita a Jalil como miembro (Cloudflare: rol limitado a Workers; GitHub:
+   colaborador). El token de deploy se crea desde ese acceso, limitado al Worker, como secret del repo.
+3. **Vistas previas + aprobación escrita:** cada rama o PR tiene URL de vista previa; el cliente
+   aprueba por WhatsApp o correo. Producción usa el environment `production` de GitHub con revisor
+   requerido: Jalil aprueba solo tras el sí por escrito del cliente.
+4. **CMS sin código solo si el cliente edita contenido:** Keystatic, Decap o TinaCMS (gratuitos),
+   guardando en el repo y pasando por el mismo CI. Si no edita, los cambios van en el mantenimiento.
+5. **`ENTREGA.md`** de una página: cuentas y dueños, cómo se publica, nombres de secretos (sin
+   valores) y contacto de soporte. Más una sesión de 20 min solo sobre lo que sí tocará (el CMS).
+   Al cerrar el contrato, el cliente quita los accesos de Jalil.
+6. **Plan de mantenimiento opcional:** el extra de la tabla de Web (desde 790 MXN/mes · 50 USD/mes).
+   Excepción: si el hosting se vende como suscripción, el sitio puede vivir en la cuenta de Jalil con
+   un contrato que diga cómo se entrega; el dominio siempre es del cliente.
+
 ## 8. Fases (una rama por fase; push y deploy solo con tu confirmación)
 
 | Fase | Rama | Qué | Listo cuando |
