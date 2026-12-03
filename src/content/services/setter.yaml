@@ -1,0 +1,59 @@
+division: growth
+order: 2
+draft: true
+title: { en: "Setter (appointment setting)", es: "Setter (citas de venta)" }
+tagline:
+  en: "Prospecting and qualification so your closers only talk to people who are ready."
+  es: "Prospección y calificación para que tus closers solo hablen con gente lista para comprar."
+problem:
+  en: "Your sales team spends calls on people who were never going to buy. Qualified appointments are the scarce resource."
+  es: "Tu equipo de ventas gasta llamadas en gente que nunca iba a comprar. Las citas calificadas son el recurso escaso."
+process:
+  - en: "Define your ideal customer and the 3 to 5 qualification questions."
+    es: "Defino tu cliente ideal y de 3 a 5 preguntas de calificación."
+  - en: "Write the outreach script and follow-up sequence."
+    es: "Escribo el guion de contacto y la secuencia de seguimiento."
+  - en: "Prospect, qualify and book into your calendar."
+    es: "Prospecto, califico y agendo en tu calendario."
+  - en: "Weekly record of contacts, appointments and who showed up."
+    es: "Registro semanal de contactos, citas y quién asistió."
+metric:
+  label: { en: "Appointments that attend", es: "Citas que asisten" }
+  how:
+    en: "Appointments booked, appointments attended and the show rate, from your calendar and the CRM, shared with you in real time."
+    es: "Citas agendadas, citas asistidas y porcentaje de asistencia, desde tu calendario y el CRM, compartidos contigo en tiempo real."
+notes:
+  - en: "Written contract with the percentage applied to what is actually collected, term, refunds and access to metrics."
+    es: "Contrato escrito con el porcentaje sobre lo efectivamente cobrado, plazo, reembolsos y acceso a métricas."
+packages:
+  - id: per-appointment
+    name: { en: "Per appointment", es: "Por cita" }
+    mxn: { amount: 450, per: appointment }
+    usd: { amount: 30, per: appointment }
+    deliverables:
+      en: ["Prospecting", "Script", "Qualification"]
+      es: ["Prospección", "Guion", "Calificación"]
+  - id: hybrid
+    name: { en: "Hybrid", es: "Híbrido" }
+    mxn: { amount: 5900, per: month, extra: { en: "+ 5 %", es: "+ 5 %" } }
+    usd: { amount: 350, per: month, extra: { en: "+ 5 %", es: "+ 5 %" } }
+    deliverables:
+      en: ["20 hours per week", "CRM", "Follow-up"]
+      es: ["20 h/semana", "CRM", "Seguimiento"]
+  - id: system
+    name: { en: "System", es: "Sistema" }
+    mxn: { amount: 9900 }
+    usd: { amount: 600 }
+    deliverables:
+      en: ["Scripts", "CRM", "Scheduling", "Pre-qualification bot for your team"]
+      es: ["Guiones", "CRM", "Agenda", "Bot de precalificación para su equipo"]
+tools: ["Cal.com", "Google Calendar", "Google Sheets", "Twenty CRM"]
+faq:
+  - q: { en: "What counts as an appointment that attends?", es: "¿Qué cuenta como cita que asiste?" }
+    a:
+      en: "The prospect joins the call and meets the qualification criteria written in the contract."
+      es: "El prospecto entra a la llamada y cumple los criterios de calificación escritos en el contrato."
+  - q: { en: "Do you talk to my customers in my name?", es: "¿Hablas con mis clientes en mi nombre?" }
+    a:
+      en: "Only if we agree on it in writing, with the script you approved."
+      es: "Solo si lo acordamos por escrito, con el guion que tú aprobaste."

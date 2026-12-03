@@ -1,0 +1,56 @@
+division: content
+order: 1
+draft: true
+title: { en: "Video editing", es: "Editor de video" }
+tagline:
+  en: "Reels, Shorts and long videos edited to a fixed monthly volume, with captions and music included."
+  es: "Reels, Shorts y videos largos editados con volumen mensual fijo, con subtítulos y música incluidos."
+problem:
+  en: "You record the footage but editing eats the week, so you post less than you planned and the channel stalls."
+  es: "Grabas el material pero la edición se come la semana, publicas menos de lo planeado y el canal se estanca."
+process:
+  - en: "You send raw footage and a short brief per batch."
+    es: "Me mandas el material en bruto y un brief corto por lote."
+  - en: "First cut with captions, music and B-roll within the agreed turnaround."
+    es: "Primer corte con subtítulos, música y B-roll dentro del plazo acordado."
+  - en: "Revision rounds as stated in your package."
+    es: "Rondas de revisión según tu paquete."
+  - en: "Final files in each platform's format."
+    es: "Archivos finales en el formato de cada plataforma."
+metric:
+  label: { en: "Average retention at 3 seconds", es: "Retención promedio a los 3 segundos" }
+  how:
+    en: "Retention at second 3 and average watch time per piece, from each platform's analytics, reported monthly."
+    es: "Retención en el segundo 3 y tiempo de reproducción promedio por pieza, desde las analíticas de cada plataforma, reportados cada mes."
+packages:
+  - id: basic
+    name: { en: "Basic", es: "Básico" }
+    mxn: { amount: 3900, per: month }
+    usd: { amount: 250, per: month }
+    deliverables:
+      en: ["8 reels of 60 s or less", "Captions", "Music", "1 revision round"]
+      es: ["8 reels de 60 s o menos", "Subtítulos", "Música", "1 ronda"]
+  - id: standard
+    name: { en: "Standard", es: "Estándar" }
+    mxn: { amount: 8900, per: month }
+    usd: { amount: 550, per: month }
+    deliverables:
+      en: ["16 reels + 1 video of up to 10 min", "B-roll", "2 revision rounds"]
+      es: ["16 reels + 1 video de hasta 10 min", "B-roll", "2 rondas"]
+  - id: premium
+    name: { en: "Premium", es: "Premium" }
+    mxn: { amount: 16900, per: month }
+    usd: { amount: 1100, per: month }
+    deliverables:
+      en: ["30 pieces", "Motion graphics", "Sound design", "Thumbnails"]
+      es: ["30 piezas", "Motion", "Sound design", "Miniaturas"]
+tools: ["DaVinci Resolve (free version)", "Kdenlive", "FFmpeg", "Whisper"]
+faq:
+  - q: { en: "Who owns the edited files?", es: "¿De quién son los archivos editados?" }
+    a:
+      en: "You. Music is royalty-free or licensed for your use."
+      es: "Tuyos. La música es libre de regalías o con licencia para tu uso."
+  - q: { en: "What counts as a revision round?", es: "¿Qué cuenta como ronda de revisión?" }
+    a:
+      en: "One consolidated list of changes per batch. Changes after final approval are a new request."
+      es: "Una lista consolidada de cambios por lote. Los cambios posteriores a la aprobación final son un nuevo pedido."

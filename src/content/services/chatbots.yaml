@@ -1,0 +1,63 @@
+division: data-ai
+order: 6
+draft: false
+title: { en: "Chatbots", es: "Chatbots" }
+tagline:
+  en: "A WhatsApp or web bot that answers FAQs, captures leads and hands the rest to a person."
+  es: "Un bot de WhatsApp o web que responde preguntas frecuentes, captura leads y pasa el resto a una persona."
+problem:
+  en: "The same 10 questions arrive all day, and leads cool off while nobody answers. Your team spends the day on messages instead of on sales."
+  es: "Las mismas 10 preguntas llegan todo el día y los leads se enfrían mientras nadie contesta. Tu equipo se la pasa en mensajes en vez de vender."
+process:
+  - en: "Collect your real conversations and pick the 10 to 20 questions that repeat most."
+    es: "Junto tus conversaciones reales y elijo las 10 a 20 preguntas que más se repiten."
+  - en: "Design the flow with a clear exit to a human at every dead end."
+    es: "Diseño el flujo con salida clara a una persona en cada callejón sin salida."
+  - en: "Connect WhatsApp, web or Instagram, and your lead sheet or CRM."
+    es: "Conecto WhatsApp, web o Instagram y tu hoja de leads o CRM."
+  - en: "Two weeks of adjustments with real conversations, then a conversion report."
+    es: "Dos semanas de ajustes con conversaciones reales y luego un reporte de conversión."
+metric:
+  label: { en: "Conversations resolved without a person", es: "Conversaciones resueltas sin intervención humana" }
+  how:
+    en: "Share of conversations that end without a handoff, leads captured per week and median first-response time. Counted from the bot log."
+    es: "Porcentaje de conversaciones que terminan sin pasar a una persona, leads capturados por semana y mediana del tiempo de primera respuesta. Se cuenta desde el registro del bot."
+notes:
+  - en: "Meta charges separately for WhatsApp messages. That cost is paid by you to Meta and is not included in the prices."
+    es: "Meta cobra aparte los mensajes de WhatsApp. Ese costo lo pagas tú a Meta y no está incluido en los precios."
+packages:
+  - id: basic
+    name: { en: "Basic", es: "Básico" }
+    mxn: { amount: 7900, monthly: 990 }
+    usd: { amount: 450, monthly: 60 }
+    deliverables:
+      en: ["FAQ on WhatsApp or web", "Lead capture", "Handoff to a person"]
+      es: ["FAQ en WhatsApp o web", "Captura de leads", "Paso a humano"]
+  - id: standard
+    name: { en: "Standard", es: "Estándar" }
+    mxn: { amount: 16900, monthly: 1900 }
+    usd: { amount: 950, monthly: 120 }
+    deliverables:
+      en: ["AI with your catalog (RAG)", "Scheduling", "Instagram + WhatsApp"]
+      es: ["IA con catálogo (RAG)", "Agenda", "Instagram + WhatsApp"]
+  - id: premium
+    name: { en: "Premium", es: "Premium" }
+    mxn: { amount: 34900, monthly: 3900 }
+    usd: { amount: 1900, monthly: 230 }
+    deliverables:
+      en: ["CRM or Sheets integration", "Conversion reports", "Dashboard"]
+      es: ["CRM o Sheets", "Reportes de conversión", "Tablero"]
+tools: ["WhatsApp Cloud API", "Cloudflare Workers", "Google Sheets", "Cal.com"]
+faq:
+  - q: { en: "What does the monthly fee cover?", es: "¿Qué cubre la mensualidad?" }
+    a:
+      en: "Hosting, monitoring, fixes and answer updates. WhatsApp message fees charged by Meta are separate."
+      es: "Hospedaje, monitoreo, correcciones y actualización de respuestas. Los cargos por mensajes de WhatsApp que cobra Meta van aparte."
+  - q: { en: "Will the AI make things up?", es: "¿La IA se va a inventar cosas?" }
+    a:
+      en: "In Standard and Premium it answers only from your catalog and FAQ. If it cannot find the answer it passes the chat to a person."
+      es: "En Estándar y Premium responde solo con tu catálogo y tus preguntas frecuentes. Si no encuentra la respuesta, pasa el chat a una persona."
+  - q: { en: "Which channels can the bot use?", es: "¿En qué canales puede estar el bot?" }
+    a:
+      en: "WhatsApp, a chat on your website and, from Standard, Instagram direct messages."
+      es: "WhatsApp, un chat en tu sitio web y, desde Estándar, mensajes directos de Instagram."

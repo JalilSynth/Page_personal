@@ -1,0 +1,67 @@
+division: web
+order: 1
+draft: false
+title: { en: "Websites", es: "Páginas web" }
+tagline:
+  en: "Fast static sites with Lighthouse 90+ on mobile, built in Astro and deployed on Cloudflare."
+  es: "Sitios estáticos rápidos con Lighthouse 90+ en móvil, hechos en Astro y desplegados en Cloudflare."
+problem:
+  en: "Your site is slow, looks like everyone else's, or does not exist and customers find you only on social media. Each of those costs you inquiries."
+  es: "Tu sitio es lento, se ve como el de todos o no existe y los clientes te encuentran solo en redes. Cada una de esas cosas te cuesta mensajes."
+process:
+  - en: "Brief in one call: what you sell, to whom and what a visitor should do."
+    es: "Brief en una llamada: qué vendes, a quién y qué debe hacer un visitante."
+  - en: "Copy and structure first, then design with your colors and photos."
+    es: "Primero el texto y la estructura, luego el diseño con tus colores y tus fotos."
+  - en: "Build in Astro with a contact form or WhatsApp button, on-page SEO and accessibility checks."
+    es: "Construcción en Astro con formulario o botón de WhatsApp, SEO en página y revisión de accesibilidad."
+  - en: "Deploy on Cloudflare, connect your domain and hand over the repository."
+    es: "Despliegue en Cloudflare, conexión de tu dominio y entrega del repositorio."
+metric:
+  label: { en: "Mobile Lighthouse score and contact rate", es: "Puntaje Lighthouse en móvil y tasa de contacto" }
+  how:
+    en: "Lighthouse performance 90 or higher on mobile at delivery, and the share of visitors who send a message or tap WhatsApp, counted with a cookie-free counter."
+    es: "Rendimiento Lighthouse de 90 o más en móvil al entregar, y el porcentaje de visitantes que envía un mensaje o toca WhatsApp, contado con un contador sin cookies."
+packages:
+  - id: landing
+    name: { en: "Landing", es: "Landing" }
+    mxn: { amount: 6900 }
+    usd: { amount: 450 }
+    deliverables:
+      en: ["1 Astro page", "Copywriting", "Form or WhatsApp button", "On-page SEO", "Deployment"]
+      es: ["1 página en Astro", "Copy", "Formulario o WhatsApp", "SEO en página", "Deploy"]
+  - id: business
+    name: { en: "Business / restaurant", es: "Negocio / restaurante" }
+    mxn: { amount: 14900 }
+    usd: { amount: 950 }
+    deliverables:
+      en: ["Up to 6 sections", "Menu or catalog", "Google Business profile", "Bilingual"]
+      es: ["Hasta 6 secciones", "Menú o catálogo", "Google Business", "Bilingüe"]
+  - id: store
+    name: { en: "Store", es: "Tienda" }
+    mxn: { amount: 24900 }
+    usd: { amount: 1600 }
+    deliverables:
+      en: ["Catalog", "Cart", "Stripe or Mercado Pago checkout", "Up to 50 products"]
+      es: ["Catálogo", "Carrito", "Checkout Stripe o Mercado Pago", "Hasta 50 productos"]
+  - id: extras
+    name: { en: "Extras", es: "Extras" }
+    mxn: { amount: 3500, monthly: 790, monthlyJoin: or }
+    usd: { amount: 220, monthly: 50, monthlyJoin: or }
+    deliverables:
+      en: ["Anatomy technical animation (one-time)", "Maintenance (monthly)"]
+      es: ["Animación técnica Anatomy (pago único)", "Mantenimiento (mensual)"]
+tools: ["Astro", "Cloudflare Workers", "Pagefind", "Lighthouse", "Git"]
+faq:
+  - q: { en: "Who owns the site?", es: "¿De quién es el sitio?" }
+    a:
+      en: "You. The code goes to a repository in your account and the domain is registered in your name."
+      es: "Tuyo. El código va a un repositorio en tu cuenta y el dominio se registra a tu nombre."
+  - q: { en: "What does hosting cost?", es: "¿Cuánto cuesta el hospedaje?" }
+    a:
+      en: "Cloudflare's free plan covers most small sites, so hosting is 0. You only pay for the domain, usually around 15 USD a year."
+      es: "El plan gratuito de Cloudflare cubre casi todos los sitios chicos, así que el hospedaje cuesta 0. Solo pagas el dominio, normalmente unos 15 USD al año."
+  - q: { en: "Can I edit it myself?", es: "¿Lo puedo editar yo?" }
+    a:
+      en: "Text changes are done in plain files with a short guide. If you prefer not to touch code, the monthly maintenance covers edits."
+      es: "Los cambios de texto se hacen en archivos simples con una guía corta. Si prefieres no tocar código, el mantenimiento mensual cubre las ediciones."

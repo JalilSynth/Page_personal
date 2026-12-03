@@ -1,0 +1,59 @@
+division: growth
+order: 1
+draft: true
+title: { en: "Paid ads (trafficker)", es: "Trafficker (anuncios pagados)" }
+tagline:
+  en: "Meta and Google campaigns with pixel and CAPI set up, and a report built around your cost per lead."
+  es: "Campañas en Meta y Google con pixel y CAPI configurados, y un reporte centrado en tu costo por lead."
+problem:
+  en: "You boosted a few posts and got likes, not customers. Without correct tracking you cannot tell what each lead or sale cost."
+  es: "Impulsaste algunas publicaciones y obtuviste likes, no clientes. Sin medición correcta no sabes cuánto costó cada lead o venta."
+process:
+  - en: "Compute the maximum cost per acquisition from your ticket and margin."
+    es: "Calculo el costo máximo por adquisición con tu ticket y tu margen."
+  - en: "Set up pixel and Conversions API, so conversions are counted."
+    es: "Configuro pixel y API de Conversiones para que las conversiones se cuenten."
+  - en: "Launch campaigns and test creatives."
+    es: "Lanzo campañas y pruebo creativos."
+  - en: "Report with spend, results and the decision for the next period."
+    es: "Reporte con gasto, resultados y la decisión para el siguiente periodo."
+metric:
+  label: { en: "Cost per acquisition against your limit", es: "Costo por adquisición contra tu límite" }
+  how:
+    en: "Cost per acquisition and ROAS, compared with the break-even values derived from your margin (CPA max = ticket × margin; break-even ROAS = 1 / margin)."
+    es: "Costo por adquisición y ROAS, comparados con los valores de equilibrio de tu margen (CPA máximo = ticket × margen; ROAS de equilibrio = 1 / margen)."
+notes:
+  - en: "Ad spend is paid separately by you. Recommended minimum: 6,000 MXN per month."
+    es: "La pauta va aparte. Mínimo recomendado: $6,000 MXN al mes."
+packages:
+  - id: basic
+    name: { en: "Basic", es: "Básico" }
+    mxn: { amount: 6500, per: month }
+    usd: { amount: 450, per: month }
+    deliverables:
+      en: ["Meta", "Up to 2 campaigns", "Pixel / CAPI", "Monthly report"]
+      es: ["Meta", "Hasta 2 campañas", "Pixel/CAPI", "Reporte mensual"]
+  - id: standard
+    name: { en: "Standard", es: "Estándar" }
+    mxn: { amount: 11900, per: month }
+    usd: { amount: 800, per: month }
+    deliverables:
+      en: ["Meta + Google", "A/B tests", "Biweekly report", "Dashboard"]
+      es: ["Meta + Google", "A/B", "Reporte quincenal", "Tablero"]
+  - id: premium
+    name: { en: "Premium", es: "Premium" }
+    mxn: { amount: 19900, per: month, extra: { en: "or 12 % of ad spend", es: "o 12 % de la pauta" } }
+    usd: { amount: 1400, per: month }
+    deliverables:
+      en: ["Everything in Standard + TikTok", "Attribution modeling", "Weekly call"]
+      es: ["Lo anterior + TikTok", "Modelado de atribución", "Llamada semanal"]
+tools: ["Meta Ads Manager", "Google Ads", "Looker Studio", "Google Tag Manager"]
+faq:
+  - q: { en: "Do you manage my ad budget?", es: "¿Tú manejas mi presupuesto de anuncios?" }
+    a:
+      en: "The ad account and the card stay yours. I get access to operate it, never to the payment method."
+      es: "La cuenta de anuncios y la tarjeta siguen siendo tuyas. Yo recibo acceso para operar, nunca al método de pago."
+  - q: { en: "Do you guarantee sales?", es: "¿Garantizas ventas?" }
+    a:
+      en: "No. I guarantee correct tracking and a clear report; the result depends on offer, price and market."
+      es: "No. Garantizo medición correcta y un reporte claro; el resultado depende de la oferta, el precio y el mercado."

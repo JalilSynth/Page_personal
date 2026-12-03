@@ -1,0 +1,60 @@
+division: data-ai
+order: 1
+draft: false
+title: { en: "Forecasting", es: "Forecasting: pronóstico de demanda y ventas" }
+tagline:
+  en: "Probabilistic forecasts for demand, sales or load, with an interval you can plan around."
+  es: "Pronósticos probabilísticos de demanda, ventas o carga, con un intervalo con el que sí se puede planear."
+problem:
+  en: "You order stock, schedule staff or set budgets from a single guess. When the guess is off there is no way to know by how much, so you either over-buy or run out."
+  es: "Compras inventario, programas personal o fijas presupuesto con una sola cifra adivinada. Cuando falla no sabes por cuánto, y terminas comprando de más o quedándote sin producto."
+process:
+  - en: "Audit your history: gaps, outliers, holidays and promotions. You get a short data-quality note."
+    es: "Auditoría de tu historial: huecos, atípicos, festivos y promociones. Recibes una nota breve de calidad de datos."
+  - en: "Baseline first (naive and seasonal), then Prophet or gradient boosting, so every model has to beat something."
+    es: "Primero una línea base (ingenua y estacional) y luego Prophet o gradient boosting, para que cada modelo tenga que ganarle a algo."
+  - en: "Backtesting on rolling windows with error and interval coverage reported per series."
+    es: "Backtesting en ventanas móviles, con el error y la cobertura del intervalo reportados por serie."
+  - en: "Delivery: report, code and, from the Standard package, a dashboard. Operativo adds the automatic pipeline."
+    es: "Entrega: informe, código y, desde el paquete Estándar, un tablero. Operativo agrega el pipeline automático."
+metric:
+  label: { en: "Error against the naive baseline", es: "Error contra la línea base ingenua" }
+  how:
+    en: "WAPE on rolling backtests versus a seasonal-naive forecast, plus the share of real values that fall inside the 80 % and 95 % intervals. Both numbers go in the report."
+    es: "WAPE en backtests móviles contra un pronóstico estacional ingenuo, más el porcentaje de valores reales que cae dentro de los intervalos de 80 % y 95 %. Los dos números van en el informe."
+packages:
+  - id: basic
+    name: { en: "Basic", es: "Básico" }
+    mxn: { amount: 8900 }
+    usd: { amount: 500 }
+    deliverables:
+      en: ["1 to 3 series", "Baseline + Prophet", "Backtesting", "Written report"]
+      es: ["De 1 a 3 series", "Línea base + Prophet", "Backtesting", "Informe"]
+  - id: standard
+    name: { en: "Standard", es: "Estándar" }
+    mxn: { amount: 19900 }
+    usd: { amount: 1150 }
+    deliverables:
+      en: ["Up to 50 series", "Gradient boosting or hierarchical model", "Prediction intervals", "Dashboard"]
+      es: ["Hasta 50 series", "GBM o modelo jerárquico", "Intervalos de predicción", "Tablero"]
+  - id: operational
+    name: { en: "Operational", es: "Operativo" }
+    mxn: { amount: 34900, monthly: 2900 }
+    usd: { amount: 1950, monthly: 170 }
+    deliverables:
+      en: ["Automatic pipeline", "Scheduled retraining", "Drift alerts"]
+      es: ["Pipeline automático", "Reentrenamiento programado", "Alertas de desvío"]
+tools: ["Python", "Prophet", "statsforecast", "LightGBM", "scikit-learn", "Looker Studio"]
+faq:
+  - q: { en: "How much history do I need?", es: "¿Cuánto historial necesito?" }
+    a:
+      en: "At least two full seasonal cycles, for example 24 months for monthly seasonality. With less I tell you in the audit and propose a baseline only."
+      es: "Al menos dos ciclos estacionales completos, por ejemplo 24 meses si hay estacionalidad anual. Con menos te lo digo en la auditoría y propongo solo una línea base."
+  - q: { en: "What if the model does not beat the baseline?", es: "¿Y si el modelo no le gana a la línea base?" }
+    a:
+      en: "The report says so and recommends the baseline. A model that does not earn its complexity does not ship."
+      es: "El informe lo dice y recomienda la línea base. Un modelo que no justifica su complejidad no se entrega."
+  - q: { en: "Do I need to give you access to my systems?", es: "¿Tengo que darte acceso a mis sistemas?" }
+    a:
+      en: "No. A CSV or spreadsheet export is enough for Basic and Standard. Operational needs read access to the source."
+      es: "No. Un CSV o una hoja exportada basta para Básico y Estándar. Operativo sí necesita acceso de lectura a la fuente."

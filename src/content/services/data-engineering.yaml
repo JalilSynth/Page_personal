@@ -1,0 +1,63 @@
+division: data-ai
+order: 4
+draft: false
+title: { en: "Data engineering", es: "Ingeniería de datos" }
+tagline:
+  en: "Scheduled pipelines and a documented data stack, from one ETL flow to bronze, silver and gold layers."
+  es: "Flujos programados y un data stack documentado, desde un ETL hasta capas bronce, plata y oro."
+problem:
+  en: "Data arrives by hand: exports, copy and paste, scripts that only one person can run. When that person is away, nothing updates."
+  es: "Los datos llegan a mano: exportaciones, copiar y pegar, scripts que solo una persona sabe correr. Cuando esa persona no está, nada se actualiza."
+process:
+  - en: "Map sources, destinations and who uses each table."
+    es: "Mapeo fuentes, destinos y quién usa cada tabla."
+  - en: "Build the flow with tests: row counts, nulls and duplicates are checked on every run."
+    es: "Construyo el flujo con pruebas: conteo de filas, nulos y duplicados se revisan en cada corrida."
+  - en: "Schedule it and add failure alerts."
+    es: "Lo programo y agrego alertas de falla."
+  - en: "Document every table and hand over the repository."
+    es: "Documento cada tabla y te entrego el repositorio."
+metric:
+  label: { en: "Successful scheduled runs", es: "Corridas programadas exitosas" }
+  how:
+    en: "Percentage of scheduled runs that finish without failure over the first 30 days, and minutes per run. Reported from the scheduler log."
+    es: "Porcentaje de corridas programadas que terminan sin falla en los primeros 30 días y minutos por corrida. Se reporta desde el registro del programador."
+packages:
+  - id: automation
+    name: { en: "Automation", es: "Automatización" }
+    mxn: { amount: 7900 }
+    usd: { amount: 450 }
+    deliverables:
+      en: ["1 scheduled ETL flow"]
+      es: ["1 flujo ETL programado"]
+  - id: data-stack
+    name: { en: "Data stack", es: "Data stack" }
+    mxn: { amount: 24900 }
+    usd: { amount: 1400 }
+    deliverables:
+      en: ["DuckDB + dbt with bronze, silver and gold layers", "Documentation"]
+      es: ["DuckDB + dbt con capas bronce, plata y oro", "Documentación"]
+  - id: snowflake
+    name: { en: "Snowflake", es: "Snowflake" }
+    mxn: { amount: 39900 }
+    usd: { amount: 2200 }
+    note:
+      en: "You pay for Snowflake directly."
+      es: "El cliente paga Snowflake."
+    deliverables:
+      en: ["Medallion architecture", "Role-based access control", "Data masking"]
+      es: ["Arquitectura medallón", "RBAC", "Enmascaramiento"]
+tools: ["Python", "DuckDB", "dbt Core", "Prefect", "Git"]
+faq:
+  - q: { en: "Why DuckDB and not a warehouse?", es: "¿Por qué DuckDB y no un warehouse?" }
+    a:
+      en: "For most small and mid-size companies a single file database is faster, cheaper and easier to hand over. Snowflake is offered only if you already pay for it."
+      es: "Para la mayoría de las empresas pequeñas y medianas una base de datos de un solo archivo es más rápida, más barata y más fácil de entregar. Snowflake solo se ofrece si ya lo pagas."
+  - q: { en: "Where does it run?", es: "¿Dónde corre?" }
+    a:
+      en: "On a free scheduler in your own account (for example GitHub Actions) whenever the data size allows it."
+      es: "En un programador gratuito en tu propia cuenta (por ejemplo GitHub Actions) siempre que el tamaño de los datos lo permita."
+  - q: { en: "Do I get the code?", es: "¿Me entregas el código?" }
+    a:
+      en: "Yes, in a repository you own, with a README that explains how to run and fix each step."
+      es: "Sí, en un repositorio tuyo, con un README que explica cómo correr y arreglar cada paso."

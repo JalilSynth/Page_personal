@@ -1,0 +1,60 @@
+division: web
+order: 2
+draft: false
+title: { en: "SEO", es: "SEO" }
+tagline:
+  en: "Technical audit, local SEO and content that shows up in Google and in AI answers."
+  es: "Auditoría técnica, SEO local y contenido que aparece en Google y en las respuestas de IA."
+problem:
+  en: "People search for what you sell and find your competitors. Often the cause is technical (slow pages, missing schema, no Google Business profile) and fixable."
+  es: "La gente busca lo que vendes y encuentra a tu competencia. Muchas veces la causa es técnica (páginas lentas, sin schema, sin perfil de Google Business) y tiene arreglo."
+process:
+  - en: "Audit: crawl, Core Web Vitals, indexing and Search Console data."
+    es: "Auditoría: rastreo, Core Web Vitals, indexación y datos de Search Console."
+  - en: "A 90-day plan ordered by expected impact and effort."
+    es: "Un plan de 90 días ordenado por impacto esperado y esfuerzo."
+  - en: "Monthly: Google Business, schema, articles and local citations."
+    es: "Cada mes: Google Business, schema, artículos y citas locales."
+  - en: "Monthly report with clicks, impressions and positions from Search Console."
+    es: "Reporte mensual con clics, impresiones y posiciones desde Search Console."
+metric:
+  label: { en: "Organic clicks per month", es: "Clics orgánicos por mes" }
+  how:
+    en: "Clicks and average position for your target queries in Google Search Console, compared month over month against the month before we started."
+    es: "Clics y posición promedio de tus búsquedas objetivo en Google Search Console, comparados mes contra mes con el mes previo al inicio."
+packages:
+  - id: audit
+    name: { en: "Audit", es: "Auditoría" }
+    mxn: { amount: 4900 }
+    usd: { amount: 300 }
+    deliverables:
+      en: ["Technical audit", "Core Web Vitals", "90-day plan"]
+      es: ["Técnica", "Core Web Vitals", "Plan de 90 días"]
+  - id: local
+    name: { en: "Local", es: "Local" }
+    mxn: { amount: 7900, per: month }
+    usd: { amount: 480, per: month }
+    deliverables:
+      en: ["Google Business", "4 articles", "Schema markup", "Local citations"]
+      es: ["Google Business", "4 artículos", "Schema", "Citas locales"]
+  - id: growth
+    name: { en: "Growth", es: "Crecimiento" }
+    mxn: { amount: 14900, per: month }
+    usd: { amount: 900, per: month }
+    deliverables:
+      en: ["8 articles", "Link building", "Search Console analysis", "AI answer visibility"]
+      es: ["8 artículos", "Enlaces", "Análisis en Search Console", "Respuestas de IA"]
+tools: ["Google Search Console", "PageSpeed Insights", "Screaming Frog (free up to 500 URLs)", "Lighthouse"]
+faq:
+  - q: { en: "How long until I see results?", es: "¿Cuánto tarda en verse algo?" }
+    a:
+      en: "Technical fixes can move Search Console numbers in 4 to 8 weeks. New content usually takes 3 to 6 months to rank. I do not promise a position."
+      es: "Los arreglos técnicos pueden mover los números de Search Console en 4 a 8 semanas. El contenido nuevo suele tardar de 3 a 6 meses en posicionar. No prometo una posición."
+  - q: { en: "Do you write the articles?", es: "¿Tú escribes los artículos?" }
+    a:
+      en: "Yes, from your own expertise and customer questions, and you approve each one before it goes live."
+      es: "Sí, a partir de tu experiencia y las preguntas de tus clientes, y tú apruebas cada uno antes de publicarlo."
+  - q: { en: "Do I need a new website?", es: "¿Necesito un sitio nuevo?" }
+    a:
+      en: "Not necessarily. The audit tells you whether your current site can be fixed or is the bottleneck."
+      es: "No necesariamente. La auditoría te dice si tu sitio actual se puede arreglar o si es el cuello de botella."

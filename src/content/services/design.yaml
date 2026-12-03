@@ -1,0 +1,56 @@
+division: content
+order: 2
+draft: true
+title: { en: "Design", es: "Diseñador" }
+tagline:
+  en: "Logo, palette and typography, up to a full identity with 20 pieces."
+  es: "Logo, paleta y tipografías, hasta una identidad completa con 20 piezas."
+problem:
+  en: "Your brand looks different on every channel, so customers do not recognize you and every new piece starts from zero."
+  es: "Tu marca se ve distinta en cada canal, los clientes no te reconocen y cada pieza nueva arranca de cero."
+process:
+  - en: "Brief and references: what you want to feel like and what you want to avoid."
+    es: "Brief y referencias: cómo quieres que se sienta tu marca y qué quieres evitar."
+  - en: "Concepts: sketches and a first proposal."
+    es: "Conceptos: bocetos y una primera propuesta."
+  - en: "Refinement of the chosen direction and a basic manual."
+    es: "Refinamiento de la dirección elegida y un manual básico."
+  - en: "Final files in vector and web formats."
+    es: "Archivos finales en vectorial y formatos web."
+metric:
+  label: { en: "Time to produce a new piece", es: "Tiempo para producir una pieza nueva" }
+  how:
+    en: "Minutes it takes your team to make a new post from the delivered templates, measured on the first 5 pieces after delivery."
+    es: "Minutos que tarda tu equipo en hacer una publicación nueva con las plantillas entregadas, medidos en las primeras 5 piezas tras la entrega."
+packages:
+  - id: basic
+    name: { en: "Basic", es: "Básico" }
+    mxn: { amount: 4500 }
+    usd: { amount: 300 }
+    deliverables:
+      en: ["Logo + 2 variants", "Palette", "Typefaces"]
+      es: ["Logo + 2 variantes", "Paleta", "Tipografías"]
+  - id: standard
+    name: { en: "Standard", es: "Estándar" }
+    mxn: { amount: 12500 }
+    usd: { amount: 750 }
+    deliverables:
+      en: ["Identity", "Basic brand manual", "10 social media templates"]
+      es: ["Identidad", "Manual básico", "10 plantillas de redes"]
+  - id: premium
+    name: { en: "Premium", es: "Premium" }
+    mxn: { amount: 24900 }
+    usd: { amount: 1500 }
+    deliverables:
+      en: ["Full identity", "20 pieces", "Anatomy technical figure"]
+      es: ["Identidad completa", "20 piezas", "Figura Anatomy"]
+tools: ["Penpot", "Inkscape", "GIMP", "Anatomy"]
+faq:
+  - q: { en: "Do I get the source files?", es: "¿Me entregas los archivos fuente?" }
+    a:
+      en: "Yes, in open formats (SVG and Penpot) so any designer can continue the work."
+      es: "Sí, en formatos abiertos (SVG y Penpot) para que cualquier diseñador pueda continuar el trabajo."
+  - q: { en: "Are the typefaces free to use?", es: "¿Las tipografías son gratis?" }
+    a:
+      en: "Yes. I choose open-licensed typefaces so you never pay for a commercial license."
+      es: "Sí. Elijo tipografías con licencia abierta para que nunca pagues una licencia comercial."
