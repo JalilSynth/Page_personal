@@ -3,13 +3,19 @@ import Base from '../layouts/Base.astro';
 import Button3D from '../components/Button3D.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import Price from '../components/Price.astro';
+import GeoBlock from '../components/GeoBlock.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import type { ServiceEntry } from '../lib/services';
+import { cheapest, cheapestAddon } from '../lib/pricing';
 interface Props { lang: Lang; service: ServiceEntry }
 const { lang, service } = Astro.props;
 const d = service.data;
 const t = useT(lang);
+const from = cheapest(d, 'mxn');
+const fromUsd = cheapest(d, 'usd');
+const addonMxn = cheapestAddon(d, 'mxn');
+const addonUsd = cheapestAddon(d, 'usd');
 const contact = (pkgId?: string) => {
   const q = new URLSearchParams({ service: service.id });
   if (pkgId) q.set('package', pkgId);
@@ -22,6 +28,10 @@ const contact = (pkgId?: string) => {
     <p class="eyebrow">{t(`services.div.${d.division}`)}</p>
     <h1>{d.title[lang]}</h1>
     <p class="lead prose-ui">{d.tagline[lang]}</p>
+    <div class="from-box" data-light>
+      <Price lang={lang} mxn={from?.mxn} usd={fromUsd?.usd} large />
+      {addonMxn && addonUsd && <Price lang={lang} mxn={addonMxn.mxn} usd={addonUsd.usd} label={addonMxn.name[lang]} />}
+    </div>
 
     <section aria-labelledby="s-problem">
       <h2 id="s-problem">{t('services.problem')}</h2>
@@ -56,6 +66,7 @@ const contact = (pkgId?: string) => {
           <li>
             <article class="pkg plate">
               <h3>{p.name[lang]}</h3>
+              {p.addon && <p class="hud pkg__addon">{t('services.addon')}</p>}
               <Price lang={lang} mxn={p.mxn} usd={p.usd} large />
               {p.note && <p class="pkg__note">{p.note[lang]}</p>}
               <p class="eyebrow">{t('services.deliverables')}</p>
@@ -70,6 +81,8 @@ const contact = (pkgId?: string) => {
         ))}
       </ul>
     </section>
+
+    {d.geo && <GeoBlock lang={lang} />}
 
     {d.demo && (
       <section aria-labelledby="s-demo">
@@ -109,6 +122,8 @@ const contact = (pkgId?: string) => {
   .page { padding-top: var(--space-12); }
   .page > section { margin-top: var(--space-16); }
   .page > section > h2 { margin-bottom: var(--space-4); }
+  .from-box { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+  .pkg__addon { margin: 0; color: var(--color-accent); }
   .crumb { margin: 0 0 var(--space-6); }
   .crumb a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }

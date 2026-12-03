@@ -1,6 +1,7 @@
 division: web
 order: 3
 draft: false
+geo: true
 title: { en: "Digital products", es: "Productos digitales" }
 tagline:
   en: "From a 15 to 25 page lead magnet to a 5-module course with checkout and members area."
@@ -39,17 +40,13 @@ packages:
       es: ["Curso de 5 módulos", "Landing", "Checkout", "Área de miembros"]
   - id: launch
     name: { en: "Launch", es: "Lanzamiento" }
-    mxn: { amount: 14900, extra: { en: "+ 15 %", es: "+ 15 %" } }
-    usd: { amount: 900, extra: { en: "+ 15 %", es: "+ 15 %" } }
+    mxn: { amount: 14900 }
+    usd: { amount: 900 }
     deliverables:
       en: ["Everything in Infoproduct", "Email funnel", "Campaign"]
       es: ["Lo anterior", "Embudo de correo", "Campaña"]
 tools: ["Astro", "Cloudflare Workers", "Stripe", "Mercado Pago", "Google Sheets"]
 faq:
-  - q: { en: "What is the 15 % in Launch?", es: "¿Qué es el 15 % de Lanzamiento?" }
-    a:
-      en: "A commission on sales actually collected during the launch. It is written in the contract with the period and how refunds are handled."
-      es: "Una comisión sobre las ventas efectivamente cobradas durante el lanzamiento. Va por escrito en el contrato, con el plazo y cómo se manejan los reembolsos."
   - q: { en: "What do payment providers charge?", es: "¿Qué cobran los proveedores de pago?" }
     a:
       en: "Stripe and Mercado Pago charge a fee per sale and nothing per month. Those fees are paid by you to them."

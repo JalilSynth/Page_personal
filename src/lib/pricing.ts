@@ -15,21 +15,32 @@ const PER: Record<Lang, Record<'month' | 'appointment', string>> = {
 };
 const OR: Record<Lang, string> = { en: 'or', es: 'o' };
 
-/** «$6,900», «$3,500/mes», «$34,900 + $2,900/mes», «$14,900 + 15 %». Sin «desde» ni IVA. */
+const QUOTE: Record<Lang, string> = { en: 'Quote', es: 'Cotización' };
+
+/** «$6,900 MXN», «$3,500 MXN/mes», «$34,900 MXN + $2,900 MXN/mes», «USD 850», «Cotización». Siempre con código de moneda; sin «desde» ni IVA. */
 export function formatMoney(m: Money, cur: Currency, lang: Lang): string {
-  const sym = cur === 'mxn' ? '$' : 'USD ';
-  let s = `${sym}${group(m.amount)}`;
+  if (m.quote) return QUOTE[lang];
+  const fmt = (n: number) => (cur === 'mxn' ? `$${group(n)} MXN` : `USD ${group(n)}`);
+  let s = fmt(m.amount);
   if (m.per) s += PER[lang][m.per];
-  if (m.monthly) s += ` ${m.monthlyJoin === 'or' ? OR[lang] : '+'} ${sym}${group(m.monthly)}${PER[lang].month}`;
+  if (m.monthly) s += ` ${m.monthlyJoin === 'or' ? OR[lang] : '+'} ${fmt(m.monthly)}${PER[lang].month}`;
   if (m.extra) s += ` ${m.extra[lang]}`;
   return s;
 }
 
-/** Paquete de menor cobro inicial en esa moneda, sin contar los que ofrecen la mensualidad como alternativa (Extras). */
-export function cheapest(s: Pick<ServiceData, 'packages'>, cur: Currency) {
-  const base = s.packages.filter((p) => !(p[cur].monthly && p[cur].monthlyJoin === 'or'));
-  const pool = base.length > 0 ? base : s.packages;
-  return pool.reduce((a, b) => (b[cur].amount < a[cur].amount ? b : a));
+type PkgLike = { addon?: boolean; mxn: Money; usd: Money };
+
+/** Paquete de menor cobro inicial que define el «desde». Excluye complementos (addon), cotizaciones y los que ofrecen la mensualidad como alternativa (Extras). Sin ninguno: undefined (se muestra «Cotización»). */
+export function cheapest<P extends PkgLike>(s: { packages: P[] }, cur: Currency): P | undefined {
+  const pool = s.packages.filter((p) => !p.addon && !p[cur].quote && !(p[cur].monthly && p[cur].monthlyJoin === 'or'));
+  return pool.reduce<P | undefined>((a, b) => (!a || b[cur].amount < a[cur].amount ? b : a), undefined);
+}
+
+/** Complemento (addon) más barato con precio, para mostrarlo aparte. */
+export function cheapestAddon<P extends PkgLike>(s: { packages: P[] }, cur: Currency): P | undefined {
+  return s.packages
+    .filter((p) => p.addon && !p[cur].quote)
+    .reduce<P | undefined>((a, b) => (!a || b[cur].amount < a[cur].amount ? b : a), undefined);
 }
 
 export interface PricingJson {
@@ -39,7 +50,7 @@ export interface PricingJson {
     slug: string;
     division: string;
     title: { en: string; es: string };
-    packages: Array<{ id: string; name: { en: string; es: string }; mxn: Money; usd: Money }>;
+    packages: Array<{ id: string; name: { en: string; es: string }; addon: boolean; mxn: Money; usd: Money }>;
   }>;
 }
 
@@ -58,7 +69,7 @@ export function buildPricing(entries: Entry[]): PricingJson {
       slug: e.id,
       division: e.data.division,
       title: e.data.title,
-      packages: e.data.packages.map((p) => ({ id: p.id, name: p.name, mxn: p.mxn, usd: p.usd })),
+      packages: e.data.packages.map((p) => ({ id: p.id, name: p.name, addon: p.addon, mxn: p.mxn, usd: p.usd })),
     })),
   };
 }

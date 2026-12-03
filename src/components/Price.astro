@@ -7,18 +7,24 @@ import type { Money } from '../lib/services-schema';
 import { formatMoney } from '../lib/pricing';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
-interface Props { lang: Lang; mxn: Money; usd: Money; from?: boolean; large?: boolean }
-const { lang, mxn, usd, from = true, large = false } = Astro.props;
+/** `mxn`/`usd` ausentes = sin paquete que defina el «desde»: se muestra «Cotización». `label` antecede al «desde» (p. ej. «Monitoreo»). */
+interface Props { lang: Lang; mxn?: Money | undefined; usd?: Money | undefined; from?: boolean; large?: boolean; label?: string }
+const { lang, mxn: mxnIn, usd: usdIn, from = true, large = false, label } = Astro.props;
+const quote: Money = { amount: 0, quote: true, monthlyJoin: 'plus' };
+const mxn = mxnIn ?? quote;
+const usd = usdIn ?? quote;
 const t = useT(lang);
 ---
 <p class:list={['price', { 'price--lg': large }]}>
   <span class="cur" data-cur="mxn">
-    {from && <span class="from">{t('services.from')}</span>}
+    {label && <span class="from">{label}</span>}
+    {from && !mxn.quote && <span class="from">{t('services.from')}</span>}
     <b class="amt">{formatMoney(mxn, 'mxn', lang)}</b>
-    <span class="vat">{t('services.vat')}</span>
+    {!mxn.quote && <span class="vat">{t('services.vat')}</span>}
   </span>
   <span class="cur" data-cur="usd">
-    {from && <span class="from">{t('services.from')}</span>}
+    {label && <span class="from">{label}</span>}
+    {from && !usd.quote && <span class="from">{t('services.from')}</span>}
     <b class="amt">{formatMoney(usd, 'usd', lang)}</b>
   </span>
 </p>

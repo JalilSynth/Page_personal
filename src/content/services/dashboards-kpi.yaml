@@ -47,6 +47,7 @@ packages:
       es: ["Hasta 3 fuentes", "Actualización automática", "Alertas"]
   - id: monitoring
     name: { en: "Monitoring", es: "Monitoreo" }
+    addon: true
     mxn: { amount: 3500, per: month }
     usd: { amount: 210, per: month }
     deliverables:

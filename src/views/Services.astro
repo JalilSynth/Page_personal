@@ -6,7 +6,7 @@ import AnatomyForecast from '../components/AnatomyForecast.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { getPublishedServices, groupByDivision } from '../lib/services';
-import { cheapest } from '../lib/pricing';
+import { cheapest, cheapestAddon } from '../lib/pricing';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
@@ -34,6 +34,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
           {g.items.map((s, j) => {
             const c = cheapest(s.data, 'mxn');
             const cu = cheapest(s.data, 'usd');
+            const am = cheapestAddon(s.data, 'mxn');
+            const au = cheapestAddon(s.data, 'usd');
             return (
               <li>
                 <article class="card plate">
@@ -42,7 +44,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   <p class="tag">{s.data.tagline[lang]}</p>
                   <p class="metric"><span class="eyebrow">{t('services.metric')}</span><br />{s.data.metric.label[lang]}</p>
                   <div class="foot">
-                    <Price lang={lang} mxn={c.mxn} usd={cu.usd} />
+                    <Price lang={lang} mxn={c?.mxn} usd={cu?.usd} />
+                    {am && au && <Price lang={lang} mxn={am.mxn} usd={au.usd} label={am.name[lang]} />}
                     <p class="hud">{s.data.packages.length} {t(s.data.packages.length === 1 ? 'services.packageOne' : 'services.packagesCount')}</p>
                   </div>
                 </article>

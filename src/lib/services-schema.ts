@@ -22,6 +22,8 @@ export const money = z.object({
   monthlyJoin: z.enum(['plus', 'or']).default('plus'),
   /** Texto de comisión o cotización: «+ 15 %», «cotización». */
   extra: bilingual.optional(),
+  /** Precio por definir: se muestra «Cotización» / «Quote» y `amount` (0) no cuenta para el «desde». */
+  quote: z.boolean().optional(),
 });
 export type Money = z.infer<typeof money>;
 
@@ -31,6 +33,8 @@ export const pkg = z.object({
   mxn: money,
   usd: money,
   note: bilingual.optional(),
+  /** Complemento (p. ej. monitoreo mensual): nunca define el «desde»; se muestra aparte. */
+  addon: z.boolean().default(false),
   deliverables: bilingualList,
 });
 
@@ -46,6 +50,8 @@ export const serviceSchema = z.object({
   metric: z.object({ label: bilingual, how: bilingual }),
   packages: z.array(pkg).min(1),
   notes: z.array(bilingual).default([]),
+  /** Muestra el bloque GEO/AEO (componente GeoBlock) en la ficha. */
+  geo: z.boolean().default(false),
   /** Slug de una demo en /demos/<slug>; se omite hasta que exista. */
   demo: z.string().regex(/^[a-z0-9-]+$/).optional(),
   tools: z.array(z.string().min(1)).min(1),

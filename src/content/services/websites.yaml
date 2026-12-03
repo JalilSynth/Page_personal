@@ -1,6 +1,7 @@
 division: web
 order: 1
 draft: false
+geo: true
 title: { en: "Websites", es: "Páginas web" }
 tagline:
   en: "Fast static sites with Lighthouse 90+ on mobile, built in Astro and deployed on Cloudflare."
@@ -28,22 +29,22 @@ packages:
     mxn: { amount: 6900 }
     usd: { amount: 450 }
     deliverables:
-      en: ["1 Astro page", "Copywriting", "Form or WhatsApp button", "On-page SEO", "Deployment"]
-      es: ["1 página en Astro", "Copy", "Formulario o WhatsApp", "SEO en página", "Deploy"]
+      en: ["1 Astro page", "Copywriting", "Form or WhatsApp button", "On-page SEO", "AI search optimization (GEO/AEO)", "Deployment"]
+      es: ["1 página en Astro", "Copy", "Formulario o WhatsApp", "SEO en página", "Optimización para buscadores de IA (GEO/AEO)", "Deploy"]
   - id: business
     name: { en: "Business / restaurant", es: "Negocio / restaurante" }
     mxn: { amount: 14900 }
     usd: { amount: 950 }
     deliverables:
-      en: ["Up to 6 sections", "Menu or catalog", "Google Business profile", "Bilingual"]
-      es: ["Hasta 6 secciones", "Menú o catálogo", "Google Business", "Bilingüe"]
+      en: ["Up to 6 sections", "Menu or catalog", "Google Business profile", "Bilingual", "AI search optimization (GEO/AEO)"]
+      es: ["Hasta 6 secciones", "Menú o catálogo", "Google Business", "Bilingüe", "Optimización para buscadores de IA (GEO/AEO)"]
   - id: store
     name: { en: "Store", es: "Tienda" }
     mxn: { amount: 24900 }
     usd: { amount: 1600 }
     deliverables:
-      en: ["Catalog", "Cart", "Stripe or Mercado Pago checkout", "Up to 50 products"]
-      es: ["Catálogo", "Carrito", "Checkout Stripe o Mercado Pago", "Hasta 50 productos"]
+      en: ["Catalog", "Cart", "Stripe or Mercado Pago checkout", "Up to 50 products", "AI search optimization (GEO/AEO)"]
+      es: ["Catálogo", "Carrito", "Checkout Stripe o Mercado Pago", "Hasta 50 productos", "Optimización para buscadores de IA (GEO/AEO)"]
   - id: extras
     name: { en: "Extras", es: "Extras" }
     mxn: { amount: 3500, monthly: 790, monthlyJoin: or }

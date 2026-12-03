@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { buildPricing, cheapest, formatMoney } from './pricing';
+import { buildPricing, cheapest, cheapestAddon, formatMoney } from './pricing';
 import { serviceSchema, type ServiceData } from './services-schema';
 
 const dir = join(process.cwd(), 'src/content/services');
@@ -18,24 +18,24 @@ const svc = (id: string): ServiceData => {
 const published = entries.filter((e) => !e.data.draft);
 
 describe('catálogo', () => {
-  it('tiene las 16 fichas del plan en su división', () => {
+  it('tiene las 17 fichas del plan en su división', () => {
     const plan: Record<string, string[]> = {
       'data-ai': ['forecasting', 'dashboards-kpi', 'ml-custom', 'data-engineering', 'marketing-measurement', 'chatbots'],
-      web: ['websites', 'seo', 'digital-products'],
+      web: ['websites', 'seo', 'digital-products', 'ai-visibility'],
       content: ['video-editing', 'design', 'creative', 'clipping'],
       growth: ['ads', 'setter', 'shadow-operator'],
     };
     for (const [division, slugs] of Object.entries(plan)) {
       for (const slug of slugs) expect(map.get(slug)?.division, slug).toBe(division);
     }
-    expect(entries).toHaveLength(16);
+    expect(entries).toHaveLength(17);
   });
 
   it('solo Contenido y Crecimiento están en borrador', () => {
     for (const e of entries) {
       expect(e.data.draft, e.id).toBe(e.data.division === 'content' || e.data.division === 'growth');
     }
-    expect(published).toHaveLength(9);
+    expect(published).toHaveLength(10);
   });
 
   it('cada paquete publicado tiene precio en MXN y en USD', () => {
@@ -78,6 +78,7 @@ describe('catálogo', () => {
       'digital-products/lead-magnet': [3900, 250],
       'digital-products/infoproduct': [14900, 900],
       'digital-products/launch': [14900, 900],
+      'ai-visibility/audit': [0, 0],
       'video-editing/basic': [3900, 250],
       'video-editing/standard': [8900, 550],
       'video-editing/premium': [16900, 1100],
@@ -111,7 +112,10 @@ describe('catálogo', () => {
 
   it('comisiones y notas del plan están presentes', () => {
     const pkg = (s: string, id: string) => svc(s).packages.find((p) => p.id === id)!;
-    expect(pkg('digital-products', 'launch').mxn.extra?.es).toBe('+ 15 %');
+    expect(pkg('digital-products', 'launch').mxn.extra).toBeUndefined();
+    expect(pkg('digital-products', 'launch').usd.extra).toBeUndefined();
+    expect(pkg('dashboards-kpi', 'monitoring').addon).toBe(true);
+    expect(pkg('ai-visibility', 'audit').mxn.quote).toBe(true);
     expect(pkg('ads', 'premium').mxn.extra?.es).toBe('o 12 % de la pauta');
     expect(pkg('setter', 'hybrid').usd.extra?.en).toBe('+ 5 %');
     expect(pkg('shadow-operator', 'partner').mxn.extra?.es).toBe('+ 20 %');
@@ -127,20 +131,43 @@ describe('catálogo', () => {
 
 describe('formatMoney', () => {
   const m = (o: Partial<Parameters<typeof formatMoney>[0]> & { amount: number }) => ({ monthlyJoin: 'plus' as const, ...o });
-  it('formatea cobro único, mensual y mixto', () => {
-    expect(formatMoney(m({ amount: 6900 }), 'mxn', 'es')).toBe('$6,900');
-    expect(formatMoney(m({ amount: 3500, per: 'month' }), 'mxn', 'es')).toBe('$3,500/mes');
-    expect(formatMoney(m({ amount: 34900, monthly: 2900 }), 'mxn', 'es')).toBe('$34,900 + $2,900/mes');
+  it('siempre lleva el código de moneda junto a la cifra', () => {
+    expect(formatMoney(m({ amount: 6900 }), 'mxn', 'es')).toBe('$6,900 MXN');
+    expect(formatMoney(m({ amount: 850 }), 'usd', 'en')).toBe('USD 850');
+    expect(formatMoney(m({ amount: 3500, per: 'month' }), 'mxn', 'es')).toBe('$3,500 MXN/mes');
+    expect(formatMoney(m({ amount: 990, per: 'month' }), 'mxn', 'es')).toBe('$990 MXN/mes');
+    expect(formatMoney(m({ amount: 34900, monthly: 2900 }), 'mxn', 'es')).toBe('$34,900 MXN + $2,900 MXN/mes');
     expect(formatMoney(m({ amount: 1950, monthly: 170 }), 'usd', 'en')).toBe('USD 1,950 + USD 170/mo');
   });
-  it('formatea alternativas y comisiones', () => {
-    expect(formatMoney(m({ amount: 3500, monthly: 790, monthlyJoin: 'or' }), 'mxn', 'es')).toBe('$3,500 o $790/mes');
-    expect(formatMoney(m({ amount: 14900, extra: { en: '+ 15 %', es: '+ 15 %' } }), 'mxn', 'es')).toBe('$14,900 + 15 %');
-    expect(formatMoney(m({ amount: 450, per: 'appointment' }), 'mxn', 'es')).toBe('$450 por cita que asiste');
+  it('formatea alternativas, comisiones y cotización', () => {
+    expect(formatMoney(m({ amount: 3500, monthly: 790, monthlyJoin: 'or' }), 'mxn', 'es')).toBe('$3,500 MXN o $790 MXN/mes');
+    expect(formatMoney(m({ amount: 450, per: 'appointment' }), 'mxn', 'es')).toBe('$450 MXN por cita que asiste');
+    expect(formatMoney(m({ amount: 0, quote: true }), 'mxn', 'es')).toBe('Cotización');
+    expect(formatMoney(m({ amount: 0, quote: true }), 'usd', 'en')).toBe('Quote');
   });
-  it('«desde» no toma el paquete Extras como el más barato', () => {
-    expect(cheapest(svc('websites'), 'mxn').id).toBe('landing');
-    expect(cheapest(svc('dashboards-kpi'), 'mxn').id).toBe('monitoring');
+  it('ningún precio de la colección sale sin código de moneda', () => {
+    for (const e of entries) {
+      for (const p of e.data.packages) {
+        expect(formatMoney(p.mxn, 'mxn', 'es'), `${e.id}/${p.id}`).toMatch(/MXN|Cotización/);
+        expect(formatMoney(p.usd, 'usd', 'en'), `${e.id}/${p.id}`).toMatch(/USD|Quote/);
+        expect(formatMoney(p.mxn, 'mxn', 'es')).not.toMatch(/MX\$/);
+      }
+    }
+  });
+  it('«desde» no toma Extras, complementos (addon) ni cotizaciones', () => {
+    expect(cheapest(svc('websites'), 'mxn')?.id).toBe('landing');
+    expect(cheapest(svc('dashboards-kpi'), 'mxn')?.id).toBe('diagnostic');
+    expect(cheapest(svc('dashboards-kpi'), 'usd')?.id).toBe('diagnostic');
+    expect(cheapestAddon(svc('dashboards-kpi'), 'mxn')?.id).toBe('monitoring');
+    expect(cheapest(svc('ai-visibility'), 'mxn')).toBeUndefined();
+  });
+  it('los paquetes addon nunca definen el «desde»', () => {
+    for (const e of entries) {
+      for (const cur of ['mxn', 'usd'] as const) {
+        const c = cheapest(e.data, cur);
+        if (c) expect(c.addon, `${e.id}/${cur}`).toBe(false);
+      }
+    }
   });
 });
 
@@ -150,6 +177,7 @@ describe('pricing.json', () => {
   it('solo incluye servicios publicados', () => {
     expect(json.services.map((s) => s.slug).sort()).toEqual(published.map((e) => e.id).sort());
     expect(JSON.stringify(json)).not.toMatch(/video-editing|shadow-operator/);
+    expect(json.services.find((x) => x.slug === 'dashboards-kpi')?.packages.find((p) => p.id === 'monitoring')?.addon).toBe(true);
   });
 
   it('copia los precios de la colección sin tocarlos', () => {
