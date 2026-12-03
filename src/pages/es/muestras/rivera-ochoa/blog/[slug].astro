@@ -1,0 +1,27 @@
+---
+import RiveraOchoa from '../../../../../layouts/RiveraOchoa.astro';
+import { BASE, articles, blogJsonLd, dateEs, personBySlug, type Article } from '../../../../../lib/rivera-ochoa';
+
+export function getStaticPaths() {
+  return articles.map((a, i) => ({ params: { slug: a.slug }, props: { a, prev: articles[i - 1], next: articles[i + 1] } }));
+}
+const { a, prev, next } = Astro.props as { a: Article; prev?: Article; next?: Article };
+const site = Astro.site!.origin;
+const who = personBySlug(a.author);
+---
+<RiveraOchoa current="blog" type="article" title={a.title} description={`${a.excerpt} Artículo de ejemplo de un sitio de muestra; no es asesoría.`} jsonld={[blogJsonLd(a, site)]}>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / <a href={`${BASE}/blog`}>Blog</a> / <span aria-current="page">Artículo</span></nav>
+    <article class="article">
+      <p class="eyebrow">Artículo <span class="ejemplo">Ejemplo</span></p>
+      <h1>{a.title}</h1>
+      <p class="byline">Por {who.name} · <time datetime={a.date}>{dateEs(a.date)}</time> · {a.read} min de lectura</p>
+      <div class="prose">{a.body.map((p) => <p>{p}</p>)}</div>
+      <p class="notice">Artículo de ejemplo de un sitio de muestra. El autor es ficticio, el texto es general y no constituye asesoría contable, fiscal ni legal.</p>
+    </article>
+    <nav class="pn" aria-label="Otros artículos">
+      {prev ? <a class="btn btn--ghost" href={`${BASE}/blog/${prev.slug}`}>← Anterior</a> : <span />}
+      {next ? <a class="btn btn--ghost" href={`${BASE}/blog/${next.slug}`}>Siguiente →</a> : <span />}
+    </nav>
+  </div>
+</RiveraOchoa>

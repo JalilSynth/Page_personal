@@ -1,0 +1,90 @@
+---
+import RiveraOchoa from '../../../../layouts/RiveraOchoa.astro';
+import { BASE } from '../../../../lib/rivera-ochoa';
+import { ISR_TOPE, ISR_TRAMOS, money, pct } from '../../../../lib/rivera-ochoa-logic';
+const rows = ISR_TRAMOS.map((t, i) => ({ from: i === 0 ? 0 : ISR_TRAMOS[i - 1]!.max, to: t.max, rate: t.rate }));
+---
+<RiveraOchoa current="calculadora" title="Calculadora ilustrativa" description="Calculadora ilustrativa de Rivera & Ochoa, un sitio de muestra: ISR mensual con tasas de ejemplo e IVA trasladado contra acreditable. No es asesoría fiscal.">
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Calculadora</nav>
+    <p class="eyebrow">Calculadora</p>
+    <h1>Estimaciones <em>ilustrativas</em></h1>
+    <p class="lead muted">Dos cálculos sencillos para ver cómo funcionaría una calculadora en el sitio de un despacho.</p>
+    <p class="notice"><strong>Cálculo ilustrativo, no es asesoría fiscal. Tasas de ejemplo.</strong> Los tramos y tasas de esta página son inventados y no reflejan la ley vigente. No escribas datos reales: todo se calcula en tu navegador y no se guarda ni se envía.</p>
+    <noscript><p class="notice">Las calculadoras necesitan JavaScript para mostrar el resultado.</p></noscript>
+
+    <div class="calcs">
+      <section class="calc" aria-labelledby="c-isr">
+        <h2 id="c-isr">ISR mensual de ejemplo</h2>
+        <p class="muted">Persona física con régimen simplificado (ejemplo): el ingreso del mes se multiplica por la tasa del tramo.</p>
+        <form data-isr hidden novalidate>
+          <div>
+            <label for="c-ingreso">Ingresos cobrados en el mes, sin IVA (MXN)</label>
+            <input id="c-ingreso" name="ingreso" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-ingreso-h c-ingreso-e" required />
+            <p class="hint" id="c-ingreso-h">Hasta {money(ISR_TOPE)}. Por ejemplo: 45,000.</p>
+            <p class="err" id="c-ingreso-e" data-err="ingreso" hidden></p>
+          </div>
+          <p class="mt"><button class="btn" type="submit">Calcular ISR de ejemplo</button></p>
+        </form>
+        <div class="result" data-result hidden>
+          <h3>Resultado ilustrativo</h3>
+          <dl>
+            <div><dt>Tasa del tramo (ejemplo)</dt><dd data-out="tasa"></dd></div>
+            <div><dt>ISR de ejemplo</dt><dd class="big" data-out="impuesto"></dd></div>
+            <div><dt>Ingreso menos ISR de ejemplo</dt><dd data-out="neto"></dd></div>
+          </dl>
+          <p class="hint">Cálculo ilustrativo, no es asesoría fiscal. Tasas de ejemplo.</p>
+        </div>
+      </section>
+
+      <section class="calc" aria-labelledby="c-iva">
+        <h2 id="c-iva">IVA trasladado contra acreditable</h2>
+        <p class="muted">El IVA que cobras en tus ventas, menos el que pagas en tus compras del periodo.</p>
+        <form data-iva hidden novalidate>
+          <div class="row">
+            <div>
+              <label for="c-ventas">Ventas del periodo, sin IVA (MXN)</label>
+              <input id="c-ventas" name="ventas" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-ventas-e" required />
+              <p class="err" id="c-ventas-e" data-err="ventas" hidden></p>
+            </div>
+            <div>
+              <label for="c-compras">Compras y gastos, sin IVA (MXN)</label>
+              <input id="c-compras" name="compras" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-compras-e" required />
+              <p class="err" id="c-compras-e" data-err="compras" hidden></p>
+            </div>
+          </div>
+          <div>
+            <label for="c-tasa">Tasa de IVA (ejemplo)</label>
+            <select id="c-tasa" name="tasa">
+              <option value="0.16" selected>16 %</option>
+              <option value="0.08">8 %</option>
+              <option value="0">0 %</option>
+            </select>
+          </div>
+          <p class="mt"><button class="btn" type="submit">Calcular IVA de ejemplo</button></p>
+        </form>
+        <div class="result" data-result hidden>
+          <h3>Resultado ilustrativo</h3>
+          <dl>
+            <div><dt>IVA trasladado (ejemplo)</dt><dd data-out="trasladado"></dd></div>
+            <div><dt>IVA acreditable (ejemplo)</dt><dd data-out="acreditable"></dd></div>
+            <div><dt data-out="saldo-label"></dt><dd class="big" data-out="saldo"></dd></div>
+          </dl>
+          <p class="hint">Cálculo ilustrativo, no es asesoría fiscal. Tasas de ejemplo.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="rates" aria-labelledby="c-rates">
+      <h2 id="c-rates">Tramos de ejemplo <span class="ejemplo">Ejemplo</span></h2>
+      <div class="tablewrap">
+        <table>
+          <caption class="sr-only">Tramos y tasas de ejemplo para el ISR mensual ilustrativo</caption>
+          <thead><tr><th scope="col">Ingreso mensual de</th><th scope="col" class="num">Hasta</th><th scope="col" class="num">Tasa</th></tr></thead>
+          <tbody>{rows.map((r) => <tr><th scope="row">{money(r.from)}</th><td class="num">{money(r.to)}</td><td class="num">{pct(r.rate)}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="hint">Tasas inventadas para esta demostración. Un despacho real debe revisar las disposiciones vigentes antes de publicar cualquier cálculo.</p>
+    </section>
+  </div>
+</RiveraOchoa>
