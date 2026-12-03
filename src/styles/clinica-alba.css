@@ -172,3 +172,4 @@ blockquote footer { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted
 .ca .lead { margin-top: 0.75rem; font-size: 1.125rem; }
 .crumbs { margin-bottom: 1rem; font-size: 0.9375rem; }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.agenda fieldset:has(> [hidden]) { display: none; }
