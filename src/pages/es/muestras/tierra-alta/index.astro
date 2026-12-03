@@ -1,0 +1,118 @@
+---
+import TierraAlta from '../../../../layouts/TierraAlta.astro';
+import Card from '../../../../components/tierra-alta/Card.astro';
+import Includes from '../../../../components/tierra-alta/Includes.astro';
+import { FREE_SHIPPING, SHIPPING_FEE, categories, faq, faqJsonLd, mxn, orgJsonLd, priceBands, products, stats, techniques, testimonials } from '../../../../lib/tierra-alta';
+import { heroSvg } from '../../../../lib/tierra-alta-art';
+const site = Astro.site!.origin;
+---
+<TierraAlta
+  title="Cerámica y textiles hechos a mano"
+  description="Tierra Alta, tienda ficticia de cerámica y textiles artesanales mexicanos. Sitio de muestra con catálogo, filtros, carrito simulado y datos estructurados."
+  jsonld={[orgJsonLd(site), faqJsonLd()]}
+>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="t-hero">
+      <div>
+        <p class="eyebrow">Cerámica y textiles hechos a mano</p>
+        <h1 id="t-hero">Lo hecho a mano se nota en la mesa.</h1>
+        <p class="lead">Barro bruñido, loza vidriada, telar de cintura y palma tejida: talleres de ejemplo, doce piezas para vivir con ellas todos los días.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#catalogo">Ver el catálogo</a>
+          <a class="btn btn--ghost" href="#envios">Cómo enviamos</a>
+        </div>
+        <p class="hero__note">Tienda ficticia: ningún producto es real y no se cobra nada.</p>
+      </div>
+      <div class="hero__art" set:html={heroSvg()} />
+    </section>
+
+    <div class="ta-grid">
+      <div class="content">
+        <section class="sect" id="catalogo" aria-labelledby="t-cat">
+          <header>
+            <p class="eyebrow">Catálogo</p>
+            <h2 id="t-cat">Piezas para casa</h2>
+            <p class="muted">Precios de ejemplo en pesos mexicanos, con IVA incluido.</p>
+          </header>
+          <form class="filters" data-filters hidden aria-label="Filtrar el catálogo">
+            <div>
+              <label for="f-cat">Categoría</label>
+              <select id="f-cat" name="cat">
+                <option value="">Todas</option>
+                {Object.entries(categories).map(([k, v]) => <option value={k}>{v}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="f-price">Precio</label>
+              <select id="f-price" name="price">
+                {priceBands.map(([k, v]) => <option value={k}>{v}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="f-tech">Técnica</label>
+              <select id="f-tech" name="tech">
+                <option value="">Todas</option>
+                {techniques.map((t) => <option value={t}>{t}</option>)}
+              </select>
+            </div>
+            <button class="btn btn--ghost" type="reset">Limpiar filtros</button>
+          </form>
+          <p class="count" role="status" data-count>Mostrando {products.length} de {products.length} piezas (precios de ejemplo).</p>
+          <ul class="products">
+            {products.map((p) => (
+              <li data-product data-cat={p.category} data-tech={p.technique} data-price={p.price}><Card p={p} /></li>
+            ))}
+          </ul>
+          <p class="empty" data-empty hidden>Ninguna pieza coincide con esos filtros. Prueba con «Limpiar filtros».</p>
+        </section>
+
+        <section class="sect" aria-labelledby="t-taller">
+          <div class="two">
+            <div>
+              <p class="eyebrow">Quiénes lo hacen</p>
+              <h2 id="t-taller">Talleres pequeños, piezas contadas</h2>
+            </div>
+            <div>
+              <p>Tierra Alta trabaja con familias de artesanos que llevan generaciones torneando, tejiendo y tiñendo. Estos talleres, nombres y cifras son inventados para esta muestra.</p>
+              <dl class="stats">
+                {stats.map((s) => <div><dt>{s.n}</dt><dd>{s.l}</dd></div>)}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="sect" id="envios" aria-labelledby="t-env">
+          <header>
+            <p class="eyebrow">Envíos</p>
+            <h2 id="t-env">Cómo llega tu pedido</h2>
+            <p class="muted">Condiciones de ejemplo; en un sitio real se ajustan a tu paquetería.</p>
+          </header>
+          <ul class="ship">
+            <li><strong>Tarifa <span class="ejemplo">Ejemplo</span></strong><span>{mxn(SHIPPING_FEE)} a todo México. Gratis desde {mxn(FREE_SHIPPING)}.</span></li>
+            <li><strong>Tiempos <span class="ejemplo">Ejemplo</span></strong><span>Sale en 2 a 4 días hábiles; llega en 3 a 7 según la zona. Lo hecho bajo pedido tarda hasta 3 semanas.</span></li>
+            <li><strong>Empaque</strong><span>Papel kraft y fibra de coco en caja doble. Si algo llega dañado, avisas en 48 horas y se repone.</span></li>
+          </ul>
+        </section>
+
+        <section class="sect" aria-labelledby="t-test">
+          <header>
+            <p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p>
+            <h2 id="t-test">Lo que dirían quienes compran</h2>
+          </header>
+          <div class="quotes">
+            {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
+          </div>
+        </section>
+
+        <section class="sect faq" id="preguntas" aria-labelledby="t-faq">
+          <header>
+            <p class="eyebrow">Preguntas frecuentes</p>
+            <h2 id="t-faq">Antes de comprar</h2>
+          </header>
+          {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </section>
+      </div>
+      <Includes />
+    </div>
+  </div>
+</TierraAlta>

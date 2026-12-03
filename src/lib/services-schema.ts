@@ -53,6 +53,8 @@ export const serviceSchema = z.object({
   /** Muestra el bloque GEO/AEO (componente GeoBlock) en la ficha. */
   geo: z.boolean().default(false),
   /** Slug de una demo en /demos/<slug>; se omite hasta que exista. */
+  /** Muestra la sección «Sitios de muestra» con enlace a /samples. */
+  samples: z.boolean().default(false),
   demo: z.string().regex(/^[a-z0-9-]+$/).optional(),
   tools: z.array(z.string().min(1)).min(1),
   faq: z.array(z.object({ q: bilingual, a: bilingual })).min(2),

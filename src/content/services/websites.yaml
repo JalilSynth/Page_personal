@@ -2,6 +2,7 @@ division: web
 order: 1
 draft: false
 geo: true
+samples: true
 title: { en: "Websites", es: "Páginas web" }
 tagline:
   en: "Fast static sites with Lighthouse 90+ on mobile, built in Astro and deployed on Cloudflare."

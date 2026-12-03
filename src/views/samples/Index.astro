@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Button3D from '../../components/Button3D.astro';
+import { samples } from '../../lib/samples';
+import type { Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/samples/*.png', { eager: true });
+const T = {
+  es: {
+    title: 'Sitios de muestra',
+    eyebrow: 'Hechos para enseñar',
+    lead: 'Sitios completos con marcas inventadas, para ver cómo se vería el tuyo: funciones reales, datos de ejemplo y recursos con licencia libre.',
+    view: 'Ver demo',
+    note: 'Las marcas, los precios, los testimonios y las cifras son ficticios. Cada sitio indica qué incluye.',
+    credits: 'Créditos y licencias de los recursos',
+    only: 'La demo está en español.',
+    alt: (n: string) => `Captura de la página de inicio de ${n}`,
+  },
+  en: {
+    title: 'Sample sites',
+    eyebrow: 'Built to show',
+    lead: 'Complete sites with invented brands, so you can see how yours would look: real features, example data and freely licensed assets.',
+    view: 'View demo',
+    note: 'Brands, prices, testimonials and figures are fictional. Each site says what it includes.',
+    credits: 'Credits and licenses for the assets',
+    only: 'The demo is in Spanish.',
+    alt: (n: string) => `Screenshot of the ${n} home page`,
+  },
+}[lang];
+const paths = { en: '/samples', es: '/es/muestras' } as const;
+const creditsUrl = lang === 'es' ? '/es/muestras/creditos' : '/samples/credits';
+---
+<Base lang={lang} title={T.title} description={T.lead} paths={paths}>
+  <div class="wrap page">
+    <p class="eyebrow">{T.eyebrow}</p>
+    <h1>{T.title}</h1>
+    <p class="lead prose-ui">{T.lead}</p>
+    <ul class="grid" data-light>
+      {samples.map((s) => {
+        const shot = shots[`../../assets/samples/${s.slug}.png`]?.default;
+        return (
+          <li>
+            <article class="card plate">
+              {shot && <Image class="shot" src={shot} alt={T.alt(s.name)} widths={[480, 720, 960]} sizes="(min-width: 900px) 460px, 92vw" loading="lazy" />}
+              <div class="body">
+                <p class="hud">{s.sector[lang]}</p>
+                <h2>{s.name}</h2>
+                <p class="blurb">{s.blurb[lang]}</p>
+                <ul class="tags">{s.tags[lang].map((x) => <li>{x}</li>)}</ul>
+                <p class="cta"><Button3D href={s.url} variant="accent">{T.view}<span class="sr-only"> {s.name}</span></Button3D></p>
+                {lang === 'en' && <p class="hud hud--text">{T.only}</p>}
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="note prose-ui">{T.note} <a href={creditsUrl}>{T.credits}</a>.</p>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-16); padding-bottom: var(--space-16); }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  .grid { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  .card { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+  .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--color-line); }
+  .body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); flex: 1; }
+  h2 { font-size: 1.5rem; }
+  .blurb { color: var(--color-text-2); }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tags li { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-2); background: var(--color-surface-2); padding: 2px 8px; }
+  .cta { margin-top: auto; padding-top: var(--space-3); }
+  .note { margin-top: var(--space-12); color: var(--color-text-2); }
+</style>

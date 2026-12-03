@@ -2,8 +2,8 @@
 import { useT, href, stripLang, other } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; /** Rutas completas por idioma cuando la página no sigue el patrón /es/<misma ruta> (p. ej. /samples ↔ /es/muestras). */ paths?: Record<Lang, string> | undefined }
+const { lang, paths } = Astro.props;
 const t = useT(lang);
 const path = stripLang(Astro.url.pathname).replace(/\/$/, '') || '/';
 const items = [
@@ -11,6 +11,7 @@ const items = [
   ['/about', 'nav.about'],
   ['/projects', 'nav.projects'],
   ['/services', 'nav.services'],
+  ['/samples', 'nav.samples'],
   ['/now', 'nav.now'],
   ['/contact', 'nav.contact'],
 ] as const;
@@ -24,12 +25,14 @@ const alt = other(lang);
     </a>
     <nav aria-label={t('nav.label')}>
       <ul>
-        {items.map(([p, k]) => (
-          <li><a href={href(lang, p)} aria-current={path === p ? 'page' : p !== '/' && path.startsWith(p + '/') ? 'true' : undefined}>{t(k)}</a></li>
-        ))}
+        {items.map(([p, k]) => {
+          const url = p === '/samples' ? (lang === 'es' ? '/es/muestras' : '/samples') : href(lang, p);
+          const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+          return <li><a href={url} aria-current={here === url ? 'page' : p !== '/' && here.startsWith(url + '/') ? 'true' : undefined}>{t(k)}</a></li>;
+        })}
       </ul>
     </nav>
-    <a class="lang" href={href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${t('lang.label')}: ${t('lang.switch')}`}>
+    <a class="lang" href={paths?.[alt] ?? href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${t('lang.label')}: ${t('lang.switch')}`}>
       {alt.toUpperCase()}
     </a>
   </div>

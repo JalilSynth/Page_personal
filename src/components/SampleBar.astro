@@ -13,8 +13,10 @@ interface Props {
   lang: Lang;
   /** Ruta sin idioma a la que lleva «Volver» (p. ej. /services/dashboards-kpi). */
   back: string;
+  /** Enlace completo del cambio de idioma si la muestra solo existe en un idioma (p. ej. /samples). */
+  altHref?: string;
 }
-const { lang, back } = Astro.props;
+const { lang, back, altHref } = Astro.props;
 const path = stripLang(Astro.url.pathname);
 const alt = other(lang);
 const T = {
@@ -28,7 +30,7 @@ const T = {
     <span aria-hidden="true"> · </span>
     <a href={href(lang, back)}>{T.back}</a>
   </p>
-  <a class="samplebar__lang" href={href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${T.switch}`}>{alt.toUpperCase()}</a>
+  <a class="samplebar__lang" href={altHref ?? href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${T.switch}`}>{alt.toUpperCase()}</a>
 </div>
 <style is:global>
   :root { --samplebar-h: 2.25rem; }
