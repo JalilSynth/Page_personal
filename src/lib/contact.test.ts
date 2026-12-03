@@ -114,6 +114,31 @@ describe('handleContact', () => {
   });
 });
 
+describe('CONTACT_TO inválido', () => {
+  it.each(['', '   ', 'no-es-correo', 'a@b'])('%j: 502, no llama a Resend y registra sin el valor', async (to) => {
+    const f = fakeFetch();
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const r = await handleContact(req(form(), true), { ...env, CONTACT_TO: to }, f);
+      expect(r.status).toBe(502);
+      expect(await r.json()).toEqual({ ok: false, error: 'send' });
+      expect(f).toHaveBeenCalledTimes(1); // solo Turnstile
+      // Un solo log, con el texto fijo: el valor nunca se imprime.
+      expect(err.mock.calls).toEqual([['contact: CONTACT_TO inválido']]);
+    } finally {
+      err.mockRestore();
+    }
+  });
+
+  it('acepta CONTACT_TO con espacios alrededor y los quita', async () => {
+    const f = fakeFetch();
+    const r = await handleContact(req(form(), true), { ...env, CONTACT_TO: ' destino@example.com\n' }, f);
+    expect(r.status).toBe(200);
+    const body = JSON.parse((f.mock.calls[1]![1] as RequestInit).body as string);
+    expect(body.to).toEqual(['destino@example.com']);
+  });
+});
+
 describe('llave de Resend desde Secrets Store', () => {
   it('lee el binding con get() y la pone en la cabecera', async () => {
     const f = fakeFetch();

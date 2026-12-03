@@ -103,7 +103,17 @@ export async function verifyTurnstile(
   }
 }
 
+/** CONTACT_TO usable: no vacío y con forma de correo. */
+export const validContactTo = (to: unknown): to is string =>
+  typeof to === 'string' && to.trim().length > 0 && to.trim().length <= LIMITS.email && EMAIL.test(to.trim());
+
 export async function sendMail(i: ContactInput, env: ContactEnv, f: Fetch = fetch): Promise<boolean> {
+  // Un secreto vacío hizo que Resend respondiera 422 (to: [""]). Se corta antes y se
+  // registra sin el valor, para no filtrar el correo en los logs.
+  if (!validContactTo(env.CONTACT_TO)) {
+    console.error('contact: CONTACT_TO inválido');
+    return false;
+  }
   try {
     const key = await readSecret(env.RESEND_API_KEY);
     const r = await f('https://api.resend.com/emails', {
@@ -111,7 +121,7 @@ export async function sendMail(i: ContactInput, env: ContactEnv, f: Fetch = fetc
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         from: env.CONTACT_FROM ?? 'Sitio personal <onboarding@resend.dev>',
-        to: [env.CONTACT_TO],
+        to: [env.CONTACT_TO.trim()],
         reply_to: i.email,
         subject: `[sitio] ${i.name}`,
         text: `${i.message}\n\n— ${i.name} <${i.email}> · ${i.lang}`,
