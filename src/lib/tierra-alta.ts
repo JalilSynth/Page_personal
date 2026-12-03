@@ -22,7 +22,7 @@ export interface Product {
 }
 
 export const BASE = '/es/muestras/tierra-alta';
-export const WHATSAPP = '5215550000000';
+export const WHATSAPP = '5210000000000';
 export const SITE_NAME = 'Tierra Alta';
 
 export const categories: Record<Category, string> = { ceramica: 'Cerámica', textiles: 'Textiles', cesteria: 'Cestería' };

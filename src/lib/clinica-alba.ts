@@ -6,8 +6,8 @@
 export const BASE = '/es/muestras/clinica-alba';
 export const SITE_NAME = 'Clínica Alba';
 /** Número de ejemplo (no atiende nadie). */
-export const WHATSAPP = '5215550000000';
-export const PHONE_TEXT = '55 5550 0100';
+export const WHATSAPP = '5210000000000';
+export const PHONE_TEXT = '00 0000 0000';
 export const ADDRESS = { street: 'Calle Almendro 123, Col. Ficticia', city: 'Ciudad de México', zip: '00000' };
 
 export type Icon = 'general' | 'pediatria' | 'gineco' | 'derma' | 'cardio' | 'nutricion';
@@ -76,7 +76,7 @@ export const clinicJsonLd = (site: string) => ({
       name: SITE_NAME,
       url: `${site}${BASE}`,
       description: 'Clínica ficticia de medicina general y especialidades. Sitio de muestra: no existe ni atiende pacientes.',
-      telephone: '+525555500100',
+      telephone: '+520000000000',
       address: { '@type': 'PostalAddress', streetAddress: ADDRESS.street, addressLocality: ADDRESS.city, postalCode: ADDRESS.zip, addressCountry: 'MX' },
       areaServed: 'MX',
       availableLanguage: 'es',

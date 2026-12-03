@@ -66,7 +66,7 @@ test.describe('Tierra Alta', () => {
     await expect(page.locator('.samplebar__text')).toHaveText(/Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/);
     await expect(page.locator('.samplebar').getByRole('link', { name: 'Volver' })).toHaveAttribute('href', '/es/muestras');
     const wa = page.locator('a.wa');
-    await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/5215550000000/);
+    await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/5210000000000/);
     await expect(wa).toContainText('Ejemplo');
     await expect(page.getByRole('complementary', { name: 'Qué incluye este sitio' })).toContainText('llms.txt');
     expect(await noOverflow(page)).toBeLessThanOrEqual(0);
@@ -169,7 +169,7 @@ test.describe('Clinica Alba', () => {
     await page.goto(CA);
     await expect(page.locator('.samplebar__text')).toHaveText(/Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/);
     await expect(page.locator('.ca-emerg')).toContainText('En una emergencia llama al 911');
-    await expect(page.locator('a.wa')).toHaveAttribute('href', /^https:\/\/wa\.me\/5215550000000/);
+    await expect(page.locator('a.wa')).toHaveAttribute('href', /^https:\/\/wa\.me\/5210000000000/);
     await expect(page.locator('a.wa')).toContainText('Ejemplo');
     await expect(page.getByRole('complementary', { name: 'Qué incluye este sitio' })).toContainText('MedicalClinic');
     await expect(page.locator('.doc .ejemplo').first()).toHaveText('Ejemplo');
