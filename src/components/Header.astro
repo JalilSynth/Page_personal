@@ -10,6 +10,7 @@ const items = [
   ['/', 'nav.home'],
   ['/about', 'nav.about'],
   ['/projects', 'nav.projects'],
+  ['/services', 'nav.services'],
   ['/now', 'nav.now'],
   ['/contact', 'nav.contact'],
 ] as const;
@@ -24,7 +25,7 @@ const alt = other(lang);
     <nav aria-label={t('nav.label')}>
       <ul>
         {items.map(([p, k]) => (
-          <li><a href={href(lang, p)} aria-current={path === p ? 'page' : undefined}>{t(k)}</a></li>
+          <li><a href={href(lang, p)} aria-current={path === p ? 'page' : p !== '/' && path.startsWith(p + '/') ? 'true' : undefined}>{t(k)}</a></li>
         ))}
       </ul>
     </nav>
@@ -47,7 +48,7 @@ const alt = other(lang);
   }
   @media (max-width: 767px) { nav a { padding-inline: var(--space-2); font-size: 0.75rem; } }
   nav a:hover, .lang:hover { color: var(--color-text); }
-  nav a[aria-current='page'] { color: var(--color-primary); box-shadow: inset 0 -2px 0 var(--color-primary); }
+  nav a[aria-current] { color: var(--color-primary); box-shadow: inset 0 -2px 0 var(--color-primary); }
   .lang { margin-left: auto; border: 1px solid var(--color-line-strong); }
   @media (min-width: 768px) {
     nav { order: 0; width: auto; margin-left: auto; }

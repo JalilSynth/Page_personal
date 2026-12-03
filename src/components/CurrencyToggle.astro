@@ -1,0 +1,27 @@
+---
+/** Selector MXN/USD (isla de TS plano). Oculto sin JS; el script lo activa. */
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = useT(Astro.props.lang);
+---
+<div class="cur-toggle" role="group" aria-label={t('currency.label')} data-currency-toggle hidden>
+  <span class="hud" aria-hidden="true">{t('currency.label')}</span>
+  <button type="button" data-currency="mxn" aria-pressed="false">{t('currency.mxn')}</button>
+  <button type="button" data-currency="usd" aria-pressed="false">{t('currency.usd')}</button>
+</div>
+<script>
+  import { initCurrency } from '../scripts/currency';
+  initCurrency();
+</script>
+<style>
+  .cur-toggle { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .cur-toggle[hidden] { display: none; }
+  button {
+    min-height: 44px; min-width: 56px; padding-inline: var(--space-4);
+    font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em;
+    color: var(--color-text-2); background: transparent; border: 1px solid var(--color-line-strong); cursor: pointer;
+  }
+  button:hover { color: var(--color-text); }
+  button[aria-pressed='true'] { color: var(--color-primary-ink); background: var(--color-primary); border-color: var(--color-primary); }
+</style>
