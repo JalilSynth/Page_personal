@@ -33,6 +33,17 @@ export const samples: Sample[] = [
     url: '/es/muestras/clinica-alba',
     tags: { es: ['Agenda simulada', 'Aviso de privacidad', 'schema.org', 'llms.txt'], en: ['Simulated booking', 'Privacy notice', 'schema.org', 'llms.txt'] },
   },
+  {
+    slug: 'grupo-basalto',
+    name: 'Grupo Basalto',
+    sector: { es: 'Constructora y desarrolladora', en: 'Construction and development' },
+    blurb: {
+      es: 'Constructora ficticia: portafolio de proyectos con filtros, fichas de obra, proceso, cotización simulada y preguntas frecuentes.',
+      en: 'Fictional construction company: filterable project portfolio, project pages, process, simulated quote and FAQ.',
+    },
+    url: '/es/muestras/grupo-basalto',
+    tags: { es: ['Portafolio con filtros', 'Cotización simulada', 'schema.org', 'llms.txt'], en: ['Filterable portfolio', 'Simulated quote', 'schema.org', 'llms.txt'] },
+  },
 ];
 
 export interface Credit {
@@ -94,12 +105,28 @@ export const credits: Credit[] = [
     use: { es: 'Portada, especialidades y médicos de Clínica Alba; los avatares no son fotos de personas', en: 'Clínica Alba hero, specialties and doctors; avatars are not photos of people' },
   },
   {
+    resource: { es: 'Barlow Condensed (700 y 800) y Barlow (400 y 600), subconjunto latino', en: 'Barlow Condensed (700 and 800) and Barlow (400 and 600), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'The Barlow Project Authors (Jeremy Tribby)',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/jpt/barlow',
+    use: { es: 'Títulos y texto de Grupo Basalto, vía @fontsource/barlow-condensed y @fontsource/barlow', en: 'Grupo Basalto headings and text, via @fontsource/barlow-condensed and @fontsource/barlow' },
+  },
+  {
+    resource: { es: 'Dibujos de Grupo Basalto (portada y 10 alzados de proyecto)', en: 'Grupo Basalto drawings (hero and 10 project elevations)' },
+    type: { es: 'Ilustración (SVG)', en: 'Illustration (SVG)' },
+    author: 'J. Muñoz Robles (generadas por código)',
+    license: 'Propias, sin restricciones (CC0)',
+    url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/lib/grupo-basalto-art.ts',
+    use: { es: 'Portada y proyectos de Grupo Basalto; no son fotos de obras reales', en: 'Grupo Basalto hero and projects; they are not photos of real buildings' },
+  },
+  {
     resource: { es: 'Íconos de marca y de WhatsApp (burbuja de chat)', en: 'Brand and WhatsApp (chat bubble) icons' },
     type: { es: 'Ícono (SVG en línea)', en: 'Icon (inline SVG)' },
     author: 'J. Muñoz Robles',
     license: 'Propios, sin restricciones (CC0)',
     url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/layouts/TierraAlta.astro',
-    use: { es: 'Cabecera y botón flotante de Tierra Alta y Clínica Alba; no usan el logotipo de WhatsApp', en: 'Tierra Alta and Clínica Alba header and floating button; they do not use the WhatsApp logo' },
+    use: { es: 'Cabecera y botón flotante de Tierra Alta, Clínica Alba y Grupo Basalto; no usan el logotipo de WhatsApp', en: 'Tierra Alta, Clínica Alba and Grupo Basalto header and floating button; they do not use the WhatsApp logo' },
   },
   {
     resource: { es: 'Capturas de las tarjetas de este índice', en: 'Card screenshots on this index' },

@@ -2,10 +2,11 @@
 // Uso: npm run build && npx astro preview --port 4321 (otra terminal) && node scripts/capture-samples.mjs
 import { chromium } from '@playwright/test';
 const base = process.env.BASE_URL ?? 'http://localhost:4321';
-const shots = [{ slug: 'tierra-alta', path: '/es/muestras/tierra-alta' }, { slug: 'clinica-alba', path: '/es/muestras/clinica-alba' }];
+const shots = [{ slug: 'tierra-alta', path: '/es/muestras/tierra-alta' }, { slug: 'clinica-alba', path: '/es/muestras/clinica-alba' }, { slug: 'grupo-basalto', path: '/es/muestras/grupo-basalto' }];
+const only = process.argv[2]; // opcional: solo esa demo (slug)
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
-for (const s of shots) {
+for (const s of shots.filter((x) => !only || x.slug === only)) {
   await page.goto(base + s.path, { waitUntil: 'networkidle' });
   await page.screenshot({ path: `src/assets/samples/${s.slug}.png`, clip: { x: 0, y: 0, width: 1280, height: 800 } });
   console.log('ok', s.slug);

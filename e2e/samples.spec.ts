@@ -229,3 +229,107 @@ test.describe('Clinica Alba', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 });
+
+const GB = '/es/muestras/grupo-basalto';
+test.describe('Grupo Basalto', () => {
+  test('indice: tarjeta con captura y enlace a la demo', async ({ page }) => {
+    await page.goto('/es/muestras');
+    const card = page.locator('article.card', { has: page.getByRole('heading', { name: 'Grupo Basalto' }) });
+    await expect(card.locator('img')).toBeVisible();
+    await expect(card.getByRole('link', { name: /Ver demo/ })).toHaveAttribute('href', GB);
+  });
+
+  test('SampleBar, WhatsApp de ejemplo, recuadro y marcas de ejemplo', async ({ page }) => {
+    await page.goto(GB);
+    await expect(page.locator('.samplebar__text')).toHaveText(/Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/);
+    await expect(page.locator('.samplebar').getByRole('link', { name: 'Volver' })).toHaveAttribute('href', '/es/muestras');
+    await expect(page.locator('a.wa')).toHaveAttribute('href', /^https:\/\/wa\.me\/5210000000000/);
+    await expect(page.locator('a.wa')).toContainText('Ejemplo');
+    await expect(page.getByRole('complementary', { name: 'Qué incluye este sitio' })).toContainText('GeneralContractor');
+    await expect(page.locator('.stats .ejemplo')).toHaveCount(3);
+    await expect(page.locator('.q-tag').first()).toHaveText('Certificación de ejemplo');
+    expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+  });
+
+  test('portafolio: filtros por tipo, estado y año', async ({ page }) => {
+    await page.goto(`${GB}/proyectos`);
+    const visible = page.locator('[data-project]:not([hidden])');
+    await expect(visible).toHaveCount(10);
+    await page.getByLabel('Tipo').selectOption('industrial');
+    await expect(visible).toHaveCount(3);
+    await page.getByLabel('Estado').selectOption('en-obra');
+    await expect(visible).toHaveCount(1);
+    await expect(page.locator('[data-count]')).toContainText('Mostrando 1 de 10');
+    await page.getByLabel('Año').selectOption('2020');
+    await expect(page.locator('[data-empty]')).toBeVisible();
+    await page.getByRole('button', { name: 'Limpiar filtros' }).click();
+    await expect(visible).toHaveCount(10);
+    await expect(page.locator('[data-empty]')).toBeHidden();
+    await page.getByLabel('Año').selectOption('2025');
+    await expect(visible).toHaveCount(3);
+  });
+
+  test('ficha de proyecto: datos, alcance y JSON-LD', async ({ page }) => {
+    await page.goto(`${GB}/proyectos`);
+    await page.getByRole('link', { name: 'Torre Sauce' }).first().click();
+    await expect(page).toHaveURL(`${GB}/proyectos/torre-sauce`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Torre Sauce');
+    await expect(page.locator('.fx')).toContainText('18,400 m²');
+    await expect(page.locator('.fx .ejemplo').first()).toHaveText('Ejemplo');
+    await expect(page.getByRole('heading', { name: 'Alcance' })).toBeVisible();
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+    expect(ld['@type']).toBe('BreadcrumbList');
+  });
+
+  test('cotización simulada: validación, rango, aviso de demo y sin peticiones no-GET', async ({ page }) => {
+    const posts: string[] = [];
+    page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+    await page.goto(`${GB}/cotizacion`);
+    await page.getByRole('button', { name: 'Calcular rango de ejemplo' }).click();
+    await expect(page.locator('#q-m2-e')).toContainText('entre 20 y 100,000');
+    await expect(page.getByLabel('Superficie en m²')).toBeFocused();
+    await page.getByLabel('Superficie en m²').fill('1000');
+    await page.getByRole('radio', { name: 'Industrial' }).check();
+    await page.getByRole('button', { name: 'Calcular rango de ejemplo' }).click();
+    await expect(page.locator('#q-place-e')).toContainText('ubicación');
+    await page.getByLabel('Ubicación de la obra').fill('Zona inventada');
+    await page.getByLabel('Plazo deseado').selectOption('holgado');
+    await page.getByRole('button', { name: 'Calcular rango de ejemplo' }).click();
+    await expect(page.getByRole('heading', { name: /Cotización simulada/ })).toBeFocused();
+    await expect(page.locator('[data-range]')).toContainText('$8,820,000 MXN');
+    await expect(page.locator('[data-range]')).toContainText('$10,780,000 MXN');
+    await expect(page.locator('[data-done]')).toContainText('No se envió nada');
+    await page.getByRole('button', { name: 'Probar otra cotización' }).click();
+    await expect(page.getByLabel('Superficie en m²')).toHaveValue('');
+    expect(posts).toEqual([]);
+    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  });
+
+  test('JSON-LD: GeneralContractor y FAQPage; llms.txt', async ({ page, request }) => {
+    await page.goto(GB);
+    const all = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    expect(all.find((o) => o['@graph'])['@graph'][0]['@type']).toBe('GeneralContractor');
+    expect(all.find((o) => o['@type'] === 'FAQPage').mainEntity.length).toBeGreaterThanOrEqual(6);
+    expect(await (await request.get(`${GB}/llms.txt`)).text()).toContain('EJEMPLO');
+  });
+
+  for (const path of [GB, `${GB}/proyectos`, `${GB}/proyectos/cielo-norte`, `${GB}/cotizacion`]) {
+    test(`${path}: axe AA y sin desborde`, async ({ page }) => {
+      await page.goto(path);
+      expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+      const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+  test('cotización: axe con errores y con confirmación', async ({ page }) => {
+    await page.goto(`${GB}/cotizacion`);
+    await page.getByRole('button', { name: 'Calcular rango de ejemplo' }).click();
+    let r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    await page.getByLabel('Superficie en m²').fill('200');
+    await page.getByLabel('Ubicación de la obra').fill('Zona inventada');
+    await page.getByRole('button', { name: 'Calcular rango de ejemplo' }).click();
+    r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+});
