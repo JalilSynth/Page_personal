@@ -1,0 +1,103 @@
+---
+import Demo from '../../layouts/Demo.astro';
+import '../../styles/demo-forecast.css';
+import { fcT, locale, shellT } from '../../i18n/demos';
+import type { Lang } from '../../i18n/ui';
+import { fill } from '../../lib/text';
+import { generateDemand, monthLabel, originRange, runLab } from '../../lib/forecast';
+import { makeFcFmt, renderFcChart, renderFcMetrics, renderFcSummary, renderFcTable, type FcState } from '../../lib/forecast-view';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = fcT(lang);
+const T = shellT(lang);
+const fmt = makeFcFmt(locale(lang));
+const y = generateDemand();
+const s: FcState = { model: 'hw', level: 80, horizon: 6, windows: 6, origin: 60 };
+const lab = runLab(y, s.model, s);
+const range = originRange(y.length, s.horizon, s.windows);
+const serviceTitle = 'Forecasting';
+---
+<Demo lang={lang} title={L.title} description={L.metaDescription} demo="forecast" service={{ slug: 'forecasting', title: serviceTitle }}>
+  <div class="wrap lab" data-fc data-locale={locale(lang)} data-labels={JSON.stringify(L)}>
+    <header class="head">
+      <h1>{L.title}</h1>
+      <p class="head__lead">{L.lead}</p>
+      <p class="synth"><strong>{T.synthetic}</strong> {L.synth}</p>
+    </header>
+    <noscript><p class="noscript">{T.noJs}</p></noscript>
+
+    <section class="panel controls" aria-labelledby="f-controls">
+      <h2 id="f-controls" class="panel__title">{L.controls}</h2>
+      <div class="controls__grid">
+        <fieldset class="field">
+          <legend>{L.model}</legend>
+          <div class="seg seg--stack">
+            <label><input type="radio" name="model" value="hw" checked /><span>{L.hw}<small>{L.modelHwNote}</small></span></label>
+            <label><input type="radio" name="model" value="snaive" /><span>{L.snaive}<small>{L.modelSnaiveNote}</small></span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-h">{L.horizon}: <output id="f-hv" for="f-h" data-out="hv">{s.horizon} {L.months}</output></label>
+          <input id="f-h" type="range" name="horizon" min="1" max="12" step="1" value={s.horizon} />
+          <p class="field__hint">1 – 12 {L.months}</p>
+        </div>
+        <div class="field">
+          <label for="f-w">{L.windows}: <output id="f-wv" for="f-w" data-out="wv">{s.windows}</output></label>
+          <input id="f-w" type="range" name="windows" min="3" max="12" step="1" value={s.windows} />
+          <p class="field__hint">{L.windowsHint}</p>
+        </div>
+        <div class="field">
+          <label for="f-o">{L.origin}: <output id="f-ov" for="f-o" data-out="ov">{monthLabel(s.origin - 1)}</output></label>
+          <input id="f-o" type="range" name="origin" min={range.min} max={range.max} step="1" value={s.origin} />
+          <p class="field__hint">{L.originHint}</p>
+        </div>
+        <fieldset class="field">
+          <legend>{L.level}</legend>
+          <div class="seg">
+            <label><input type="radio" name="level" value="80" checked /><span>80 %</span></label>
+            <label><input type="radio" name="level" value="95" /><span>95 %</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <p class="sr-only" role="status" data-out="summary">{renderFcSummary(lab, s, L, fmt)}</p>
+
+    <div class="stage">
+      <section class="panel" aria-labelledby="f-chart">
+        <h2 id="f-chart" class="panel__title">{L.chartTitle}</h2>
+        <p class="panel__lead">{L.chartLead}</p>
+        <ul class="legend" aria-hidden="true">
+          <li><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-hist" x1="0" x2="28" y1="4" y2="4" /></svg>{L.seen}</li>
+          <li><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-after" x1="0" x2="28" y1="4" y2="4" /></svg>{L.happened}</li>
+          <li><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-fc" x1="0" x2="28" y1="4" y2="4" /></svg>{L.forecast}</li>
+          <li><svg width="28" height="10" viewBox="0 0 28 10"><rect class="ch-band" width="28" height="10" /></svg><span data-out="levelname">{fill(L.interval, { n: s.level })}</span></li>
+          <li data-out="baseline-legend"><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-base" x1="0" x2="28" y1="4" y2="4" /></svg>{L.baselineLine}</li>
+        </ul>
+        <div class="chartbox" data-out="chart" set:html={renderFcChart(y, lab, s, L, fmt, 720)} />
+        <details class="alt">
+          <summary>{L.tableToggle}</summary>
+          <div data-out="table" set:html={renderFcTable(y, lab, s, L, fmt)} />
+        </details>
+      </section>
+
+      <section class="panel" aria-labelledby="f-metrics">
+        <h2 id="f-metrics" class="panel__title">{L.metricsTitle}</h2>
+        <div data-out="metrics" set:html={renderFcMetrics(lab, s, L, fmt)} />
+      </section>
+    </div>
+
+    <section class="panel defs-panel" aria-labelledby="f-defs">
+      <details open>
+        <summary id="f-defs">{L.defsTitle}</summary>
+        <dl class="defs">
+          {L.defs.map(([term, def]) => (<div><dt>{term}</dt><dd>{def}</dd></div>))}
+        </dl>
+      </details>
+    </section>
+  </div>
+</Demo>
+<script>
+  import { initForecast } from '../../scripts/forecast-lab';
+  initForecast();
+</script>
