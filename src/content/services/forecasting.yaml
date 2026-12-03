@@ -1,6 +1,7 @@
 division: data-ai
 order: 1
 draft: false
+demo: forecast-lab
 title: { en: "Forecasting", es: "Forecasting: pronóstico de demanda y ventas" }
 tagline:
   en: "Probabilistic forecasts for demand, sales or load, with an interval you can plan around."

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import Price from '../components/Price.astro';
+import AnatomyForecast from '../components/AnatomyForecast.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { getPublishedServices, groupByDivision } from '../lib/services';
@@ -21,11 +22,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     {groups.map((g, i) => (
       <section class="div" aria-labelledby={`div-${g.division}`}>
-        <header class="div__head">
-          <p class="hud">{t('services.module')} {pad(i + 1)}</p>
-          <h2 id={`div-${g.division}`}>{t(`services.div.${g.division}`)}</h2>
-          <p class="desc">{t(`services.div.${g.division}.desc`)}</p>
-        </header>
+        <div class:list={['div__top', g.division === 'data-ai' && 'div__top--fig']}>
+          <header class="div__head">
+            <p class="hud">{t('services.module')} {pad(i + 1)}</p>
+            <h2 id={`div-${g.division}`}>{t(`services.div.${g.division}`)}</h2>
+            <p class="desc">{t(`services.div.${g.division}.desc`)}</p>
+          </header>
+          {g.division === 'data-ai' && <AnatomyForecast lang={lang} />}
+        </div>
         <ul class="grid">
           {g.items.map((s, j) => {
             const c = cheapest(s.data, 'mxn');
@@ -55,6 +59,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
   .tools { margin-top: var(--space-8); min-height: 44px; }
   .div { margin-top: var(--space-16); padding-top: var(--space-6); border-top: 1px solid var(--color-line-strong); }
+  .div__top--fig { display: grid; gap: var(--space-8); }
+  @media (min-width: 960px) { .div__top--fig { grid-template-columns: minmax(0, 1fr) 26rem; align-items: start; } }
   .div__head { display: grid; gap: var(--space-2); max-width: var(--measure); }
   .div__head h2 { margin: 0; }
   .desc { color: var(--color-text-2); margin: 0; }

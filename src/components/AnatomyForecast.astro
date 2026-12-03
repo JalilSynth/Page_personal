@@ -1,0 +1,157 @@
+---
+/**
+ * Figura «máquina de pronóstico» de la división Datos e IA (estilo Anatomy: una idea técnica
+ * dibujada como máquina con piezas rotuladas). SVG propio, tema oscuro, solo tokens UNSC.
+ * El flujo se anima con CSS (stroke-dashoffset) y se queda quieto con prefers-reduced-motion.
+ */
+import { href } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    label: 'Forecast machine',
+    alt: 'Diagram of a forecasting pipeline. Monthly history enters; a seasonal-naive baseline and a model run side by side; a rolling backtest scores both on earlier windows; the forecast leaves with a prediction interval, a WAPE against the baseline and an interval coverage.',
+    hist: 'History',
+    histN: '72 months',
+    base: 'Baseline',
+    baseSub: 'Seasonal naive',
+    model: 'Model',
+    modelSub: 'Holt-Winters',
+    back: 'Backtest',
+    backSub: 'rolling windows',
+    fc: 'Forecast',
+    fcSub: 'with interval',
+    metrics: 'WAPE and coverage',
+    train: 'train',
+    test: 'test',
+    cap: 'Every forecast I deliver goes through these four stages: a baseline it has to beat, a backtest on earlier windows, and an interval whose coverage is measured instead of assumed.',
+    tryLab: 'Try the forecast lab',
+    tryKpi: 'Try the KPI dashboard',
+  },
+  es: {
+    label: 'Máquina de pronóstico',
+    alt: 'Diagrama de un pipeline de pronóstico. Entra el historial mensual; una línea base naive estacional y un modelo corren lado a lado; un backtest móvil califica a los dos en ventanas anteriores; sale el pronóstico con intervalo de predicción, un WAPE contra la línea base y la cobertura del intervalo.',
+    hist: 'Historial',
+    histN: '72 meses',
+    base: 'Línea base',
+    baseSub: 'Naive estacional',
+    model: 'Modelo',
+    modelSub: 'Holt-Winters',
+    back: 'Backtest',
+    backSub: 'ventanas móviles',
+    fc: 'Pronóstico',
+    fcSub: 'con intervalo',
+    metrics: 'WAPE y cobertura',
+    train: 'entrena',
+    test: 'prueba',
+    cap: 'Cada pronóstico que entrego pasa por estas cuatro etapas: una línea base que tiene que superar, un backtest en ventanas anteriores y un intervalo cuya cobertura se mide en lugar de suponerse.',
+    tryLab: 'Prueba el laboratorio de pronóstico',
+    tryKpi: 'Prueba el dashboard de KPI',
+  },
+}[lang];
+
+const f = (i: number) => 0.5 * Math.sin((2 * Math.PI * (i + 3)) / 12) + (i / 72) * 1.1 + 0.1 * Math.sin(i * 1.9);
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const path = (pts: Array<[number, number]>) => pts.map((p, k) => `${k ? 'L' : 'M'}${r1(p[0])} ${r1(p[1])}`).join('');
+const hist = path(Array.from({ length: 72 }, (_, i): [number, number] => [20 + i * (320 / 71), 74 - f(i) * 30]));
+// Panel de pronóstico: 24 meses vistos y 12 de pronóstico con un cono que se abre.
+const X0 = 20, XS = 232, XE = 340;
+const sx = (i: number) => X0 + (i * (XE - X0)) / 35;
+const sy = (i: number) => 392 - (f(i + 36) - 0.2) * 26;
+const seen = path(Array.from({ length: 24 }, (_, i): [number, number] => [sx(i), sy(i)]));
+const fcLine = path(Array.from({ length: 13 }, (_, k): [number, number] => [sx(23 + k), sy(23 + k)]));
+const up = Array.from({ length: 13 }, (_, k): [number, number] => [sx(23 + k), sy(23 + k) - 2 - k * 1.5]);
+const lo = Array.from({ length: 13 }, (_, k): [number, number] => [sx(23 + k), sy(23 + k) + 2 + k * 1.5]);
+const band = `${path(up)}L${[...lo].reverse().map((p) => `${r1(p[0])} ${r1(p[1])}`).join('L')}Z`;
+void XS;
+// Ventanas del backtest: el origen avanza una posición en cada fila.
+const rows = Array.from({ length: 5 }, (_, k) => ({ y: 252 + k * 12, trainW: 120 + k * 14, testW: 44 }));
+---
+<figure class="anat">
+  <svg viewBox="0 0 360 420" width="360" height="420" role="img" aria-label={T.alt}>
+    <!-- 01 historial -->
+    <rect class="panel" x="8" y="8" width="344" height="92" />
+    <text class="lab" x="20" y="26"><tspan class="num">01</tspan> {T.hist}</text>
+    <text class="lab lab--2" x="340" y="26" text-anchor="end">{T.histN}</text>
+    <path class="series" d={hist} />
+
+    <!-- tuberías -->
+    <path class="pipe" d="M180 100 V116 M180 116 H90 V132 M180 116 H270 V132" />
+    <path class="flow" d="M180 100 V116 M180 116 H90 V132 M180 116 H270 V132" />
+
+    <!-- 02 línea base y modelo -->
+    <rect class="panel" x="8" y="132" width="164" height="68" />
+    <text class="lab" x="20" y="150"><tspan class="num">02a</tspan> {T.base}</text>
+    <text class="lab lab--2" x="20" y="166">{T.baseSub}</text>
+    <path class="glyph glyph--base" d="M20 190 H44 V180 H68 V190 H92 V180 H116 V190 H140 V180 H160" />
+    <rect class="panel panel--hi" x="188" y="132" width="164" height="68" />
+    <text class="lab" x="200" y="150"><tspan class="num">02b</tspan> {T.model}</text>
+    <text class="lab lab--2" x="200" y="166">{T.modelSub}</text>
+    <path class="glyph glyph--model" d="M200 190 C215 172 225 192 240 178 S265 190 280 174 S305 186 320 168 S338 176 340 170" />
+
+    <path class="pipe" d="M90 200 V216 H180 V228 M270 200 V216 H180" />
+    <path class="flow" d="M90 200 V216 H180 V228 M270 200 V216 H180" />
+
+    <!-- 03 backtest -->
+    <rect class="panel" x="8" y="228" width="344" height="92" />
+    <text class="lab" x="20" y="246"><tspan class="num">03</tspan> {T.back}</text>
+    <text class="lab lab--2" x="340" y="246" text-anchor="end">{T.backSub}</text>
+    {rows.map((r, k) => (
+      <g>
+        <rect class="train" x="20" y={r.y + 6} width={r.trainW} height="8" />
+        <rect class="test" x={20 + r.trainW + 2} y={r.y + 6} width={r.testW} height="8" />
+        {k === 0 && <text class="lab lab--2 lab--sm" x={20 + r.trainW + 52} y={r.y + 14}>{T.test}</text>}
+      </g>
+    ))}
+
+    <path class="pipe" d="M180 320 V336" />
+    <path class="flow" d="M180 320 V336" />
+
+    <!-- 04 pronóstico -->
+    <rect class="panel panel--hi" x="8" y="336" width="344" height="76" />
+    <text class="lab" x="20" y="353"><tspan class="num">04</tspan> {T.fc}</text>
+    <text class="lab lab--2" x="128" y="353">{T.fcSub}</text>
+    <path class="band" d={band} />
+    <path class="series series--seen" d={seen} />
+    <path class="series series--fc" d={fcLine} />
+    <text class="lab lab--2" x="340" y="353" text-anchor="end">{T.metrics}</text>
+  </svg>
+  <figcaption>
+    <p>{T.cap}</p>
+    <p class="links">
+      <a href={href(lang, '/demos/forecast-lab')}>{T.tryLab}</a>
+      <a href={href(lang, '/demos/kpi-dashboard')}>{T.tryKpi}</a>
+    </p>
+  </figcaption>
+</figure>
+<style>
+  .anat { margin: 0; display: grid; gap: var(--space-4); max-width: 26rem; }
+  svg { display: block; width: 100%; height: auto; }
+  .panel { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-width: 1; }
+  .panel--hi { stroke: var(--color-primary); }
+  .lab { font-family: var(--font-mono); font-size: 11px; fill: var(--color-text); letter-spacing: 0.04em; }
+  .lab--2 { fill: var(--color-text-2); }
+  .lab--sm { font-size: 10px; }
+  .num { fill: var(--color-accent); }
+  .series { fill: none; stroke: var(--color-text-2); stroke-width: 1.5; stroke-linejoin: round; }
+  .series--seen { stroke: var(--color-text); }
+  .series--fc { stroke: var(--color-primary); stroke-width: 2; }
+  .band { fill: var(--color-primary); fill-opacity: 0.2; }
+  .glyph { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .glyph--base { stroke: var(--color-line-strong); }
+  .glyph--model { stroke: var(--color-primary); }
+  .pipe { fill: none; stroke: var(--color-line-strong); stroke-width: 1.5; }
+  .flow { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-dasharray: 3 9; }
+  .train { fill: var(--color-line-strong); }
+  .test { fill: none; stroke: var(--color-accent); stroke-width: 1.5; }
+  figcaption { color: var(--color-text-2); font-size: 0.9375rem; display: grid; gap: var(--space-3); }
+  figcaption p { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flow { animation: flow 1.6s linear infinite; }
+  }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+</style>

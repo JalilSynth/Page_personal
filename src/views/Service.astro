@@ -74,7 +74,8 @@ const contact = (pkgId?: string) => {
     {d.demo && (
       <section aria-labelledby="s-demo">
         <h2 id="s-demo">{t('services.demo')}</h2>
-        <p data-light><Button3D href={`/demos/${d.demo}`} variant="accent">{t('services.demoOpen')}</Button3D></p>
+        <p class="prose-ui">{t('services.demoNote')}</p>
+        <p data-light><Button3D href={href(lang, `/demos/${d.demo}`)} variant="accent">{t('services.demoOpen')}</Button3D></p>
       </section>
     )}
 
@@ -139,4 +140,5 @@ const contact = (pkgId?: string) => {
   .cta { padding: var(--space-8) var(--space-6); max-width: 44rem; }
   .cta h2 { margin-bottom: var(--space-3); }
   .cta p[data-light] { margin-top: var(--space-6); }
+  section[aria-labelledby='s-demo'] p[data-light] { margin-top: var(--space-6); }
 </style>

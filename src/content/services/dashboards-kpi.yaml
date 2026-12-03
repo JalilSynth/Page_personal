@@ -1,6 +1,7 @@
 division: data-ai
 order: 2
 draft: false
+demo: kpi-dashboard
 title: { en: "Dashboards and KPIs", es: "Dashboards y KPI" }
 tagline:
   en: "One screen with the 10 numbers that run your business, refreshed without anyone copying and pasting."
