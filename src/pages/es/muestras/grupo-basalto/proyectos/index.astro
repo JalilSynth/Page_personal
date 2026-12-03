@@ -18,7 +18,7 @@ import { BASE, projects, statuses, types, yearsOf } from '../../../../../lib/gru
     </form>
     <p class="count" data-count>Mostrando {projects.length} de {projects.length} proyectos</p>
     <ul class="pcards" data-list>
-      {projects.map((p) => <ProjectCard p={p} />)}
+      {projects.map((p) => <ProjectCard p={p} level={2} />)}
     </ul>
     <p class="empty" data-empty hidden>Ningún proyecto coincide con esos filtros. Prueba con otra combinación o limpia los filtros.</p>
   </div>

@@ -98,10 +98,11 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 .pcard__art svg { display: block; width: 100%; height: auto; transition: transform 300ms; }
 .pcard:hover .pcard__art svg { transform: scale(1.04); }
 .pcard__body { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
-.pcard h3 a { text-decoration: none; }
-.pcard h3 a::after { content: ''; position: absolute; inset: 0; }
+.pcard h2, .pcard h3 { font-size: 1.625rem; line-height: 1.05; }
+.pcard h2 a, .pcard h3 a { text-decoration: none; }
+.pcard h2 a::after, .pcard h3 a::after { content: ''; position: absolute; inset: 0; }
 .pcard:focus-within { outline: 3px solid var(--ink); outline-offset: -6px; }
-.pcard h3 a:focus-visible { outline: 0; }
+.pcard h2 a:focus-visible, .pcard h3 a:focus-visible { outline: 0; }
 .meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; font: 700 0.9375rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
 .meta span { padding: 0 0.5rem; border: 2px solid var(--ink); }
 .meta .st-en-obra { background: var(--yel); }
