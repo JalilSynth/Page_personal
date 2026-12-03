@@ -155,3 +155,77 @@ test.describe('Tierra Alta', () => {
     });
   }
 });
+
+const CA = '/es/muestras/clinica-alba';
+test.describe('Clinica Alba', () => {
+  test('indice: tarjeta con enlace a la demo', async ({ page }) => {
+    await page.goto('/es/muestras');
+    const card = page.locator('article.card', { has: page.getByRole('heading', { name: 'Clínica Alba' }) });
+    await expect(card.locator('img')).toBeVisible();
+    await expect(card.getByRole('link', { name: /Ver demo/ })).toHaveAttribute('href', CA);
+  });
+
+  test('SampleBar, aviso 911, WhatsApp de ejemplo y recuadro', async ({ page }) => {
+    await page.goto(CA);
+    await expect(page.locator('.samplebar__text')).toHaveText(/Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/);
+    await expect(page.locator('.ca-emerg')).toContainText('En una emergencia llama al 911');
+    await expect(page.locator('a.wa')).toHaveAttribute('href', /^https:\/\/wa\.me\/5215550000000/);
+    await expect(page.locator('a.wa')).toContainText('Ejemplo');
+    await expect(page.getByRole('complementary', { name: 'Qué incluye este sitio' })).toContainText('MedicalClinic');
+    await expect(page.locator('.doc .ejemplo').first()).toHaveText('Ejemplo');
+    expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+  });
+
+  test('agenda simulada: flujo completo, aviso de demo y sin peticiones de datos', async ({ page }) => {
+    const posts: string[] = [];
+    page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+    await page.goto(`${CA}/agenda`);
+    await expect(page.getByRole('button', { name: 'Simular cita' })).toBeDisabled();
+    await page.getByLabel('Especialidad').selectOption('pediatria');
+    await expect(page.getByLabel('Médico')).toHaveValue('ximena-torrealba');
+    await page.locator('[data-days] label').nth(1).click();
+    await page.locator('[data-times] label').first().click();
+    await expect(page.locator('[data-summary]')).toContainText('Pediatría');
+    await page.getByRole('button', { name: 'Simular cita' }).click();
+    await expect(page.getByRole('heading', { name: /Cita simulada/ })).toBeFocused();
+    await expect(page.locator('[data-done]')).toContainText('No se agendó nada');
+    await expect(page.locator('[data-done]')).toContainText('no se envió nada');
+    await expect(page.locator('[data-result]')).toContainText('Dra. Ximena Torrealba');
+    await page.getByRole('button', { name: 'Probar otra cita' }).click();
+    await expect(page.getByLabel('Especialidad')).toHaveValue('');
+    expect(posts).toEqual([]);
+    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  });
+
+  test('JSON-LD: MedicalClinic, Physician y FAQPage; llms.txt', async ({ page, request }) => {
+    await page.goto(CA);
+    const all = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    const graph = all.find((o) => o['@graph'])['@graph'];
+    expect(graph[0]['@type']).toBe('MedicalClinic');
+    expect(graph.some((n: { '@type': string }) => n['@type'] === 'Physician')).toBe(true);
+    expect(all.find((o) => o['@type'] === 'FAQPage').mainEntity.length).toBeGreaterThanOrEqual(6);
+    expect(await (await request.get(`${CA}/llms.txt`)).text()).toContain('EJEMPLO');
+  });
+
+  test('privacidad: marcada como plantilla de ejemplo', async ({ page }) => {
+    await page.goto(`${CA}/privacidad`);
+    await expect(page.locator('.notice').first()).toContainText('no es asesoría legal');
+  });
+
+  for (const path of [CA, `${CA}/agenda`, `${CA}/privacidad`]) {
+    test(`${path}: axe AA y sin desborde`, async ({ page }) => {
+      await page.goto(path);
+      expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+      const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+  test('agenda: axe con el flujo abierto', async ({ page }) => {
+    await page.goto(`${CA}/agenda`);
+    await page.getByLabel('Especialidad').selectOption('medicina-general');
+    await page.getByLabel('Médico').selectOption('teodoro-albarran');
+    await page.locator('[data-days] label').first().click();
+    const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+});
