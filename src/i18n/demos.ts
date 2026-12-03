@@ -6,18 +6,12 @@ import type { Lang } from './ui';
 
 const shell = {
   en: {
-    banner: 'Demo — built by Jalil',
-    service: 'Service behind it',
-    home: 'Back to the site',
     langName: 'Español',
     skip: 'Skip to the demo',
     synthetic: 'Synthetic data',
     noJs: 'This demo draws its charts in your browser. Turn on JavaScript to use the filters; the definitions below still apply.',
   },
   es: {
-    banner: 'Demo — hecha por Jalil',
-    service: 'El servicio detrás',
-    home: 'Volver al sitio',
     langName: 'English',
     skip: 'Saltar a la demo',
     synthetic: 'Datos sintéticos',

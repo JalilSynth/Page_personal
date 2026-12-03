@@ -1,0 +1,50 @@
+---
+/**
+ * Barra delgada FIJA arriba de las demos y de los sitios de muestra: «Sitio de muestra de
+ * J. Muñoz Robles · Volver», más el enlace de idioma. No usa el cromo de UNSC: toma los colores de
+ * --banner-bg / --banner-fg / --banner-link si la página los define.
+ * Reserva su altura (--samplebar-h) con padding en el body y scroll-padding en html, así no tapa
+ * contenido ni el foco.
+ */
+import { href, stripLang, other } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Ruta sin idioma a la que lleva «Volver» (p. ej. /services/dashboards-kpi). */
+  back: string;
+}
+const { lang, back } = Astro.props;
+const path = stripLang(Astro.url.pathname);
+const alt = other(lang);
+const T = {
+  es: { by: 'Sitio de muestra de J. Muñoz Robles', back: 'Volver', label: 'Sitio de muestra', switch: 'Cambiar a English' },
+  en: { by: 'Sample site by J. Muñoz Robles', back: 'Back', label: 'Sample site', switch: 'Switch to Español' },
+}[lang];
+---
+<div class="samplebar" role="region" aria-label={T.label}>
+  <p class="samplebar__text">
+    <span class="samplebar__by">{T.by}</span>
+    <span aria-hidden="true"> · </span>
+    <a href={href(lang, back)}>{T.back}</a>
+  </p>
+  <a class="samplebar__lang" href={href(alt, path)} hreflang={alt} lang={alt} aria-label={T.switch}>{alt.toUpperCase()}</a>
+</div>
+<style is:global>
+  :root { --samplebar-h: 2.25rem; }
+  html { scroll-padding-top: calc(var(--samplebar-h) + 1rem); }
+  body { padding-top: var(--samplebar-h); }
+  .samplebar {
+    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--samplebar-h);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    background: var(--banner-bg, #111); color: var(--banner-fg, #fff); font-size: 0.8125rem; line-height: 1;
+  }
+  .samplebar__text { margin: 0; display: flex; align-items: center; gap: 0.35rem; min-width: 0; white-space: nowrap; }
+  .samplebar__by { overflow: hidden; text-overflow: ellipsis; }
+  .samplebar a { color: var(--banner-link, #fff); display: inline-flex; align-items: center; min-height: var(--samplebar-h); font-weight: 600; }
+  .samplebar a:hover { color: var(--banner-fg, #fff); }
+  .samplebar a:focus-visible { outline: 2px solid var(--banner-link, #fff); outline-offset: -3px; }
+  .samplebar__lang { padding-inline: 0.5rem; letter-spacing: 0.06em; }
+  @media (max-width: 420px) { .samplebar { font-size: 0.75rem; gap: 0.5rem; } }
+</style>

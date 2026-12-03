@@ -1,11 +1,12 @@
 ---
 /**
  * Armazón de las demos (/demos/*). No usa el cromo de UNSC (Header, Footer, tokens): cada demo
- * trae su propia identidad. Lo común es el banner «Demo — built by Jalil», el enlace a la ficha
- * del servicio que la produce y el cambio de idioma.
+ * trae su propia identidad. Lo común es la barra fija SampleBar («Sitio de muestra de J. Muñoz Robles ·
+ * Volver», que lleva a la ficha del servicio que la produce) y el cambio de idioma.
  */
 import '../styles/demo-shell.css';
-import { href, stripLang, other } from '../i18n/utils';
+import SampleBar from '../components/SampleBar.astro';
+import { href, stripLang } from '../i18n/utils';
 import { shellT } from '../i18n/demos';
 import type { Lang } from '../i18n/ui';
 
@@ -44,14 +45,7 @@ const bg = demo === 'kpi' ? '#eef2ef' : '#e9eef6';
   </head>
   <body class={`demo demo--${demo}`}>
     <a class="skip" href="#demo">{T.skip}</a>
-    <header class="banner">
-      <p class="banner__tag">{T.banner}</p>
-      <nav class="banner__nav" aria-label="Demo">
-        <a href={href(lang, `/services/${service.slug}`)}>{T.service}: {service.title}</a>
-        <a href={href(lang, '/')}>{T.home}</a>
-        <a href={href(other(lang), path)} hreflang={other(lang)} lang={other(lang)}>{T.langName}</a>
-      </nav>
-    </header>
+    <SampleBar lang={lang} back={`/services/${service.slug}`} />
     <main id="demo" tabindex="-1">
       <slot />
     </main>

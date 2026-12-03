@@ -1,7 +1,7 @@
 /* Mecánica común de las demos. La apariencia (color, tipografía, composición) es de cada demo:
    demo-kpi.css y demo-forecast.css. Nada de esto toca los tokens de UNSC. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.55; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -11,14 +11,9 @@ a:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .sr-only { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; }
-.skip:focus { top: 1rem; }
+.skip:focus { top: calc(var(--samplebar-h, 0px) + 0.5rem); }
+.skip { z-index: 60; }
 .skip:hover { color: var(--bg); }
-
-.banner { background: var(--banner-bg); color: var(--banner-fg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; padding: 0.35rem clamp(1rem, 4vw, 2rem); }
-.banner__tag { font-weight: 700; letter-spacing: 0.01em; padding-block: 0.5rem; }
-.banner__nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.banner__nav a { color: var(--banner-link); display: inline-flex; align-items: center; min-height: 44px; }
-.banner__nav a:hover { color: var(--banner-fg); }
 
 .wrap { width: min(100% - 2rem, 76rem); margin-inline: auto; }
 .tablewrap { overflow-x: auto; max-width: 100%; }

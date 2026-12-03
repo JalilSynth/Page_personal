@@ -36,7 +36,7 @@
 .layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) {
   .layout { grid-template-columns: 14.5rem minmax(0, 1fr); gap: 3rem; align-items: start; }
-  .rail { position: sticky; top: 1rem; }
+  .rail { position: sticky; top: calc(var(--samplebar-h, 0px) + 1rem); }
 }
 .rail { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; }
 @media (min-width: 900px) { .rail { flex-direction: column; flex-wrap: nowrap; gap: 1.5rem; } }

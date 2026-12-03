@@ -11,13 +11,28 @@ const demos = [
 
 for (const [lang, path, slug] of demos) {
   test.describe(path, () => {
-    test('banner, enlace a la ficha, datos sintéticos y sin desborde', async ({ page }) => {
+    test('barra delgada fija, enlace a la ficha, datos sintéticos y sin desborde', async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
-      await expect(page.locator('.banner__tag')).toHaveText(lang === 'es' ? 'Demo — hecha por Jalil' : 'Demo — built by Jalil');
-      await expect(page.locator('.banner__nav a').first()).toHaveAttribute('href', `${lang === 'es' ? '/es' : ''}/services/${slug}`);
+      const bar = page.locator('.samplebar');
+      await expect(bar.locator('.samplebar__text')).toHaveText(lang === 'es' ? /Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/ : /Sample site by J\. Muñoz Robles\s*·\s*Back/);
+      await expect(bar.getByRole('link', { name: lang === 'es' ? 'Volver' : 'Back' })).toHaveAttribute('href', `${lang === 'es' ? '/es' : ''}/services/${slug}`);
+      await expect(bar.locator('.samplebar__lang')).toHaveAttribute('hreflang', lang === 'es' ? 'en' : 'es');
+      expect(await bar.evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
+      expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(40);
       await expect(page.locator('.synth')).toContainText(lang === 'es' ? 'Datos sintéticos' : 'Synthetic data');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    });
+    test('la barra fija no tapa el foco ni el contenido', async ({ page }) => {
+      await page.goto(path);
+      const barBottom = (await page.locator('.samplebar').boundingBox())!.height;
+      const h1Top = (await page.locator('h1').boundingBox())!.y;
+      expect(h1Top).toBeGreaterThanOrEqual(barBottom);
+      for (let i = 0; i < 40; i++) {
+        await page.keyboard.press('Tab');
+        const top = await page.evaluate(() => (document.activeElement && document.activeElement !== document.body ? document.activeElement.getBoundingClientRect().top : 999));
+        if (!(await page.locator('.samplebar :focus').count())) expect(top).toBeGreaterThanOrEqual(barBottom - 1);
+      }
     });
     test('axe sin violaciones AA', async ({ page }) => {
       await page.goto(path);
