@@ -333,3 +333,145 @@ test.describe('Grupo Basalto', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 });
+
+const RO = '/es/muestras/rivera-ochoa';
+test.describe('Rivera & Ochoa', () => {
+  test('indice: tarjeta con captura y enlace a la demo', async ({ page }) => {
+    await page.goto('/es/muestras');
+    const card = page.locator('article.card', { has: page.getByRole('heading', { name: 'Rivera & Ochoa' }) });
+    await expect(card.locator('img')).toBeVisible();
+    await expect(card.getByRole('link', { name: /Ver demo/ })).toHaveAttribute('href', RO);
+  });
+
+  test('SampleBar, WhatsApp de ejemplo, recuadro y marcas de ejemplo', async ({ page }) => {
+    await page.goto(RO);
+    await expect(page.locator('.samplebar__text')).toHaveText(/Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/);
+    await expect(page.locator('.samplebar').getByRole('link', { name: 'Volver' })).toHaveAttribute('href', '/es/muestras');
+    await expect(page.locator('a.wa')).toHaveAttribute('href', /^https:\/\/wa\.me\/5210000000000/);
+    await expect(page.locator('a.wa')).toContainText('Ejemplo');
+    await expect(page.getByRole('complementary', { name: 'Qué incluye este sitio' })).toContainText('AccountingService');
+    await expect(page.locator('.stats .ejemplo')).toHaveCount(3);
+    await expect(page.locator('.person .ced')).toHaveCount(4);
+    for (const t of await page.locator('.person .ced').allTextContents()) expect(t).toContain('Ejemplo');
+    await expect(page.locator('.area')).toHaveCount(6);
+    await expect(page.locator('.ro-foot')).toContainText('00 0000 0000');
+    expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+  });
+
+  test('calculadora: valores conocidos, validación y aviso', async ({ page }) => {
+    const posts: string[] = [];
+    page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+    await page.goto(`${RO}/calculadora`);
+    await expect(page.locator('.notice').first()).toContainText('no es asesoría fiscal');
+    await expect(page.locator('.notice').first()).toContainText('Tasas de ejemplo');
+    await page.getByRole('button', { name: 'Calcular ISR de ejemplo' }).click();
+    await expect(page.locator('#c-ingreso-e')).toContainText('Escribe un monto');
+    await expect(page.getByLabel(/Ingresos cobrados/)).toBeFocused();
+    await page.getByLabel(/Ingresos cobrados/).fill('999999');
+    await page.getByRole('button', { name: 'Calcular ISR de ejemplo' }).click();
+    await expect(page.locator('#c-ingreso-e')).toContainText('solo se calcula hasta');
+    await page.getByLabel(/Ingresos cobrados/).fill('45,000');
+    await page.getByRole('button', { name: 'Calcular ISR de ejemplo' }).click();
+    const isr = page.locator('.calc').first().locator('[data-result]');
+    await expect(isr).toBeVisible();
+    await expect(isr.locator('[data-out="tasa"]')).toHaveText('1.1 %');
+    await expect(isr.locator('[data-out="impuesto"]')).toHaveText('$495.00 MXN');
+    await expect(isr.locator('[data-out="neto"]')).toHaveText('$44,505.00 MXN');
+    await expect(isr).toContainText('no es asesoría fiscal');
+
+    await page.getByLabel(/Ventas del periodo/).fill('100000');
+    await page.getByLabel(/Compras y gastos/).fill('40,000');
+    await page.getByRole('button', { name: 'Calcular IVA de ejemplo' }).click();
+    const iva = page.locator('.calc').nth(1).locator('[data-result]');
+    await expect(iva.locator('[data-out="trasladado"]')).toHaveText('$16,000.00 MXN');
+    await expect(iva.locator('[data-out="acreditable"]')).toHaveText('$6,400.00 MXN');
+    await expect(iva.locator('[data-out="saldo-label"]')).toHaveText('Saldo a pagar (ejemplo)');
+    await expect(iva.locator('[data-out="saldo"]')).toHaveText('$9,600.00 MXN');
+    await page.getByLabel(/Compras y gastos/).fill('500000');
+    await page.getByRole('button', { name: 'Calcular IVA de ejemplo' }).click();
+    await expect(iva.locator('[data-out="saldo-label"]')).toHaveText('Saldo a favor (ejemplo)');
+    await page.getByLabel(/Ventas del periodo/).fill('x');
+    await page.getByRole('button', { name: 'Calcular IVA de ejemplo' }).click();
+    await expect(page.locator('#c-ventas-e')).toBeVisible();
+    expect(posts).toEqual([]);
+    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  });
+
+  test('blog: lista, artículo, marcas de ejemplo y BlogPosting', async ({ page }) => {
+    await page.goto(`${RO}/blog`);
+    await expect(page.locator('.post')).toHaveCount(3);
+    await expect(page.locator('.post .ejemplo')).toHaveCount(3);
+    await page.getByRole('link', { name: /Cinco hábitos/ }).click();
+    await expect(page).toHaveURL(`${RO}/blog/orden-documental-antes-de-cerrar-el-mes`);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Cinco hábitos');
+    await expect(page.locator('.article')).toContainText('no constituye asesoría');
+    await expect(page.locator('.article time')).toHaveAttribute('datetime', '2026-10-06');
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+    expect(ld['@type']).toBe('BlogPosting');
+    expect(ld.author['@type']).toBe('Person');
+    expect(ld.headline).toContain('ejemplo');
+  });
+
+  test('agenda simulada: flujo completo, aviso de demo y sin peticiones no-GET', async ({ page }) => {
+    const posts: string[] = [];
+    page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+    await page.goto(`${RO}/asesoria`);
+    await expect(page.getByRole('button', { name: 'Simular asesoría' })).toBeDisabled();
+    await page.getByLabel('Área').selectOption('fiscal');
+    await page.getByRole('radio', { name: 'En la oficina (ficticia)' }).check();
+    await page.locator('[data-days] input').first().check();
+    await page.locator('[data-times] input').first().check();
+    await expect(page.locator('[data-summary]')).toContainText('Fiscal');
+    await page.getByRole('button', { name: 'Simular asesoría' }).click();
+    await expect(page.getByRole('heading', { name: /Asesoría simulada/ })).toBeFocused();
+    await expect(page.locator('[data-done]')).toContainText('No se agendó nada');
+    await expect(page.locator('[data-result]')).toContainText('Fiscal');
+    await page.getByRole('button', { name: 'Probar otra asesoría' }).click();
+    await expect(page.getByLabel('Área')).toHaveValue('');
+    expect(posts).toEqual([]);
+    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  });
+
+  test('JSON-LD: AccountingService, LegalService y FAQPage parseables; llms.txt', async ({ page, request }) => {
+    await page.goto(RO);
+    const all = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    expect(all.find((o) => o['@graph'])['@graph'].map((n: { '@type': string }) => n['@type'])).toEqual(['AccountingService', 'LegalService']);
+    const faq = all.find((o) => o['@type'] === 'FAQPage');
+    expect(faq.mainEntity.length).toBeGreaterThanOrEqual(6);
+    const txt = await (await request.get(`${RO}/llms.txt`)).text();
+    expect(txt).toContain('EJEMPLO');
+    expect(txt).toContain('NO es asesoría fiscal');
+  });
+
+  for (const path of [RO, `${RO}/calculadora`, `${RO}/blog`, `${RO}/blog/primer-contrato-de-trabajo-preguntas`, `${RO}/asesoria`]) {
+    test(`${path}: axe AA y sin desborde`, async ({ page }) => {
+      await page.goto(path);
+      expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+      const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+  test('calculadora y agenda: axe con errores y resultados abiertos', async ({ page }) => {
+    await page.goto(`${RO}/calculadora`);
+    await page.getByRole('button', { name: 'Calcular ISR de ejemplo' }).click();
+    await page.getByRole('button', { name: 'Calcular IVA de ejemplo' }).click();
+    let r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    await page.getByLabel(/Ingresos cobrados/).fill('45000');
+    await page.getByRole('button', { name: 'Calcular ISR de ejemplo' }).click();
+    await page.getByLabel(/Ventas del periodo/).fill('100000');
+    await page.getByLabel(/Compras y gastos/).fill('40000');
+    await page.getByRole('button', { name: 'Calcular IVA de ejemplo' }).click();
+    r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    await page.goto(`${RO}/asesoria`);
+    await page.getByLabel('Área').selectOption('nomina');
+    await page.locator('[data-days] input').first().check();
+    await page.locator('[data-times] input').first().check();
+    r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    await page.getByRole('button', { name: 'Simular asesoría' }).click();
+    r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+});

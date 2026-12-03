@@ -199,7 +199,7 @@ blockquote footer { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--muted
 .rates { margin-top: 2.5rem; max-width: 40rem; }
 .rates h2 { font-size: 1.75rem; margin-bottom: 0.75rem; }
 .rates table { background: var(--paper); border: 1px solid var(--ink); }
-.rates th, .rates td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--hair); }
+.rates th, .rates td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--hair); white-space: normal; font-size: 0.9375rem; }
 .rates thead th { background: var(--navy); color: var(--bg); font-weight: 600; }
 
 /* Agenda simulada */
