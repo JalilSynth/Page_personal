@@ -65,7 +65,6 @@ function initFilters(form: HTMLFormElement) {
   };
   form.addEventListener('change', run);
   form.addEventListener('reset', () => setTimeout(run));
-  form.hidden = false;
   run();
 }
 

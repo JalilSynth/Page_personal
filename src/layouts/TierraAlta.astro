@@ -7,6 +7,8 @@
 import '../styles/demo-shell.css';
 import '../styles/tierra-alta.css';
 import SampleBar from '../components/SampleBar.astro';
+import fr400 from '@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url';
+import dm400 from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url';
 import { BASE, SITE_NAME, WHATSAPP } from '../lib/tierra-alta';
 
 interface Props { title: string; description: string; jsonld?: object[]; current?: 'inicio' | 'carrito' | 'producto' }
@@ -30,6 +32,8 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi la tie
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_MX" />
+    <link rel="preload" href={fr400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dm400} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="text/plain" href={`${BASE}/llms.txt`} title="llms.txt (ejemplo)" />
     {jsonld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)} />)}

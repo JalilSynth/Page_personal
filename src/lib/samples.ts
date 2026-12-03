@@ -35,12 +35,12 @@ export interface Credit {
 
 export const credits: Credit[] = [
   {
-    resource: { es: 'Fraunces (400 y 600, subconjunto latino)', en: 'Fraunces (400 and 600, Latin subset)' },
+    resource: { es: 'Young Serif (400, subconjunto latino)', en: 'Young Serif (400, Latin subset)' },
     type: { es: 'Fuente tipográfica', en: 'Typeface' },
-    author: 'Undercase Type (Phaedra Charles, Flavia Zimbardi)',
+    author: 'Bastien Sozeau',
     license: 'SIL Open Font License 1.1',
-    url: 'https://github.com/undercasetype/Fraunces',
-    use: { es: 'Títulos de Tierra Alta, vía @fontsource/fraunces', en: 'Tierra Alta headings, via @fontsource/fraunces' },
+    url: 'https://github.com/noirblancrouge/YoungSerif',
+    use: { es: 'Títulos de Tierra Alta, vía @fontsource/young-serif', en: 'Tierra Alta headings, via @fontsource/young-serif' },
   },
   {
     resource: { es: 'DM Sans (400 y 600, subconjunto latino)', en: 'DM Sans (400 and 600, Latin subset)' },

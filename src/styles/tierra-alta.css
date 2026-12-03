@@ -1,16 +1,15 @@
 /* «Tierra Alta»: identidad propia (editorial cálida), sin tokens de UNSC.
-   Arena, terracota y verde olivo; Fraunces para titulares y DM Sans para texto (OFL, locales).
+   Arena, terracota y verde olivo; Young Serif y DM Sans (OFL, locales, font-display optional + preload: sin salto de maquetación).
    Contrastes calculados sobre --sand: ink 14:1, terra 5.1:1, olive 7:1, muted 5.7:1. */
-@import '@fontsource/fraunces/latin-400.css';
-@import '@fontsource/fraunces/latin-600.css';
-@import '@fontsource/dm-sans/latin-400.css';
-@import '@fontsource/dm-sans/latin-600.css';
+@font-face { font-family: 'Young Serif'; font-style: normal; font-weight: 400; font-display: optional; src: url('@fontsource/young-serif/files/young-serif-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: optional; src: url('@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 600; font-display: optional; src: url('@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2') format('woff2'); }
 
 .ta {
   --sand: #f6efe4; --sand-2: #ecdfca; --paper: #fbf7f0; --ink: #2b2118; --muted: #6b5b4b;
   --terra: #a8472a; --terra-dark: #8a3920; --olive: #4a5430; --olive-dark: #2f3a1a; --line: #d8c8ae;
   --bg: var(--sand); --link: var(--terra-dark); --focus: var(--olive-dark); --font: 'DM Sans', system-ui, sans-serif;
-  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --serif: 'Young Serif', Georgia, 'Times New Roman', serif;
   --banner-bg: var(--olive-dark); --banner-fg: #f6efe4; --banner-link: #f6efe4;
   font-size: 1.0625rem; padding-bottom: 5.5rem;
 }
@@ -27,7 +26,7 @@
 /* Cabecera */
 .ta-head { background: var(--paper); border-bottom: 1px solid var(--line); }
 .ta-head__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 0.5rem; }
-.ta-brand { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--ink) !important; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; }
+.ta-brand { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--ink) !important; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; }
 .ta-brand svg { width: 26px; height: 26px; }
 .ta-nav ul { display: flex; flex-wrap: wrap; gap: 0 0.25rem; }
 .ta-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.75rem; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.9375rem; }
