@@ -22,6 +22,17 @@ export const samples: Sample[] = [
     url: '/es/muestras/tierra-alta',
     tags: { es: ['Catálogo', 'Carrito de prueba', 'schema.org', 'llms.txt'], en: ['Catalog', 'Test cart', 'schema.org', 'llms.txt'] },
   },
+  {
+    slug: 'clinica-alba',
+    name: 'Clínica Alba',
+    sector: { es: 'Clínica · medicina general y especialidades', en: 'Clinic · general medicine and specialties' },
+    blurb: {
+      es: 'Clínica ficticia: especialidades, médicos de ejemplo, agenda de citas simulada, aviso de privacidad y preguntas frecuentes.',
+      en: 'Fictional clinic: specialties, example doctors, simulated appointment booking, privacy notice and FAQ.',
+    },
+    url: '/es/muestras/clinica-alba',
+    tags: { es: ['Agenda simulada', 'Aviso de privacidad', 'schema.org', 'llms.txt'], en: ['Simulated booking', 'Privacy notice', 'schema.org', 'llms.txt'] },
+  },
 ];
 
 export interface Credit {
@@ -67,12 +78,28 @@ export const credits: Credit[] = [
     use: { es: 'Catálogo, fichas y portada de Tierra Alta', en: 'Tierra Alta catalog, product pages and hero' },
   },
   {
+    resource: { es: 'Nunito (400, 600 y 800, subconjunto latino)', en: 'Nunito (400, 600 and 800, Latin subset)' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan y Alexei Vanyashin',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/googlefonts/nunito',
+    use: { es: 'Texto y títulos de Clínica Alba, vía @fontsource/nunito', en: 'Clínica Alba text and headings, via @fontsource/nunito' },
+  },
+  {
+    resource: { es: 'Ilustraciones de Clínica Alba (fachada, 6 íconos de especialidad y 7 avatares)', en: 'Clínica Alba illustrations (facade, 6 specialty icons and 7 avatars)' },
+    type: { es: 'Ilustración (SVG)', en: 'Illustration (SVG)' },
+    author: 'J. Muñoz Robles (generadas por código)',
+    license: 'Propias, sin restricciones (CC0)',
+    url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/lib/clinica-alba-art.ts',
+    use: { es: 'Portada, especialidades y médicos de Clínica Alba; los avatares no son fotos de personas', en: 'Clínica Alba hero, specialties and doctors; avatars are not photos of people' },
+  },
+  {
     resource: { es: 'Íconos de marca y de WhatsApp (burbuja de chat)', en: 'Brand and WhatsApp (chat bubble) icons' },
     type: { es: 'Ícono (SVG en línea)', en: 'Icon (inline SVG)' },
     author: 'J. Muñoz Robles',
     license: 'Propios, sin restricciones (CC0)',
     url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/layouts/TierraAlta.astro',
-    use: { es: 'Cabecera y botón flotante de Tierra Alta; no usan el logotipo de WhatsApp', en: 'Tierra Alta header and floating button; they do not use the WhatsApp logo' },
+    use: { es: 'Cabecera y botón flotante de Tierra Alta y Clínica Alba; no usan el logotipo de WhatsApp', en: 'Tierra Alta and Clínica Alba header and floating button; they do not use the WhatsApp logo' },
   },
   {
     resource: { es: 'Capturas de las tarjetas de este índice', en: 'Card screenshots on this index' },

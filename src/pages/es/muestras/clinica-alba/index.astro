@@ -1,0 +1,116 @@
+---
+import ClinicaAlba from '../../../../layouts/ClinicaAlba.astro';
+import Includes from '../../../../components/clinica-alba/Includes.astro';
+import { ADDRESS, BASE, PHONE_TEXT, clinicJsonLd, doctors, faq, faqJsonLd, hours, mxn, specialties, specialtyOf, stats, testimonials } from '../../../../lib/clinica-alba';
+import { avatarSvg, heroSvg, iconSvg } from '../../../../lib/clinica-alba-art';
+const site = Astro.site!.origin;
+---
+<ClinicaAlba
+  title="Medicina general y especialidades"
+  description="Clínica Alba, clínica ficticia de medicina general y especialidades. Sitio de muestra con agenda de citas simulada, médicos de ejemplo, aviso de privacidad y datos estructurados."
+  jsonld={[clinicJsonLd(site), faqJsonLd()]}
+>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="c-hero">
+      <div>
+        <p class="eyebrow">Medicina general y especialidades</p>
+        <h1 id="c-hero">Tu consulta, con calma y a tu horario.</h1>
+        <p class="lead">Seis especialidades y un equipo que te explica cada paso. Elige médico, día y hora en unos clics.</p>
+        <div class="hero__cta">
+          <a class="btn" href={`${BASE}/agenda`}>Agendar cita</a>
+          <a class="btn btn--ghost" href="#especialidades">Ver especialidades</a>
+        </div>
+        <p class="hero__note">Clínica ficticia: no se atiende a nadie y la agenda es una simulación. En una emergencia llama al 911.</p>
+      </div>
+      <div class="hero__art" set:html={heroSvg()} />
+    </section>
+
+    <div class="ca-grid">
+      <div class="content">
+        <section class="sect" id="especialidades" aria-labelledby="c-esp">
+          <header>
+            <p class="eyebrow">Especialidades</p>
+            <h2 id="c-esp">Con quién puedes consultar</h2>
+            <p class="muted">Descripciones informativas. Precios de ejemplo, con IVA incluido.</p>
+          </header>
+          <ul class="specs">
+            {specialties.map((s) => (
+              <li class="spec">
+                <span class="spec__ic" set:html={iconSvg(s.icon)} />
+                <h3>{s.name}</h3>
+                <p>{s.blurb}</p>
+                <p class="price">Consulta desde {mxn(s.price)} <span class="ejemplo">Ejemplo</span></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="sect" id="medicos" aria-labelledby="c-med">
+          <header>
+            <p class="eyebrow">Equipo médico</p>
+            <h2 id="c-med">Nuestros médicos</h2>
+            <p class="muted">Perfiles y cédulas inventados para esta muestra. Los avatares son ilustraciones, no fotos de personas.</p>
+          </header>
+          <ul class="docs">
+            {doctors.map((d) => (
+              <li>
+                <article class="doc">
+                  <div class="doc__av" set:html={avatarSvg(d)} />
+                  <h3>{d.name}</h3>
+                  <p class="role">{specialtyOf(d.specialty).name}</p>
+                  <p>{d.bio}</p>
+                  <p class="ced">Cédula profesional: {d.cedula} <span class="ejemplo">Ejemplo</span></p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="sect" id="horarios" aria-labelledby="c-hor">
+          <div class="two">
+            <div>
+              <p class="eyebrow">Horarios</p>
+              <h2 id="c-hor">Cuándo atendemos</h2>
+              <dl class="hours mt">
+                {hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+              </dl>
+              <p class="muted notice">Horarios de ejemplo. En una emergencia llama al 911.</p>
+            </div>
+            <div>
+              <p class="eyebrow">Ubicación</p>
+              <h2 id="c-ubi">Dónde estamos</h2>
+              <address class="mt">
+                <span>{ADDRESS.street}</span>
+                <span>{ADDRESS.city}, C.P. {ADDRESS.zip}</span>
+                <span>Teléfono: {PHONE_TEXT} <span class="ejemplo">Ejemplo</span></span>
+              </address>
+              <p class="muted mt">Dirección y teléfono ficticios: no corresponden a ningún lugar real.</p>
+            </div>
+          </div>
+          <dl class="stats">
+            {stats.map((s) => <div><dt>{s.n}</dt><dd>{s.l}</dd></div>)}
+          </dl>
+        </section>
+
+        <section class="sect" aria-labelledby="c-test">
+          <header>
+            <p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p>
+            <h2 id="c-test">Lo que dirían quienes nos visitan</h2>
+          </header>
+          <div class="quotes">
+            {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
+          </div>
+        </section>
+
+        <section class="sect faq" id="preguntas" aria-labelledby="c-faq">
+          <header>
+            <p class="eyebrow">Preguntas frecuentes</p>
+            <h2 id="c-faq">Antes de tu cita</h2>
+          </header>
+          {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </section>
+      </div>
+      <Includes />
+    </div>
+  </div>
+</ClinicaAlba>

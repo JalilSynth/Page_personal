@@ -1,0 +1,50 @@
+---
+import ClinicaAlba from '../../../../layouts/ClinicaAlba.astro';
+import { BASE, doctors, mxn, specialties } from '../../../../lib/clinica-alba';
+---
+<ClinicaAlba current="agenda" title="Agenda de citas (simulada)" description="Agenda de citas simulada de Clínica Alba, un sitio de muestra: eliges especialidad, médico, día y hora; no se agenda nada ni se envían datos.">
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Agenda</nav>
+    <h1>Agenda tu cita</h1>
+    <p class="lead muted">Elige especialidad, médico, día y hora.</p>
+    <p class="notice notice--warn"><strong>Esto es una demostración.</strong> No se agenda nada, no se guarda nada y no se envía ningún dato a ningún lado. Los horarios y los médicos son ficticios. En una emergencia llama al 911.</p>
+    <noscript><p class="notice">La agenda simulada necesita JavaScript para mostrar los horarios.</p></noscript>
+
+    <form class="agenda" data-agenda hidden novalidate>
+      <div>
+        <label for="ag-esp"><span class="step">1</span>Especialidad</label>
+        <select id="ag-esp" name="esp">
+          <option value="">Elige una especialidad</option>
+          {specialties.map((s) => <option value={s.slug} data-name={s.name} data-price={s.price}>{s.name} · desde {mxn(s.price)} (ejemplo)</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="ag-doc"><span class="step">2</span>Médico</label>
+        <select id="ag-doc" name="doc" disabled>
+          <option value="">Elige primero una especialidad</option>
+          {doctors.map((d) => <option value={d.slug} data-esp={d.specialty}>{d.name}</option>)}
+        </select>
+      </div>
+      <fieldset>
+        <legend><span class="step">3</span>Día</legend>
+        <div class="chips" data-days hidden></div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="step">4</span>Hora</legend>
+        <div class="chips" data-times hidden></div>
+      </fieldset>
+      <p class="summary" data-summary>Todavía no has elegido nada.</p>
+      <div><button class="btn" type="submit" data-submit disabled>Simular cita</button></div>
+    </form>
+
+    <section class="done" data-done hidden aria-labelledby="ag-done">
+      <h2 id="ag-done">Cita simulada (demostración)</h2>
+      <p data-result></p>
+      <p class="notice notice--warn"><strong>No se agendó nada.</strong> Esto es un sitio de muestra: no se guardó ningún dato, no se envió nada y nadie te espera. En una emergencia llama al 911.</p>
+      <div class="done__actions">
+        <button class="btn" type="button" data-again>Probar otra cita</button>
+        <a class="btn btn--ghost" href={BASE}>Volver al inicio</a>
+      </div>
+    </section>
+  </div>
+</ClinicaAlba>

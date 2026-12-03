@@ -2,7 +2,7 @@
 import { chromium } from "@playwright/test";
 const out = process.argv[2];
 const b = await chromium.launch();
-const pages = [['indice','/es/muestras'],['inicio','/es/muestras/tierra-alta'],['ficha','/es/muestras/tierra-alta/producto/jarron-ceniza'],['creditos','/es/muestras/creditos'],['carrito','/es/muestras/tierra-alta/carrito']];
+const pages = [['indice','/es/muestras'],['inicio','/es/muestras/tierra-alta'],['ficha','/es/muestras/tierra-alta/producto/jarron-ceniza'],['clinica','/es/muestras/clinica-alba'],['agenda','/es/muestras/clinica-alba/agenda'],['privacidad','/es/muestras/clinica-alba/privacidad'],['creditos','/es/muestras/creditos'],['carrito','/es/muestras/tierra-alta/carrito']];
 for (const [w,h] of [[1280,800],[390,844]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   for (const [n,u] of pages) { await p.goto('http://localhost:4321'+u,{waitUntil:'networkidle'}); await p.screenshot({path:`${out}/${n}-${w}.png`, fullPage: n!=='inicio' || true}); }

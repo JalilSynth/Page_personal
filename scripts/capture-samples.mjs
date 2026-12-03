@@ -2,7 +2,7 @@
 // Uso: npm run build && npx astro preview --port 4321 (otra terminal) && node scripts/capture-samples.mjs
 import { chromium } from '@playwright/test';
 const base = process.env.BASE_URL ?? 'http://localhost:4321';
-const shots = [{ slug: 'tierra-alta', path: '/es/muestras/tierra-alta' }];
+const shots = [{ slug: 'tierra-alta', path: '/es/muestras/tierra-alta' }, { slug: 'clinica-alba', path: '/es/muestras/clinica-alba' }];
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 for (const s of shots) {
