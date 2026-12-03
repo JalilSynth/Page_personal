@@ -1,5 +1,5 @@
 /* Forecast lab: banco de pruebas. Identidad propia, distinta de UNSC y del panel de la tienda.
-   Papel milimétrico azul-gris, tinta azul marino, violeta para lo que el modelo dice y verde azulado
+   Fondo azul-gris liso, tinta azul marino, violeta para lo que el modelo dice y verde azulado
    para la línea base. Composición: barra de controles arriba, gráfica ancha y columna de marcadores. */
 .demo--forecast {
   --bg: #e9eef6;
@@ -21,8 +21,6 @@
   --banner-link: #cdbffd;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
-  background-image: linear-gradient(var(--paper-line) 1px, transparent 1px), linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
-  background-size: 28px 28px;
 }
 
 .lab { padding-bottom: 4rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
