@@ -1,0 +1,70 @@
+---
+import GrupoBasalto from '../../../../layouts/GrupoBasalto.astro';
+import { BASE, prices, types } from '../../../../lib/grupo-basalto';
+import { M2_MAX, M2_MIN, money } from '../../../../lib/grupo-basalto-logic';
+---
+<GrupoBasalto current="cotizacion" title="Cotización (simulada)" description="Cotización simulada de Grupo Basalto, un sitio de muestra: tipo de obra, metros cuadrados, ubicación y plazo; calcula un rango de ejemplo sin enviar datos.">
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Cotización</nav>
+    <p class="eyebrow">Cotización</p>
+    <h1>Pide tu cotización</h1>
+    <p class="lead muted">Tipo de obra, metros cuadrados, ubicación y plazo.</p>
+    <p class="notice"><strong>Esto es una demostración.</strong> El rango se calcula en tu navegador con tarifas inventadas. No se guarda nada y no se envía ningún dato a ningún lado: no escribas datos reales.</p>
+    <noscript><p class="notice">El formulario simulado necesita JavaScript para calcular el rango de ejemplo.</p></noscript>
+
+    <form class="quote" data-quote hidden novalidate>
+      <fieldset>
+        <legend>Tipo de obra</legend>
+        <div class="radios">
+          {Object.entries(types).map(([k, v], i) => <label><input type="radio" name="type" value={k} checked={i === 0} />{v}</label>)}
+        </div>
+      </fieldset>
+      <div class="row">
+        <div>
+          <label for="q-m2">Superficie en m²</label>
+          <input id="q-m2" name="m2" type="text" inputmode="numeric" autocomplete="off" aria-describedby="q-m2-h q-m2-e" required />
+          <p class="hint" id="q-m2-h">Entre {M2_MIN.toLocaleString('es-MX')} y {M2_MAX.toLocaleString('es-MX')} m².</p>
+          <p class="err" id="q-m2-e" data-err="m2" hidden></p>
+        </div>
+        <div>
+          <label for="q-place">Ubicación de la obra</label>
+          <input id="q-place" name="place" type="text" autocomplete="off" aria-describedby="q-place-h q-place-e" required />
+          <p class="hint" id="q-place-h">Una ciudad o zona inventada.</p>
+          <p class="err" id="q-place-e" data-err="place" hidden></p>
+        </div>
+      </div>
+      <div>
+        <label for="q-term">Plazo deseado</label>
+        <select id="q-term" name="term">
+          <option value="holgado">Más de 12 meses</option>
+          <option value="normal" selected>De 6 a 12 meses</option>
+          <option value="urgente">Menos de 6 meses</option>
+        </select>
+      </div>
+      <div><button class="btn" type="submit">Calcular rango de ejemplo</button></div>
+    </form>
+
+    <section class="done" data-done hidden aria-labelledby="q-done">
+      <h2 id="q-done">Cotización simulada (demostración)</h2>
+      <p data-result></p>
+      <p class="big" data-range></p>
+      <p class="notice"><strong>No se envió nada.</strong> Esto es un sitio de muestra: no se guardó ningún dato, no se envió a ningún lado y nadie te contactará. Las tarifas son inventadas.</p>
+      <div class="done__actions">
+        <button class="btn" type="button" data-again>Probar otra cotización</button>
+        <a class="btn btn--ghost" href={BASE}>Volver al inicio</a>
+      </div>
+    </section>
+
+    <section class="rates" aria-labelledby="q-rates">
+      <h2 id="q-rates">Tarifas de ejemplo <span class="ejemplo">Ejemplo</span></h2>
+      <div class="tablewrap">
+        <table>
+          <caption class="sr-only">Tarifas por metro cuadrado de ejemplo, sin IVA</caption>
+          <thead><tr><th scope="col">Tipo de obra</th><th scope="col" class="num">Desde, por m²</th></tr></thead>
+          <tbody>{prices.map((r) => <tr><th scope="row">{r.name}</th><td class="num">{money(r.rate)} + IVA</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="hint">Tarifas inventadas. El plazo corto suma un recargo de ejemplo y el rango final incluye un margen de 10 % hacia arriba y hacia abajo.</p>
+    </section>
+  </div>
+</GrupoBasalto>
