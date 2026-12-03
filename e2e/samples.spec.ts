@@ -475,3 +475,116 @@ test.describe('Rivera & Ochoa', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 });
+
+const AP = '/es/muestras/academia-polar';
+test.describe('Academia Polar', () => {
+  test('indice: tarjeta con captura y enlace a la demo', async ({ page }) => {
+    await page.goto('/es/muestras');
+    const card = page.locator('article.card', { has: page.getByRole('heading', { name: 'Academia Polar' }) });
+    await expect(card.locator('img')).toBeVisible();
+    await expect(card.getByRole('link', { name: /Ver demo/ })).toHaveAttribute('href', AP);
+  });
+
+  test('SampleBar, WhatsApp de ejemplo, recuadro y marcas de ejemplo', async ({ page }) => {
+    await page.goto(AP);
+    await expect(page.locator('.samplebar__text')).toHaveText(/Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/);
+    await expect(page.locator('.samplebar').getByRole('link', { name: 'Volver' })).toHaveAttribute('href', '/es/muestras');
+    await expect(page.locator('a.wa')).toHaveAttribute('href', /^https:\/\/wa\.me\/5210000000000/);
+    await expect(page.locator('a.wa')).toContainText('Ejemplo');
+    await expect(page.getByRole('complementary', { name: 'Qué incluye este sitio' })).toContainText('EducationalOrganization');
+    await expect(page.locator('.stats .ejemplo')).toHaveCount(3);
+    await expect(page.locator('.quotes .ejemplo')).toHaveCount(3);
+    await expect(page.locator('.teacher')).toHaveCount(4);
+    await expect(page.locator('.pl-foot')).toContainText('00 0000 0000');
+    await expect(page.locator('.pl-foot')).toContainText('No se afirma incorporación a la SEP');
+    expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+  });
+
+  test('filtro de cursos por nivel y materia', async ({ page }) => {
+    await page.goto(`${AP}/cursos`);
+    const shown = page.locator('[data-courses] > .course:not([hidden])');
+    await expect(shown).toHaveCount(12);
+    await page.getByLabel('Primaria', { exact: false }).first().check({ force: true });
+    await expect(shown).toHaveCount(2);
+    await page.getByLabel('Química').check({ force: true });
+    await expect(shown).toHaveCount(0);
+    await expect(page.locator('[data-empty]')).toBeVisible();
+    await page.getByLabel('Preparatoria', { exact: false }).first().check({ force: true });
+    await expect(shown).toHaveCount(1);
+    await expect(shown.first()).toContainText('química');
+    await page.getByLabel('Todos').check({ force: true });
+    await page.getByLabel('Todas').check({ force: true });
+    await expect(shown).toHaveCount(12);
+    await page.goto(`${AP}/cursos?nivel=secundaria`);
+    await expect(shown).toHaveCount(5);
+  });
+
+  test('inscripcion simulada: validacion, flujo, aviso de demo y sin peticiones no-GET', async ({ page }) => {
+    const posts: string[] = [];
+    page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+    await page.goto(`${AP}/inscripcion`);
+    await expect(page.getByLabel(/Curso/)).toBeDisabled();
+    await page.getByRole('button', { name: 'Simular inscripción' }).click();
+    await expect(page.locator('#en-alumno-e')).toContainText('Escribe un nombre');
+    await expect(page.getByLabel(/Nombre del alumno/)).toBeFocused();
+    await page.getByLabel(/Nombre del alumno/).fill('Alumno Ejemplo');
+    await page.getByLabel('Nivel').selectOption('preparatoria');
+    await expect(page.getByLabel(/Curso/)).toBeEnabled();
+    expect(await page.getByLabel(/Curso/).locator('option').count()).toBe(1 + 5);
+    await page.getByLabel(/Curso/).selectOption('ingreso-universidad');
+    expect(await page.getByLabel('Horario', { exact: false }).locator('option').count()).toBe(1 + 2);
+    await page.getByLabel('Horario', { exact: false }).selectOption({ index: 1 });
+    await expect(page.locator('[data-summary]')).toContainText('Alumno Ejemplo');
+    await page.getByRole('button', { name: 'Simular inscripción' }).click();
+    const done = page.locator('[data-done]');
+    await expect(done).toBeVisible();
+    await expect(done).toContainText('No se inscribió a nadie');
+    await expect(done).toContainText('no se envió ni se guardó ningún dato');
+    await expect(page.locator('#en-done')).toBeFocused();
+    await page.getByRole('button', { name: 'Probar otra inscripción' }).click();
+    await expect(page.locator('[data-enroll]')).toBeVisible();
+    await page.goto(`${AP}/inscripcion?curso=fisica-preparatoria`);
+    await expect(page.getByLabel('Nivel')).toHaveValue('preparatoria');
+    await expect(page.getByLabel(/Curso/)).toHaveValue('fisica-preparatoria');
+    expect(posts).toEqual([]);
+    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  });
+
+  test('JSON-LD parseable: EducationalOrganization, FAQPage y Course por curso', async ({ page }) => {
+    await page.goto(AP);
+    const home = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    expect(home.map((o) => o['@type'])).toEqual(['EducationalOrganization', 'FAQPage']);
+    await page.goto(`${AP}/cursos`);
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+    const cs = ld['@graph'].filter((x: { '@type': string }) => x['@type'] === 'Course');
+    expect(cs).toHaveLength(12);
+    expect(cs[0].hasCourseInstance[0].startDate).toMatch(/^2027-/);
+    const llms = await page.request.get(`${AP}/llms.txt`);
+    expect(await llms.text()).toContain('EJEMPLO');
+  });
+
+  test('reduced-motion: sin animaciones ni transiciones', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(AP);
+    const names = await page.evaluate(() => ['.pl-float', '.pl-spin', '.pl-blink', '.hero__copy > p', '.btn', '.teacher__av'].map((s) => { const c = getComputedStyle(document.querySelector(s)!); return [c.animationName, c.transitionDuration]; }));
+    for (const [a, t] of names) { expect(a).toBe('none'); expect(t).toBe('0s'); }
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.reload();
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.pl-float')!).animationName)).toBe('pl-float');
+  });
+
+  for (const path of [AP, `${AP}/cursos`, `${AP}/inscripcion`]) {
+    test(`axe: ${path}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' }); // axe no debe medir contraste a media animación de entrada
+      await page.goto(path);
+      let r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      if (path.endsWith('inscripcion')) {
+        await page.getByRole('button', { name: 'Simular inscripción' }).click();
+        r = await new AxeBuilder({ page }).withTags(tags).analyze();
+        expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      }
+      expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
+});

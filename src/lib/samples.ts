@@ -55,6 +55,17 @@ export const samples: Sample[] = [
     url: '/es/muestras/rivera-ochoa',
     tags: { es: ['Calculadora', 'Blog', 'Agenda simulada', 'schema.org', 'llms.txt'], en: ['Calculator', 'Blog', 'Simulated booking', 'schema.org', 'llms.txt'] },
   },
+  {
+    slug: 'academia-polar',
+    name: 'Academia Polar',
+    sector: { es: 'Academia de cursos y regularización', en: 'Tutoring and course academy' },
+    blurb: {
+      es: 'Academia ficticia: cursos por nivel y materia con filtro, inscripción simulada, calendario de grupos y preguntas frecuentes para padres.',
+      en: 'Fictional academy: courses by level and subject with filter, simulated enrollment, class calendar and FAQ for parents.',
+    },
+    url: '/es/muestras/academia-polar',
+    tags: { es: ['Filtro de cursos', 'Inscripción simulada', 'Calendario', 'schema.org', 'llms.txt'], en: ['Course filter', 'Simulated enrollment', 'Calendar', 'schema.org', 'llms.txt'] },
+  },
 ];
 
 export interface Credit {
@@ -156,12 +167,36 @@ export const credits: Credit[] = [
     use: { es: 'Portada, áreas y equipo de Rivera & Ochoa; los monogramas no son fotos de personas', en: 'Rivera & Ochoa hero, areas and team; monograms are not photos of people' },
   },
   {
+    resource: { es: 'Fredoka (500 y 700), subconjunto latino', en: 'Fredoka (500 and 700), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Milena Brandão, Hafontia (Google Fonts)',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/hafontia-zz/Fredoka',
+    use: { es: 'Títulos de Academia Polar, vía @fontsource/fredoka', en: 'Academia Polar headings, via @fontsource/fredoka' },
+  },
+  {
+    resource: { es: 'Lexend (400 y 600), subconjunto latino', en: 'Lexend (400 and 600), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Bonnie Shaver-Troup, Thomas Jockin y Santiago Orozco (Lexend Project)',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/googlefonts/lexend',
+    use: { es: 'Texto de Academia Polar, vía @fontsource/lexend', en: 'Academia Polar body text, via @fontsource/lexend' },
+  },
+  {
+    resource: { es: 'Ilustraciones de Academia Polar (portada con osito, marca, 5 íconos de materia y 4 avatares)', en: 'Academia Polar illustrations (bear hero, brand mark, 5 subject icons and 4 avatars)' },
+    type: { es: 'Ilustración (SVG)', en: 'Illustration (SVG)' },
+    author: 'J. Muñoz Robles (generadas por código)',
+    license: 'Propias, sin restricciones (CC0)',
+    url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/lib/academia-polar-art.ts',
+    use: { es: 'Portada, cursos y profesores de Academia Polar; los avatares no son fotos de personas', en: 'Academia Polar hero, courses and teachers; avatars are not photos of people' },
+  },
+  {
     resource: { es: 'Íconos de marca y de WhatsApp (burbuja de chat)', en: 'Brand and WhatsApp (chat bubble) icons' },
     type: { es: 'Ícono (SVG en línea)', en: 'Icon (inline SVG)' },
     author: 'J. Muñoz Robles',
     license: 'Propios, sin restricciones (CC0)',
     url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/layouts/TierraAlta.astro',
-    use: { es: 'Cabecera y botón flotante de Tierra Alta, Clínica Alba, Grupo Basalto y Rivera & Ochoa; no usan el logotipo de WhatsApp', en: 'Tierra Alta, Clínica Alba, Grupo Basalto and Rivera & Ochoa header and floating button; they do not use the WhatsApp logo' },
+    use: { es: 'Cabecera y botón flotante de Tierra Alta, Clínica Alba, Grupo Basalto, Rivera & Ochoa y Academia Polar; no usan el logotipo de WhatsApp', en: 'Tierra Alta, Clínica Alba, Grupo Basalto, Rivera & Ochoa and Academia Polar header and floating button; they do not use the WhatsApp logo' },
   },
   {
     resource: { es: 'Capturas de las tarjetas de este índice', en: 'Card screenshots on this index' },
