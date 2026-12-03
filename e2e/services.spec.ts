@@ -175,3 +175,19 @@ test.describe('accesibilidad y responsivo', () => {
     });
   }
 });
+
+test.describe('header a 390 px', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  for (const path of ['/', '/es', '/services', '/es/services', '/es/services/websites', '/services/dashboards-kpi', '/projects', '/about', '/now', '/contact']) {
+    test(`el selector de idioma entra completo y no hay desborde en ${path}`, async ({ page }) => {
+      await page.goto(`${path}?still=1`);
+      const r = await page.evaluate(() => {
+        const l = document.querySelector('header .lang')!.getBoundingClientRect();
+        return { right: l.right, left: l.left, width: innerWidth, over: document.documentElement.scrollWidth - innerWidth };
+      });
+      expect(r.left).toBeGreaterThanOrEqual(0);
+      expect(r.right).toBeLessThanOrEqual(r.width);
+      expect(r.over).toBeLessThanOrEqual(0);
+    });
+  }
+});
