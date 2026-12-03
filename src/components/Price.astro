@@ -16,6 +16,12 @@ const usd = usdIn ?? quote;
 const t = useT(lang);
 ---
 <p class:list={['price', { 'price--lg': large }]}>
+  {mxn.quote && usd.quote ? (
+    <span class="cur">
+      {label && <span class="from">{label}</span>}
+      <b class="amt">{formatMoney(mxn, 'mxn', lang)}</b>
+    </span>
+  ) : (<>
   <span class="cur" data-cur="mxn">
     {label && <span class="from">{label}</span>}
     {from && !mxn.quote && <span class="from">{t('services.from')}</span>}
@@ -27,6 +33,7 @@ const t = useT(lang);
     {from && !usd.quote && <span class="from">{t('services.from')}</span>}
     <b class="amt">{formatMoney(usd, 'usd', lang)}</b>
   </span>
+  </>)}
 </p>
 <style>
   .price { display: grid; gap: var(--space-1); margin: 0; }

@@ -28,7 +28,7 @@ const T = {
     <span aria-hidden="true"> · </span>
     <a href={href(lang, back)}>{T.back}</a>
   </p>
-  <a class="samplebar__lang" href={href(alt, path)} hreflang={alt} lang={alt} aria-label={T.switch}>{alt.toUpperCase()}</a>
+  <a class="samplebar__lang" href={href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${T.switch}`}>{alt.toUpperCase()}</a>
 </div>
 <style is:global>
   :root { --samplebar-h: 2.25rem; }
