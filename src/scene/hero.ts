@@ -50,6 +50,8 @@ import type { ZoomHandle } from './zoom';
 
 export interface HeroOptions {
   canvas: HTMLCanvasElement;
+  /** Contexto WebGL2 ya creado sobre `canvas` (hero-boot.ts lo usa para saber si hay WebGL). */
+  context?: WebGL2RenderingContext;
   /** Elemento que recibe el cursor (la sección del hero). */
   host: HTMLElement;
   /** Fecha de arranque (la misma del póster). */
@@ -96,7 +98,39 @@ const HALO_GAP = 16;
 const NEAR0 = 4.4;
 const NEAR1 = 6;
 
+/**
+ * Monta la escena sin bloquear el hilo principal: el armado va por etapas que
+ * ceden el turno (pause) y cada escena enlaza sus shaders en su propia tarea.
+ * El handle sirve desde ya; lo que llegue antes de terminar se aplica al final.
+ */
 export function mountHero(o: HeroOptions): HeroHandle {
+  let api: HeroHandle | null = null;
+  let dead = false;
+  let pending = 0;
+  build(o, () => dead)
+    .then((a) => {
+      if (dead) return a.destroy();
+      api = a;
+      if (pending) a.setProgress(pending);
+    })
+    .catch(() => { if (!dead) o.onLost?.(); });
+  return {
+    fire: (id) => api?.fire(id),
+    setProgress: (p) => { pending = p; api?.setProgress(p); },
+    destroy: () => { dead = true; api?.destroy(); },
+  };
+}
+
+/** Cede el hilo principal entre etapas del armado (scheduler.yield si existe). */
+const pause = () =>
+  new Promise<void>((r) => {
+    const s = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+    if (s?.yield) s.yield().then(r);
+    else setTimeout(r, 0);
+  });
+
+async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
+  await pause(); // separa la evaluación del módulo (three.js) de la creación del contexto WebGL
   const { canvas, host } = o;
   const css = getComputedStyle(document.documentElement);
   const tok = (name: string) => css.getPropertyValue(name).trim();
@@ -110,9 +144,10 @@ export function mountHero(o: HeroOptions): HeroHandle {
   const rand = rng(20261126);
   const rr = (a: number, b: number) => a + (b - a) * rand();
 
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+  const renderer = new WebGLRenderer({ canvas, context: o.context, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.autoClear = false;
   renderer.setClearColor(0x000000, 0);
+  await pause();
 
   const skyScene = new Scene();
   const solar = new Scene();
@@ -264,6 +299,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
   const corona = new Mesh(new PlaneGeometry(SUN_R * 4.2, SUN_R * 4.2), coronaMat);
   corona.renderOrder = -1;
   solar.add(corona, sunMesh);
+  await pause();
 
   const looks: Record<Look, (n: Vector3, P: Color[]) => Color> = {
     smooth: (n, P) => (Math.abs(n.y) < 0.12 ? P[1]! : P[0]!),
@@ -313,6 +349,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
     const orbit = new Line(og, orbitMat);
     solar.add(axis, orbit);
     placed.push({ p, r: R, axis, spin, orbit });
+    await pause();
   }
 
   let seconds = 0;
@@ -479,6 +516,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
   const stars = new Points(sg, starMat);
   stars.frustumCulled = false;
   skyScene.add(stars);
+  await pause();
 
   // ---------- sucesos del cielo ----------
   const text = col('--color-text');
@@ -620,18 +658,25 @@ export function mountHero(o: HeroOptions): HeroHandle {
   let stepper: Stepper | null = null;
   const rockMeshes: Mesh[] = [];
 
+  // Geometría de las rocas (lo más caro del armado), de dos en dos entre pausas.
+  const rockGeos: BufferGeometry[] = [];
+  for (let i = 0; i < N; i++) {
+    const craters = Array.from({ length: 3 + Math.floor(rand() * 4) }, () => ({
+      c: new Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(),
+      R: rr(0.25, 0.52),
+      d: rr(0.16, 0.28),
+    }));
+    rockGeos.push(lump(i * 7.3, 4, craters));
+    if (i % 2) await pause();
+  }
+
   const makeRocks = () => {
     params.width = W;
     bodies = createBodies(N, 4242, params, lanes);
     stepper = new Stepper(bodies, params);
     bodies.forEach((b, i) => {
       const s = sizes[i]!;
-      const craters = Array.from({ length: 3 + Math.floor(rand() * 4) }, () => ({
-        c: new Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(),
-        R: rr(0.25, 0.52),
-        d: rr(0.16, 0.28),
-      }));
-      const m = hull(new Mesh(lump(i * 7.3, 4, craters), celRock), 1 + 0.022 / s, rockInk);
+      const m = hull(new Mesh(rockGeos[i]!, celRock), 1 + 0.022 / s, rockInk);
       m.scale.set(b.axes[0] * s, b.axes[1] * s, b.axes[2] * s);
       fg.add(m);
       rockMeshes.push(m);
@@ -676,7 +721,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
       if (d < bd) { bd = d; best = b; }
     }
     o.onReadout?.({
-      bodies: bodies.length,
+      bodies: rockFade() > 0 ? bodies.length : 0, // fuera del cinturón no hay rocas simuladas
       nearest: best ? bd : null,
       speed: best ? Math.hypot(best.v.x, best.v.y) : null,
       date: new Date(o.start.getTime() + (seconds / 10) * 864e5),
@@ -726,7 +771,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
   };
   const target0 = new Vector3();
 
-  const fit = () => {
+  const fit = (paint = true) => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
@@ -757,7 +802,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
     sunOrtho.value.set((V.x * W) / 2, H / 2 - (((1 - V.y) / 2) * h * H) / frame0, -4);
     if (!stepper) makeRocks();
     zoom?.resize();
-    draw();
+    if (paint) draw();
   };
 
   // ---------- alejamiento con el scroll: src/scene/zoom.ts, chunk aparte que baja al primer scroll ----------
@@ -825,14 +870,24 @@ export function mountHero(o: HeroOptions): HeroHandle {
   document.addEventListener('visibilitychange', onVis);
   canvas.addEventListener('webglcontextlost', onLost);
   const io = new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; if (visible) start(); });
+  const ro = new ResizeObserver(() => fit());
+
+  // Shaders: con KHR_parallel_shader_compile se enlazan fuera del hilo principal
+  // (compileAsync espera sin bloquear); sin la extensión, cada escena en su tarea.
+  fit(false);
+  placePlanets();
+  for (const [sc, cm] of [[skyScene, cam], [solar, pcam], [fg, cam]] as const) {
+    await renderer.compileAsync(sc, cm);
+    await pause();
+  }
   io.observe(host);
-  const ro = new ResizeObserver(fit);
   ro.observe(canvas);
   if (plateEl) ro.observe(plateEl); // la placa cambia de alto al reacomodar el texto
-
-  fit();
-  readout();
-  start();
+  if (!dead()) {
+    fit();
+    readout();
+    start();
+  }
 
   return {
     fire,

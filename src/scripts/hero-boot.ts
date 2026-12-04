@@ -38,6 +38,8 @@ function trackScroll(host: HTMLElement, onP: (p: number) => void): void {
     const q = Math.min(1, Math.max(0, y / (inner.offsetTop + inner.offsetHeight)));
     host.style.setProperty('--hero-q', q.toFixed(3));
     host.classList.toggle('is-away', q > 0.5);
+    // En reposo el canvas mide solo su marco inicial; al alejarse crece a toda la escena.
+    host.classList.toggle('is-far', y > 0);
     if (p === last) return;
     last = p;
     host.style.setProperty('--hero-p', p.toFixed(4));
@@ -49,11 +51,15 @@ function trackScroll(host: HTMLElement, onP: (p: number) => void): void {
   measure();
 }
 
-const hasWebGL2 = () => {
+/**
+ * Contexto WebGL2 del canvas real, con los mismos atributos que usa three.js:
+ * se crea una sola vez (sin canvas de prueba) y se le pasa a la escena.
+ */
+const webgl2 = (canvas: HTMLCanvasElement) => {
   try {
-    return !!document.createElement('canvas').getContext('webgl2');
+    return canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'low-power' });
   } catch {
-    return false;
+    return null;
   }
 };
 
@@ -65,7 +71,6 @@ export function bootHero(): void {
   let progress = 0;
   let scene: { setProgress(p: number): void } | null = null;
   trackScroll(host, (p) => { progress = p; scene?.setProgress(p); });
-  if (!hasWebGL2()) return;
 
   const labels = JSON.parse(canvas.dataset.labels ?? '{}') as Labels;
   const out = Object.fromEntries([...host.querySelectorAll<HTMLElement>('[data-r]')].map((e) => [e.dataset.r!, e]));
@@ -75,10 +80,13 @@ export function bootHero(): void {
   const still = new URLSearchParams(location.search).has('still');
 
   const go = () => {
+    const context = webgl2(canvas);
+    if (!context) return; // sin WebGL2: se queda el póster (y su vista de los 8 planetas)
     import('../scene/hero')
       .then(({ mountHero }) => {
         const hero = mountHero({
           canvas,
+          context,
           host,
           start,
           still,

@@ -128,7 +128,7 @@ export function createZoom(c: ZoomCtx): ZoomHandle {
       const inFrame = s.ok && s.x >= 0 && s.x <= w && s.y >= 0 && s.y <= fh;
       t.g.style.display = inFrame ? '' : 'none';
       if (!inFrame) return;
-      const r = Math.max(5, (t.q.size * ppu) / s.d + 3);
+      const r = Math.max(5, (t.q.size * (t.q.id === 'saturn' ? 2.25 : 1) * ppu) / s.d + 3); // Saturno: con anillos
       t.ring.setAttribute('cx', s.x.toFixed(1));
       t.ring.setAttribute('cy', s.y.toFixed(1));
       t.ring.setAttribute('r', r.toFixed(1));

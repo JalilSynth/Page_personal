@@ -134,7 +134,7 @@ export function overview(date: Date, cam: number, vw: number, vh: number, fs: nu
     const pr = Math.max(0.6, size(p));
     const dx = cx - x, dy = cy - y, d = Math.hypot(dx, dy) || 1;
     const off = pr * (0.35 + 0.85 * Math.max(0, Math.cos(psi)));
-    return { id: p, x: f(x), y: f(y), r: f(pr), lx: f(x + (dx / d) * off), ly: f(y + (dy / d) * off), m: f(Math.max(fs * 0.45, pr + fs * 0.3)) };
+    return { id: p, x: f(x), y: f(y), r: f(pr), lx: f(x + (dx / d) * off), ly: f(y + (dy / d) * off), m: f(Math.max(fs * 0.45, pr * (p === 'saturn' ? 2.25 : 1) + fs * 0.3)) };
   });
   const sunR = 1.1 * s;
   const lh = fs * 1.3;

@@ -111,7 +111,8 @@ const labels = {
   @media (max-width: 767px) {
     .hero { border-bottom: 1px solid var(--color-line); }
     .hero__stage { height: calc(100svh - var(--hdr, 6.5rem)); border-bottom: 0; }
-    .hero__canvas { --hero-frame0: 440px; }
+    .hero__canvas { --hero-frame0: 440px; bottom: auto; height: 440px; }
+    .hero.is-far .hero__canvas { height: 100%; }
     .hero :global(.hero__labels) { font-size: 10px; }
   }
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 767px) {
