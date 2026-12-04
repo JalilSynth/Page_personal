@@ -95,6 +95,13 @@
   --scene-jupiter: #e3b98a;
   --scene-jupiter-band: #b9764f;
   --scene-jupiter-shade: #7a5a6e;
+  --scene-saturn: #e8d08a;
+  --scene-saturn-shade: #7e6a66;
+  --scene-saturn-ring: #d9c79a;
+  --scene-uranus: #9adbd9;
+  --scene-uranus-shade: #3e5a78;
+  --scene-neptune: #4f6fe0;
+  --scene-neptune-shade: #263378;
 
   /* Escena three.js (fase 1): paleta por planeta, colores iluminados separados
      por espacios; la sombra se deriva en la escena corriendo el tono al violeta. */

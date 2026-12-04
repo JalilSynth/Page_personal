@@ -32,6 +32,7 @@ import {
   PerspectiveCamera,
   PlaneGeometry,
   Points,
+  PointsMaterial,
   Quaternion,
   RingGeometry,
   Scene,
@@ -45,6 +46,7 @@ import { rng, starCatalog } from '../lib/sky';
 import { BELT_W0, CAM_AU, PLANETS, frameElongation, SUN_R, SUN_ROT_DAYS, dayAt, dist, longitude, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
 import { DEFAULTS, Stepper, createBodies, type Body, type Lane, type Vec2 } from '../lib/sim';
 import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
+import type { ZoomHandle } from './zoom';
 
 export interface HeroOptions {
   canvas: HTMLCanvasElement;
@@ -60,6 +62,8 @@ export interface HeroOptions {
   onReady?: () => void;
   /** El contexto WebGL se perdió: hay que volver al póster. */
   onLost?: () => void;
+  /** Nombres de los planetas en el idioma de la página (etiquetas al alejarse). */
+  names?: Record<string, string>;
 }
 
 export interface Readout {
@@ -76,6 +80,8 @@ export interface HeroHandle {
   destroy(): void;
   /** Dispara un suceso a mano (pruebas). */
   fire(id: SkyEventId): void;
+  /** Avance del scroll sobre el hero, 0–1 (alejamiento de la cámara). */
+  setProgress(p: number): void;
 }
 
 const H = 10;
@@ -128,7 +134,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
   const sunOrtho = { value: new Vector3(3, 2, -14) };
   const cel = (sun: { value: Vector3 }, thr = 0) =>
     new ShaderMaterial({
-      uniforms: { uSun: sun, uThr: { value: thr }, uTint: { value: col('--scene-sun-light') } },
+      uniforms: { uSun: sun, uThr: { value: thr }, uA: { value: 1 }, uTint: { value: col('--scene-sun-light') } },
       vertexShader: /* glsl */ `attribute vec3 aLit, aShade; varying vec3 vL, vS, vN, vP;
         void main() { mat4 m = modelMatrix;
           #ifdef USE_INSTANCING
@@ -137,18 +143,21 @@ export function mountHero(o: HeroOptions): HeroHandle {
           vec4 wp = m * vec4(position, 1.); vP = wp.xyz; vN = mat3(m) * normal; vL = aLit; vS = aShade;
           gl_Position = projectionMatrix * viewMatrix * wp; }`,
       // Toon de 3 tonos: día (con tinte cálido del Sol), franja del terminador y noche.
-      fragmentShader: /* glsl */ `uniform vec3 uSun, uTint; uniform float uThr; varying vec3 vL, vS, vN, vP;
+      fragmentShader: /* glsl */ `uniform vec3 uSun, uTint; uniform float uThr, uA; varying vec3 vL, vS, vN, vP;
         void main() { float d = dot(normalize(vN), normalize(uSun - vP));
           vec3 day = mix(vL, vL * uTint, 0.22);
           if (d > uThr + 0.82) day = mix(day, uTint, 0.18);
           vec3 c = d > uThr + 0.18 ? day : d > uThr - 0.04 ? mix(vS, vL, 0.55) : vS;
-          gl_FragColor = vec4(c, 1.);
+          gl_FragColor = vec4(c, uA);
           #include <colorspace_fragment>
         }`,
     });
   const celSolar = cel(sunWorld);
+  // Las rocas se desvanecen al alejarse la cámara (uA); con alfa 1 se ven igual que opacas.
   const celRock = cel(sunOrtho, -0.12);
+  celRock.transparent = true;
   const ink = new MeshBasicMaterial({ side: BackSide, color: col('--scene-ink') });
+  const rockInk = new MeshBasicMaterial({ side: BackSide, color: col('--scene-ink'), transparent: true });
 
   const setPal = (g: BufferGeometry, fn: (n: Vector3) => Color) => {
     const p = g.attributes.position!;
@@ -166,8 +175,8 @@ export function mountHero(o: HeroOptions): HeroHandle {
     g.setAttribute('aShade', new Float32BufferAttribute(S, 3));
     return g;
   };
-  const hull = (mesh: Mesh, k: number) => {
-    const h = new Mesh(mesh.geometry, ink);
+  const hull = (mesh: Mesh, k: number, mat: Material = ink) => {
+    const h = new Mesh(mesh.geometry, mat);
     h.scale.setScalar(k);
     mesh.add(h);
     return mesh;
@@ -319,11 +328,12 @@ export function mountHero(o: HeroOptions): HeroHandle {
   const JUP = placed.find((q) => q.p.id === 'jupiter')!;
   const jp = new Vector3(), toSun = new Vector3(), toJ = new Vector3();
   const plateEl = host.querySelector<HTMLElement>('.hero__plate');
-  const frameJupiter = (w: number, h: number) => {
+  /** w × fh: el marco (lo que abarca el FOV); hc: alto del canvas (el marco es su franja superior). */
+  const frameJupiter = (w: number, fh: number, hc: number) => {
     const c = canvas.getBoundingClientRect();
     const b = plateEl?.getBoundingClientRect();
     const plate = b && b.width ? { x: b.left - c.left, y: b.top - c.top, w: b.width, h: b.height } : null;
-    const pxPerUnit = h / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
+    const pxPerUnit = fh / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
     const rJ = size(JUP.p.R);
     // e = 0: Júpiter detrás del Sol; e > 0 lo corre hacia la izquierda de la pantalla.
     const probe = (e: number) => {
@@ -332,7 +342,8 @@ export function mountHero(o: HeroOptions): HeroHandle {
       const eps = toSun.copy(pcam.position).negate().angleTo(toJ);
       const r = (rJ / toJ.length()) * pxPerUnit;
       jp.project(pcam);
-      return { eps, inside: Math.abs(jp.x) <= 1 && Math.abs(jp.y) <= 1, x: ((jp.x + 1) / 2) * w, y: ((1 - jp.y) / 2) * h, r };
+      const y = ((1 - jp.y) / 2) * hc;
+      return { eps, inside: Math.abs(jp.x) <= 1 && y >= 0 && y <= fh, x: ((jp.x + 1) / 2) * w, y, r };
     };
     const e = frameElongation(probe, plate);
     // θ = −(L − camLon) ⇒ camLon = L + θ
@@ -620,7 +631,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
         R: rr(0.25, 0.52),
         d: rr(0.16, 0.28),
       }));
-      const m = hull(new Mesh(lump(i * 7.3, 4, craters), celRock), 1 + 0.022 / s);
+      const m = hull(new Mesh(lump(i * 7.3, 4, craters), celRock), 1 + 0.022 / s, rockInk);
       m.scale.set(b.axes[0] * s, b.axes[1] * s, b.axes[2] * s);
       fg.add(m);
       rockMeshes.push(m);
@@ -628,17 +639,28 @@ export function mountHero(o: HeroOptions): HeroHandle {
   };
 
   let cursor: Vec2 | null = null;
+  /** Rocas con física: 1 en el cinturón, 0 cuando la cámara ya salió (y su simulación se detiene). */
+  const rockFade = () => 1 - MathUtils.smoothstep(prog, 0.04, 0.22);
   const draw = () => {
     placePlanets();
-    placeBelt();
+    if (beltMesh.visible) placeBelt();
+    const fade = rockFade();
+    celRock.uniforms.uA!.value = rockInk.opacity = fade;
     bodies.forEach((b, i) => {
       const m = rockMeshes[i]!;
+      m.visible = fade > 0;
       m.position.set(b.r.x, b.r.y, 0);
       m.quaternion.set(b.q[1], b.q[2], b.q[3], b.q[0]);
     });
-    well.visible = !!cursor;
+    well.visible = !!cursor && fade > 0;
     if (cursor) well.position.set(cursor.x, cursor.y, 5);
+    zoom?.update(prog);
+    renderer.setScissorTest(false);
     renderer.clear();
+    if (frameH < ch) {
+      renderer.setScissorTest(true);
+      renderer.setScissor(0, ch - frameH, cw, frameH);
+    }
     renderer.render(skyScene, cam);
     renderer.clearDepth();
     renderer.render(solar, pcam);
@@ -667,13 +689,13 @@ export function mountHero(o: HeroOptions): HeroHandle {
    * se encoge (uScale) hasta cumplirlo; si ni así cabe, se reduce a las llamaradas.
    * Requiere V = centro del Sol ya proyectado.
    */
-  const fitHalo = (w: number, h: number) => {
+  const fitHalo = (w: number, fh: number, hc: number) => {
     const base = small ? HALO_SCALE_SMALL : 1;
     const c = canvas.getBoundingClientRect();
     const b = plateEl?.getBoundingClientRect();
     if (!b || !b.width) { haloScale.value = base; return; }
-    const sx = ((V.x + 1) / 2) * w, sy = ((1 - V.y) / 2) * h;
-    const px = (h / 2 / Math.tan(MathUtils.degToRad(FOV / 2))) * (SUN_R / pcam.position.length());
+    const sx = ((V.x + 1) / 2) * w, sy = ((1 - V.y) / 2) * hc;
+    const px = (fh / 2 / Math.tan(MathUtils.degToRad(FOV / 2))) * (SUN_R / pcam.position.length());
     const x0 = b.left - c.left, y0 = b.top - c.top;
     const d = Math.hypot(Math.max(x0 - sx, 0, sx - (x0 + b.width)), Math.max(y0 - sy, 0, sy - (y0 + b.height)));
     const room = d - HALO_GAP - px; // px libres más allá del disco
@@ -681,37 +703,85 @@ export function mountHero(o: HeroOptions): HeroHandle {
     haloScale.value = room <= 0 ? 8 : Math.max(base, need / room);
   };
 
-  const fit = () => {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
-    if (!w || !h) return;
-    const dpr = Math.min(devicePixelRatio, small ? 1.5 : 2);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(w, h, false);
-    W = (H * w) / h;
-    params.width = W;
+  /**
+   * Marco: el FOV abarca la franja superior de fh px del canvas (cw × ch). En móvil,
+   * al cargar, es la franja de 440 px de siempre (--hero-frame0) y el resto del
+   * canvas no se dibuja (scissor); al alejarse crece hasta el alto visible (zoom.ts).
+   */
+  let cw = 1, ch = 1, frameH = 1, frame0 = 1;
+  const setFrame = (fh: number) => {
+    frameH = fh;
+    W = (H * cw) / fh;
     cam.left = -W / 2;
     cam.right = W / 2;
     cam.top = H / 2;
     cam.bottom = -H / 2;
-    cam.updateProjectionMatrix();
+    pcam.aspect = cw / fh;
+    for (const c of [cam, pcam]) {
+      if (fh < ch) c.setViewOffset(cw, fh, 0, 0, cw, ch);
+      else c.clearViewOffset();
+      c.updateProjectionMatrix();
+    }
     stars.scale.set(W, H, 1);
+  };
+  const target0 = new Vector3();
+
+  const fit = () => {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    const f0 = parseFloat(getComputedStyle(canvas).getPropertyValue('--hero-frame0'));
+    cw = w;
+    ch = h;
+    frame0 = f0 > 0 ? Math.min(f0, h) : h;
+    const dpr = Math.min(devicePixelRatio, small ? 1.5 : 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    setFrame(frame0);
+    params.width = W;
     starMat.uniforms.uPix!.value = dpr;
-    pcam.aspect = w / h;
     pcam.position.set(0, CAM_H, RC);
     // El Sol queda a la derecha, lejos del texto.
-    const half = Math.atan((Math.tan(MathUtils.degToRad(FOV / 2)) * w) / h);
-    pcam.lookAt(-RC * Math.tan(half * (w > h ? 0.52 : 0.1)), -1.2, 0);
+    const half = Math.atan((Math.tan(MathUtils.degToRad(FOV / 2)) * w) / frame0);
+    target0.set(-RC * Math.tan(half * (w > frame0 ? 0.52 : 0.1)), -1.2, 0);
+    pcam.near = 0.3;
+    pcam.far = 200;
+    pcam.lookAt(target0);
     pcam.updateProjectionMatrix();
     pcam.updateMatrixWorld();
-    frameJupiter(w, h);
+    frameJupiter(w, frame0, h);
     corona.quaternion.copy(pcam.quaternion);
     V.set(0, 0, 0).project(pcam);
-    fitHalo(w, h);
+    fitHalo(w, frame0, h);
     // Luz desde el Sol en pantalla y algo de lado (no desde atrás), para que se lea día y noche en cada roca.
-    sunOrtho.value.set((V.x * W) / 2, (V.y * H) / 2, -4);
+    sunOrtho.value.set((V.x * W) / 2, H / 2 - (((1 - V.y) / 2) * h * H) / frame0, -4);
     if (!stepper) makeRocks();
+    zoom?.resize();
     draw();
+  };
+
+  // ---------- alejamiento con el scroll: src/scene/zoom.ts, chunk aparte que baja al primer scroll ----------
+  let prog = 0;
+  let zoom: ZoomHandle | null = null;
+  let zoomLoading = false;
+  const loadZoom = () => {
+    zoomLoading = true;
+    import('./zoom')
+      .then(({ createZoom }) => {
+        zoom = createZoom({
+          pcam, solar, corona, canvas, target0, RC, CAM_H, small,
+          names: o.names ?? {},
+          planets: placed.map((q) => ({ id: q.p.id, size: size(q.p.R), obj: q.axis })),
+          belt: [beltMesh, beltInk],
+          rock: col('--scene-rock'),
+          frame: () => ({ w: cw, h: ch, f0: frame0 }),
+          setFrame,
+          make: { Vector3, Points, PointsMaterial, BufferGeometry, Float32BufferAttribute },
+        });
+        zoom.resize();
+        draw();
+      })
+      .catch(() => { zoomLoading = false; });
   };
 
   // ---------- bucle ----------
@@ -728,7 +798,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
     prev = t;
     seconds += dt;
     if (haloPulse.value) sunTime.value = t; // con reduced-motion el Sol queda quieto
-    stepper?.advance(dt, cursor);
+    if (rockFade() > 0) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
     sky(dt);
     draw();
     if (!ready) { ready = true; o.onReady?.(); }
@@ -745,7 +815,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
   const onMove = (e: PointerEvent) => {
     if (e.pointerType === 'touch') return;
     const r = canvas.getBoundingClientRect();
-    cursor = { x: ((e.clientX - r.left) / r.width - 0.5) * W, y: (0.5 - (e.clientY - r.top) / r.height) * H };
+    cursor = { x: ((e.clientX - r.left) / r.width - 0.5) * W, y: (0.5 - (e.clientY - r.top) / frameH) * H };
   };
   const onLeave = () => { cursor = null; };
   const onVis = () => start();
@@ -766,7 +836,13 @@ export function mountHero(o: HeroOptions): HeroHandle {
 
   return {
     fire,
+    setProgress(p: number) {
+      prog = Math.min(1, Math.max(0, p));
+      if (prog > 0 && !zoom && !zoomLoading) loadZoom();
+      if (!running) draw(); // pausado (p. ej. pestaña oculta): el siguiente frame ya sale bien
+    },
     destroy() {
+      zoom?.destroy();
       cancelAnimationFrame(raf);
       running = false;
       io.disconnect();

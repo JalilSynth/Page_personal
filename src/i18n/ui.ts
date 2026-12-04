@@ -59,6 +59,14 @@ const en = {
     'sky.real.nova': '~1 every 2 years',
     'sky.real.supernova': '5 seen in the last 1000 years',
     'hero.hud.real': 'real',
+    'planet.mercury': 'Mercury',
+    'planet.venus': 'Venus',
+    'planet.earth': 'Earth',
+    'planet.mars': 'Mars',
+    'planet.jupiter': 'Jupiter',
+    'planet.saturn': 'Saturn',
+    'planet.uranus': 'Uranus',
+    'planet.neptune': 'Neptune',
     'hero.alt':
       'Illustration: the inner solar system seen from the asteroid belt, with the planets placed at their real mean longitudes for the date shown.',
 
@@ -229,6 +237,14 @@ const es: UIDict = {
     'sky.real.nova': '~1 cada 2 años',
     'sky.real.supernova': '5 vistas en el último milenio',
     'hero.hud.real': 'real',
+    'planet.mercury': 'Mercurio',
+    'planet.venus': 'Venus',
+    'planet.earth': 'Tierra',
+    'planet.mars': 'Marte',
+    'planet.jupiter': 'Júpiter',
+    'planet.saturn': 'Saturno',
+    'planet.uranus': 'Urano',
+    'planet.neptune': 'Neptuno',
     'hero.alt':
       'Ilustración: el sistema solar interior visto desde el cinturón de asteroides, con los planetas en sus longitudes medias reales para la fecha indicada.',
 

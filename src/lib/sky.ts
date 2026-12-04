@@ -52,6 +52,10 @@ const MEAN: Record<string, [number, number]> = {
   earth: [100.46435, 0.9856091],
   mars: [355.45332, 0.52403304],
   jupiter: [34.40438, 0.08308676],
+  // Saturno, Urano y Neptuno: Standish (JPL), tabla 1 (1800–2050), L0 y tasa por siglo / 36525.
+  saturn: [49.95424423, 0.0334700513],
+  uranus: [313.23810451, 0.0117311986],
+  neptune: [304.87997031, 0.0059810939],
 };
 
 export const AU: Record<string, number> = {
@@ -60,6 +64,9 @@ export const AU: Record<string, number> = {
   earth: 1,
   mars: 1.524,
   jupiter: 5.203,
+  saturn: 9.537,
+  uranus: 19.19,
+  neptune: 30.07,
 };
 
 export function daysSinceJ2000(date: Date): number {

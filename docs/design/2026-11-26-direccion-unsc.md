@@ -127,6 +127,15 @@ El hero es una vista del sistema solar desde dentro del cinturón de asteroides,
 - Todos los planetas en un mismo plano, órbitas circulares. Al orbitar se acercan y se alejan de la cámara.
 - Encuadre (2026-11-30, reemplaza «exteriores solo al otro lado del Sol»): la cámara se gira sobre su órbita en el cinturón, sin cambiar radio ni FOV, para dejar a Júpiter a la izquierda del Sol. Tope: 90 % de la elongación máxima visible; si así su borde queda a menos de un radio suyo (px de pantalla) de la placa del texto, se acerca al Sol hasta cumplirlo. Se calcula al cargar y al redimensionar, en la escena y en el póster. La fase es la física: sin α = (r_cam / r_J) · sin ε (16:10: ε ≈ 34°, ~4 % de sombra; 16:9: ε ≈ 46°, ~7 %; 3:2 y móvil: casi llena). La luz no se toca.
 
+**Alejamiento con el scroll (2026-12-04, decisión de Jalil)**
+- Al cargar, el encuadre es el de arriba y no cambia nada hasta que el usuario hace scroll.
+- El scroll sobre el hero mueve la cámara de forma continua (scrub, `p ∈ [0, 1]`; sin snap ni scroll-jacking). Se queda en la longitud del encuadre de Júpiter y se aleja del Sol en escala logarítmica, `ρ(p) = ρ0·(ρ1/ρ0)^p`, desde el cinturón (2.7 UA) hasta más allá de Neptuno. La elevación sobre la eclíptica sube de ~14° a ~24° (34° en pantallas verticales, donde el ancho limita y sobra alto). El punto de mira pasa del encuadre inicial al Sol. `ρ1` es el menor radio en el que la órbita de Neptuno y el Sol caben en el 84 % del área visible. Al subir, el recorrido se revierte; se puede interrumpir en cualquier punto. FOV fijo en 38.
+- Las rocas con física se desvanecen en `p` 0.04–0.22 y su simulación se detiene cuando ya no se ven. El cinturón lejano se cambia por un anillo de polvo tenue y estático, sin física.
+- Las órbitas son trazos HUD finos. Las etiquetas con el nombre de cada planeta (5 idiomas, mono en versalitas) aparecen en `p` 0.35–0.6, cuando el texto ya se fue. Tienen un marcador de tamaño fijo en px y una línea guía si la etiqueta se aparta.
+- El texto del hero sube con el scroll y se desvanece antes de que aparezcan los planetas exteriores.
+- Luz: el toon usa la dirección hacia el Sol, sin caída 1/r². Los exteriores se ven con la misma exposición que los interiores y la fase es la geométrica real (Sol–planeta–cámara). No se aplica ninguna exposición extra.
+- `prefers-reduced-motion`: sin alejamiento ni rocas; queda el encuadre inicial fijo y no se reserva espacio extra de scroll. Sin WebGL, el póster muestra los 8 planetas con el mismo scroll.
+
 **Fuera de escala, declarado**
 - Distancias comprimidas `r = 6·UA^0.55`; tamaños `R = 0.14·R_Tierra^0.55` con el Sol en 1.1 (la Tierra mide un octavo del Sol).
 - El cinturón va ~370 veces más rápido que el reloj planetario; a su ritmo real tardaría 27 h en dar la vuelta y se vería quieto.

@@ -6,10 +6,10 @@
  * Fuera de escala, declarado: r = 6·UA^0.55, tamaños ∝ R^0.55, vista oblicua.
  */
 import { starCatalog, rng, compressR, AU } from '../lib/sky';
-import { W, H, SUN, S, K, R_BELT, VIEW_16_10, posterCam, posterPlanets, project as proj } from '../lib/poster';
+import { W, H, SUN, S, K, R_BELT, VIEW_16_10, posterCam, posterPlanets, overview, project as proj } from '../lib/poster';
 
-interface Props { date: Date; alt: string }
-const { date, alt } = Astro.props;
+interface Props { date: Date; alt: string; names: Record<string, string> }
+const { date, alt, names } = Astro.props;
 
 // La cámara está en el cinturón y se gira sobre su órbita para encuadrar a
 // Júpiter a la izquierda del Sol (regla de frameElongation: tope 90 % de la
@@ -36,7 +36,15 @@ const orbits = (['mercury', 'venus', 'earth', 'mars'] as const).map((p) => ({
   ry: f(S * K * compressR(AU[p]!)),
 }));
 
-const planets = posterPlanets(date, CAM);
+// El encuadre inicial lleva los mismos 5 planetas de siempre; los 8 van en la vista lejana.
+const INNER = ['mercury', 'venus', 'earth', 'mars', 'jupiter'];
+const planets = posterPlanets(date, CAM).filter((p) => INNER.includes(p.id));
+
+// Vista lejana (final del alejamiento) para cuando no hay WebGL: apaisada y vertical (móvil).
+const views = [
+  { cls: 'wide', ...overview(date, CAM, 1600, 900, 14, names) },
+  { cls: 'tall', ...overview(date, CAM, 800, 1400, 22, names) },
+];
 
 // Cinturón lejano: 220 rocas en su anillo; las cercanas a la cámara se
 // encogen entre 6 y 4.4 unidades y desaparecen (spec).
@@ -150,6 +158,29 @@ const rocks = lanes.map((ly, i) => {
   ))}
 </svg>
 
+{views.map((v) => (
+  <svg class={`poster poster--all poster--${v.cls}`} viewBox={`0 0 ${v.vw} ${v.vh}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g class="orbits">{v.orbits.map((o) => <ellipse cx={v.sun.x} cy={v.sun.y} rx={o.rx} ry={o.ry} />)}</g>
+    <circle class="sun-all" cx={v.sun.x} cy={v.sun.y} r={v.sun.r} />
+    {v.planets.map((p) => (
+      <g class={`planet ${p.id}`}>
+        {p.id === 'saturn' && <ellipse class="ring" cx={p.x} cy={p.y} rx={p.r * 2.25} ry={p.r * 2.25 * 0.41} />}
+        <circle class="shade" cx={p.x} cy={p.y} r={p.r} />
+        <circle class="lit" cx={p.lx} cy={p.ly} r={p.r * 0.8} />
+        <circle class="mark" cx={p.x} cy={p.y} r={p.m} />
+      </g>
+    ))}
+    <g class="tags" font-size={v.fs}>
+      {v.labels.map((l) => (
+        <g>
+          {l.lead && <line x1={l.lead[0]} y1={l.lead[1]} x2={l.lead[2]} y2={l.lead[3]} />}
+          <text x={l.x} y={l.y}>{(names[l.id] ?? l.id).toUpperCase()}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+))}
+
 <script>
   // Reencuadre de Júpiter en el navegador: misma regla que el build, con la
   // geometría real del SVG recortado y de la placa; al cargar y al redimensionar.
@@ -228,4 +259,22 @@ const rocks = lanes.map((ly, i) => {
   .crater-rim { fill: var(--scene-rock); }
   .crater { fill: var(--scene-rock-shade); }
   .rock-ink { fill: none; stroke: var(--scene-ink); stroke-width: 3; stroke-linejoin: round; }
+  /* Vista de los 8 planetas (sin WebGL): aparece con el scroll; ver Home.astro. */
+  .poster--all { opacity: 0; }
+  .poster--tall { display: none; }
+  @media (max-width: 767px) {
+    .poster--all { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+    .poster--wide { display: none; }
+    .poster--tall { display: block; }
+  }
+  .poster--all .orbits ellipse { stroke-dasharray: none; opacity: 0.8; vector-effect: non-scaling-stroke; }
+  .sun-all { fill: var(--scene-sun); stroke: var(--scene-sun-rim); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .poster--all .mark { fill: none; stroke: var(--color-primary); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .poster--all .ring { fill: none; stroke: var(--scene-saturn-ring); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .tags { font-family: var(--font-mono); letter-spacing: 0.08em; }
+  .tags text { fill: var(--color-text); paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+  .tags line { stroke: var(--color-primary); stroke-width: 1; opacity: 0.7; vector-effect: non-scaling-stroke; }
+  .saturn .shade { fill: var(--scene-saturn-shade); } .saturn .lit { fill: var(--scene-saturn); }
+  .uranus .shade { fill: var(--scene-uranus-shade); } .uranus .lit { fill: var(--scene-uranus); }
+  .neptune .shade { fill: var(--scene-neptune-shade); } .neptune .lit { fill: var(--scene-neptune); }
 </style>
