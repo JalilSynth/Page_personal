@@ -1,0 +1,125 @@
+---
+import CafecitoRiquito from '../../../../layouts/CafecitoRiquito.astro';
+import Includes from '../../../../components/cafecito-riquito/Includes.astro';
+import ItemRow from '../../../../components/cafecito-riquito/ItemRow.astro';
+import { ADDRESS, BASE, HOURS, PHONE_TEXT, SITE_NAME, faq, faqJsonLd, featured, items, orgJsonLd, testimonials } from '../../../../lib/cafecito-riquito';
+import { heroSvg } from '../../../../lib/cafecito-riquito-art';
+const site = Astro.site!.origin;
+const points = [
+  { t: 'Café de temporada', d: 'Un espresso de la casa y un filtrado distinto cada semana, molido al momento. (Ejemplo: no hay tostador real detrás.)' },
+  { t: 'Pan del día', d: 'Conchas, croissants y panes dulces que salen del horno por la mañana, hasta que se acaban.' },
+  { t: 'Sin prisa', d: 'Mesas para platicar, trabajar o leer, y pedido para recoger cuando sí traes prisa.' },
+];
+const steps = [
+  { t: 'Elige', d: 'Cafés, métodos, bebidas sin café y pan.' },
+  { t: 'Marca la hora', d: 'Escoge a qué hora pasas por tu pedido.' },
+  { t: 'Recoge', d: 'En la barra, con tu nombre. Aquí es una simulación.' },
+];
+---
+<CafecitoRiquito
+  title="Cafetería de especialidad con pedido para recoger"
+  description="Un cafecito riquito riquito, cafetería de especialidad ficticia. Sitio de muestra con menú filtrable, precios de ejemplo, pedido para recoger simulado, horario, preguntas frecuentes y datos estructurados."
+  jsonld={[orgJsonLd(site), faqJsonLd()]}
+>
+  <section class="hero" aria-labelledby="c-hero">
+    <div class="wrap">
+      <div class="hero__copy">
+        <p class="eyebrow">Cafetería de especialidad</p>
+        <h1 id="c-hero">Un cafecito <em>riquito</em> riquito.</h1>
+        <p class="lead">Café de temporada, pan recién horneado y un lugar sin prisa. Pide desde tu celular y pasa por él.</p>
+        <div class="hero__cta">
+          <a class="btn" href={`${BASE}/menu`}>Ver el menú</a>
+          <a class="btn btn--cream" href={`${BASE}/pedido`}>Pedir para recoger</a>
+        </div>
+        <p class="hero__note">Cafetería ficticia: no sirve nada y el pedido es una simulación.</p>
+      </div>
+      <div class="hero__art" set:html={heroSvg()} />
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="c-prop">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Nuestra propuesta</p>
+        <h2 id="c-prop">Poquito, pero bien hecho</h2>
+      </header>
+      <ul class="points">
+        {points.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect sect--tint" aria-labelledby="c-dest">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Destacados <span class="ejemplo">Ejemplo</span></p>
+        <h2 id="c-dest">Lo que más se pide</h2>
+        <p class="muted">Cuatro de los {items.length} productos del menú de ejemplo. Precios inventados.</p>
+      </header>
+      <ul class="items items--cards">
+        {featured.map((i) => <ItemRow item={i} />)}
+      </ul>
+      <p class="more"><a class="btn btn--ghost" href={`${BASE}/menu`}>Ver todo el menú</a></p>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="c-how">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Pedido para recoger</p>
+        <h2 id="c-how">Tres pasos y listo</h2>
+      </header>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sect sect--tint" id="visita" aria-labelledby="c-vis">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Horario y ubicación <span class="ejemplo">Ejemplo</span></p>
+        <h2 id="c-vis">Visítanos</h2>
+        <p class="muted">Dirección, teléfono y horario inventados: no hay ninguna cafetería en este lugar.</p>
+      </header>
+      <div class="visit">
+        <div class="visit__card">
+          <h3>Horario</h3>
+          <dl>
+            {HOURS.map((h) => <div><dt>{h.days}</dt><dd>{h.text}</dd></div>)}
+          </dl>
+        </div>
+        <div class="visit__card">
+          <h3>Dónde</h3>
+          <address>
+            <span>{SITE_NAME}</span>
+            <span>{ADDRESS.street}</span>
+            <span>{ADDRESS.city}, C.P. {ADDRESS.zip}</span>
+            <span>Teléfono: {PHONE_TEXT}</span>
+          </address>
+          <p class="muted">Sin mapa: la dirección es ficticia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="c-test">
+    <div class="wrap">
+      <header><p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p><h2 id="c-test">Lo que dirían los clientes</h2></header>
+      <div class="quotes">
+        {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sect faq" id="preguntas" aria-labelledby="c-faq">
+    <div class="wrap">
+      <header><p class="eyebrow">Preguntas frecuentes</p><h2 id="c-faq">Antes de pasar por tu café</h2></header>
+      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="sect" aria-label="Qué incluye este sitio">
+    <Includes />
+  </section>
+</CafecitoRiquito>

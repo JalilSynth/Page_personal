@@ -66,6 +66,17 @@ export const samples: Sample[] = [
     url: '/es/muestras/academia-polar',
     tags: { es: ['Filtro de cursos', 'Inscripción simulada', 'Calendario', 'schema.org', 'llms.txt'], en: ['Course filter', 'Simulated enrollment', 'Calendar', 'schema.org', 'llms.txt'] },
   },
+  {
+    slug: 'cafecito-riquito',
+    name: 'Un cafecito riquito riquito',
+    sector: { es: 'Cafetería de especialidad', en: 'Specialty coffee shop' },
+    blurb: {
+      es: 'Cafetería ficticia: menú con filtro por categoría, precios de ejemplo, pedido para recoger simulado, horario y preguntas frecuentes.',
+      en: 'Fictional coffee shop: menu with category filter, example prices, simulated pickup order, opening hours and FAQ.',
+    },
+    url: '/es/muestras/cafecito-riquito',
+    tags: { es: ['Menú con filtro', 'Pedido para recoger simulado', 'schema.org', 'llms.txt'], en: ['Filterable menu', 'Simulated pickup order', 'schema.org', 'llms.txt'] },
+  },
 ];
 
 export interface Credit {
@@ -191,12 +202,36 @@ export const credits: Credit[] = [
     use: { es: 'Portada, cursos y profesores de Academia Polar; los avatares no son fotos de personas', en: 'Academia Polar hero, courses and teachers; avatars are not photos of people' },
   },
   {
+    resource: { es: 'Fraunces (700 y 700 cursiva), subconjunto latino', en: 'Fraunces (700 and 700 italic), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Undercase Type (Phaedra Charles, Flavia Zimbardi)',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/undercasetype/Fraunces',
+    use: { es: 'Títulos de Un cafecito riquito riquito, vía @fontsource/fraunces', en: 'Un cafecito riquito riquito headings, via @fontsource/fraunces' },
+  },
+  {
+    resource: { es: 'Karla (400 y 700), subconjunto latino', en: 'Karla (400 and 700), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Jonathan Pinhorn (Karla Project Authors)',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/googlefonts/karla',
+    use: { es: 'Texto de Un cafecito riquito riquito, vía @fontsource/karla', en: 'Un cafecito riquito riquito body text, via @fontsource/karla' },
+  },
+  {
+    resource: { es: 'Ilustraciones de Un cafecito riquito riquito (portada con taza, marca y 4 íconos de categoría)', en: 'Un cafecito riquito riquito illustrations (cup hero, brand mark and 4 category icons)' },
+    type: { es: 'Ilustración (SVG)', en: 'Illustration (SVG)' },
+    author: 'J. Muñoz Robles (generadas por código)',
+    license: 'Propias, sin restricciones (CC0)',
+    url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/lib/cafecito-riquito-art.ts',
+    use: { es: 'Portada, menú y marca de Un cafecito riquito riquito; no son fotos de productos reales', en: 'Un cafecito riquito riquito hero, menu and brand; they are not photos of real products' },
+  },
+  {
     resource: { es: 'Íconos de marca y de WhatsApp (burbuja de chat)', en: 'Brand and WhatsApp (chat bubble) icons' },
     type: { es: 'Ícono (SVG en línea)', en: 'Icon (inline SVG)' },
     author: 'J. Muñoz Robles',
     license: 'Propios, sin restricciones (CC0)',
     url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/layouts/TierraAlta.astro',
-    use: { es: 'Cabecera y botón flotante de Tierra Alta, Clínica Alba, Grupo Basalto, Rivera & Ochoa y Academia Polar; no usan el logotipo de WhatsApp', en: 'Tierra Alta, Clínica Alba, Grupo Basalto, Rivera & Ochoa and Academia Polar header and floating button; they do not use the WhatsApp logo' },
+    use: { es: 'Cabecera y botón flotante de Tierra Alta, Clínica Alba, Grupo Basalto, Rivera & Ochoa, Academia Polar y Un cafecito riquito riquito; no usan el logotipo de WhatsApp', en: 'Tierra Alta, Clínica Alba, Grupo Basalto, Rivera & Ochoa, Academia Polar and Un cafecito riquito riquito header and floating button; they do not use the WhatsApp logo' },
   },
   {
     resource: { es: 'Capturas de las tarjetas de este índice', en: 'Card screenshots on this index' },

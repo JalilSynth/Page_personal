@@ -588,3 +588,148 @@ test.describe('Academia Polar', () => {
     });
   }
 });
+
+const CR = '/es/muestras/cafecito-riquito';
+test.describe('Un cafecito riquito riquito', () => {
+  test('indice: tarjeta con captura y enlace a la demo', async ({ page }) => {
+    await page.goto('/es/muestras');
+    const card = page.locator('article.card', { has: page.getByRole('heading', { name: 'Un cafecito riquito riquito' }) });
+    await expect(card.locator('img')).toBeVisible();
+    await expect(card.getByRole('link', { name: /Ver demo/ })).toHaveAttribute('href', CR);
+  });
+
+  test('SampleBar, WhatsApp de ejemplo, recuadro y marcas de ejemplo', async ({ page }) => {
+    await page.goto(CR);
+    await expect(page.locator('.samplebar__text')).toHaveText(/Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/);
+    await expect(page.locator('.samplebar').getByRole('link', { name: 'Volver' })).toHaveAttribute('href', '/es/muestras');
+    await expect(page.locator('a.wa')).toHaveAttribute('href', /^https:\/\/wa\.me\/5210000000000/);
+    await expect(page.locator('a.wa')).toContainText('Ejemplo');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Un cafecito riquito riquito.');
+    await expect(page.getByRole('complementary', { name: 'Qué incluye este sitio' })).toContainText('CafeOrCoffeeShop');
+    await expect(page.locator('.quotes .ejemplo')).toHaveCount(3);
+    await expect(page.locator('#visita .ejemplo')).toHaveCount(1);
+    await expect(page.locator('.cr-foot')).toContainText('00 0000 0000');
+    await expect(page.locator('.cr-foot')).toContainText('Calle Ejemplo 123');
+    expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+  });
+
+  test('menu: filtro por categoria, precios con MXN y enlace al pedido', async ({ page }) => {
+    await page.goto(`${CR}/menu`);
+    const shown = page.locator('[data-items] > .item:not([hidden])');
+    await expect(shown).toHaveCount(23);
+    await expect(page.locator('[data-count]')).toHaveText('Mostrando 23 productos.');
+    await page.getByLabel('Sin café').check({ force: true });
+    await expect(shown).toHaveCount(5);
+    await expect(page.locator('[data-count]')).toHaveText('Mostrando 5 productos.');
+    await page.getByLabel('Panadería y postres').check({ force: true });
+    await expect(shown).toHaveCount(6);
+    await expect(shown.first()).toContainText('Concha de vainilla');
+    await expect(shown.first()).toContainText('$30 MXN');
+    await shown.first().getByRole('link', { name: /Pedir/ }).click();
+    await expect(page).toHaveURL(/\/pedido\?add=concha$/);
+    await expect(page.locator('#q-concha')).toHaveValue('1');
+    await expect(page.locator('[data-total]')).toHaveText('$30 MXN');
+  });
+
+  test('pedido simulado: validacion, total, aviso de demo y sin peticiones no-GET', async ({ page }) => {
+    const posts: string[] = [];
+    page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+    await page.goto(`${CR}/pedido`);
+    await expect(page.locator('[data-total]')).toHaveText('$0 MXN');
+    await page.getByRole('button', { name: 'Simular pedido' }).click();
+    await expect(page.locator('#od-items-e')).toContainText('Agrega al menos un producto');
+    await expect(page.locator('#q-espresso')).toBeFocused();
+    await page.getByRole('button', { name: 'Agregar uno: Espresso' }).click();
+    await page.getByRole('button', { name: 'Agregar uno: Espresso' }).click();
+    await page.getByRole('button', { name: 'Agregar uno: Concha de vainilla' }).click();
+    await page.getByRole('button', { name: 'Quitar uno: Concha de vainilla' }).click();
+    await page.getByRole('button', { name: 'Agregar uno: Brownie de cacao' }).click();
+    await expect(page.locator('[data-total]')).toHaveText('$131 MXN');
+    await expect(page.locator('[data-summary-text]')).toContainText('2 × Espresso, 1 × Brownie de cacao');
+    await page.getByRole('button', { name: 'Simular pedido' }).click();
+    await expect(page.locator('#od-name-e')).toContainText('Escribe un nombre');
+    await expect(page.getByLabel(/Nombre para el pedido/)).toBeFocused();
+    await page.getByLabel(/Nombre para el pedido/).fill('Cliente Ejemplo');
+    await page.getByRole('button', { name: 'Simular pedido' }).click();
+    await expect(page.locator('#od-time-e')).toContainText('Elige una hora');
+    await page.getByLabel(/Hora de recogida/).selectOption('10:30');
+    await page.getByRole('button', { name: 'Simular pedido' }).click();
+    const done = page.locator('[data-done]');
+    await expect(done).toBeVisible();
+    await expect(done).toContainText('No se pidió nada');
+    await expect(done).toContainText('no se envió ni se guardó ningún dato');
+    await expect(done).toContainText('Cliente Ejemplo');
+    await expect(done).toContainText('10:30 h');
+    await expect(done.locator('[data-result-total]')).toHaveText('$131 MXN');
+    await expect(page.locator('#od-done')).toBeFocused();
+    await page.getByRole('button', { name: 'Probar otro pedido' }).click();
+    await expect(page.locator('[data-order]')).toBeVisible();
+    await expect(page.locator('[data-total]')).toHaveText('$0 MXN');
+    expect(posts).toEqual([]);
+    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  });
+
+  test('JSON-LD parseable: CafeOrCoffeeShop con hasMenu, FAQPage y Menu', async ({ page }) => {
+    await page.goto(CR);
+    const home = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    expect(home.map((o) => o['@type'])).toEqual(['CafeOrCoffeeShop', 'FAQPage']);
+    expect(home[0].hasMenu['@id']).toContain('#menu');
+    await page.goto(`${CR}/menu`);
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+    const menu = ld['@graph'].find((x: { '@type': string }) => x['@type'] === 'Menu');
+    expect(menu.hasMenuSection).toHaveLength(4);
+    expect(menu.hasMenuSection[0].hasMenuItem[0].offers.priceCurrency).toBe('MXN');
+    const llms = await page.request.get(`${CR}/llms.txt`);
+    expect(await llms.text()).toContain('EJEMPLO');
+  });
+
+  test('reduced-motion: sin animaciones ni transiciones', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(CR);
+    const names = await page.evaluate(() => ['.cr-steam', '.cr-float', '.cr-blink', '.hero__copy > p', '.btn', '.item'].map((s) => { const c = getComputedStyle(document.querySelector(s)!); return [c.animationName, c.transitionDuration]; }));
+    for (const [a, t] of names) { expect(a).toBe('none'); expect(t).toBe('0s'); }
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.reload();
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.cr-steam')!).animationName)).toBe('cr-steam');
+  });
+
+  for (const w of [390, 320]) {
+    test(`movil ${w} px: menu de cabecera en una sola linea y WhatsApp sin tapar texto`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 800 });
+      for (const path of [CR, `${CR}/menu`, `${CR}/pedido`]) {
+        await page.goto(path);
+        const tops = await page.locator('.cr-nav li').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+        expect(new Set(tops).size, `${path}: ${tops}`).toBe(1);
+        expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        const gap = await page.evaluate(() => {
+          const wa = document.querySelector('a.wa')!.getBoundingClientRect();
+          const last = [...document.querySelectorAll('.cr-foot li, .cr-foot address span, .cr-foot p')].map((e) => e.getBoundingClientRect()).sort((a, b) => b.bottom - a.bottom)[0]!;
+          return wa.top - last.bottom;
+        });
+        expect(gap, path).toBeGreaterThanOrEqual(0);
+      }
+    });
+  }
+
+  for (const path of [CR, `${CR}/menu`, `${CR}/pedido`]) {
+    test(`axe: ${path}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' }); // axe no debe medir contraste a media animación de entrada
+      await page.goto(path);
+      let r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      if (path.endsWith('pedido')) {
+        await page.getByRole('button', { name: 'Simular pedido' }).click();
+        r = await new AxeBuilder({ page }).withTags(tags).analyze();
+        expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+        await page.getByRole('button', { name: 'Agregar uno: Espresso' }).click();
+        await page.getByLabel(/Nombre para el pedido/).fill('Cliente Ejemplo');
+        await page.getByLabel(/Hora de recogida/).selectOption('10:30');
+        await page.getByRole('button', { name: 'Simular pedido' }).click();
+        r = await new AxeBuilder({ page }).withTags(tags).analyze();
+        expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      }
+      expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
+});
