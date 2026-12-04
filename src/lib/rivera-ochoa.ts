@@ -107,7 +107,7 @@ export const dateEs = (iso: string) => {
 export const faq: { q: string; a: string }[] = [
   { q: '¿Rivera & Ochoa es un despacho real?', a: 'No. Es un sitio de muestra hecho por J. Muñoz Robles para enseñar cómo se vería el sitio de un despacho contable y legal. La marca, los socios, las cédulas, los honorarios, las cifras, los testimonios, el teléfono y la dirección son ficticios.' },
   { q: '¿Qué servicios ofrece el despacho de ejemplo?', a: 'Seis áreas: contabilidad, fiscal, nómina y seguridad social, laboral, corporativo, y contratos y cumplimiento. Cada una tiene honorarios de ejemplo que no son una oferta.' },
-  { q: '¿La calculadora da asesoría fiscal?', a: 'No. Es un cálculo ilustrativo con tasas y tramos de ejemplo, que no reflejan la ley vigente. Sirve para mostrar cómo funcionaría una calculadora en un sitio de despacho; para tu caso real consulta a un contador.' },
+  { q: '¿La calculadora da asesoría fiscal?', a: 'No. Usa las tasas reales del RESICO de personas físicas (art. 113-E de la Ley del ISR, con su fecha de vigencia), pero es un cálculo de ejemplo y simplificado. Sirve para mostrar cómo funcionaría una calculadora en un sitio de despacho; para tu caso real consulta a un contador.' },
   { q: '¿Cómo se agenda una asesoría?', a: 'En la página de asesoría eliges área, modalidad, día y hora. En este sitio de muestra la agenda es una simulación: no agenda nada ni envía tus datos a ningún lado.' },
   { q: '¿Cuánto cuestan los honorarios?', a: 'Ejemplo: la contabilidad mensual empieza en $2,800 MXN + IVA y la nómina en $190 MXN por empleado + IVA. Son cifras inventadas; un despacho real cotiza según el tamaño del negocio y el alcance.' },
   { q: '¿Los artículos del blog son consejos?', a: 'No. Son tres textos de ejemplo, marcados como tales, con contenido general. No citan leyes ni dan recomendaciones específicas, porque las normas cambian y cada caso es distinto.' },
@@ -163,13 +163,13 @@ export const llmsTxt = (site: string) => `# ${SITE_NAME}
 ## Qué es
 - Seis áreas de práctica de ejemplo: ${areas.map((a) => a.name).join(', ')}.
 - Equipo ficticio de ${team.length} personas, con cédulas marcadas «Ejemplo» y sin afirmar membresías en colegios o asociaciones.
-- Calculadora ilustrativa (ISR de ejemplo para una persona física e IVA trasladado contra acreditable): usa tasas de ejemplo y NO es asesoría fiscal.
+- Calculadora de ejemplo (ISR mensual con las tasas reales del RESICO de personas físicas, art. 113-E LISR, vigencia indicada en la página; e IVA trasladado contra acreditable): es de ejemplo y NO es asesoría fiscal.
 - Blog con ${articles.length} artículos de ejemplo, de contenido general.
 - Agenda de asesoría simulada: no envía datos.
 
 ## Páginas
 - [Inicio](${site}${BASE}): áreas, equipo, proceso, testimonios de ejemplo y preguntas frecuentes.
-- [Calculadora](${site}${BASE}/calculadora): cálculo ilustrativo.
+- [Calculadora](${site}${BASE}/calculadora): cálculo de ejemplo con tasas del RESICO, no es asesoría fiscal.
 - [Blog](${site}${BASE}/blog): artículos de ejemplo.
 - [Asesoría (simulada)](${site}${BASE}/asesoria): área, modalidad, día y hora.
 

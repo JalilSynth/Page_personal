@@ -1,25 +1,40 @@
 import { describe, expect, it } from 'vitest';
-import { ISR_TOPE, isrEjemplo, ivaEjemplo, money, parseMonto, pct } from './rivera-ochoa-logic';
+import { FUENTES_RESICO, RESICO_2022, RESICO_2027, isrResico, ivaEjemplo, money, parseMonto, pct, tablaResico } from './rivera-ochoa-logic';
 import { ADDRESS, PHONE_TEXT, WHATSAPP, areas, articleBySlug, articles, blogJsonLd, faq, faqJsonLd, firmJsonLd, llmsTxt, team } from './rivera-ochoa';
 import { areaIcon, brandSvg, heroSvg, monogramSvg } from './rivera-ochoa-art';
 
-describe('ISR ilustrativo (tasas de ejemplo)', () => {
-  it('aplica el tramo correcto en valores conocidos', () => {
-    expect(isrEjemplo(20000)).toEqual({ rate: 0.01, impuesto: 200, neto: 19800 });
-    expect(isrEjemplo(25000)?.impuesto).toBe(250);
-    expect(isrEjemplo(25000.01)?.rate).toBe(0.011);
-    expect(isrEjemplo(60000)?.impuesto).toBe(900);
-    expect(isrEjemplo(100000)?.impuesto).toBe(2000);
-    expect(isrEjemplo(250000)?.impuesto).toBe(6250);
+describe('ISR RESICO (tasas reales del art. 113-E LISR, cálculo de ejemplo)', () => {
+  it('aplica la tasa del renglón a todo el ingreso en valores conocidos', () => {
+    expect(isrResico(20000, RESICO_2022)).toEqual({ rate: 0.01, impuesto: 200, neto: 19800 });
+    expect(isrResico(25000, RESICO_2022)?.impuesto).toBe(250);
+    expect(isrResico(25000.01, RESICO_2022)?.rate).toBe(0.011);
+    expect(isrResico(45000, RESICO_2022)?.impuesto).toBe(495);
+    expect(isrResico(60000, RESICO_2022)?.impuesto).toBe(900);
+    expect(isrResico(100000, RESICO_2022)?.impuesto).toBe(2000);
+    expect(isrResico(208333.33, RESICO_2022)?.rate).toBe(0.02);
+    expect(isrResico(208333.34, RESICO_2022)?.rate).toBe(0.025);
+    expect(isrResico(250000, RESICO_2022)?.impuesto).toBe(6250);
   });
-  it('cero ingreso da cero y fuera del rango da null', () => {
-    expect(isrEjemplo(0)).toEqual({ rate: 0.01, impuesto: 0, neto: 0 });
-    expect(isrEjemplo(ISR_TOPE)).not.toBeNull();
-    expect(isrEjemplo(ISR_TOPE + 0.01)).toBeNull();
-    expect(isrEjemplo(-1)).toBeNull();
+  it('tasas reales: 1 %, 1.1 %, 1.5 %, 2 % y 2.5 %, iguales antes y después de la reforma', () => {
+    const tasas = (t: typeof RESICO_2022) => t.tramos.map((x) => x.rate);
+    expect(tasas(RESICO_2022)).toEqual([0.01, 0.011, 0.015, 0.02, 0.025]);
+    expect(tasas(RESICO_2027)).toEqual(tasas(RESICO_2022));
+    expect(RESICO_2022.tramos.map((x) => x.max)).toEqual([25000, 50000, 83333.33, 208333.33, 3_500_000]);
   });
-  it('nunca supera la tasa más alta del ejemplo', () => {
-    for (const n of [1000, 24999, 40000, 70000, 150000, 291000]) expect(isrEjemplo(n)!.impuesto).toBeLessThanOrEqual(n * 0.025);
+  it('tope: $3.5 M hasta el 31-dic-2026 y $5 M desde el 1-ene-2027 (DOF 13-11-2026)', () => {
+    expect(tablaResico('2026-12-31')).toBe(RESICO_2022);
+    expect(tablaResico('2027-01-01')).toBe(RESICO_2027);
+    expect(tablaResico('2024-06-15')).toBe(RESICO_2022);
+    expect(isrResico(3_500_000, RESICO_2022)).not.toBeNull();
+    expect(isrResico(3_500_000.01, RESICO_2022)).toBeNull();
+    expect(isrResico(4_000_000, RESICO_2027)?.rate).toBe(0.025);
+    expect(isrResico(5_000_000.01, RESICO_2027)).toBeNull();
+    expect(isrResico(-1, RESICO_2022)).toBeNull();
+    expect(isrResico(0, RESICO_2022)).toEqual({ rate: 0.01, impuesto: 0, neto: 0 });
+  });
+  it('fuentes: SAT y texto vigente de la ley', () => {
+    expect(FUENTES_RESICO.sat).toMatch(/^https:\/\/[^/]*sat\.gob\.mx\//);
+    expect(FUENTES_RESICO.ley).toMatch(/diputados\.gob\.mx.*LISR\.pdf$/);
   });
 });
 

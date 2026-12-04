@@ -7,7 +7,7 @@ const site = Astro.site!.origin;
 ---
 <RiveraOchoa
   title="Despacho contable y legal para PyMEs"
-  description="Rivera & Ochoa, despacho contable y legal ficticio para PyMEs. Sitio de muestra con áreas de práctica, equipo de ejemplo, calculadora ilustrativa, blog, agenda simulada y datos estructurados."
+  description="Rivera & Ochoa, despacho contable y legal ficticio para PyMEs. Sitio de muestra con áreas de práctica, equipo de ejemplo, calculadora de ejemplo con tasas del RESICO, blog, agenda simulada y datos estructurados."
   jsonld={[firmJsonLd(site), faqJsonLd()]}
 >
   <section class="hero" aria-labelledby="r-hero">
@@ -89,9 +89,9 @@ const site = Astro.site!.origin;
     <div class="wrap">
       <div class="calc-teaser">
         <div>
-          <p class="eyebrow">Calculadora ilustrativa</p>
+          <p class="eyebrow">Calculadora de ejemplo</p>
           <h2 id="r-calc">Haz una estimación de ejemplo</h2>
-          <p>ISR mensual con tasas de ejemplo para una persona física e IVA trasladado contra acreditable. Es un cálculo ilustrativo: no es asesoría fiscal.</p>
+          <p>ISR mensual con las tasas reales del RESICO para una persona física e IVA trasladado contra acreditable. De ejemplo, no es asesoría fiscal.</p>
         </div>
         <a class="btn" href={`${BASE}/calculadora`}>Abrir la calculadora</a>
       </div>

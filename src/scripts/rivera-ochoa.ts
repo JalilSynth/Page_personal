@@ -4,7 +4,7 @@
  * se activa si la página trae su formulario. Va inline en el HTML (con hash en la CSP) y no toca el chunk del hero.
  */
 import { freeSlots, isoDate, nextDays } from '../lib/clinica-alba-slots';
-import { ISR_TOPE, isrEjemplo, ivaEjemplo, money, parseMonto, pct } from '../lib/rivera-ochoa-logic';
+import { isrResico, ivaEjemplo, money, parseMonto, pct, tablaResico } from '../lib/rivera-ochoa-logic';
 
 const live = document.querySelector<HTMLElement>('[data-live]');
 const say = (m: string) => { if (live) live.textContent = m; };
@@ -17,7 +17,7 @@ function setErr(form: HTMLFormElement, input: HTMLInputElement, key: string, msg
 }
 const out = (root: ParentNode, key: string, text: string) => { root.querySelector<HTMLElement>(`[data-out="${key}"]`)!.textContent = text; };
 
-/* ---- ISR ilustrativo ---- */
+/* ---- ISR de ejemplo con las tasas reales del RESICO (tabla vigente hoy) ---- */
 const isr = document.querySelector<HTMLFormElement>('form[data-isr]');
 if (isr) {
   const box = isr.parentElement!;
@@ -26,17 +26,19 @@ if (isr) {
   isr.addEventListener('submit', (e) => {
     e.preventDefault();
     const n = parseMonto(ingreso.value);
+    const tabla = tablaResico();
     let msg = '';
     if (n === null) msg = 'Escribe un monto en pesos, solo con números (por ejemplo 45,000 o 45000.50).';
-    else if (n > ISR_TOPE) msg = `Con este ejemplo solo se calcula hasta ${money(ISR_TOPE)} al mes.`;
+    else if (n > tabla.tope) msg = `Con el RESICO solo se calcula hasta ${money(tabla.tope)}: arriba de ese tope ya no aplica este régimen.`;
     setErr(isr, ingreso, 'ingreso', msg);
     if (msg) { result.hidden = true; ingreso.focus(); return; }
-    const r = isrEjemplo(n!)!;
+    const r = isrResico(n!, tabla)!;
     out(result, 'tasa', pct(r.rate));
+    out(result, 'tabla', `Art. 113-E LISR, DOF ${tabla.dof}${tabla.hasta ? ` (vigente hasta el ${tabla.hasta.split('-').reverse().join('-')})` : ''}`);
     out(result, 'impuesto', money(r.impuesto));
     out(result, 'neto', money(r.neto));
     result.hidden = false;
-    say(`Cálculo ilustrativo: impuesto de ejemplo ${money(r.impuesto)}.`);
+    say(`Cálculo de ejemplo: ISR ${money(r.impuesto)}.`);
   });
   isr.addEventListener('reset', () => { setErr(isr, ingreso, 'ingreso', ''); result.hidden = true; });
   isr.hidden = false;
@@ -66,7 +68,7 @@ if (iva) {
     out(result, 'saldo-label', label);
     out(result, 'saldo', money(r.saldo));
     result.hidden = false;
-    say(`Cálculo ilustrativo: ${label.toLowerCase()} ${money(r.saldo)}.`);
+    say(`Cálculo de ejemplo: ${label.toLowerCase()} ${money(r.saldo)}.`);
   });
   iva.addEventListener('reset', () => { setErr(iva, ventas, 'ventas', ''); setErr(iva, compras, 'compras', ''); result.hidden = true; });
   iva.hidden = false;
