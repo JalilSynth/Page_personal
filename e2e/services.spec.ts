@@ -111,15 +111,13 @@ test.describe('precios: formato, addon, cotización y GEO', () => {
     await expect(box.locator('[data-cur="usd"]:visible').nth(1)).toHaveText(/Monitoreo\s*desde\s*USD 210\/mes/);
   });
 
-  test('ai-visibility: índice y ficha muestran «Cotización» / «Quote» sin cifra', async ({ page }) => {
+  test('ai-visibility: «Cotización · desde $3,900 MXN + IVA» / «Quote · from USD 250»', async ({ page }) => {
     await page.goto('/es/services?still=1');
     const card = page.locator('article', { hasText: 'Auditoría de visibilidad en IA' });
-    await expect(card).toContainText('Cotización');
-    await expect(card).not.toContainText(/desde|\$\d/);
+    await expect(card.locator('[data-cur="mxn"]:visible')).toHaveText(/Cotización · desde \$3,900 MXN\s*\+ IVA/);
     await page.goto('/services/ai-visibility?still=1');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('AI visibility audit');
-    await expect(page.locator('.pkg')).toContainText('Quote');
-    await expect(page.locator('.pkg')).not.toContainText(/\$\s?\d|USD\s?\d/);
+    await expect(page.locator('.pkg [data-cur="usd"]:visible')).toHaveText(/Quote · from USD 250/);
     await expect(page.locator('main')).toContainText('No provider can guarantee appearances in AI answers');
   });
 

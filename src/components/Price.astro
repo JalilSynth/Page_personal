@@ -4,7 +4,7 @@
  * con JS global.css oculta la que no eligió el visitante.
  */
 import type { Money } from '../lib/services-schema';
-import { formatMoney } from '../lib/pricing';
+import { formatMoney, isQuoteFrom } from '../lib/pricing';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 /** `mxn`/`usd` ausentes = sin paquete que defina el «desde»: se muestra «Cotización». `label` antecede al «desde» (p. ej. «Monitoreo»). */
@@ -14,9 +14,11 @@ const quote: Money = { amount: 0, quote: true, monthlyJoin: 'plus' };
 const mxn = mxnIn ?? quote;
 const usd = usdIn ?? quote;
 const t = useT(lang);
+/** Cotización sin piso: una sola etiqueta, igual en las dos monedas. */
+const bareQuote = (m: Money) => !!m.quote && !isQuoteFrom(m);
 ---
 <p class:list={['price', { 'price--lg': large }]}>
-  {mxn.quote && usd.quote ? (
+  {bareQuote(mxn) && bareQuote(usd) ? (
     <span class="cur">
       {label && <span class="from">{label}</span>}
       <b class="amt">{formatMoney(mxn, 'mxn', lang)}</b>
@@ -26,7 +28,7 @@ const t = useT(lang);
     {label && <span class="from">{label}</span>}
     {from && !mxn.quote && <span class="from">{t('services.from')}</span>}
     <b class="amt">{formatMoney(mxn, 'mxn', lang)}</b>
-    {!mxn.quote && <span class="vat">{t('services.vat')}</span>}
+    {!bareQuote(mxn) && <span class="vat">{t('services.vat')}</span>}
   </span>
   <span class="cur" data-cur="usd">
     {label && <span class="from">{label}</span>}

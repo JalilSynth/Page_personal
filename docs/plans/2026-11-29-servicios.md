@@ -226,7 +226,7 @@ Cada fase deja su ficha en `docs/features/` y una línea en `docs/CHANGELOG.md`.
    - Moneda por defecto con JS: MXN en español, USD en inglés.
    - Dashboards: el «desde» del índice y de la ficha es el Diagnóstico (desde USD 290 / $4,900 MXN). El Monitoreo mensual es un complemento (`addon: true`): se muestra aparte como «Monitoreo desde USD 210/mes» / «Monitoreo desde $3,500 MXN/mes». Regla general: los paquetes addon nunca definen el «desde».
 2. **Bloque GEO/AEO** visible en las fichas `websites` y `digital-products` (es y en): título «Que te encuentren en Google… y en ChatGPT, Gemini, Perplexity y Copilot», texto, lista de 5 puntos y nota legal de que nadie garantiza apariciones. Campo `geo: true` en el esquema y componente `GeoBlock`. Cada paquete de `websites` suma la línea «Optimización para buscadores de IA (GEO/AEO)».
-3. **Servicio nuevo «Auditoría de visibilidad en IA»** (`ai-visibility`, división Web, publicado). Un paquete con precio «Cotización» (por definir); no entra en el cálculo «desde». Incluye la misma nota legal.
+3. **Servicio nuevo «Auditoría de visibilidad en IA»** (`ai-visibility`, división Web, publicado). Un paquete «Cotización · desde $3,900 MXN + IVA» / «Quote · from USD 250» (Jalil, 2026-12-04; USD con el mismo criterio que los otros paquetes de $3,900 MXN). Como el servicio solo tiene cotización, su «desde» es ese piso. Incluye la misma nota legal.
 4. **Barra delgada** fija en las demos de datos (`kpi-dashboard`, `forecast-lab`) en lugar del banner «Demo — built by Jalil»: «Sitio de muestra de J. Muñoz Robles · Volver» (en: «Sample site by J. Muñoz Robles · Back»), con enlace de idioma. «Volver» lleva a la ficha del servicio. Componente reutilizable `SampleBar`.
 
 ### Sitios de muestra (reemplaza a S3 y S5 del §8)

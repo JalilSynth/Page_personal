@@ -25,8 +25,8 @@ metric:
 packages:
   - id: audit
     name: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA" }
-    mxn: { amount: 0, quote: true }
-    usd: { amount: 0, quote: true }
+    mxn: { amount: 3900, quote: true }
+    usd: { amount: 250, quote: true }
     note:
       en: "Price depends on the number of locations and languages. Tell me about your business and I send a quote."
       es: "El precio depende de las sedes y los idiomas. Cuéntame de tu negocio y te envío una cotización."

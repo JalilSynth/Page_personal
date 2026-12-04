@@ -78,7 +78,7 @@ describe('catálogo', () => {
       'digital-products/lead-magnet': [3900, 250],
       'digital-products/infoproduct': [14900, 900],
       'digital-products/launch': [14900, 900],
-      'ai-visibility/audit': [0, 0],
+      'ai-visibility/audit': [3900, 250],
       'video-editing/basic': [3900, 250],
       'video-editing/standard': [8900, 550],
       'video-editing/premium': [16900, 1100],
@@ -159,7 +159,17 @@ describe('formatMoney', () => {
     expect(cheapest(svc('dashboards-kpi'), 'mxn')?.id).toBe('diagnostic');
     expect(cheapest(svc('dashboards-kpi'), 'usd')?.id).toBe('diagnostic');
     expect(cheapestAddon(svc('dashboards-kpi'), 'mxn')?.id).toBe('monitoring');
-    expect(cheapest(svc('ai-visibility'), 'mxn')).toBeUndefined();
+    expect(cheapest({ packages: [{ addon: false, mxn: { amount: 0, quote: true, monthlyJoin: 'plus' }, usd: { amount: 0, quote: true, monthlyJoin: 'plus' } }] }, 'mxn')).toBeUndefined();
+  });
+  it('auditoría IA: «Cotización · desde $3,900 MXN» y USD 250 (mismo criterio que otros paquetes de $3,900 MXN)', () => {
+    const a = cheapest(svc('ai-visibility'), 'mxn')!;
+    expect(formatMoney(a.mxn, 'mxn', 'es')).toBe('Cotización · desde $3,900 MXN');
+    expect(formatMoney(cheapest(svc('ai-visibility'), 'usd')!.usd, 'usd', 'en')).toBe('Quote · from USD 250');
+  });
+  it('lo publicado no incluye comisión sobre ventas (solo bajo cotización a la medida)', () => {
+    const published = JSON.stringify(entries.filter((e) => !e.data.draft).map((e) => e.data.packages));
+    expect(published).not.toMatch(/%/);
+    expect(JSON.stringify(entries.filter((e) => !e.data.draft).map((e) => e.data))).not.toMatch(/% (de ventas|of sales)|comisión sobre|sales commission/i);
   });
   it('los paquetes addon nunca definen el «desde»', () => {
     for (const e of entries) {
