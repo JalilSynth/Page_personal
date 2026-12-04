@@ -120,7 +120,7 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 ## Decisiones pendientes
 
 - Fusionar la rama `hero-sol` (Sol animado) a `main` y desplegar, después de que Jalil la vea en `npm run dev`.
-- Nombre definitivo del sitio (el Worker se llama `personal`; el repo, `Page_personal`) y dominio propio (por ahora `personal.jalilsynth.workers.dev`).
+- Nombre definitivo del sitio (el Worker se llama `personal`; el repo, `Page_personal`) y dominio propio: **mrjalil.com** desde 2026-12-04.
 - 1b (caso GridForecast) cuando GridForecast esté listo; 1d (CV en/es) pospuesta.
 - Primeros juegos (máximo 2 para la v1); categorías y tipos de post de las publicaciones.
 - Parámetros finos de la simulación (μ, número de cuerpos, tope de rapidez).
@@ -129,13 +129,13 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 ## Operación (cómo se trabaja este repo)
 
 - **Repo**: `github.com/JalilSynth/Page_personal` (público). Rama principal `main`; un feature por rama.
-- **Sitio en línea**: https://personal.jalilsynth.workers.dev (Worker `personal`, Cloudflare Workers + Static Assets). Deploy: **push a `main` = deploy** (job `deploy` de GitHub Actions con `cloudflare/wrangler-action`, solo si pasan las pruebas; desde 2026-12-01). Sin Workers Builds.
+- **Sitio en línea**: https://mrjalil.com (Worker `personal`, Custom Domains `mrjalil.com` y `www.mrjalil.com`; www y `personal.jalilsynth.workers.dev` redirigen con 301, o 308 si no es GET/HEAD; Cloudflare Workers + Static Assets). Deploy: **push a `main` = deploy** (job `deploy` de GitHub Actions con `cloudflare/wrangler-action`, solo si pasan las pruebas; desde 2026-12-01). Sin Workers Builds.
 - **Bot de Telegram**: @jalil_dev_bot. Se abre en una pestaña nueva de PowerShell/Warp con `dev personal` (función del perfil en OneDrive; fija `TELEGRAM_STATE_DIR` a `~\.claude\channels\telegram-dev` y su token). `pagina personal` abre sin Telegram. Si contesta el bot de Jaltus, la sesión se abrió sin `dev`: cerrar con `/exit` y abrir con `dev personal` en pestaña nueva. Nunca `/telegram:configure` ni `/telegram:access`.
 - **Permisos del bot**: desde el 2026-11-28 (commit `fb5ff2e`) puede hacer `git push` y `wrangler deploy` **solo con confirmación explícita de Jalil en el chat**. Desde 2026-12-01 un push a `main` ya despliega: pedir confirmación antes de empujar a `main`.
 - **Secretos** (nunca en el repo, que es público; nunca en Telegram):
   - `RESEND_API_KEY`: Cloudflare Secrets Store (store `6e376bf3a1884dd2b641a2896d76bca0`, scope Workers), permiso *Sending access* en Resend. Binding `secrets_store_secrets` en `wrangler.jsonc`.
   - `TURNSTILE_SECRET` y `CONTACT_TO`: secretos del Worker (`npx wrangler secret put …`). `CONTACT_TO` = correo personal de la cuenta de Resend (sin dominio propio, Resend solo entrega ahí; nunca el institucional).
-  - Site key de Turnstile: pública, en el build. El hostname del widget debe ser `personal.jalilsynth.workers.dev` (o el dominio final).
+  - Site key de Turnstile: pública, en el build. El widget tiene `mrjalil.com` y `www.mrjalil.com`; el Worker acepta tokens de esos dos y del workers.dev (`TURNSTILE_HOSTNAMES` en `src/lib/contact.ts`). Remitente: `contacto@mrjalil.com` (dominio verificado en Resend).
 - **Agentes desde chat (claude.ai)**: la sesión con acceso a esta carpeta no puede borrar archivos ni hacer operaciones de git que borren (locks); trabaja en una copia en la VM y copia con `cp`, y deja commits al bot o a Jalil. `ops/_preview_dist.tgz` es un build de prueba de esa sesión: se puede borrar.
 
 ## Estado

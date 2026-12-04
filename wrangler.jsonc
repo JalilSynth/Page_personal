@@ -2,12 +2,20 @@
   // Cloudflare Workers + Static Assets (lo recomendado hoy en lugar de Pages)
   "name": "personal",
   "compatibility_date": "2026-11-25",
-  // El Worker corre primero solo en /api/* y en /muestras (301 a /es/muestras); lo demás son assets.
+  // Dominio propio (2026-12-04): mrjalil.com y www como Custom Domains. Con routes el workers.dev
+  // se apaga solo, por eso va explícito: el Worker lo redirige a https://mrjalil.com.
+  "routes": [
+    { "pattern": "mrjalil.com", "custom_domain": true },
+    { "pattern": "www.mrjalil.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  // El Worker corre primero en todas las rutas: redirige www y workers.dev al dominio canónico,
+  // el atajo /muestras y /api/*; lo demás lo pasa a los assets.
   "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/muestras", "/muestras/*"]
+    "run_worker_first": true
   },
   // Límite de tasa del formulario: 5 envíos por minuto por IP.
   "ratelimits": [

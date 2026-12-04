@@ -30,6 +30,29 @@ describe('Worker', () => {
     expect((await worker.fetch(new Request('https://x.dev/muestrasx'), env)).status).toBe(200);
     expect((await worker.fetch(new Request('https://x.dev/es/muestras'), env)).status).toBe(200);
   });
+  it('www.mrjalil.com y workers.dev: 301 a https://mrjalil.com con ruta y query', async () => {
+    for (const host of ['www.mrjalil.com', 'personal.jalilsynth.workers.dev']) {
+      const r = await worker.fetch(new Request(`https://${host}/es/services/websites?x=1`), env);
+      expect(r.status).toBe(301);
+      expect(r.headers.get('location')).toBe('https://mrjalil.com/es/services/websites?x=1');
+    }
+  });
+  it('POST /api/contact desde www o workers.dev: 308 (conserva método y cuerpo)', async () => {
+    const r = await worker.fetch(new Request('https://personal.jalilsynth.workers.dev/api/contact', { method: 'POST', body: 'a=1' }), env);
+    expect(r.status).toBe(308);
+    expect(r.headers.get('location')).toBe('https://mrjalil.com/api/contact');
+  });
+  it('mrjalil.com, vistas previas y localhost no se redirigen', async () => {
+    for (const u of ['https://mrjalil.com/', 'https://muestras-c-personal.jalilsynth.workers.dev/', 'http://localhost:4321/']) {
+      expect((await worker.fetch(new Request(u), env)).status).toBe(200);
+    }
+  });
+  it('workers.dev/muestras: primero al canónico (sin saltarse el 301 de /muestras después)', async () => {
+    const r = await worker.fetch(new Request('https://personal.jalilsynth.workers.dev/muestras'), env);
+    expect(r.headers.get('location')).toBe('https://mrjalil.com/muestras');
+    const r2 = await worker.fetch(new Request('https://mrjalil.com/muestras'), env);
+    expect(r2.headers.get('location')).toBe('https://mrjalil.com/es/muestras');
+  });
   it('/api/contact solo acepta POST', async () => {
     expect((await worker.fetch(new Request('https://x.dev/api/contact'), env)).status).toBe(405);
   });

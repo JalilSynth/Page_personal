@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://personal.jalilsynth.workers.dev',
+  site: 'https://mrjalil.com',
   trailingSlash: 'ignore',
   // /muestras es el atajo en español. En producción el Worker responde 301 antes (worker/index.ts);
   // estas páginas con meta-refresh quedan de respaldo y para astro preview (e2e).

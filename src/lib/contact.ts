@@ -17,11 +17,11 @@ export type SecretRef = string | { get(): Promise<string> };
 
 /**
  * Hostnames desde los que se acepta un token de Turnstile (siteverify lo devuelve en
- * `hostname`): el workers.dev y el dominio propio mrjalil.com (2026-12-04). En local con
+ * `hostname`): el dominio canónico mrjalil.com, www y el workers.dev (2026-12-04). En local con
  * la clave de prueba se puede sustituir con TURNSTILE_HOSTNAME en .dev.vars.
  */
-export const TURNSTILE_HOSTNAME = 'personal.jalilsynth.workers.dev';
-export const TURNSTILE_HOSTNAMES: readonly string[] = [TURNSTILE_HOSTNAME, 'mrjalil.com', 'www.mrjalil.com'];
+export const TURNSTILE_HOSTNAME = 'mrjalil.com';
+export const TURNSTILE_HOSTNAMES: readonly string[] = [TURNSTILE_HOSTNAME, 'www.mrjalil.com', 'personal.jalilsynth.workers.dev'];
 
 export const readSecret = async (s: SecretRef) => (typeof s === 'string' ? s : s.get());
 
