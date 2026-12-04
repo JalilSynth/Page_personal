@@ -16,11 +16,12 @@
 export type SecretRef = string | { get(): Promise<string> };
 
 /**
- * Único hostname desde el que se acepta un token de Turnstile (siteverify lo devuelve
- * en `hostname`). Cambia aquí si el sitio pasa a dominio propio. En local con la clave
- * de prueba se puede sustituir con TURNSTILE_HOSTNAME en .dev.vars.
+ * Hostnames desde los que se acepta un token de Turnstile (siteverify lo devuelve en
+ * `hostname`): el workers.dev y el dominio propio mrjalil.com (2026-12-04). En local con
+ * la clave de prueba se puede sustituir con TURNSTILE_HOSTNAME en .dev.vars.
  */
 export const TURNSTILE_HOSTNAME = 'personal.jalilsynth.workers.dev';
+export const TURNSTILE_HOSTNAMES: readonly string[] = [TURNSTILE_HOSTNAME, 'mrjalil.com', 'www.mrjalil.com'];
 
 export const readSecret = async (s: SecretRef) => (typeof s === 'string' ? s : s.get());
 
@@ -81,13 +82,13 @@ export function validate(i: ContactInput): boolean {
 
 type Fetch = typeof fetch;
 
-/** Válido solo si siteverify dice success y el token se emitió en el hostname esperado. */
+/** Válido solo si siteverify dice success y el token se emitió en uno de los hostnames del sitio. */
 export async function verifyTurnstile(
   token: string,
   secret: string,
   ip: string | null,
   f: Fetch = fetch,
-  hostname: string = TURNSTILE_HOSTNAME,
+  hostnames: readonly string[] = TURNSTILE_HOSTNAMES,
 ): Promise<boolean> {
   if (!token) return false;
   const body = new FormData();
@@ -97,7 +98,7 @@ export async function verifyTurnstile(
   try {
     const r = await f('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
     const j = (await r.json()) as { success?: boolean; hostname?: string };
-    return j.success === true && j.hostname === hostname;
+    return j.success === true && typeof j.hostname === 'string' && hostnames.includes(j.hostname);
   } catch {
     return false;
   }
@@ -161,7 +162,7 @@ export async function handleContact(req: Request, env: ContactEnv, f: Fetch = fe
 
   const ip = req.headers.get('cf-connecting-ip');
   if (env.RATE_LIMIT && !(await env.RATE_LIMIT.limit({ key: ip ?? 'anon' })).success) return reply(input.lang, false, 'rate', 429);
-  if (!(await verifyTurnstile(input.token, env.TURNSTILE_SECRET, ip, f, env.TURNSTILE_HOSTNAME || TURNSTILE_HOSTNAME))) return reply(input.lang, false, 'captcha', 403);
+  if (!(await verifyTurnstile(input.token, env.TURNSTILE_SECRET, ip, f, env.TURNSTILE_HOSTNAME ? [env.TURNSTILE_HOSTNAME] : TURNSTILE_HOSTNAMES))) return reply(input.lang, false, 'captcha', 403);
   if (!(await sendMail(input, env, f))) return reply(input.lang, false, 'send', 502);
   return reply(input.lang, true);
 }

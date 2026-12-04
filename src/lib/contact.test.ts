@@ -35,6 +35,11 @@ describe('verifyTurnstile', () => {
   it('acepta solo success con el hostname del sitio', async () => {
     expect(await verifyTurnstile('tok', 's', null, fakeFetch())).toBe(true);
   });
+  it('acepta el dominio propio mrjalil.com (y www)', async () => {
+    expect(await verifyTurnstile('tok', 's', null, fakeFetch(true, true, 'mrjalil.com'))).toBe(true);
+    expect(await verifyTurnstile('tok', 's', null, fakeFetch(true, true, 'www.mrjalil.com'))).toBe(true);
+    expect(await verifyTurnstile('tok', 's', null, fakeFetch(true, true, 'mrjalil.com.evil.example'))).toBe(false);
+  });
   it('rechaza un token emitido en otro hostname', async () => {
     expect(await verifyTurnstile('tok', 's', null, fakeFetch(true, true, 'otro-sitio.example'))).toBe(false);
   });
