@@ -73,17 +73,26 @@ test('scroll de ida y vuelta: la cámara se aleja hasta los 8 planetas, las roca
 test('sin layout shift al cargar con la pista reservada', async ({ page }) => {
   await page.goto('/?still=1');
   await expect(page.locator('[data-hero]')).toHaveClass(/is-live/, { timeout: 15_000 });
-  const cls = await page.evaluate(
+  // Suma y, si falla, qué se movió (para diagnosticar en CI).
+  const { cls, shifts } = await page.evaluate(
     () =>
-      new Promise<number>((done) => {
+      new Promise<{ cls: number; shifts: string[] }>((done) => {
         let v = 0;
+        const shifts: string[] = [];
+        type Src = { node?: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly };
+        const name = (n?: Node | null) => (n instanceof Element ? `${n.tagName.toLowerCase()}${n.id ? '#' + n.id : ''}.${[...n.classList].join('.')}` : String(n?.nodeName));
+        const r = (x: DOMRectReadOnly) => `${Math.round(x.x)},${Math.round(x.y)} ${Math.round(x.width)}x${Math.round(x.height)}`;
         new PerformanceObserver((l) => {
-          for (const e of l.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) if (!e.hadRecentInput) v += e.value;
+          for (const e of l.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean; sources?: Src[] })[]) {
+            if (e.hadRecentInput) continue;
+            v += e.value;
+            shifts.push(`${Math.round(e.startTime)}ms ${e.value.toFixed(4)}: ${(e.sources ?? []).map((s) => `${name(s.node)} ${r(s.previousRect)} -> ${r(s.currentRect)}`).join(' | ')}`);
+          }
         }).observe({ type: 'layout-shift', buffered: true });
-        setTimeout(() => done(v), 500);
+        setTimeout(() => done({ cls: v, shifts }), 500);
       }),
   );
-  expect(cls).toBeLessThan(0.01);
+  expect(cls, shifts.join(' ; ')).toBeLessThan(0.01);
 });
 
 for (const [path, neptune] of [['/', 'NEPTUNE'], ['/es/', 'NEPTUNO'], ['/pt/', 'NETUNO'], ['/fr/', 'NEPTUNE'], ['/de/', 'NEPTUN']] as const) {

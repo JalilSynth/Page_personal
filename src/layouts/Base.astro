@@ -6,6 +6,11 @@ import { useT, stripLang, href } from '../i18n/utils';
 import { LANGS, type Lang } from '../i18n/ui';
 import { htmlLang, ogLocale } from '../i18n/bundle';
 import { graph, type PageKind } from '../lib/jsonld';
+// Fuentes de arriba del pliegue: precargadas para que el texto no se recorra al cambiar
+// de la fuente de respaldo (CLS). Son los mismos archivos que importa global.css.
+import fontDisplay from '@fontsource/saira-condensed/files/saira-condensed-latin-700-normal.woff2?url';
+import fontBody from '@fontsource/saira/files/saira-latin-400-normal.woff2?url';
+import fontBodyBold from '@fontsource/saira/files/saira-latin-600-normal.woff2?url';
 
 /**
  * `paths`: rutas por idioma cuando no siguen /<lang>/<ruta>. Si se da, el hreflang solo lista los
@@ -41,6 +46,7 @@ const alternates = LANGS.filter((l) => !paths || paths[l]).map((l) => ({ l, url:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {[fontDisplay, fontBody, fontBodyBold].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {alternates.map(({ l, url }) => <link rel="alternate" hreflang={htmlLang[l]} href={url} />)}
