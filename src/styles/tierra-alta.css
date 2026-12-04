@@ -186,3 +186,22 @@ blockquote footer { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted)
 .ta .notice--flat { margin-top: 0; }
 .ta .samplebar a { color: var(--banner-link); }
 .ta .samplebar a:hover { color: var(--banner-fg); }
+
+/* Pulido móvil (2026-12-04): el menú queda en una sola línea (si no cabe, se desliza de lado sin
+   envolverse) y el botón de WhatsApp pasa a círculo con espacio reservado al final para no tapar texto. */
+html { scroll-padding-bottom: 6rem; }
+@media (max-width: 47.99rem) {
+  .ta-head__in { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+  .ta-nav { width: 100%; min-width: 0; margin-inline: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 0.2rem; }
+  .ta-nav::-webkit-scrollbar { display: none; }
+  .ta-nav ul { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  .ta-nav a { white-space: nowrap; font-size: clamp(0.8rem, 3.6vw, 0.95rem); padding-inline: clamp(0.45rem, 2.2vw, 0.8rem); }
+}
+@media (max-width: 40rem) {
+  .wa { width: 3.5rem; min-height: 3.5rem; padding: 0; gap: 0; justify-content: center; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); border-radius: 50%; }
+  .wa { box-shadow: 0 0 0 2px #f6efe4, 0 4px 14px rgb(0 0 0 / 0.25); } /* aro claro: el botón y el pie comparten color */
+  .wa > span:not(.sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wa small { position: absolute; top: -0.7rem; right: -0.25rem; background: inherit; line-height: 1.4; }
+  .ta-foot { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .ta { padding-bottom: 0; } /* el espacio para el botón lo pone el pie, sin franja clara debajo */
+}

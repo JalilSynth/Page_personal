@@ -212,3 +212,24 @@ blockquote footer { margin-top: 0.9rem; font-size: 0.9rem; }
 @media (prefers-reduced-motion: reduce) {
   .pl *, .pl *::before, .pl *::after { animation: none !important; transition: none !important; }
 }
+
+/* Pulido móvil (2026-12-04): el menú queda en una sola línea (si no cabe, se desliza de lado sin
+   envolverse) y el botón de WhatsApp pasa a círculo con espacio reservado al final para no tapar texto. */
+html { scroll-padding-bottom: 6rem; }
+@media (max-width: 47.99rem) {
+  .pl-head__in { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+  .pl-nav { width: 100%; min-width: 0; margin-inline: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 0.2rem; }
+  .pl-nav::-webkit-scrollbar { display: none; }
+  .pl-nav ul { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  /* La acción principal (último enlace) va primero en el móvil: siempre visible, sin encimarse con los demás. */
+  .pl-nav li:last-child { order: -1; margin-right: 0.35rem; }
+  .pl-nav li:last-child a { margin-left: 0; }
+  .pl .pl-nav a { white-space: nowrap; font-size: clamp(0.8rem, 3.6vw, 0.95rem); padding-inline: clamp(0.45rem, 2.2vw, 0.8rem); }
+}
+@media (max-width: 40rem) {
+  .pl .wa { width: 3.5rem; min-height: 3.5rem; padding: 0; gap: 0; justify-content: center; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); border-radius: 50%; }
+  .wa > span:not(.sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wa small { position: absolute; top: -0.7rem; right: -0.25rem; line-height: 1.4; }
+  .pl-foot { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .pl { padding-bottom: 0; } /* el espacio para el botón lo pone el pie, sin franja clara debajo */
+}
