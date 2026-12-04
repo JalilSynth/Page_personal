@@ -122,7 +122,7 @@ export const faq: { q: string; a: string }[] = [
   { q: '¿Cómo sé qué curso necesita mi hijo o hija?', a: 'En una academia real conviene empezar con una conversación y una revisión breve de cuadernos o calificaciones. Aquí el formulario de inscripción es una simulación: eliges nivel, curso y horario, y no se envía nada.' },
   { q: '¿De cuántos alumnos son los grupos?', a: 'Ejemplo: máximo 10 alumnos por grupo. Es una cifra inventada para mostrar qué suelen preguntar las familias.' },
   { q: '¿Garantizan que mi hijo o hija pase la materia o el examen?', a: 'No. Ninguna academia puede garantizar resultados: dependen del esfuerzo, la constancia y muchos factores más. Lo que sí se puede ofrecer es explicación clara, práctica guiada y comunicación con la familia.' },
-  { q: '¿Cuánto cuestan los cursos?', a: 'Ejemplo: de $980 a $1,490 MXN al mes según nivel y materia. Son cifras inventadas y no constituyen una oferta.' },
+  { q: '¿Cuánto cuestan los cursos?', a: 'Ejemplo: de $980 MXN a $1,490 MXN al mes según nivel y materia. Son cifras inventadas y no constituyen una oferta.' },
   { q: '¿Cómo me entero de cómo va mi hijo o hija?', a: 'Ejemplo: un resumen breve por escrito cada mes y una reunión con la familia cuando se necesite. En esta demostración no se envía ningún mensaje.' },
 ];
 

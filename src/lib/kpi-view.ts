@@ -31,11 +31,11 @@ export interface Fmt {
 }
 
 export function makeFmt(loc: string): Fmt {
-  const money = new Intl.NumberFormat(loc, { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
   const num = new Intl.NumberFormat(loc, { maximumFractionDigits: 0 });
   const pct = new Intl.NumberFormat(loc, { style: 'percent', maximumFractionDigits: 0 });
   const ratio = new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return { loc, money: (v) => money.format(v), num: (v) => num.format(v), pct: (v) => pct.format(v), ratio: (v) => `${ratio.format(v)}×` };
+  // «$6,900 MXN» en ambos idiomas: código de moneda junto a la cifra, nunca «MX$».
+  return { loc, money: (v) => `$${num.format(v)} MXN`, num: (v) => num.format(v), pct: (v) => pct.format(v), ratio: (v) => `${ratio.format(v)}×` };
 }
 
 const periodName = (f: Filters, L: KpiLabels) => L[`p${f.period}` as 'p3m' | 'p6m' | 'p12m'];

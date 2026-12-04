@@ -48,7 +48,7 @@ export type PriceBand = 'all' | 'lt500' | '500-1000' | 'gt1000';
 export const priceBands: [PriceBand, string][] = [
   ['all', 'Todos los precios'],
   ['lt500', 'Hasta $500 MXN'],
-  ['500-1000', '$500 a $1,000 MXN'],
+  ['500-1000', '$500 MXN a $1,000 MXN'],
   ['gt1000', 'Más de $1,000 MXN'],
 ];
 
