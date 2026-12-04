@@ -363,11 +363,19 @@ test.describe('Rivera & Ochoa', () => {
     page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
     await page.goto(`${RO}/calculadora`);
     await expect(page.locator('.notice').first()).toContainText('no es asesoría fiscal');
-    await expect(page.locator('.notice').first()).toContainText('Tasas de ejemplo');
+    await expect(page.locator('.notice').first()).toContainText('De ejemplo, no es asesoría fiscal');
+    await expect(page.locator('.notice').first()).toContainText('art. 113-E de la Ley del ISR');
+    // Tabla real con vigencia y fuente del SAT.
+    const rates = page.locator('section.rates');
+    await expect(rates.locator('tbody tr')).toHaveCount(5);
+    await expect(rates.locator('tbody')).toContainText('2.5 %');
+    await expect(rates).toContainText('13-11-2026');
+    await expect(rates).toContainText('1 de enero de 2027');
+    await expect(rates.locator('a[href*="sat.gob.mx"]')).toHaveCount(1);
     await page.getByRole('button', { name: 'Calcular ISR de ejemplo' }).click();
     await expect(page.locator('#c-ingreso-e')).toContainText('Escribe un monto');
     await expect(page.getByLabel(/Ingresos cobrados/)).toBeFocused();
-    await page.getByLabel(/Ingresos cobrados/).fill('999999');
+    await page.getByLabel(/Ingresos cobrados/).fill('6,000,000');
     await page.getByRole('button', { name: 'Calcular ISR de ejemplo' }).click();
     await expect(page.locator('#c-ingreso-e')).toContainText('solo se calcula hasta');
     await page.getByLabel(/Ingresos cobrados/).fill('45,000');
@@ -378,6 +386,7 @@ test.describe('Rivera & Ochoa', () => {
     await expect(isr.locator('[data-out="impuesto"]')).toHaveText('$495.00 MXN');
     await expect(isr.locator('[data-out="neto"]')).toHaveText('$44,505.00 MXN');
     await expect(isr).toContainText('no es asesoría fiscal');
+    await expect(isr.locator('[data-out="tabla"]')).toContainText('Art. 113-E LISR');
 
     await page.getByLabel(/Ventas del periodo/).fill('100000');
     await page.getByLabel(/Compras y gastos/).fill('40,000');
