@@ -7,7 +7,8 @@ import type { LocaleBundle } from '../bundle';
 
 export const fr: LocaleBundle = {
   "ui": {
-    "meta.title": "Jalil Muñoz Robles · Physicien, data scientist et ingénieur ML/IA",
+    "meta.title": "Jalil Muñoz Robles (mrjalil) · Physicien, data scientist et ingénieur ML/IA",
+    "meta.role": "Physicien, data scientist et ingénieur ML/IA",
     "meta.description": "Physicien, data scientist et ingénieur ML/IA à Toluca, au Mexique. Prévision probabiliste, machine learning en production et ingénierie des données.",
     "nav.label": "Principale",
     "nav.home": "Accueil",
@@ -62,6 +63,7 @@ export const fr: LocaleBundle = {
     "hero.alt": "Illustration : le système solaire interne vu depuis la ceinture d’astéroïdes, avec les planètes placées à leur longitude moyenne réelle pour la date indiquée.",
     "about.title": "À propos",
     "about.roles": "Physicien · Data scientist · Ingénieur ML/IA",
+    "about.intro": "Je suis Jalil Muñoz Robles (mrjalil), physicien, data scientist et ingénieur ML/IA à Toluca, dans l’État de Mexico, au Mexique. Je conçois des modèles de machine learning, des applications à base de LLM et les pipelines de données qui les alimentent, avec un accent sur la prévision probabiliste. Je suis titulaire d’une licence en physique de l’Universidad Autónoma del Estado de México (UAEMex, promotion 2025), j’ai terminé le Diplomado en Machine Learning de l’UAEMex en 2026 et je suis le Master en IA appliquée et optimisation des processus de production (Visual Business School ; diplôme délivré par UTAMED).",
     "about.lead": "Physicien de formation, data scientist de métier. J’aime les problèmes où l’incertitude compte et où les modèles doivent résister aux données réelles.",
     "about.education": "Formation",
     "about.education.body": "Master en IA appliquée et optimisation des processus de production (Máster en IA Aplicada y Optimización de Procesos Productivos), Visual Business School (VBS), 2e édition, diplôme universitaire délivré par UTAMED, en cours. Diplôme en machine learning (Diplomado en Machine Learning), UAEMex, terminé en 2026. Licence en physique, Faculté des sciences, Universidad Autónoma del Estado de México (UAEMex), promotion 2025.",

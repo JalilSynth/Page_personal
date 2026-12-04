@@ -3,7 +3,15 @@ export const links = {
   github: 'https://github.com/JalilSynth',
   linkedin: 'https://www.linkedin.com/in/jalil-munoz-robles' as string | null,
   jaltus: 'https://www.youtube.com/@jaltus' as string | null,
+  /** Perfil de Workana: pendiente de que Jalil pase el URL. */
+  workana: null as string | null,
 } as const;
+
+/**
+ * Retrato de Jalil, servido desde public/ (p. ej. '/jalil.jpg'). En null no se muestra
+ * en Sobre mí ni va en el JSON-LD. Medidas en px para el <img> (sin CLS).
+ */
+export const portrait = null as { src: string; width: number; height: number } | null;
 
 /** Fecha de la última revisión de la página /now (AAAA-MM-DD). */
 export const nowUpdated = '2026-12-04';

@@ -1,0 +1,86 @@
+/**
+ * SEO de nombre propio y visibilidad en LLMs (plan docs/plans/2026-12-04-seo-persona.md):
+ * títulos, JSON-LD (Person / WebSite / WebPage), og:image y twitter:card en los 5 idiomas,
+ * Sobre mí con el nombre en el H1, robots.txt, llms.txt y sitemap con lastmod.
+ */
+import { expect, test, type Page } from '@playwright/test';
+import { htmlLang } from '../src/i18n/bundle';
+import { LANGS, ui, type Lang } from '../src/i18n/ui';
+
+const pre = (l: Lang) => (l === 'en' ? '' : `/${l}`);
+type Node = { '@type': string; '@id': string; [k: string]: unknown };
+const graphOf = async (page: Page) => {
+  const scripts = page.locator('script[type="application/ld+json"]');
+  await expect(scripts).toHaveCount(1);
+  return JSON.parse((await scripts.textContent()) ?? '{}')['@graph'] as Node[];
+};
+const meta = (page: Page, sel: string) => page.locator(sel).getAttribute('content');
+
+for (const lang of LANGS) {
+  test(`${lang}: inicio con nombre, alias y rol en el título; JSON-LD de la persona`, async ({ page, request }) => {
+    await page.goto(`${pre(lang)}/`);
+    await expect(page).toHaveTitle(`Jalil Muñoz Robles (mrjalil) · ${ui[lang]['meta.role']}`);
+    const g = await graphOf(page);
+    expect(g.map((n) => n['@type'])).toEqual(['Person', 'WebSite', 'WebPage']);
+    const [person, site, web] = g as [Node, Node, Node];
+    expect(person['@id']).toBe('https://mrjalil.com/#person');
+    expect(person.jobTitle).toBe(ui[lang]['meta.role']);
+    expect(person.description).toBe(ui[lang]['meta.description']);
+    expect(site.inLanguage).toEqual(['en', 'es', 'pt-BR', 'fr-FR', 'de-DE']);
+    expect(web.inLanguage).toBe(htmlLang[lang]);
+    expect(web.mainEntity).toEqual({ '@id': 'https://mrjalil.com/#person' });
+
+    // tarjeta para redes: propia del idioma, 1200×630, PNG servido
+    const img = await meta(page, 'meta[property="og:image"]');
+    expect(img).toBe(`https://mrjalil.com/og/${lang}.png`);
+    expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
+    expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
+    expect(await meta(page, 'meta[property="og:image:alt"]')).toBe(`Jalil Muñoz Robles · ${ui[lang]['meta.role']}`);
+    const res = await request.get(new URL(img!).pathname);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('image/png');
+    const png = await res.body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  });
+
+  test(`${lang}: Sobre mí es ProfilePage, con el nombre en el H1 y los datos en texto plano`, async ({ page }) => {
+    await page.goto(`${pre(lang)}/about`);
+    await expect(page.locator('h1')).toHaveText('Jalil Muñoz Robles');
+    await expect(page.locator('main p').filter({ hasText: 'UAEMex' }).first()).toContainText('Toluca');
+    const web = (await graphOf(page))[2]!;
+    expect(web['@type']).toBe('ProfilePage');
+    expect(web.mainEntity).toEqual({ '@id': 'https://mrjalil.com/#person' });
+  });
+}
+
+test('las demás páginas tienen su WebPage sin apuntar a la persona', async ({ page }) => {
+  await page.goto('/es/services');
+  const web = (await graphOf(page))[2]!;
+  expect(web['@type']).toBe('WebPage');
+  expect(web['@id']).toBe('https://mrjalil.com/es/services#webpage');
+  expect(web.about).toBeUndefined();
+});
+
+test('robots.txt abre el sitio a buscadores y a rastreadores de IA', async ({ request }) => {
+  const txt = await (await request.get('/robots.txt')).text();
+  for (const bot of ['*', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) expect(txt).toContain(`User-agent: ${bot}\nAllow: /`);
+  expect(txt).not.toMatch(/Disallow/);
+  expect(txt).toContain('Sitemap: https://mrjalil.com/sitemap-index.xml');
+});
+
+test('llms.txt y llms-full.txt en texto plano', async ({ request }) => {
+  for (const path of ['/llms.txt', '/llms-full.txt']) {
+    const res = await request.get(path);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('text/plain');
+    const txt = await res.text();
+    expect(txt.startsWith('# Jalil Muñoz Robles (mrjalil)')).toBe(true);
+    for (const u of ['/about', '/es/about', '/es/contact']) expect(txt).toContain(`https://mrjalil.com${u}`);
+  }
+});
+
+test('el sitemap trae lastmod', async ({ request }) => {
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+  const urls = xml.match(/<url>/g)!.length;
+  expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}T/g)?.length).toBe(urls);
+});

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { portrait } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
@@ -11,10 +12,16 @@ const stack = [
   ['Engineering', ['Git / GitHub', 'C++', 'LaTeX', 'Astro / TypeScript']],
 ] as const;
 ---
-<Base lang={lang} title={t('about.title')}>
+<Base lang={lang} title={t('about.title')} kind="about">
   <div class="wrap page">
-    <h1>{t('about.title')}</h1>
-    <p class="roles">{t('about.roles')}</p>
+    <header class="intro">
+      {portrait && <img class="portrait" src={portrait.src} width={portrait.width} height={portrait.height} alt="Jalil Muñoz Robles" fetchpriority="high" />}
+      <div>
+        <h1>Jalil Muñoz Robles</h1>
+        <p class="roles">{t('about.roles')}</p>
+      </div>
+    </header>
+    <p class="facts prose-ui">{t('about.intro')}</p>
     <p class="lead prose-ui">{t('about.lead')}</p>
 
     <section>
@@ -45,6 +52,9 @@ const stack = [
 </Base>
 <style>
   .page { padding-top: var(--space-16); }
+  .intro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+  .portrait { width: 9rem; height: 9rem; object-fit: cover; border: 1px solid var(--color-line); }
+  .facts { margin-top: var(--space-6); font-size: var(--text-lead); color: var(--color-text); }
   .roles { margin-top: var(--space-2); font-size: var(--text-lead); color: var(--color-text-2); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
   section { margin-top: var(--space-12); }

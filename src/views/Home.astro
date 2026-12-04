@@ -24,7 +24,7 @@ const labels = {
   events: Object.fromEntries((['meteor', 'satellite', 'bolide', 'comet', 'nova', 'supernova'] as const).map((k) => [k, `${t(`sky.${k}`)} · ${t('hero.hud.real')}: ${t(`sky.real.${k}`)}`])),
 };
 ---
-<Base lang={lang}>
+<Base lang={lang} kind="home">
   <section class="hero" data-light data-hero data-start={date.toISOString()}>
     <div class="hero__stage">
       <HeroPoster date={date} alt={t('hero.alt')} names={planetNames} />

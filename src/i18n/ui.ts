@@ -11,7 +11,8 @@ export const LANGS = Object.keys(languages) as Lang[];
 export const EXTRA_LANGS = ['pt', 'fr', 'de'] as const satisfies readonly Lang[];
 
 const en = {
-    'meta.title': 'Jalil Muñoz Robles · Physicist, data scientist & ML/AI engineer',
+    'meta.title': 'Jalil Muñoz Robles (mrjalil) · Physicist, data scientist & ML/AI engineer',
+    'meta.role': 'Physicist, data scientist & ML/AI engineer',
     'meta.description':
       'Physicist, data scientist and ML/AI engineer in Toluca, Mexico. Probabilistic forecasting, machine learning in production and data engineering.',
     'nav.label': 'Main',
@@ -72,6 +73,8 @@ const en = {
 
     'about.title': 'About',
     'about.roles': 'Physicist · Data scientist · ML/AI engineer',
+    'about.intro':
+      'I’m Jalil Muñoz Robles (mrjalil), a physicist, data scientist and ML/AI engineer based in Toluca, State of Mexico, Mexico. I build machine-learning models, LLM applications and the data pipelines behind them, with a focus on probabilistic forecasting. I hold a B.Sc. in Physics from the Universidad Autónoma del Estado de México (UAEMex, class of 2025), completed the UAEMex Machine Learning diploma in 2026 and am studying a Master’s in Applied AI and Optimization of Productive Processes (Visual Business School; degree issued by UTAMED).',
     'about.lead':
       'Physicist by training, data scientist by trade. I like problems where uncertainty matters and models have to survive contact with real data.',
     'about.education': 'Education',
@@ -189,7 +192,8 @@ export type UIKey = keyof typeof en;
 export type UIDict = { readonly [K in UIKey]: (typeof en)[K] extends readonly string[] ? readonly string[] : string };
 
 const es: UIDict = {
-    'meta.title': 'Jalil Muñoz Robles · Físico, científico de datos e ingeniero de ML/IA',
+    'meta.title': 'Jalil Muñoz Robles (mrjalil) · Físico, científico de datos e ingeniero de ML/IA',
+    'meta.role': 'Físico, científico de datos e ingeniero de ML/IA',
     'meta.description':
       'Físico, científico de datos e ingeniero de ML/IA en Toluca, México. Pronóstico probabilístico, machine learning en producción e ingeniería de datos.',
     'nav.label': 'Principal',
@@ -250,6 +254,8 @@ const es: UIDict = {
 
     'about.title': 'Sobre mí',
     'about.roles': 'Físico · Científico de datos · Ingeniero de ML/IA',
+    'about.intro':
+      'Soy Jalil Muñoz Robles (mrjalil), físico, científico de datos e ingeniero de ML/IA en Toluca, Estado de México, México. Construyo modelos de machine learning, aplicaciones con LLMs y los pipelines de datos que los sostienen, con enfoque en pronóstico probabilístico. Soy licenciado en Física por la Universidad Autónoma del Estado de México (UAEMex, generación 2025), concluí el Diplomado en Machine Learning de la UAEMex en 2026 y estudio el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School; título de UTAMED).',
     'about.lead':
       'Físico de formación y científico de datos de oficio. Me gustan los problemas donde la incertidumbre importa y los modelos tienen que aguantar datos reales.',
     'about.education': 'Formación',

@@ -6,7 +6,8 @@ import type { LocaleBundle } from '../bundle';
 
 export const de: LocaleBundle = {
   "ui": {
-    "meta.title": "Jalil Muñoz Robles · Physiker, Data Scientist & ML/KI-Ingenieur",
+    "meta.title": "Jalil Muñoz Robles (mrjalil) · Physiker, Data Scientist & ML/KI-Ingenieur",
+    "meta.role": "Physiker, Data Scientist & ML/KI-Ingenieur",
     "meta.description": "Physiker, Data Scientist und ML/KI-Ingenieur in Toluca, Mexiko. Probabilistische Prognosen, Machine Learning in Produktion und Data Engineering.",
     "nav.label": "Hauptmenü",
     "nav.home": "Start",
@@ -61,6 +62,7 @@ export const de: LocaleBundle = {
     "hero.alt": "Illustration: das innere Sonnensystem, vom Asteroidengürtel aus gesehen. Die Planeten stehen an ihren tatsächlichen mittleren Längen für das angezeigte Datum.",
     "about.title": "Über mich",
     "about.roles": "Physiker · Data Scientist · ML/KI-Ingenieur",
+    "about.intro": "Ich bin Jalil Muñoz Robles (mrjalil), Physiker, Data Scientist und ML/KI-Ingenieur in Toluca, Bundesstaat México, Mexiko. Ich entwickle Machine-Learning-Modelle, LLM-Anwendungen und die Datenpipelines dahinter, mit Schwerpunkt auf probabilistischen Prognosen. Ich habe einen Bachelor in Physik der Universidad Autónoma del Estado de México (UAEMex, Jahrgang 2025), 2026 das Machine-Learning-Zertifikat (Diplomado) der UAEMex abgeschlossen und studiere den Master „Máster en IA Aplicada y Optimización de Procesos Productivos“ (Visual Business School; Abschluss der UTAMED).",
     "about.lead": "Von der Ausbildung her Physiker, von Beruf Data Scientist. Mich reizen Probleme, bei denen Unsicherheit eine Rolle spielt und Modelle den Kontakt mit echten Daten überstehen müssen.",
     "about.education": "Ausbildung",
     "about.education.body": "Master-Studiengang „Máster en IA Aplicada y Optimización de Procesos Productivos“ (Angewandte KI und Optimierung von Produktionsprozessen), Visual Business School (VBS), 2. Ausgabe, Hochschulabschluss der UTAMED, in Arbeit. „Diplomado en Machine Learning“ (Machine-Learning-Zertifikat), UAEMex, 2026 abgeschlossen. Bachelor in Physik, Fakultät für Naturwissenschaften, Universidad Autónoma del Estado de México (UAEMex), Jahrgang 2025.",

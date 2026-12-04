@@ -22,7 +22,7 @@ for (const lang of LANGS) {
       await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', new RegExp(`mrjalil\\.com${p === '/' ? '/' : p}$`));
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`mrjalil\\.com${path.replace(/\/$/, '') || '/'}/?$`));
       const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? '{}');
-      expect(ld.inLanguage).toBe(htmlLang[lang]);
+      expect(ld['@graph'].find((n: { '@id': string }) => n['@id'].endsWith('#webpage')).inLanguage).toBe(htmlLang[lang]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
       const r = await new AxeBuilder({ page }).withTags(tags).analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);

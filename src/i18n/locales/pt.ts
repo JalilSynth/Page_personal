@@ -6,7 +6,8 @@ import type { LocaleBundle } from '../bundle';
 
 export const pt: LocaleBundle = {
   "ui": {
-    "meta.title": "Jalil Muñoz Robles · Físico, cientista de dados e engenheiro de ML/IA",
+    "meta.title": "Jalil Muñoz Robles (mrjalil) · Físico, cientista de dados e engenheiro de ML/IA",
+    "meta.role": "Físico, cientista de dados e engenheiro de ML/IA",
     "meta.description": "Físico, cientista de dados e engenheiro de ML/IA em Toluca, México. Previsão probabilística, machine learning em produção e engenharia de dados.",
     "nav.label": "Principal",
     "nav.home": "Início",
@@ -61,6 +62,7 @@ export const pt: LocaleBundle = {
     "hero.alt": "Ilustração: o sistema solar interno visto do cinturão de asteroides, com os planetas nas suas longitudes médias reais para a data indicada.",
     "about.title": "Sobre mim",
     "about.roles": "Físico · Cientista de dados · Engenheiro de ML/IA",
+    "about.intro": "Sou Jalil Muñoz Robles (mrjalil), físico, cientista de dados e engenheiro de ML/IA em Toluca, Estado do México, México. Construo modelos de machine learning, aplicações com LLMs e os pipelines de dados por trás deles, com foco em previsão probabilística. Sou bacharel em Física pela Universidad Autónoma del Estado de México (UAEMex, turma de 2025), concluí o Diplomado em Machine Learning da UAEMex em 2026 e estudo o Mestrado em IA Aplicada e Otimização de Processos Produtivos (Visual Business School; título emitido pela UTAMED).",
     "about.lead": "Físico de formação, cientista de dados de ofício. Gosto de problemas em que a incerteza importa e os modelos precisam sobreviver ao contato com dados reais.",
     "about.education": "Formação",
     "about.education.body": "Mestrado em IA Aplicada e Otimização de Processos Produtivos («Máster en IA Aplicada y Optimización de Procesos Productivos»), Visual Business School (VBS), 2ª edição, título universitário emitido pela UTAMED, em andamento. Diplomado em Machine Learning, UAEMex, concluído em 2026. Bacharelado em Física, Faculdade de Ciências, Universidad Autónoma del Estado de México (UAEMex), turma de 2025.",
