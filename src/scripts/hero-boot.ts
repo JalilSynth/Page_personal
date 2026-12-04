@@ -2,8 +2,9 @@
  * Arranque del hero 3D. Es lo único del hero que va en el JS inicial: decide
  * si vale la pena bajar el chunk de three.js y, si algo falla, deja el póster.
  *
- * Carga la escena solo si hay WebGL2, no hay prefers-reduced-motion y el hero
- * está a la vista; espera a `load` y a un momento ocioso para no competir con
+ * Carga la escena solo si hay WebGL2 y el hero está a la vista. Con
+ * prefers-reduced-motion la escena se monta congelada (un cuadro, sin animación
+ * ni alejamiento), para que se vea con el estilo actual y no el póster; espera a `load` y a un momento ocioso para no competir con
  * el primer render.
  *
  * También lleva el avance del scroll sobre el hero (p, 0–1) para el
@@ -85,10 +86,11 @@ export function bootHero(): void {
   const host = document.querySelector<HTMLElement>('[data-hero]');
   const canvas = host?.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
   if (!host || !canvas) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const frozen = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (frozen) host.classList.add('is-frozen');
   let progress = 0;
   let scene: { setProgress(p: number): void } | null = null;
-  trackScroll(host, (p) => { progress = p; scene?.setProgress(p); });
+  if (!frozen) trackScroll(host, (p) => { progress = p; scene?.setProgress(p); });
 
   const labels = JSON.parse(canvas.dataset.labels ?? '{}') as Labels;
   const out = Object.fromEntries([...host.querySelectorAll<HTMLElement>('[data-r]')].map((e) => [e.dataset.r!, e]));
@@ -107,7 +109,8 @@ export function bootHero(): void {
           context,
           host,
           start,
-          still,
+          still: still || frozen,
+          frozen,
           names: labels.planets,
           onReady: () => host.classList.add('is-live'),
           onLost: () => {

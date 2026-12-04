@@ -136,6 +136,8 @@ El hero es una vista del sistema solar desde dentro del cinturón de asteroides,
 - Luz: el toon usa la dirección hacia el Sol, sin caída 1/r². Los exteriores se ven con la misma exposición que los interiores y la fase es la geométrica real (Sol–planeta–cámara). No se aplica ninguna exposición extra.
 - `prefers-reduced-motion`: sin alejamiento ni rocas; queda el encuadre inicial fijo y no se reserva espacio extra de scroll. Sin WebGL, el póster muestra los 8 planetas con el mismo scroll.
 
+**Vista fija (reduced-motion, 2026-12-04, decisión de Jalil)**: es la misma escena congelada en la vista de los 8 planetas, centrada en el área libre de texto. Nunca vuelve al póster de las primeras versiones; el póster queda solo sin WebGL.
+
 **Fuera de escala, declarado**
 - Distancias comprimidas `r = 6·UA^0.55`; tamaños `R = 0.14·R_Tierra^0.55` con el Sol en 1.1 (la Tierra mide un octavo del Sol).
 - El cinturón va ~370 veces más rápido que el reloj planetario; a su ritmo real tardaría 27 h en dar la vuelta y se vería quieto.

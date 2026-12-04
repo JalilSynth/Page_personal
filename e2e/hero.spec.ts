@@ -101,18 +101,34 @@ for (const [path, neptune] of [['/', 'NEPTUNE'], ['/es/', 'NEPTUNO'], ['/pt/', '
 
 test.describe('con prefers-reduced-motion', () => {
   test.use({ reducedMotion: 'reduce' });
-  test('se queda el póster, sin pista de scroll y sin bajar el chunk de three.js', async ({ page }) => {
-    const chunks: string[] = [];
-    page.on('request', (r) => { if (/\/_astro\/(hero|zoom)\..*\.js$/.test(r.url())) chunks.push(r.url()); });
+  test('la escena se ve congelada en la vista de los 8 planetas: un solo cuadro, sin pista de scroll', async ({ page }) => {
+    const errors = watchErrors(page);
     await page.goto('/');
-    await page.waitForLoadState('load');
-    await page.waitForTimeout(2500);
-    await expect(page.locator('[data-hero]')).not.toHaveClass(/is-live/);
-    await expect(page.locator('[data-poster]')).toBeVisible();
+    const hero = page.locator('[data-hero]');
+    await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+    await expect(hero).toHaveClass(/is-frozen/);
+    await expect(page.locator('.hero__hud .live').first()).toBeHidden();
+    // los 8 planetas con su etiqueta, sin tapar el texto
+    await expect(page.locator('.hero__labels g:visible text')).toHaveCount(8);
+    const plate = (await page.locator('.hero__plate').boundingBox())!;
+    for (const t of await page.locator('.hero__labels text').all()) {
+      const b = (await t.boundingBox())!;
+      const hit = b.x < plate.x + plate.width && plate.x < b.x + b.width && b.y < plate.y + plate.height && plate.y < b.y + b.height;
+      expect(hit).toBe(false);
+    }
     expect(await run(page)).toBeLessThanOrEqual(400); // solo lo que el texto ya ocupaba en móvil; en escritorio 0
+    // el bucle se detuvo: no hay más cuadros
+    const frames = await page.evaluate(() => new Promise<number>((done) => {
+      const gl = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]')!.getContext('webgl2')!;
+      let n = 0;
+      const draw = gl.drawElements.bind(gl);
+      gl.drawElements = (...a: Parameters<typeof draw>) => { n++; draw(...a); };
+      setTimeout(() => done(n), 800);
+    }));
+    expect(frames).toBe(0);
     await page.evaluate(() => scrollTo(0, 300));
     await page.waitForTimeout(300);
     expect(await progress(page)).toBe(0);
-    expect(chunks).toEqual([]);
+    expect(errors).toEqual([]);
   });
 });

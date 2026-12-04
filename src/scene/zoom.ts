@@ -12,6 +12,10 @@
  *   - el marco (franja dibujada) crece del inicial al alto visible en p 0.15–0.6;
  *   - cinturón instanciado hasta p 0.6; anillo de polvo estático desde p 0.3;
  *   - etiquetas en p 0.4–0.65.
+ *
+ * Congelada (prefers-reduced-motion, ZoomCtx.frozen): sin recorrido; se dibuja
+ * directo la vista final, con el Sol al centro del área libre de texto y la
+ * órbita de Neptuno dentro del FIT de esa área. Las etiquetas no salen de ella.
  */
 import type { BufferGeometry, Color, Float32BufferAttribute, Mesh, Object3D, PerspectiveCamera, Points, PointsMaterial, Scene, Vector3 } from 'three';
 import { dist, PLANETS, SUN_R } from '../lib/orbits';
@@ -35,6 +39,8 @@ export interface ZoomCtx {
   /** Canvas (w × h) y alto del marco inicial. */
   frame: () => { w: number; h: number; f0: number };
   setFrame: (fh: number) => void;
+  /** Congelada (reduced-motion): el bloque de texto del hero, para encuadrar en el área libre. Si no, null. */
+  frozen: HTMLElement | null;
   make: {
     Vector3: typeof Vector3;
     Points: typeof Points;
@@ -60,6 +66,29 @@ const ss = (x: number, a: number, b: number) => {
 };
 const NS = 'http://www.w3.org/2000/svg';
 
+type Box = { x: number; y: number; w: number; h: number };
+
+/** Área del canvas (px) libre de texto: a la derecha del texto o encima (móvil). */
+function freeArea(canvas: HTMLElement, inner: HTMLElement): Box {
+  const c = canvas.getBoundingClientRect();
+  // .hero__inner ocupa todo el ancho de la columna: cuenta la caja de sus hijos (placa y HUD).
+  const t = { top: Infinity, bottom: -Infinity, right: -Infinity };
+  for (const e of inner.children) {
+    const r = e.getBoundingClientRect();
+    if (!r.width) continue;
+    t.top = Math.min(t.top, r.top);
+    t.bottom = Math.max(t.bottom, r.bottom);
+    t.right = Math.max(t.right, r.right);
+  }
+  const all = { x: 0, y: 0, w: c.width, h: c.height };
+  if (t.top >= c.bottom || t.bottom <= c.top || t.right <= c.left) return all;
+  const right = { x: t.right - c.left + 24, y: 0, w: c.right - t.right - 40, h: c.height };
+  const above = { x: 0, y: 0, w: c.width, h: t.top - c.top - 16 };
+  const room = (r: Box) => Math.min(r.w, r.h);
+  const best = room(right) >= room(above) ? right : above;
+  return room(best) >= 160 ? best : all;
+}
+
 export function createZoom(c: ZoomCtx): ZoomHandle {
   const { pcam, make } = c;
   const D0 = Math.hypot(c.RC, c.CAM_H);
@@ -73,6 +102,9 @@ export function createZoom(c: ZoomCtx): ZoomHandle {
   let B1 = B1_WIDE;
   let vis = 1;
   let w = 1, h = 1, f0 = 1;
+  /** Congelada: área libre y corrimiento del centro de proyección hacia ella. */
+  let rect = { x: 0, y: 0, w: 1, h: 1 };
+  let ox = 0, oy = 0;
 
   // ---------- anillo de polvo: el cinturón visto de lejos, estático y sin física ----------
   const rand = rng(27182818);
@@ -112,7 +144,7 @@ export function createZoom(c: ZoomCtx): ZoomHandle {
   const prev: Record<string, number> = {};
   let shown = -1;
 
-  const layout = (fh: number) => {
+  const layout = (fh: number, area = { x: 4, y: 4, w: w - 8, h: fh - 8 }) => {
     const ppu = fh / 2 / Math.tan((pcam.fov * Math.PI) / 360);
     /** Posición en px del canvas y distancia a lo largo de la mirada (u). */
     const toPx = (v: Vector3) => {
@@ -134,7 +166,7 @@ export function createZoom(c: ZoomCtx): ZoomHandle {
       t.ring.setAttribute('r', r.toFixed(1));
       items.push({ id: t.q.id, x: s.x, y: s.y, r, w: t.w, h: LH, i });
     });
-    const out = placeLabels(items, { x: 4, y: 4, w: w - 8, h: fh - 8 }, sun.ok ? [{ x: sun.x - sr, y: sun.y - sr, w: 2 * sr, h: 2 * sr }] : [], prev);
+    const out = placeLabels(items, area, sun.ok ? [{ x: sun.x - sr, y: sun.y - sr, w: 2 * sr, h: 2 * sr }] : [], prev);
     out.forEach((o, j) => {
       const t = tags[items[j]!.i]!;
       prev[o.id] = o.k;
@@ -160,11 +192,15 @@ export function createZoom(c: ZoomCtx): ZoomHandle {
     return D;
   };
 
-  /** Menor D1 en el que la órbita de Neptuno y el Sol caben en el FIT del área visible. */
+  /**
+   * Menor D1 en el que la órbita de Neptuno y el Sol caben en el FIT del área visible
+   * (congelada: en el FIT del área libre, con el Sol corrido a su centro).
+   */
   const fitD1 = () => {
     const t = pcam.clone();
     t.clearViewOffset();
     t.aspect = w / vis;
+    if (c.frozen) t.setViewOffset(w, h, ox, oy, w, h);
     const ok = (D: number) => {
       D1 = D;
       pose(t, 1);
@@ -173,7 +209,10 @@ export function createZoom(c: ZoomCtx): ZoomHandle {
       for (let k = 0; k < 32; k++) {
         const a = (k / 32) * 2 * Math.PI;
         pt.set(RN * Math.sin(a), 0, RN * Math.cos(a)).project(t);
-        if (Math.abs(pt.x) > FIT || Math.abs(pt.y) > FIT) return false;
+        if (c.frozen) {
+          const x = ((pt.x + 1) / 2) * w - (rect.x + rect.w / 2), y = ((1 - pt.y) / 2) * h - (rect.y + rect.h / 2);
+          if (Math.abs(x) > (FIT * rect.w) / 2 || Math.abs(y) > (FIT * rect.h) / 2) return false;
+        } else if (Math.abs(pt.x) > FIT || Math.abs(pt.y) > FIT) return false;
       }
       return true;
     };
@@ -194,9 +233,31 @@ export function createZoom(c: ZoomCtx): ZoomHandle {
       const top = parseFloat(getComputedStyle(stage).top) || 0;
       vis = Math.max(f0, Math.min(h, innerHeight - top));
       B1 = w < vis ? B1_TALL : B1_WIDE;
+      if (c.frozen) {
+        vis = h;
+        rect = freeArea(c.canvas, c.frozen);
+        B1 = rect.w < rect.h ? B1_TALL : B1_WIDE;
+        ox = w / 2 - (rect.x + rect.w / 2);
+        oy = h / 2 - (rect.y + rect.h / 2);
+      }
       fitD1();
     },
     update(p) {
+      if (c.frozen) {
+        // Congelada: la vista final de una vez, corrida hacia el área libre.
+        pose(pcam, 1);
+        c.setFrame(h);
+        pcam.setViewOffset(w, h, ox, oy, w, h);
+        pcam.updateProjectionMatrix();
+        pcam.updateMatrixWorld();
+        c.corona.quaternion.copy(pcam.quaternion);
+        for (const b of c.belt) b.visible = false;
+        dust.visible = true;
+        dustMat.opacity = 0.45;
+        svg.style.visibility = 'visible';
+        layout(h, { x: rect.x + 4, y: rect.y + 4, w: rect.w - 8, h: rect.h - 8 });
+        return;
+      }
       pose(pcam, p);
       const fh = f0 + (vis - f0) * ss(p, 0.15, 0.6);
       c.setFrame(fh); // también actualiza la proyección

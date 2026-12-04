@@ -117,6 +117,8 @@ const labels = {
   /* Las lecturas en vivo solo aparecen cuando la escena corre (sin JS, sin WebGL o con reduced-motion no hay datos que mostrar). */
   .hero__hud .live { display: none; }
   .hero.is-live .hero__hud .live { display: flex; }
+  /* Congelada (reduced-motion): nada se mueve, así que no hay lecturas en vivo. */
+  .hero.is-frozen .hero__hud .live { display: none; }
   .hero__hud b { font-variant-numeric: tabular-nums; }
   .hero__inner { grid-area: 1 / 1; position: relative; align-self: end; margin-bottom: var(--space-6); display: grid; gap: var(--space-6); padding-block: var(--space-16) var(--space-8); }
   .hero__plate { max-width: 40rem; padding: var(--space-8) var(--space-6); background: var(--color-surface); }

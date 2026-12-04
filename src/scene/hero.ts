@@ -58,6 +58,12 @@ export interface HeroOptions {
   start: Date;
   /** Apaga los sucesos del cielo (capturas deterministas). */
   still?: boolean;
+  /**
+   * Con prefers-reduced-motion: un solo cuadro con el estilo de la escena y nada se
+   * mueve. Es la vista de los 8 planetas del día (la del final del alejamiento),
+   * corrida al área que no tapa el texto. Se vuelve a dibujar solo al redimensionar.
+   */
+  frozen?: boolean;
   /** Recibe la lectura HUD unas 4 veces por segundo. */
   onReadout?: (r: Readout) => void;
   /** Primer frame dibujado: momento de fundir el canvas sobre el póster. */
@@ -811,7 +817,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   let zoomLoading = false;
   const loadZoom = () => {
     zoomLoading = true;
-    import('./zoom')
+    return import('./zoom')
       .then(({ createZoom }) => {
         zoom = createZoom({
           pcam, solar, corona, canvas, target0, RC, CAM_H, small,
@@ -821,6 +827,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
           rock: col('--scene-rock'),
           frame: () => ({ w: cw, h: ch, f0: frame0 }),
           setFrame,
+          frozen: o.frozen ? o.host.querySelector<HTMLElement>('.hero__inner') : null,
           make: { Vector3, Points, PointsMaterial, BufferGeometry, Float32BufferAttribute },
         });
         zoom.resize();
@@ -843,6 +850,14 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     prev = t;
     seconds += dt;
     if (haloPulse.value) sunTime.value = t; // con reduced-motion el Sol queda quieto
+    if (o.frozen) {
+      // Congelada: un cuadro y el bucle se detiene (resize y visibilidad lo vuelven a pintar).
+      sky(0);
+      draw();
+      running = false;
+      if (!ready) { ready = true; o.onReady?.(); }
+      return;
+    }
     if (rockFade() > 0) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
     sky(dt);
     draw();
@@ -865,8 +880,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const onLeave = () => { cursor = null; };
   const onVis = () => start();
   const onLost = (e: Event) => { e.preventDefault(); cancelAnimationFrame(raf); running = false; o.onLost?.(); };
-  host.addEventListener('pointermove', onMove);
-  host.addEventListener('pointerleave', onLeave);
+  if (!o.frozen) {
+    host.addEventListener('pointermove', onMove);
+    host.addEventListener('pointerleave', onLeave);
+  }
   document.addEventListener('visibilitychange', onVis);
   canvas.addEventListener('webglcontextlost', onLost);
   const io = new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; if (visible) start(); });
@@ -876,6 +893,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   // (compileAsync espera sin bloquear); sin la extensión, cada escena en su tarea.
   fit(false);
   placePlanets();
+  if (o.frozen) {
+    prog = 1; // sin rocas ni cinturón: la vista de los 8 planetas
+    await loadZoom();
+  }
   for (const [sc, cm] of [[skyScene, cam], [solar, pcam], [fg, cam]] as const) {
     await renderer.compileAsync(sc, cm);
     await pause();

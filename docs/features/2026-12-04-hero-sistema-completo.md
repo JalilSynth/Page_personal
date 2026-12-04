@@ -21,7 +21,7 @@ La escena ya calculaba los 8 planetas, pero la cámara estaba en el cinturón (2
 - **Luz**: el toon usa la dirección hacia el Sol, sin caída 1/r². Los exteriores tienen la misma exposición y la fase es la geométrica real; no hizo falta exposición extra.
 - **Datos**: `sky.ts` (MEAN, AU) y `poster.ts` (RADII) ya cubren los 8 planetas. Saturno, Urano y Neptuno usan elementos medios de Standish (JPL).
 - **Sin WebGL**: el póster lleva dos vistas de los 8 planetas calculadas en el build, una apaisada y otra vertical, con etiquetas en el idioma de la página. Aparecen con el mismo scroll.
-- **Reduced-motion**: sin pista, sin escena y sin sticky: se queda el póster con el encuadre inicial.
+- **Reduced-motion** (desde 2026-12-04, plan `docs/plans/2026-12-04-hero-fija-actual.md`): sin pista ni sticky. La escena se monta congelada, en un solo cuadro y sin bucle, en la vista de los 8 planetas del día. El Sol queda al centro del área libre de texto (`setViewOffset`) y las etiquetas no salen de ella. El póster SVG queda solo sin WebGL2.
 - **Montaje sin bloquear**: el armado cede el hilo entre etapas (`scheduler.yield`). El contexto WebGL2 se crea una sola vez sobre el canvas real, sin canvas de prueba, y se le pasa a three. Los shaders se enlazan con `compileAsync` (`KHR_parallel_shader_compile`).
 
 ## Archivos
