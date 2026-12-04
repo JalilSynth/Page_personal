@@ -1,9 +1,9 @@
 /**
  * Isla de la demo `forecast-lab`. Genera la serie sintética, corre el modelo y el backtest con lo
- * que mueve la persona (horizonte, ventanas, origen, modelo, nivel del intervalo) y redibuja.
+ * que mueve la persona (horizonte, ventanas, origen, modelo, método y nivel del intervalo) y redibuja.
  * Sin dependencias; chunk propio, solo en /demos/forecast-lab.
  */
-import { generateDemand, monthLabel, originRange, runLab, type Level, type ModelId } from '../lib/forecast';
+import { generateDemand, monthLabel, originRange, runLab, type IntervalMethod, type Level, type ModelId } from '../lib/forecast';
 import { makeFcFmt, renderFcChart, renderFcMetrics, renderFcSummary, renderFcTable, type FcState } from '../lib/forecast-view';
 import { fill } from '../lib/text';
 import type { FcLabels } from '../i18n/demos';
@@ -31,7 +31,7 @@ export function initForecast(): void {
     oIn.max = String(max);
     const origin = Math.max(min, Math.min(max, Number(oIn.value)));
     oIn.value = String(origin);
-    return { model: checked('model') as ModelId, level: Number(checked('level')) as Level, horizon, windows, origin };
+    return { model: checked('model') as ModelId, level: Number(checked('level')) as Level, method: checked('method') as IntervalMethod, horizon, windows, origin };
   };
 
   const draw = (chartOnly = false) => {
@@ -47,7 +47,7 @@ export function initForecast(): void {
     const label = monthLabel(s.origin - 1);
     out('ov').textContent = label;
     oIn.setAttribute('aria-valuetext', label);
-    out('levelname').textContent = fill(L.interval, { n: s.level });
+    out('levelname').textContent = `${fill(L.interval, { n: s.level })} · ${s.method === 'conformal' ? L.conformal : L.normal}`;
     out('baseline-legend').hidden = s.model !== 'hw';
   };
 

@@ -82,6 +82,12 @@
 .tone--bad { color: var(--bad); }
 .tone--warn { color: var(--warn); }
 .tone--flat { color: var(--ink-2); font-weight: 400; }
+.cov-title { font-family: var(--mono); font-size: 0.8125rem; font-weight: 700; margin: 0.75rem 0 0.5rem; }
+.cov { width: 100%; margin-bottom: 0.5rem; }
+.cov th, .cov td { padding: 0.4rem 0.6rem; text-align: left; }
+.cov .num { text-align: right; }
+.cov td.is-sel { font-weight: 700; background: color-mix(in oklab, var(--violet) 10%, transparent); }
+.cov tr.is-level th { font-weight: 700; }
 .calib { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--line-strong); border-left-width: 4px; font-size: 0.9375rem; }
 
 .alt { margin-top: 0.75rem; border-top: 1px solid var(--line); }

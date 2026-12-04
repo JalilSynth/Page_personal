@@ -1,12 +1,13 @@
 /** Dibujo de la demo `forecast-lab` (HTML/SVG como texto), en el build y en el navegador. */
 import { compact, bandPath, esc, linePath, niceTicks, scaleLinear } from './chart';
-import { monthLabel, type Level, type LabResult, type ModelId } from './forecast';
+import { intervalOf, monthLabel, type IntervalMethod, type Level, type LabResult, type ModelId } from './forecast';
 import { fill } from './text';
 import type { FcLabels } from '../i18n/demos';
 
 export interface FcState {
   model: ModelId;
   level: Level;
+  method: IntervalMethod;
   horizon: number;
   windows: number;
   origin: number;
@@ -33,6 +34,7 @@ const H = 300;
 const WINDOW_BACK = 36;
 
 const modelName = (m: ModelId, L: FcLabels) => (m === 'hw' ? L.hw : L.snaive);
+const methodName = (m: IntervalMethod, L: FcLabels) => (m === 'conformal' ? L.conformal : L.normal);
 
 export function renderFcChart(y: number[], lab: LabResult, s: FcState, L: FcLabels, fmt: FcFmt, width: number): string {
   const w = Math.max(280, Math.round(width));
@@ -40,8 +42,9 @@ export function renderFcChart(y: number[], lab: LabResult, s: FcState, L: FcLabe
   const end = s.origin + s.horizon - 1;
   const fold = lab.model.folds[lab.model.folds.length - 1]!;
   const base = lab.baseline.folds[lab.baseline.folds.length - 1]!;
-  const lo = s.level === 80 ? fold.forecast.lo80 : fold.forecast.lo95;
-  const hi = s.level === 80 ? fold.forecast.hi80 : fold.forecast.hi95;
+  const iv = intervalOf(fold, s.method);
+  const lo = s.level === 80 ? iv.lo80 : iv.lo95;
+  const hi = s.level === 80 ? iv.hi80 : iv.hi95;
   const vals = [...y.slice(start, end + 1), ...hi, ...fold.forecast.point];
   const ticks = niceTicks(0, Math.max(...vals), 5);
   const top = ticks[ticks.length - 1]!;
@@ -85,30 +88,43 @@ export function renderFcChart(y: number[], lab: LabResult, s: FcState, L: FcLabe
 export function renderFcMetrics(lab: LabResult, s: FcState, L: FcLabels, fmt: FcFmt): string {
   const m = lab.model.metrics;
   const b = lab.baseline.metrics;
-  const nomMsg = (n: number) => fill(L.nominal, { n });
   const gain = s.model === 'snaive' ? L.gainSame : lab.gain >= 0 ? fill(L.gainBetter, { p: fmt.pct0(lab.gain) }) : fill(L.gainWorse, { p: fmt.pct0(-lab.gain) });
   const gainTone = s.model === 'snaive' ? 'flat' : lab.gain >= 0 ? 'good' : 'bad';
-  const dev = m.cov80 - 0.8;
+  const sel = (lvl: Level) => (s.method === 'conformal' ? (lvl === 80 ? m.ccov80 : m.ccov95) : lvl === 80 ? m.cov80 : m.cov95);
+  const nom = s.level / 100;
+  const dev = sel(s.level) - nom;
   const calib =
-    dev < -0.05 ? fill(L.under, { c: fmt.pct0(m.cov80), n: fmt.pct0(0.8) }) : dev > 0.05 ? fill(L.over, { c: fmt.pct0(m.cov80), n: fmt.pct0(0.8) }) : L.ok;
+    dev < -0.05 ? fill(L.under, { c: fmt.pct0(sel(s.level)), n: fmt.pct0(nom) }) : dev > 0.05 ? fill(L.over, { c: fmt.pct0(sel(s.level)), n: fmt.pct0(nom) }) : L.ok;
   const calibTone = Math.abs(dev) <= 0.05 ? 'good' : 'warn';
   const item = (name: string, val: string, note: string, extra = '') =>
     `<li class="stat"><p class="stat__name">${esc(name)}</p><p class="stat__val">${esc(val)}</p>${extra ? `<p class="stat__extra">${extra}</p>` : ''}<p class="stat__note">${esc(note)}</p></li>`;
+  const cell = (v: number, lvl: Level, on: boolean) => {
+    const d = Math.abs(v - lvl / 100) <= 0.05;
+    return `<td class="num${on ? ' is-sel' : ''}"><span class="tone tone--${d ? 'good' : 'warn'}">${esc(fmt.pct0(v))}</span></td>`;
+  };
+  const row = (lvl: Level) =>
+    `<tr${lvl === s.level ? ' class="is-level"' : ''}><th scope="row">${esc(fill(L.nominal, { n: lvl }))}</th>${cell(lvl === 80 ? m.cov80 : m.cov95, lvl, s.method === 'normal')}${cell(lvl === 80 ? m.ccov80 : m.ccov95, lvl, s.method === 'conformal')}</tr>`;
   return `<p class="lead-sm">${esc(fill(L.metricsLead, { w: s.windows, h: s.horizon, p: m.points }))}</p>
   <ul class="stats">
     ${item(L.wape, fmt.pct1(m.wape), L.wapeNote, `<span class="tone tone--${gainTone}">${esc(gain)}</span>`)}
     ${item(L.baseline, fmt.pct1(b.wape), L.baselineNote)}
     ${item(L.mase, Number.isFinite(m.mase) ? fmt.d2(m.mase) : '—', L.maseNote)}
-    ${item(fill(L.cov, { n: 80 }), fmt.pct0(m.cov80), fill(L.covNote, { n: 80 }), `<span class="tone tone--flat">${esc(nomMsg(80))}</span>`)}
-    ${item(fill(L.cov, { n: 95 }), fmt.pct0(m.cov95), fill(L.covNote, { n: 95 }), `<span class="tone tone--flat">${esc(nomMsg(95))}</span>`)}
   </ul>
-  <p class="calib tone tone--${calibTone}">${esc(calib)}</p>`;
+  <h3 class="cov-title">${esc(L.covTitle)}</h3>
+  <div class="tablewrap"><table class="cov">
+    <caption class="sr-only">${esc(L.covTitle)}</caption>
+    <thead><tr><th scope="col">${esc(L.covNominal)}</th><th scope="col" class="num">${esc(L.normal)}</th><th scope="col" class="num">${esc(L.conformal)}</th></tr></thead>
+    <tbody>${row(80)}${row(95)}</tbody>
+  </table></div>
+  <p class="stat__note">${esc(fill(L.covObserved, { p: m.points }))} ${esc(fill(m.calShort ? L.calShort : L.calN, { n: m.calN }))}</p>
+  <p class="calib tone tone--${calibTone}">${esc(methodName(s.method, L))}: ${esc(calib)}</p>`;
 }
 
 export function renderFcTable(y: number[], lab: LabResult, s: FcState, L: FcLabels, fmt: FcFmt): string {
   const fold = lab.model.folds[lab.model.folds.length - 1]!;
-  const lo = s.level === 80 ? fold.forecast.lo80 : fold.forecast.lo95;
-  const hi = s.level === 80 ? fold.forecast.hi80 : fold.forecast.hi95;
+  const iv = intervalOf(fold, s.method);
+  const lo = s.level === 80 ? iv.lo80 : iv.lo95;
+  const hi = s.level === 80 ? iv.hi80 : iv.hi95;
   void y;
   const rows = fold.actual
     .map((a, k) => {
@@ -117,7 +133,7 @@ export function renderFcTable(y: number[], lab: LabResult, s: FcState, L: FcLabe
     })
     .join('');
   return `<div class="tablewrap" tabindex="0" role="region" aria-label="${esc(L.tableToggle)}"><table>
-    <caption class="sr-only">${esc(fill(L.interval, { n: s.level }))}</caption>
+    <caption class="sr-only">${esc(fill(L.interval, { n: s.level }))} · ${esc(methodName(s.method, L))}</caption>
     <thead><tr><th scope="col">${esc(L.month)}</th><th scope="col" class="num">${esc(L.real)}</th><th scope="col" class="num">${esc(L.point)}</th><th scope="col" class="num">${esc(L.low)}</th><th scope="col" class="num">${esc(L.high)}</th><th scope="col">${esc(L.inside)}</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
@@ -133,7 +149,8 @@ export function renderFcSummary(lab: LabResult, s: FcState, L: FcLabels, fmt: Fc
     wape: fmt.pct1(m.wape),
     base: fmt.pct1(lab.baseline.metrics.wape),
     mase: Number.isFinite(m.mase) ? fmt.d2(m.mase) : '—',
-    c80: fmt.pct0(m.cov80),
-    c95: fmt.pct0(m.cov95),
+    method: methodName(s.method, L),
+    c80: fmt.pct0(s.method === 'conformal' ? m.ccov80 : m.cov80),
+    c95: fmt.pct0(s.method === 'conformal' ? m.ccov95 : m.cov95),
   });
 }

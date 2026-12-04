@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   SERIES_LENGTH,
+  CAL_ORIGINS,
   backtest,
+  calibrationScores,
+  conformalQuantile,
+  conformalize,
   coverage,
   fitHoltWinters,
   generateDemand,
@@ -122,5 +126,53 @@ describe('backtesting', () => {
     const lab = runLab(y, 'hw', { horizon: 6, windows: 12, origin: 60 });
     expect(lab.gain).toBeGreaterThan(0);
     expect(runLab(y, 'snaive', { horizon: 6, windows: 12, origin: 60 }).gain).toBe(0);
+  });
+});
+
+describe('calibración conformal', () => {
+  it('cuantil: k = ⌈(n + 1)·nivel⌉-ésimo menor; marca «short» si k > n', () => {
+    const s = Array.from({ length: 19 }, (_, i) => i + 1); // 1..19
+    expect(conformalQuantile(s, 0.8)).toEqual({ q: 16, short: false }); // ⌈20·0.8⌉ = 16
+    expect(conformalQuantile(s, 0.95)).toEqual({ q: 19, short: false }); // ⌈20·0.95⌉ = 19
+    expect(conformalQuantile(s.slice(0, 10), 0.95)).toEqual({ q: 10, short: true }); // ⌈11·0.95⌉ = 11 > 10
+    expect(conformalQuantile([], 0.8).short).toBe(true);
+  });
+  it('la validación solo usa meses observados antes del origen (sin fuga del periodo de prueba)', () => {
+    const origin = 60;
+    const scores = calibrationScores(y, 'snaive', origin, 6);
+    // Cambiar el futuro (desde el origen) no altera los puntajes.
+    const y2 = y.map((v, i) => (i >= origin ? v * 3 : v));
+    expect(calibrationScores(y2, 'snaive', origin, 6)).toEqual(scores);
+    // 24 orígenes con 6 horizontes + 5 orígenes con 1..5 = 144 + 15.
+    expect(CAL_ORIGINS).toBe(24);
+    expect(scores).toHaveLength(24 * 6 + 15);
+    expect(scores.every((x) => x >= 0)).toBe(true);
+  });
+  it('conformalize conserva el pronóstico puntual y reescala la banda con el cuantil', () => {
+    const f = seasonalNaive(y.slice(0, 60), 3);
+    const { forecast: c, cal } = conformalize(f, [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5]);
+    expect(c.point).toEqual(f.point);
+    expect(cal.q80).toBe(8);
+    expect(c.hi80[0]).toBeCloseTo(f.point[0]! + 8 * f.sigma[0]!, 9);
+    expect(c.hi95[0]!).toBeGreaterThanOrEqual(c.hi80[0]!);
+  });
+  it('en el escenario por omisión la cobertura conformal queda más cerca del nominal que la normal', () => {
+    for (const model of ['hw', 'snaive'] as const) {
+      const m = backtest(y, model, { horizon: 12, windows: 12, origin: 60 }).metrics;
+      expect(Math.abs(m.ccov80 - 0.8)).toBeLessThan(Math.abs(m.cov80 - 0.8));
+      expect(m.calShort).toBe(false);
+    }
+  });
+  it('coberturas conformales en [0, 1] y la de 95 % nunca menor que la de 80 %', () => {
+    for (const model of ['snaive', 'hw'] as const)
+      for (const horizon of [1, 6, 12]) {
+        const { min, max } = originRange(y.length, horizon, 8);
+        for (const origin of [min, max]) {
+          const m = backtest(y, model, { horizon, windows: 8, origin }).metrics;
+          expect(m.ccov80).toBeGreaterThanOrEqual(0);
+          expect(m.ccov95).toBeGreaterThanOrEqual(m.ccov80 - 1e-12);
+          expect(m.ccov95).toBeLessThanOrEqual(1);
+        }
+      }
   });
 });

@@ -101,12 +101,21 @@ test.describe('forecast-lab interactivo', () => {
     await expect(page.locator('[data-out="hv"]')).toHaveText('12 months');
     await expect(page.locator('.chart .ch-fc-dot')).toHaveCount(12);
     await page.getByLabel('95 %').check();
-    await expect(page.locator('[data-out="levelname"]')).toHaveText('95 % interval');
+    await expect(page.locator('[data-out="levelname"]')).toHaveText('95 % interval · Conformal');
 
-    const cov = await page.locator('.stat', { hasText: 'Coverage 80' }).locator('.stat__val').textContent();
-    const n = parseInt(cov!, 10);
-    expect(n).toBeGreaterThanOrEqual(0);
-    expect(n).toBeLessThanOrEqual(100);
+    // Cobertura nominal vs observada para los dos métodos.
+    const cov = page.locator('table.cov');
+    await expect(cov.locator('thead')).toContainText(/Nominal.*Normal.*Conformal/);
+    await expect(cov.locator('tbody tr')).toHaveCount(2);
+    for (const t of await cov.locator('tbody td').allTextContents()) {
+      const n = parseInt(t, 10);
+      expect(n).toBeGreaterThanOrEqual(0);
+      expect(n).toBeLessThanOrEqual(100);
+    }
+    await expect(cov.locator('td.is-sel')).toHaveCount(2);
+    await page.getByLabel(/^Normal/).check();
+    await expect(page.locator('[data-out="levelname"]')).toHaveText('95 % interval · Normal');
+    await expect(page.locator('.calib')).toContainText('Normal');
 
     // El origen se limita para que siempre queden meses reales con qué comparar.
     const origin = page.getByLabel(/^Forecast origin/);

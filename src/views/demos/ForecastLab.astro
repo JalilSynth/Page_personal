@@ -12,7 +12,7 @@ const L = fcT(lang);
 const T = shellT(lang);
 const fmt = makeFcFmt(locale(lang));
 const y = generateDemand();
-const s: FcState = { model: 'hw', level: 80, horizon: 6, windows: 6, origin: 60 };
+const s: FcState = { model: 'hw', level: 80, method: 'conformal', horizon: 6, windows: 6, origin: 60 };
 const lab = runLab(y, s.model, s);
 const range = originRange(y.length, s.horizon, s.windows);
 const serviceTitle = 'Forecasting';
@@ -52,6 +52,13 @@ const serviceTitle = 'Forecasting';
           <p class="field__hint">{L.originHint}</p>
         </div>
         <fieldset class="field">
+          <legend>{L.method}</legend>
+          <div class="seg seg--stack">
+            <label><input type="radio" name="method" value="conformal" checked /><span>{L.conformal}<small>{L.methodConformalNote}</small></span></label>
+            <label><input type="radio" name="method" value="normal" /><span>{L.normal}<small>{L.methodNormalNote}</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
           <legend>{L.level}</legend>
           <div class="seg">
             <label><input type="radio" name="level" value="80" checked /><span>80 %</span></label>
@@ -71,7 +78,7 @@ const serviceTitle = 'Forecasting';
           <li><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-hist" x1="0" x2="28" y1="4" y2="4" /></svg>{L.seen}</li>
           <li><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-after" x1="0" x2="28" y1="4" y2="4" /></svg>{L.happened}</li>
           <li><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-fc" x1="0" x2="28" y1="4" y2="4" /></svg>{L.forecast}</li>
-          <li><svg width="28" height="10" viewBox="0 0 28 10"><rect class="ch-band" width="28" height="10" /></svg><span data-out="levelname">{fill(L.interval, { n: s.level })}</span></li>
+          <li><svg width="28" height="10" viewBox="0 0 28 10"><rect class="ch-band" width="28" height="10" /></svg><span data-out="levelname">{fill(L.interval, { n: s.level })} · {L.conformal}</span></li>
           <li data-out="baseline-legend"><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-base" x1="0" x2="28" y1="4" y2="4" /></svg>{L.baselineLine}</li>
         </ul>
         <div class="chartbox" data-out="chart" set:html={renderFcChart(y, lab, s, L, fmt, 720)} />
