@@ -202,12 +202,12 @@ export const credits: Credit[] = [
     use: { es: 'Portada, cursos y profesores de Academia Polar; los avatares no son fotos de personas', en: 'Academia Polar hero, courses and teachers; avatars are not photos of people' },
   },
   {
-    resource: { es: 'Fraunces (700 y 700 cursiva), subconjunto latino', en: 'Fraunces (700 and 700 italic), Latin subset' },
+    resource: { es: 'Gloock (400), subconjunto latino', en: 'Gloock (400), Latin subset' },
     type: { es: 'Fuente tipográfica', en: 'Typeface' },
-    author: 'Undercase Type (Phaedra Charles, Flavia Zimbardi)',
+    author: 'The Gloock Project Authors',
     license: 'SIL Open Font License 1.1',
-    url: 'https://github.com/undercasetype/Fraunces',
-    use: { es: 'Títulos de Un cafecito riquito riquito, vía @fontsource/fraunces', en: 'Un cafecito riquito riquito headings, via @fontsource/fraunces' },
+    url: 'https://github.com/duartp/gloock',
+    use: { es: 'Títulos de Un cafecito riquito riquito, vía @fontsource/gloock', en: 'Un cafecito riquito riquito headings, via @fontsource/gloock' },
   },
   {
     resource: { es: 'Karla (400 y 700), subconjunto latino', en: 'Karla (400 and 700), Latin subset' },

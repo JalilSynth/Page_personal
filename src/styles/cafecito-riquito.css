@@ -1,12 +1,11 @@
 /* «Un cafecito riquito riquito»: identidad propia de cafetería. Tinta de tostado (#2a1810), crema, caramelo y terracota,
    con un toque de salvia; portada y recuadro «Qué incluye» como pizarra oscura, menú con puntos guía entre nombre y precio.
-   Fraunces (títulos, con cursiva) y Karla (texto), ambas OFL y locales, font-display optional + preload. Sin tokens de UNSC
+   Gloock (títulos, un solo peso: 400 sin cursiva; el énfasis va con color) y Karla (texto), ambas OFL y locales, font-display optional + preload. Sin tokens de UNSC
    ni de las otras demos.
    Contrastes (WCAG AA): roast #2a1810 sobre crema #f7efe2 14:1; muted #6a5244 sobre crema 6.2:1; terracota #a63d22 sobre crema 5.6:1
    y con texto blanco 6.5:1; crema sobre roast 14:1; oro #f0b04a sobre roast 9:1; caramelo #c8772e sobre roast 5.2:1;
    texto blanco sobre salvia #4f6b4a 5.9:1; roast sobre oro 8.5:1. */
-@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 700; font-display: optional; src: url('@fontsource/fraunces/files/fraunces-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 700; font-display: optional; src: url('@fontsource/fraunces/files/fraunces-latin-700-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Gloock'; font-style: normal; font-weight: 400; font-display: optional; src: url('@fontsource/gloock/files/gloock-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Karla'; font-style: normal; font-weight: 400; font-display: optional; src: url('@fontsource/karla/files/karla-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Karla'; font-style: normal; font-weight: 700; font-display: optional; src: url('@fontsource/karla/files/karla-latin-700-normal.woff2') format('woff2'); }
 
@@ -14,13 +13,13 @@
   --bg: #f7efe2; --paper: #fffaf2; --tint: #efe2cc; --ink: #2a1810; --muted: #6a5244;
   --terracotta: #a63d22; --terracotta-soft: #f4d6c8; --caramel: #c8772e; --gold: #f0b04a; --sage: #4f6b4a; --sage-soft: #dbe7d3;
   --link: var(--terracotta); --focus: var(--terracotta); --err: #a3122f;
-  --font: 'Karla', system-ui, sans-serif; --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font: 'Karla', system-ui, sans-serif; --display: 'Gloock', Georgia, 'Times New Roman', serif;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --banner-bg: var(--ink); --banner-fg: #f7efe2; --banner-link: var(--gold);
   --r: 1.25rem; --line: 2px solid var(--ink); --shadow: 0 4px 0 var(--ink);
   font-size: 1.0625rem; line-height: 1.6;
 }
-.cr h1, .cr h2, .cr h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; }
+.cr h1, .cr h2, .cr h3 { font-family: var(--display); font-weight: 400; font-synthesis: none; line-height: 1.12; }
 .cr h1 { font-size: clamp(2.5rem, 8vw, 4.6rem); letter-spacing: -0.01em; }
 .cr h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
 .cr h3 { font-size: 1.3rem; }
@@ -37,7 +36,7 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .sect--tint { background: var(--tint); border-block: var(--line); }
 .sect > .wrap > header { max-width: 44rem; margin-bottom: 2rem; }
 .sect > .wrap > header .muted { margin-top: 0.75rem; }
-.cr h1 em, .cr h2 em { font-style: italic; color: var(--terracotta); }
+.cr h1 em, .cr h2 em { font-style: normal; color: var(--terracotta); } /* Gloock no tiene cursiva: el énfasis va en color */
 .more { margin-top: 2rem; }
 
 /* botones */
@@ -53,7 +52,7 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 /* cabecera (en móvil: marca arriba y menú en UNA sola línea) y pie */
 .cr-head { background: var(--paper); border-bottom: var(--line); }
 .cr-head__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 0.5rem; }
-.cr .cr-brand { display: inline-flex; align-items: center; gap: 0.55rem; font: 700 clamp(1.05rem, 5vw, 1.5rem) / 1.15 var(--display); color: var(--ink); text-decoration: none; min-width: 0; }
+.cr .cr-brand { display: inline-flex; align-items: center; gap: 0.55rem; font: 400 clamp(1.05rem, 5vw, 1.5rem) / 1.15 var(--display); color: var(--ink); text-decoration: none; min-width: 0; }
 .cr-brand svg { flex: none; width: clamp(2rem, 9vw, 2.6rem); height: auto; aspect-ratio: 1; transition: transform 300ms var(--ease); }
 .cr-nav { min-width: 0; }
 .cr-nav ul { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.15rem clamp(0.1rem, 1.2vw, 0.5rem); }
@@ -101,8 +100,8 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .points li:nth-child(2) { background: var(--terracotta-soft); } .points li:nth-child(3) { background: var(--sage-soft); }
 .points h3, .steps h3 { margin-bottom: 0.4rem; }
 .steps { counter-reset: paso; }
-.steps li { position: relative; padding: 1.25rem 1.25rem 1.25rem 4.25rem; border-left: 4px solid var(--caramel); background: var(--paper); border-radius: 0 var(--r) var(--r) 0; counter-increment: paso; }
-.steps li::before { content: counter(paso); position: absolute; left: 1rem; top: 1rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--gold); font: 700 1.3rem var(--display); }
+.steps li { position: relative; padding: 1.25rem 1.25rem 1.25rem 4.25rem; border: 2px solid var(--caramel); background: color-mix(in oklab, var(--caramel) 10%, var(--paper)); border-radius: var(--r); counter-increment: paso; }
+.steps li::before { content: counter(paso); position: absolute; left: 1rem; top: 1rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--gold); font: 400 1.3rem var(--display); }
 
 /* menú */
 .filters { display: grid; gap: 1rem; padding: 1.25rem; background: var(--paper); border: var(--line); border-radius: var(--r); margin-bottom: 1.25rem; }
@@ -146,14 +145,14 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 
 /* testimonios y FAQ */
 .quotes { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-blockquote { margin: 0; padding: 1.5rem; border: var(--line); border-radius: var(--r); box-shadow: var(--shadow); background: var(--paper); font-family: var(--display); font-size: 1.1rem; line-height: 1.4; }
+blockquote { margin: 0; padding: 1.5rem; border: var(--line); border-radius: var(--r); box-shadow: var(--shadow); background: var(--paper); font-family: var(--display); font-synthesis: none; font-size: 1.1rem; line-height: 1.4; }
 blockquote footer { margin-top: 0.9rem; font: 400 0.9rem var(--font); }
 .quotes blockquote:nth-child(2) { background: var(--terracotta-soft); } .quotes blockquote:nth-child(3) { background: var(--sage-soft); }
 .faq details { background: var(--paper); border: var(--line); border-radius: 1rem; padding: 0 1.25rem; margin-bottom: 0.75rem; }
 .faq details[open] { background: var(--tint); }
 .faq summary { padding-block: 0.4rem; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; margin-left: auto; padding-left: 1rem; font: 700 1.6rem var(--display); transition: transform 200ms var(--ease); }
+.faq summary::after { content: '+'; margin-left: auto; padding-left: 1rem; font: 400 1.6rem var(--display); transition: transform 200ms var(--ease); }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding-bottom: 1.1rem; }
 
@@ -177,7 +176,7 @@ blockquote footer { margin-top: 0.9rem; font: 400 0.9rem var(--font); }
 .order[hidden], .done[hidden] { display: none; }
 .order h2 { font-size: 1.4rem; margin-bottom: 0.75rem; }
 .order label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
-.order .step { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-right: 0.5rem; border-radius: 50%; background: var(--ink); color: var(--gold); font: 700 1.05rem var(--display); }
+.order .step { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-right: 0.5rem; border-radius: 50%; background: var(--ink); color: var(--gold); font: 400 1.05rem var(--display); }
 .order__group { margin-top: 1rem; }
 .order__group h3 { font-size: 1.05rem; color: var(--terracotta); margin-bottom: 0.25rem; }
 .qty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; padding-block: 0.4rem; border-bottom: 2px dotted var(--muted); }
@@ -195,7 +194,7 @@ blockquote footer { margin-top: 0.9rem; font: 400 0.9rem var(--font); }
 .err[hidden] { display: none; }
 .hint { font-size: 0.9rem; color: var(--muted); margin-top: 0.3rem; }
 .summary { padding: 1rem 1.25rem; background: var(--tint); border: 2px solid var(--ink); border-radius: 1rem; }
-.summary__title { font: 700 1.1rem var(--display); }
+.summary__title { font: 400 1.1rem var(--display); }
 .summary__total, .done__total { margin-top: 0.5rem; font-size: 1.15rem; }
 .done { margin-top: 1.75rem; max-width: 44rem; padding: clamp(1.25rem, 4vw, 2rem); background: var(--sage-soft); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow); animation: cr-pop 360ms var(--ease) both; }
 .done h2 { font-size: 1.8rem; margin-bottom: 0.75rem; }

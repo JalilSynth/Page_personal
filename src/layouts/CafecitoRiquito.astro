@@ -7,7 +7,7 @@
 import '../styles/demo-shell.css';
 import '../styles/cafecito-riquito.css';
 import SampleBar from '../components/SampleBar.astro';
-import f700 from '@fontsource/fraunces/files/fraunces-latin-700-normal.woff2?url';
+import fDisplay from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
 import k400 from '@fontsource/karla/files/karla-latin-400-normal.woff2?url';
 import { brandSvg } from '../lib/cafecito-riquito-art';
 import { ADDRESS, BASE, HOURS, PHONE_TEXT, SITE_NAME, WHATSAPP } from '../lib/cafecito-riquito';
@@ -32,7 +32,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sit
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_MX" />
-    <link rel="preload" href={f700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fDisplay} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={k400} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="text/plain" href={`${BASE}/llms.txt`} title="llms.txt (ejemplo)" />
