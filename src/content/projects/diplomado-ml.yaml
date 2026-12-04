@@ -1,10 +1,10 @@
 order: 5
-status: active
+status: completed
 kind: ml
 title: Machine Learning diploma · UAEMex
 tagline:
-  en: Coursework and labs from the Machine Learning diploma program at UAEMex.
-  es: Trabajos y prácticas del Diplomado en Machine Learning de la UAEMex.
+  en: Coursework and labs from the Machine Learning diploma at UAEMex (completed 2026).
+  es: Trabajos y prácticas del Diplomado en Machine Learning de la UAEMex (concluido en 2026).
 problem:
   en: A structured record of the methods covered, from classical models to neural networks.
   es: Un registro ordenado de los métodos vistos, de modelos clásicos a redes neuronales.

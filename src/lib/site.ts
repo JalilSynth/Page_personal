@@ -6,7 +6,7 @@ export const links = {
 } as const;
 
 /** Fecha de la última revisión de la página /now (AAAA-MM-DD). */
-export const nowUpdated = '2026-11-26';
+export const nowUpdated = '2026-12-04';
 
 /**
  * Clave pública de Turnstile (se puede ver en el HTML; la secreta vive en el Worker).

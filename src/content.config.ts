@@ -10,7 +10,7 @@ const projects = defineCollection({
   schema: z.object({
     order: z.number().int(),
     featured: z.boolean().default(false),
-    status: z.enum(['active', 'research', 'production', 'archived']),
+    status: z.enum(['active', 'research', 'production', 'completed', 'archived']),
     kind: z.enum(['ml', 'physics', 'outreach', 'content']),
     title: z.string(),
     tagline: t,

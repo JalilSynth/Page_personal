@@ -210,7 +210,7 @@ blockquote footer { margin-top: 0.9rem; font: 400 0.9rem var(--font); }
 @media (max-width: 40rem) {
   .cr .wa { width: 3.5rem; min-height: 3.5rem; padding: 0; justify-content: center; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
   .wa__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .wa small { position: absolute; top: -0.7rem; right: -0.25rem; border: 1.5px solid var(--ink); font-size: 0.62rem; line-height: 1.4; }
+  .wa small { position: absolute; top: -0.7rem; right: -0.25rem; border: 1.5px solid var(--ink); font-size: 0.6875rem; line-height: 1.4; }
 }
 
 /* sin movimiento: se apagan todas las animaciones (también las infinitas) */

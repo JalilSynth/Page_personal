@@ -3,7 +3,7 @@
 > **Instrucción para Claude, lo primero al terminar de leer este archivo:**
 > no programes todavía. Lee `CUENTAS_Y_ACCESOS.md`, hazle a Jalil las preguntas de «Decisiones pendientes» (máximo 4 a la vez, con opciones) y después pide al agente `arquitecto` el design doc y el plan de la fase 0. Nada se construye sin plan aprobado.
 
-Jalil Muñoz Robles: físico (UAEMex, Facultad de Ciencias) y científico de datos, en Toluca, México. Busca trabajo de ciencia de datos / ML. Háblale en español mexicano, directo y sin relleno; muchas veces escribe desde el celular. Quiere rapidez, herramientas gratuitas y automatización, y le molesta la mala planeación.
+Jalil Muñoz Robles: físico (UAEMex, Facultad de Ciencias) y científico de datos, en Toluca, México. Busca roles de ciencia de datos, ML e ingeniería de IA (AI/ML Engineer). Estudia el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School, título de UTAMED); terminó el Diplomado en ML de la UAEMex (2026). Háblale en español mexicano, directo y sin relleno; muchas veces escribe desde el celular. Quiere rapidez, herramientas gratuitas y automatización, y le molesta la mala planeación.
 
 ## Para qué es el sitio
 

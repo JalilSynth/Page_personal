@@ -62,7 +62,7 @@ export const ui = {
       'Physicist by training, data scientist by trade. I like problems where uncertainty matters and models have to survive contact with real data.',
     'about.education': 'Education',
     'about.education.body':
-      'B.Sc. in Physics, Faculty of Sciences, Universidad Autónoma del Estado de México (UAEMex), class of 2025. Machine Learning diploma program at UAEMex.',
+      'Master’s in Applied AI and Optimization of Productive Processes (Máster en IA Aplicada y Optimización de Procesos Productivos), Visual Business School (VBS), 2nd edition, university degree issued by UTAMED, in progress. Machine Learning diploma, UAEMex, completed 2026. B.Sc. in Physics, Faculty of Sciences, Universidad Autónoma del Estado de México (UAEMex), class of 2025.',
     'about.experience': 'What I work on',
     'about.experience.body':
       'Anti-money-laundering and financial-risk modeling; data platforms on Snowflake (medallion architecture, dynamic data masking, role-based access); distributed processing with PySpark; Azure Machine Learning, AI Foundry and OpenAI Service.',
@@ -80,6 +80,7 @@ export const ui = {
     'status.active': 'In development',
     'status.research': 'Research',
     'status.production': 'In production',
+    'status.completed': 'Completed',
     'status.archived': 'Archived',
     'link.repo': 'Code',
     'link.demo': 'Demo',
@@ -91,10 +92,11 @@ export const ui = {
     'now.lead': 'What I am working on and learning at the moment.',
     'now.updated': 'Updated',
     'now.items': [
-      'Looking for data science and machine-learning roles in Mexico or remote.',
+      'Looking for data science, machine learning and AI engineering roles (AI Engineer, ML Engineer and similar), in Mexico or remote.',
+      'Studying the Master’s in Applied AI and Optimization of Productive Processes (Visual Business School, VBS; university degree issued by UTAMED).',
       'GridForecast: probabilistic electricity-demand and renewables forecasting with a team of three. I run data, infrastructure and modeling.',
       'Physics-informed neural networks for atmospheric water harvesting (UAEMex research seedbed grant, 2026).',
-      'Machine Learning diploma program at UAEMex.',
+      'Completed the Machine Learning diploma (UAEMex, 2026).',
       'This website: built step by step with a workflow of AI agents.',
     ],
 
@@ -226,7 +228,7 @@ export const ui = {
       'Físico de formación y científico de datos de oficio. Me gustan los problemas donde la incertidumbre importa y los modelos tienen que aguantar datos reales.',
     'about.education': 'Formación',
     'about.education.body':
-      'Licenciatura en Física, Facultad de Ciencias, Universidad Autónoma del Estado de México (UAEMex), generación 2025. Diplomado en Machine Learning en la UAEMex.',
+      'Máster en IA Aplicada y Optimización de Procesos Productivos, Visual Business School (VBS), 2ª edición, título universitario emitido por UTAMED, en curso. Diplomado en Machine Learning, UAEMex, concluido en 2026. Licenciatura en Física, Facultad de Ciencias, Universidad Autónoma del Estado de México (UAEMex), generación 2025.',
     'about.experience': 'En qué trabajo',
     'about.experience.body':
       'Modelado de prevención de lavado de dinero (AML) y riesgo financiero; plataformas de datos en Snowflake (arquitectura medallion, enmascaramiento dinámico, acceso por roles); procesamiento distribuido con PySpark; Azure Machine Learning, AI Foundry y OpenAI Service.',
@@ -244,6 +246,7 @@ export const ui = {
     'status.active': 'En desarrollo',
     'status.research': 'Investigación',
     'status.production': 'En producción',
+    'status.completed': 'Concluido',
     'status.archived': 'Archivado',
     'link.repo': 'Código',
     'link.demo': 'Demo',
@@ -255,10 +258,11 @@ export const ui = {
     'now.lead': 'En qué estoy trabajando y qué estoy aprendiendo en este momento.',
     'now.updated': 'Actualizado',
     'now.items': [
-      'Busco roles de ciencia de datos y machine learning en México o remotos.',
+      'Busco roles de ciencia de datos, machine learning e ingeniería de IA (AI Engineer, ML Engineer y similares), en México o remotos.',
+      'Estudio el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School, VBS; título universitario emitido por UTAMED).',
       'GridForecast: pronóstico probabilístico de demanda eléctrica y renovables con un equipo de tres. Llevo datos, infraestructura y modelado.',
       'Redes neuronales informadas por física para captación de agua atmosférica (Beca Semillero de Investigación UAEMex, 2026).',
-      'Diplomado en Machine Learning en la UAEMex.',
+      'Terminé el Diplomado en Machine Learning (UAEMex, 2026).',
       'Este sitio: construido paso a paso con un flujo de agentes de IA.',
     ],
 
