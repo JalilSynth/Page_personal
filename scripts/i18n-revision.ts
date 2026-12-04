@@ -25,7 +25,7 @@ const KEYS: Array<[UIKey, string]> = [
 const NAMES = { pt: 'Português (pt-BR)', fr: 'Français (fr-FR)', de: 'Deutsch (de-DE)' } as const;
 const NAV: UIKey[] = ['nav.home', 'nav.about', 'nav.projects', 'nav.services', 'nav.samples', 'nav.now', 'nav.contact'];
 
-let md = `# Revisión humana de las traducciones\n\nGenerado con \`npx jiti scripts/i18n-revision.ts\`. Son las 15 frases más visibles por idioma, con el original en inglés y en español. Glosario y tono: [glosario.md](glosario.md). Para corregir una frase, edita \`src/i18n/locales/<idioma>.ts\` y vuelve a generar este archivo.\n`;
+let md = `# Revisión humana de las traducciones\n\nGenerado con \`npx jiti scripts/i18n-revision.ts\`. Son las 15 frases más visibles por idioma, con el original en inglés y en español. Glosario y tono: [glosario.md](glosario.md). Para corregir una frase, edita \`src/i18n/locales/<idioma>.ts\` y vuelve a generar este archivo.\n\n> **Pendiente (2026-12-04):** revisión nativa de **pt-BR** y **fr-FR** cuando se consiga quien la haga. El sitio ya está en línea con estas traducciones (aprobadas por Jalil en vista previa); el alemán lo revisa Jalil.\n`;
 for (const lang of ['de', 'pt', 'fr'] as const) {
   md += `\n## ${NAMES[lang]}${lang === 'de' ? ' — revisa Jalil' : ''}\n\nMenú: ${NAV.map((k) => ui[lang][k]).join(' · ')}\n\n`;
   KEYS.forEach(([k, label], i) => {

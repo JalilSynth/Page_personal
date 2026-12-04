@@ -2,6 +2,8 @@
 
 Generado con `npx jiti scripts/i18n-revision.ts`. Son las 15 frases más visibles por idioma, con el original en inglés y en español. Glosario y tono: [glosario.md](glosario.md). Para corregir una frase, edita `src/i18n/locales/<idioma>.ts` y vuelve a generar este archivo.
 
+> **Pendiente (2026-12-04):** revisión nativa de **pt-BR** y **fr-FR** cuando se consiga quien la haga. El sitio ya está en línea con estas traducciones (aprobadas por Jalil en vista previa); el alemán lo revisa Jalil.
+
 ## Deutsch (de-DE) — revisa Jalil
 
 Menú: Start · Über mich · Projekte · Leistungen · Beispiele · Aktuell · Kontakt
