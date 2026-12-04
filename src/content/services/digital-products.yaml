@@ -2,56 +2,92 @@ division: web
 order: 3
 draft: false
 geo: true
-title: { en: "Digital products", es: "Productos digitales" }
+title: { en: "Digital products", es: "Productos digitales", pt: "Produtos digitais", fr: "Produits numériques", de: "Digitale Produkte" }
 tagline:
   en: "From a 15 to 25 page lead magnet to a 5-module course with checkout and members area."
   es: "Desde un lead magnet de 15 a 25 páginas hasta un curso de 5 módulos con checkout y área de miembros."
+  pt: "De um lead magnet de 15 a 25 páginas a um curso de 5 módulos com checkout e área de membros."
+  fr: "D’un lead magnet de 15 à 25 pages à un cours de 5 modules avec checkout et espace membres."
+  de: "Von einem Lead Magnet mit 15 bis 25 Seiten bis zu einem Kurs mit 5 Modulen, Checkout und Mitgliederbereich."
 problem:
   en: "You have knowledge people would pay for, but turning it into a product, a page that sells it and a way to charge feels like three separate jobs."
   es: "Tienes conocimiento que la gente pagaría, pero convertirlo en producto, en una página que lo venda y en una forma de cobrar se siente como tres trabajos distintos."
+  pt: "Você tem um conhecimento pelo qual as pessoas pagariam, mas transformá-lo em produto, em uma página que o venda e em uma forma de cobrar parece três trabalhos separados."
+  fr: "Vous avez un savoir pour lequel les gens paieraient, mais en faire un produit, une page qui le vende et un moyen d’encaisser ressemble à trois chantiers distincts."
+  de: "Sie haben Wissen, für das Menschen zahlen würden, aber es in ein Produkt, eine Verkaufsseite und eine Bezahlmöglichkeit zu verwandeln, fühlt sich wie drei getrennte Aufgaben an."
 process:
   - en: "Define the promise and the buyer: one sentence each."
     es: "Defino la promesa y el comprador: una frase para cada uno."
+    pt: "Defino a promessa e o comprador: uma frase para cada um."
+    fr: "Je définis la promesse et l’acheteur : une phrase pour chacun."
+    de: "Ich definiere das Versprechen und den Käufer: je ein Satz."
   - en: "Produce the product: ebook or template, or the 5 modules with exercises."
     es: "Produzco el producto: ebook o plantilla, o los 5 módulos con ejercicios."
+    pt: "Produzo o produto: ebook ou template, ou os 5 módulos com exercícios."
+    fr: "Je produis le produit : ebook ou modèle, ou les 5 modules avec exercices."
+    de: "Ich erstelle das Produkt: E-Book oder Vorlage, oder die 5 Module mit Übungen."
   - en: "Landing page, checkout with Stripe or Mercado Pago and automatic delivery."
     es: "Landing, checkout con Stripe o Mercado Pago y entrega automática."
+    pt: "Landing page, checkout com Stripe ou Mercado Pago e entrega automática."
+    fr: "Landing page, checkout avec Stripe ou Mercado Pago et livraison automatique."
+    de: "Landingpage, Checkout mit Stripe oder Mercado Pago und automatische Auslieferung."
   - en: "Launch: email funnel and campaign, with the sales numbers tracked."
     es: "Lanzamiento: embudo de correo y campaña, con las cifras de venta medidas."
+    pt: "Lançamento: funil de e-mail e campanha, com os números de venda acompanhados."
+    fr: "Lancement : tunnel d’e-mails et campagne, avec suivi des chiffres de vente."
+    de: "Launch: E-Mail-Funnel und Kampagne, mit nachverfolgten Verkaufszahlen."
 metric:
-  label: { en: "Landing-to-purchase conversion", es: "Conversión de landing a compra" }
+  label: { en: "Landing-to-purchase conversion", es: "Conversión de landing a compra", pt: "Conversão da landing page até a compra", fr: "Conversion de la landing page à l’achat", de: "Conversion von der Landingpage bis zum Kauf" }
   how:
     en: "Visitors, checkouts started and paid orders, from the payment provider and a cookie-free counter. The ratio is reported at day 14 and day 30."
     es: "Visitas, checkouts iniciados y pedidos pagados, desde el proveedor de pagos y un contador sin cookies. La proporción se reporta al día 14 y al día 30."
+    pt: "Visitas, checkouts iniciados e pedidos pagos, a partir do provedor de pagamentos e de um contador sem cookies. A proporção é reportada no dia 14 e no dia 30."
+    fr: "Visites, checkouts lancés et commandes payées, à partir du prestataire de paiement et d’un compteur sans cookies. Le ratio est communiqué au jour 14 et au jour 30."
+    de: "Besuche, gestartete Checkouts und bezahlte Bestellungen, aus dem Zahlungsanbieter und einem cookiefreien Zähler. Das Verhältnis wird an Tag 14 und Tag 30 berichtet."
 packages:
   - id: lead-magnet
-    name: { en: "Lead magnet", es: "Lead magnet" }
+    name: { en: "Lead magnet", es: "Lead magnet", pt: "Lead magnet", fr: "Lead magnet", de: "Lead Magnet" }
     mxn: { amount: 3900 }
     usd: { amount: 250 }
     deliverables:
       en: ["Ebook or template of 15 to 25 pages", "Automatic delivery"]
       es: ["Ebook o plantilla de 15 a 25 páginas", "Entrega automática"]
+      pt: ["Ebook ou template de 15 a 25 páginas", "Entrega automática"]
+      fr: ["Ebook ou modèle de 15 à 25 pages", "Livraison automatique"]
+      de: ["E-Book oder Vorlage mit 15 bis 25 Seiten", "Automatische Auslieferung"]
   - id: infoproduct
-    name: { en: "Infoproduct", es: "Infoproducto" }
+    name: { en: "Infoproduct", es: "Infoproducto", pt: "Infoproduto", fr: "Infoproduit", de: "Infoprodukt" }
     mxn: { amount: 14900 }
     usd: { amount: 900 }
     deliverables:
       en: ["5-module course", "Landing page", "Checkout", "Members area"]
       es: ["Curso de 5 módulos", "Landing", "Checkout", "Área de miembros"]
+      pt: ["Curso de 5 módulos", "Landing page", "Checkout", "Área de membros"]
+      fr: ["Cours de 5 modules", "Landing page", "Checkout", "Espace membres"]
+      de: ["Kurs mit 5 Modulen", "Landingpage", "Checkout", "Mitgliederbereich"]
   - id: launch
-    name: { en: "Launch", es: "Lanzamiento" }
+    name: { en: "Launch", es: "Lanzamiento", pt: "Lançamento", fr: "Lancement", de: "Launch" }
     mxn: { amount: 14900 }
     usd: { amount: 900 }
     deliverables:
       en: ["Everything in Infoproduct", "Email funnel", "Campaign"]
       es: ["Lo anterior", "Embudo de correo", "Campaña"]
+      pt: ["Tudo do Infoproduto", "Funil de e-mail", "Campanha"]
+      fr: ["Tout ce qui figure dans Infoproduit", "Tunnel d’e-mails", "Campagne"]
+      de: ["Alles aus Infoprodukt", "E-Mail-Funnel", "Kampagne"]
 tools: ["Astro", "Cloudflare Workers", "Stripe", "Mercado Pago", "Google Sheets"]
 faq:
-  - q: { en: "What do payment providers charge?", es: "¿Qué cobran los proveedores de pago?" }
+  - q: { en: "What do payment providers charge?", es: "¿Qué cobran los proveedores de pago?", pt: "O que os provedores de pagamento cobram?", fr: "Que facturent les prestataires de paiement ?", de: "Was berechnen die Zahlungsanbieter?" }
     a:
       en: "Stripe and Mercado Pago charge a fee per sale and nothing per month. Those fees are paid by you to them."
       es: "Stripe y Mercado Pago cobran una comisión por venta y nada mensual. Esas comisiones las pagas tú a ellos."
-  - q: { en: "Who writes the course content?", es: "¿Quién escribe el contenido del curso?" }
+      pt: "Stripe e Mercado Pago cobram uma comissão por venda e nada por mês. Essas comissões são pagas por você a eles."
+      fr: "Stripe et Mercado Pago prélèvent une commission par vente et rien par mois. Ces commissions sont à votre charge."
+      de: "Stripe und Mercado Pago berechnen eine Gebühr pro Verkauf und nichts pro Monat. Diese Gebühren zahlen Sie direkt an sie."
+  - q: { en: "Who writes the course content?", es: "¿Quién escribe el contenido del curso?", pt: "Quem escreve o conteúdo do curso?", fr: "Qui rédige le contenu du cours ?", de: "Wer schreibt die Kursinhalte?" }
     a:
       en: "You bring the expertise; I structure it, write the modules from interviews and your notes, and you approve each one."
       es: "Tú pones el conocimiento; yo lo estructuro, redacto los módulos a partir de entrevistas y tus notas, y tú apruebas cada uno."
+      pt: "Você traz o conhecimento; eu estruturo, redijo os módulos a partir de entrevistas e das suas anotações, e você aprova cada um."
+      fr: "Vous apportez l’expertise ; je la structure, je rédige les modules à partir d’entretiens et de vos notes, et vous approuvez chacun d’eux."
+      de: "Sie bringen das Fachwissen mit; ich strukturiere es, schreibe die Module auf Grundlage von Interviews und Ihren Notizen, und Sie genehmigen jedes einzelne."

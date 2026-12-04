@@ -1,8 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { credits } from '../../lib/samples';
-import type { Lang } from '../../i18n/ui';
-interface Props { lang: Lang }
+interface Props { lang: 'en' | 'es' }
 const { lang } = Astro.props;
 const T = {
   es: {

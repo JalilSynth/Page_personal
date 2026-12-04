@@ -6,12 +6,21 @@ title: Sentinel-X
 tagline:
   en: Fraud detection with a Random Forest model and an interactive Streamlit app.
   es: Detección de fraude con un modelo Random Forest y una app interactiva en Streamlit.
+  pt: "Detecção de fraude com um modelo Random Forest e um app interativo em Streamlit."
+  fr: "Détection de fraude avec un modèle Random Forest et une application interactive Streamlit."
+  de: "Betrugserkennung mit einem Random-Forest-Modell und einer interaktiven Streamlit-App."
 problem:
   en: Fraudulent transactions are rare and costly; the model has to catch them without flooding analysts with false alarms.
   es: Las transacciones fraudulentas son raras y caras; el modelo tiene que detectarlas sin saturar a los analistas con falsas alarmas.
+  pt: "Transações fraudulentas são raras e caras; o modelo precisa detectá-las sem sobrecarregar os analistas com falsos alarmes."
+  fr: "Les transactions frauduleuses sont rares et coûteuses ; le modèle doit les repérer sans submerger les analystes de fausses alertes."
+  de: "Betrügerische Transaktionen sind selten und teuer; das Modell muss sie erkennen, ohne die Analysten mit Fehlalarmen zu überfluten."
 approach:
   en: A Random Forest classifier with a Streamlit interface to score and inspect transactions.
   es: Un clasificador Random Forest con una interfaz en Streamlit para calificar e inspeccionar transacciones.
+  pt: "Um classificador Random Forest com uma interface em Streamlit para pontuar e inspecionar transações."
+  fr: "Un classifieur Random Forest avec une interface Streamlit pour scorer et inspecter les transactions."
+  de: "Ein Random-Forest-Klassifikator mit einer Streamlit-Oberfläche, um Transaktionen zu bewerten und zu prüfen."
 stack: [Python, Random Forest, Streamlit]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/sentinel-fraud-detection' }

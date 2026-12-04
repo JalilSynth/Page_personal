@@ -57,3 +57,25 @@ describe('Worker', () => {
     expect((await worker.fetch(new Request('https://x.dev/api/contact'), env)).status).toBe(405);
   });
 });
+
+describe('404 por idioma', () => {
+  const assets = {
+    fetch: async (r: Request) => {
+      const p = new URL(r.url).pathname;
+      const pages: Record<string, string> = { '/404': 'en404', '/pt/404/': 'pt404', '/de/404/': 'de404', '/es/404/': 'es404', '/fr/404/': 'fr404' };
+      return p in pages ? new Response(pages[p], { status: 200, headers: { 'content-type': 'text/html' } }) : new Response('', { status: 404 });
+    },
+  };
+  it.each([
+    ['/nada', 'en404'],
+    ['/pt/nada', 'pt404'],
+    ['/de/services/nada', 'de404'],
+    ['/es/x', 'es404'],
+    ['/fr', 'fr404'],
+    ['/portfolio', 'en404'],
+  ])('%s → %s con estado 404', async (path, body) => {
+    const r = await worker.fetch(new Request(`https://mrjalil.com${path}`), { ...env, ASSETS: assets });
+    expect(r.status).toBe(404);
+    expect(await r.text()).toBe(body);
+  });
+});

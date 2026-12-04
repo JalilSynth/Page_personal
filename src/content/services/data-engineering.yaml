@@ -1,63 +1,105 @@
 division: data-ai
 order: 4
 draft: false
-title: { en: "Data engineering", es: "Ingeniería de datos" }
+title: { en: "Data engineering", es: "Ingeniería de datos", pt: "Engenharia de dados", fr: "Ingénierie des données", de: "Data Engineering" }
 tagline:
   en: "Scheduled pipelines and a documented data stack, from one ETL flow to bronze, silver and gold layers."
   es: "Flujos programados y un data stack documentado, desde un ETL hasta capas bronce, plata y oro."
+  pt: "Pipelines agendados e um data stack documentado, de um fluxo de ETL às camadas bronze, silver e gold."
+  fr: "Des pipelines planifiés et un data stack documenté, d’un simple flux ETL aux couches bronze, silver et gold."
+  de: "Geplante Pipelines und ein dokumentierter Data Stack, von einem ETL-Ablauf bis zu Bronze-, Silver- und Gold-Schichten."
 problem:
   en: "Data arrives by hand: exports, copy and paste, scripts that only one person can run. When that person is away, nothing updates."
   es: "Los datos llegan a mano: exportaciones, copiar y pegar, scripts que solo una persona sabe correr. Cuando esa persona no está, nada se actualiza."
+  pt: "Os dados chegam à mão: exportações, copiar e colar, scripts que só uma pessoa sabe rodar. Quando essa pessoa não está, nada é atualizado."
+  fr: "Les données arrivent à la main : exports, copier-coller, scripts que seule une personne sait lancer. Quand cette personne est absente, plus rien ne se met à jour."
+  de: "Die Daten kommen von Hand: Exporte, Kopieren und Einfügen, Skripte, die nur eine Person ausführen kann. Wenn diese Person fehlt, wird nichts aktualisiert."
 process:
   - en: "Map sources, destinations and who uses each table."
     es: "Mapeo fuentes, destinos y quién usa cada tabla."
+    pt: "Mapeio fontes, destinos e quem usa cada tabela."
+    fr: "Je cartographie les sources, les destinations et les utilisateurs de chaque table."
+    de: "Ich erfasse Quellen, Ziele und wer jede Tabelle nutzt."
   - en: "Build the flow with tests: row counts, nulls and duplicates are checked on every run."
     es: "Construyo el flujo con pruebas: conteo de filas, nulos y duplicados se revisan en cada corrida."
+    pt: "Construo o fluxo com testes: contagem de linhas, nulos e duplicados são verificados a cada execução."
+    fr: "Je construis le flux avec des tests : nombre de lignes, valeurs nulles et doublons sont vérifiés à chaque exécution."
+    de: "Ich baue den Ablauf mit Tests: Zeilenanzahl, Nullwerte und Duplikate werden bei jedem Lauf geprüft."
   - en: "Schedule it and add failure alerts."
     es: "Lo programo y agrego alertas de falla."
+    pt: "Agendo a execução e adiciono alertas de falha."
+    fr: "Je le planifie et j’ajoute des alertes en cas d’échec."
+    de: "Ich plane die Ausführung ein und richte Fehleralarme ein."
   - en: "Document every table and hand over the repository."
     es: "Documento cada tabla y te entrego el repositorio."
+    pt: "Documento cada tabela e entrego o repositório a você."
+    fr: "Je documente chaque table et je vous remets le dépôt."
+    de: "Ich dokumentiere jede Tabelle und übergebe Ihnen das Repository."
 metric:
-  label: { en: "Successful scheduled runs", es: "Corridas programadas exitosas" }
+  label: { en: "Successful scheduled runs", es: "Corridas programadas exitosas", pt: "Execuções agendadas bem-sucedidas", fr: "Exécutions planifiées réussies", de: "Erfolgreiche geplante Läufe" }
   how:
     en: "Percentage of scheduled runs that finish without failure over the first 30 days, and minutes per run. Reported from the scheduler log."
     es: "Porcentaje de corridas programadas que terminan sin falla en los primeros 30 días y minutos por corrida. Se reporta desde el registro del programador."
+    pt: "Percentual de execuções agendadas que terminam sem falha nos primeiros 30 dias e minutos por execução. Reportado a partir do registro do agendador."
+    fr: "Pourcentage d’exécutions planifiées qui se terminent sans échec pendant les 30 premiers jours, et minutes par exécution. Relevé dans le journal du planificateur."
+    de: "Anteil der geplanten Läufe, die in den ersten 30 Tagen ohne Fehler enden, sowie Minuten pro Lauf. Ausgewertet aus dem Protokoll des Schedulers."
 packages:
   - id: automation
-    name: { en: "Automation", es: "Automatización" }
+    name: { en: "Automation", es: "Automatización", pt: "Automação", fr: "Automatisation", de: "Automatisierung" }
     mxn: { amount: 7900 }
     usd: { amount: 450 }
     deliverables:
       en: ["1 scheduled ETL flow"]
       es: ["1 flujo ETL programado"]
+      pt: ["1 fluxo de ETL agendado"]
+      fr: ["1 flux ETL planifié"]
+      de: ["1 geplanter ETL-Ablauf"]
   - id: data-stack
-    name: { en: "Data stack", es: "Data stack" }
+    name: { en: "Data stack", es: "Data stack", pt: "Data stack", fr: "Data stack", de: "Data Stack" }
     mxn: { amount: 24900 }
     usd: { amount: 1400 }
     deliverables:
       en: ["DuckDB + dbt with bronze, silver and gold layers", "Documentation"]
       es: ["DuckDB + dbt con capas bronce, plata y oro", "Documentación"]
+      pt: ["DuckDB + dbt com camadas bronze, silver e gold", "Documentação"]
+      fr: ["DuckDB + dbt avec couches bronze, silver et gold", "Documentation"]
+      de: ["DuckDB + dbt mit Bronze-, Silver- und Gold-Schichten", "Dokumentation"]
   - id: snowflake
-    name: { en: "Snowflake", es: "Snowflake" }
+    name: { en: "Snowflake", es: "Snowflake", pt: "Snowflake", fr: "Snowflake", de: "Snowflake" }
     mxn: { amount: 39900 }
     usd: { amount: 2200 }
     note:
       en: "You pay for Snowflake directly."
       es: "El cliente paga Snowflake."
+      pt: "Você paga o Snowflake diretamente."
+      fr: "Vous réglez Snowflake directement."
+      de: "Snowflake bezahlen Sie direkt."
     deliverables:
       en: ["Medallion architecture", "Role-based access control", "Data masking"]
       es: ["Arquitectura medallón", "RBAC", "Enmascaramiento"]
+      pt: ["Arquitetura medallion", "Controle de acesso por papéis (RBAC)", "Mascaramento de dados"]
+      fr: ["Architecture en médaillon", "Contrôle d’accès par rôles (RBAC)", "Masquage des données"]
+      de: ["Medallion-Architektur", "Rollenbasierte Zugriffskontrolle (RBAC)", "Datenmaskierung"]
 tools: ["Python", "DuckDB", "dbt Core", "Prefect", "Git"]
 faq:
-  - q: { en: "Why DuckDB and not a warehouse?", es: "¿Por qué DuckDB y no un warehouse?" }
+  - q: { en: "Why DuckDB and not a warehouse?", es: "¿Por qué DuckDB y no un warehouse?", pt: "Por que DuckDB e não um warehouse?", fr: "Pourquoi DuckDB et pas un data warehouse ?", de: "Warum DuckDB und kein Warehouse?" }
     a:
       en: "For most small and mid-size companies a single file database is faster, cheaper and easier to hand over. Snowflake is offered only if you already pay for it."
       es: "Para la mayoría de las empresas pequeñas y medianas una base de datos de un solo archivo es más rápida, más barata y más fácil de entregar. Snowflake solo se ofrece si ya lo pagas."
-  - q: { en: "Where does it run?", es: "¿Dónde corre?" }
+      pt: "Para a maioria das empresas pequenas e médias, um banco de dados de um único arquivo é mais rápido, mais barato e mais fácil de entregar. O Snowflake só é oferecido se você já o paga."
+      fr: "Pour la plupart des petites et moyennes entreprises, une base de données à fichier unique est plus rapide, moins chère et plus facile à transmettre. Snowflake n’est proposé que si vous le payez déjà."
+      de: "Für die meisten kleinen und mittleren Unternehmen ist eine Datenbank in einer einzigen Datei schneller, günstiger und leichter zu übergeben. Snowflake biete ich nur an, wenn Sie es ohnehin schon bezahlen."
+  - q: { en: "Where does it run?", es: "¿Dónde corre?", pt: "Onde roda?", fr: "Où cela s’exécute-t-il ?", de: "Wo läuft es?" }
     a:
       en: "On a free scheduler in your own account (for example GitHub Actions) whenever the data size allows it."
       es: "En un programador gratuito en tu propia cuenta (por ejemplo GitHub Actions) siempre que el tamaño de los datos lo permita."
-  - q: { en: "Do I get the code?", es: "¿Me entregas el código?" }
+      pt: "Em um agendador gratuito na sua própria conta (por exemplo, GitHub Actions) sempre que o tamanho dos dados permitir."
+      fr: "Sur un planificateur gratuit dans votre propre compte (par exemple GitHub Actions) chaque fois que le volume de données le permet."
+      de: "Auf einem kostenlosen Scheduler in Ihrem eigenen Konto (zum Beispiel GitHub Actions), sofern die Datenmenge das zulässt."
+  - q: { en: "Do I get the code?", es: "¿Me entregas el código?", pt: "Você me entrega o código?", fr: "Me livrez-vous le code ?", de: "Bekomme ich den Code?" }
     a:
       en: "Yes, in a repository you own, with a README that explains how to run and fix each step."
       es: "Sí, en un repositorio tuyo, con un README que explica cómo correr y arreglar cada paso."
+      pt: "Sim, em um repositório seu, com um README que explica como rodar e corrigir cada etapa."
+      fr: "Oui, dans un dépôt qui vous appartient, avec un README qui explique comment exécuter et corriger chaque étape."
+      de: "Ja, in einem Repository, das Ihnen gehört, mit einer README, die erklärt, wie Sie jeden Schritt ausführen und beheben."

@@ -2,68 +2,110 @@ division: data-ai
 order: 2
 draft: false
 demo: kpi-dashboard
-title: { en: "Dashboards and KPIs", es: "Dashboards y KPI" }
+title: { en: "Dashboards and KPIs", es: "Dashboards y KPI", pt: "Dashboards e KPIs", fr: "Dashboards et KPI", de: "Dashboards und KPIs" }
 tagline:
   en: "One screen with the 10 numbers that run your business, refreshed without anyone copying and pasting."
   es: "Una pantalla con los 10 números que mueven tu negocio, actualizada sin que nadie copie y pegue."
+  pt: "Uma tela com os 10 números que movem o seu negócio, atualizada sem que ninguém copie e cole."
+  fr: "Un seul écran avec les 10 chiffres qui font avancer votre entreprise, mis à jour sans que personne ne copie-colle."
+  de: "Ein Bildschirm mit den 10 Zahlen, die Ihr Geschäft bewegen, aktualisiert, ohne dass jemand kopieren und einfügen muss."
 problem:
   en: "Your numbers live in spreadsheets, an ads panel and a payment app. Someone spends hours each month stitching them together, and two people still quote different totals."
   es: "Tus cifras viven en hojas de cálculo, un panel de anuncios y una app de cobros. Alguien gasta horas cada mes juntándolas y aun así dos personas dicen totales distintos."
+  pt: "Seus números vivem em planilhas, um painel de anúncios e um app de cobrança. Alguém gasta horas todo mês juntando tudo, e ainda assim duas pessoas citam totais diferentes."
+  fr: "Vos chiffres vivent dans des feuilles de calcul, un tableau de bord publicitaire et une application de paiement. Quelqu’un passe des heures chaque mois à les assembler, et deux personnes annoncent quand même des totaux différents."
+  de: "Ihre Zahlen liegen in Tabellen, einem Werbe-Panel und einer Zahlungs-App. Jemand verbringt jeden Monat Stunden damit, sie zusammenzuführen, und trotzdem nennen zwei Personen unterschiedliche Summen."
 process:
   - en: "Data audit: where each number comes from, what is missing and what is double-counted."
     es: "Auditoría de datos: de dónde sale cada número, qué falta y qué se cuenta doble."
+    pt: "Auditoria de dados: de onde vem cada número, o que falta e o que é contado em dobro."
+    fr: "Audit des données : d’où vient chaque chiffre, ce qui manque et ce qui est compté en double."
+    de: "Datenaudit: Woher jede Zahl stammt, was fehlt und was doppelt gezählt wird."
   - en: "Agree on 10 KPIs with one written definition each."
     es: "Acordamos 10 KPIs con una definición escrita para cada uno."
+    pt: "Definimos 10 KPIs, cada um com uma definição escrita."
+    fr: "Nous convenons de 10 KPI, chacun avec une définition écrite."
+    de: "Wir legen 10 KPIs fest, jeweils mit einer schriftlichen Definition."
   - en: "Build the dashboard in Looker Studio or Evidence, from 1 source up to 3."
     es: "Construyo el tablero en Looker Studio o Evidence, de 1 hasta 3 fuentes."
+    pt: "Construo o dashboard no Looker Studio ou no Evidence, de 1 até 3 fontes."
+    fr: "Je construis le dashboard dans Looker Studio ou Evidence, à partir de 1 à 3 sources."
+    de: "Ich baue das Dashboard in Looker Studio oder Evidence, aus 1 bis zu 3 Quellen."
   - en: "Automatic refresh and alerts, plus a walkthrough so your team can read it alone."
     es: "Actualización automática y alertas, más una explicación para que tu equipo lo lea solo."
+    pt: "Atualização automática e alertas, mais uma explicação para que a sua equipe consiga ler sozinha."
+    fr: "Actualisation automatique et alertes, plus une présentation pour que votre équipe sache le lire seule."
+    de: "Automatische Aktualisierung und Alerts, dazu eine Einführung, damit Ihr Team es selbstständig lesen kann."
 metric:
-  label: { en: "Hours per month spent building reports", es: "Horas al mes dedicadas a armar reportes" }
+  label: { en: "Hours per month spent building reports", es: "Horas al mes dedicadas a armar reportes", pt: "Horas por mês gastas montando relatórios", fr: "Heures par mois consacrées à produire des rapports", de: "Stunden pro Monat für die Erstellung von Berichten" }
   how:
     en: "We write down the hours before the project and measure again 30 days after delivery. The difference is in the final note."
     es: "Anotamos las horas antes del proyecto y volvemos a medir 30 días después de la entrega. La diferencia va en la nota final."
+    pt: "Anotamos as horas antes do projeto e medimos de novo 30 dias após a entrega. A diferença vai na nota final."
+    fr: "Nous notons les heures avant le projet et nous mesurons de nouveau 30 jours après la livraison. La différence figure dans la note finale."
+    de: "Wir halten die Stunden vor dem Projekt fest und messen 30 Tage nach der Übergabe erneut. Die Differenz steht in der Abschlussnotiz."
 packages:
   - id: diagnostic
-    name: { en: "Diagnostic", es: "Diagnóstico" }
+    name: { en: "Diagnostic", es: "Diagnóstico", pt: "Diagnóstico", fr: "Diagnostic", de: "Diagnose" }
     mxn: { amount: 4900 }
     usd: { amount: 290 }
     deliverables:
       en: ["Data audit", "10 proposed KPIs", "Report"]
       es: ["Auditoría de datos", "10 KPIs propuestos", "Informe"]
+      pt: ["Auditoria de dados", "10 KPIs propostos", "Relatório"]
+      fr: ["Audit des données", "10 KPI proposés", "Rapport"]
+      de: ["Datenaudit", "10 vorgeschlagene KPIs", "Bericht"]
   - id: dashboard
-    name: { en: "Dashboard", es: "Tablero" }
+    name: { en: "Dashboard", es: "Tablero", pt: "Dashboard", fr: "Dashboard", de: "Dashboard" }
     mxn: { amount: 6900 }
     usd: { amount: 400 }
     deliverables:
       en: ["1 dashboard (Looker Studio or Evidence)", "Up to 10 KPIs", "1 data source"]
       es: ["1 tablero (Looker Studio o Evidence)", "Hasta 10 KPIs", "1 fuente"]
+      pt: ["1 dashboard (Looker Studio ou Evidence)", "Até 10 KPIs", "1 fonte"]
+      fr: ["1 dashboard (Looker Studio ou Evidence)", "Jusqu’à 10 KPI", "1 source"]
+      de: ["1 Dashboard (Looker Studio oder Evidence)", "Bis zu 10 KPIs", "1 Quelle"]
   - id: connected
-    name: { en: "Connected dashboard", es: "Tablero conectado" }
+    name: { en: "Connected dashboard", es: "Tablero conectado", pt: "Dashboard conectado", fr: "Dashboard connecté", de: "Angebundenes Dashboard" }
     mxn: { amount: 14900 }
     usd: { amount: 850 }
     deliverables:
       en: ["Up to 3 sources", "Automatic refresh", "Alerts"]
       es: ["Hasta 3 fuentes", "Actualización automática", "Alertas"]
+      pt: ["Até 3 fontes", "Atualização automática", "Alertas"]
+      fr: ["Jusqu’à 3 sources", "Actualisation automatique", "Alertes"]
+      de: ["Bis zu 3 Quellen", "Automatische Aktualisierung", "Alerts"]
   - id: monitoring
-    name: { en: "Monitoring", es: "Monitoreo" }
+    name: { en: "Monitoring", es: "Monitoreo", pt: "Monitoramento", fr: "Suivi", de: "Monitoring" }
     addon: true
     mxn: { amount: 3500, per: month }
     usd: { amount: 210, per: month }
     deliverables:
       en: ["Maintenance", "Monthly reading of the numbers"]
       es: ["Mantenimiento", "Lectura mensual de los números"]
+      pt: ["Manutenção", "Leitura mensal dos números"]
+      fr: ["Maintenance", "Lecture mensuelle des chiffres"]
+      de: ["Wartung", "Monatliche Auswertung der Zahlen"]
 tools: ["Looker Studio", "Evidence", "Metabase OSS", "DuckDB", "Google Sheets"]
 faq:
-  - q: { en: "Which sources can you connect?", es: "¿Qué fuentes puedes conectar?" }
+  - q: { en: "Which sources can you connect?", es: "¿Qué fuentes puedes conectar?", pt: "Quais fontes você consegue conectar?", fr: "Quelles sources pouvez-vous connecter ?", de: "Welche Quellen können Sie anbinden?" }
     a:
       en: "Google Sheets, CSV, databases with read access, Google Analytics, Meta Ads and Google Ads. If your source has an API I check it in the diagnostic before quoting the connected package."
       es: "Google Sheets, CSV, bases de datos con acceso de lectura, Google Analytics, Meta Ads y Google Ads. Si tu fuente tiene API la reviso en el diagnóstico antes de cotizar el tablero conectado."
-  - q: { en: "Can I start with only the diagnostic?", es: "¿Puedo empezar solo con el diagnóstico?" }
+      pt: "Google Sheets, CSV, bancos de dados com acesso de leitura, Google Analytics, Meta Ads e Google Ads. Se a sua fonte tem API, eu verifico no diagnóstico antes de orçar o dashboard conectado."
+      fr: "Google Sheets, CSV, bases de données avec accès en lecture, Google Analytics, Meta Ads et Google Ads. Si votre source a une API, je la vérifie lors du diagnostic avant de chiffrer le dashboard connecté."
+      de: "Google Sheets, CSV, Datenbanken mit Lesezugriff, Google Analytics, Meta Ads und Google Ads. Hat Ihre Quelle eine API, prüfe ich sie bei der Diagnose, bevor ich das angebundene Dashboard kalkuliere."
+  - q: { en: "Can I start with only the diagnostic?", es: "¿Puedo empezar solo con el diagnóstico?", pt: "Posso começar só com o diagnóstico?", fr: "Puis-je commencer uniquement par le diagnostic ?", de: "Kann ich nur mit der Diagnose beginnen?" }
     a:
       en: "Yes. It is a standalone deliverable and you keep the KPI definitions even if you build the dashboard elsewhere."
       es: "Sí. Es un entregable independiente y te quedas con las definiciones de los KPIs aunque construyas el tablero en otro lado."
-  - q: { en: "Who owns the dashboard?", es: "¿De quién es el tablero?" }
+      pt: "Sim. É uma entrega independente e você fica com as definições dos KPIs mesmo que construa o dashboard em outro lugar."
+      fr: "Oui. C’est un livrable autonome et vous conservez les définitions des KPI même si vous construisez le dashboard ailleurs."
+      de: "Ja. Es ist eine eigenständige Leistung, und Sie behalten die KPI-Definitionen, auch wenn Sie das Dashboard anderswo aufbauen."
+  - q: { en: "Who owns the dashboard?", es: "¿De quién es el tablero?", pt: "De quem é o dashboard?", fr: "À qui appartient le dashboard ?", de: "Wem gehört das Dashboard?" }
     a:
       en: "You do. It lives in your Google account or your repository, not in mine."
       es: "Tuyo. Vive en tu cuenta de Google o en tu repositorio, no en el mío."
+      pt: "Seu. Ele fica na sua conta do Google ou no seu repositório, não no meu."
+      fr: "À vous. Il se trouve dans votre compte Google ou dans votre dépôt, pas dans le mien."
+      de: "Ihnen. Es liegt in Ihrem Google-Konto oder in Ihrem Repository, nicht in meinem."

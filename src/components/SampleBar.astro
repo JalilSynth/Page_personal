@@ -6,7 +6,9 @@
  * Reserva su altura (--samplebar-h) con padding en el body y scroll-padding en html, así no tapa
  * contenido ni el foco.
  */
-import { href, stripLang, other } from '../i18n/utils';
+import { href } from '../i18n/utils';
+import LangSelect from './LangSelect.astro';
+import { sampleBarT } from '../i18n/components';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -17,12 +19,7 @@ interface Props {
   altHref?: string;
 }
 const { lang, back, altHref } = Astro.props;
-const path = stripLang(Astro.url.pathname);
-const alt = other(lang);
-const T = {
-  es: { by: 'Sitio de muestra de J. Muñoz Robles', back: 'Volver', label: 'Sitio de muestra', switch: 'Cambiar a English' },
-  en: { by: 'Sample site by J. Muñoz Robles', back: 'Back', label: 'Sample site', switch: 'Switch to Español' },
-}[lang];
+const T = sampleBarT(lang);
 ---
 <div class="samplebar" role="region" aria-label={T.label}>
   <p class="samplebar__text">
@@ -30,7 +27,9 @@ const T = {
     <span aria-hidden="true"> · </span>
     <a href={href(lang, back)}>{T.back}</a>
   </p>
-  <a class="samplebar__lang" href={altHref ?? href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${T.switch}`}>{alt.toUpperCase()}</a>
+  {altHref
+    ? <a class="samplebar__lang" href={altHref} hreflang="en" lang="en" aria-label={`EN · ${T.switch}`}>EN</a>
+    : <LangSelect lang={lang} variant="bar" />}
 </div>
 <style is:global>
   :root { --samplebar-h: 2.25rem; }

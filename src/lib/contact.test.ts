@@ -163,3 +163,23 @@ describe('llave de Resend desde Secrets Store', () => {
     expect(f).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('idiomas del formulario', () => {
+  it('CONTACT_LANGS coincide con los idiomas del sitio', async () => {
+    const { CONTACT_LANGS } = await import('./contact');
+    const { languages } = await import('../i18n/ui');
+    expect(CONTACT_LANGS).toEqual(languages);
+  });
+  it.each(['pt', 'fr', 'de'])('%s: redirige a /%s/contact/sent/ y el correo indica el idioma', async (lang) => {
+    const f = fakeFetch();
+    const r = await handleContact(req(form({ lang })), env, f);
+    expect(r.headers.get('location')).toBe(`/${lang}/contact/sent/`);
+    const body = JSON.parse((f.mock.calls[1]![1] as RequestInit).body as string);
+    expect(body.subject).toBe(`[sitio · ${lang.toUpperCase()}] Ada`);
+    expect(body.text).toContain(`(${lang})`);
+  });
+  it('un idioma desconocido cae a inglés', async () => {
+    const r = await handleContact(req(form({ lang: 'xx' })), env, fakeFetch());
+    expect(r.headers.get('location')).toBe('/contact/sent/');
+  });
+});

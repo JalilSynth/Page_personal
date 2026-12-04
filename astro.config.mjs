@@ -13,11 +13,12 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
+      // hreflang del sitemap: las mismas etiquetas que <html lang> (src/i18n/bundle.ts).
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' } },
     }),
   ],
   i18n: {
-    locales: ['en', 'es'],
+    locales: ['en', 'es', 'pt', 'fr', 'de'],
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },

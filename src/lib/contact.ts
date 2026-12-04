@@ -23,6 +23,14 @@ export type SecretRef = string | { get(): Promise<string> };
 export const TURNSTILE_HOSTNAME = 'mrjalil.com';
 export const TURNSTILE_HOSTNAMES: readonly string[] = [TURNSTILE_HOSTNAME, 'www.mrjalil.com', 'personal.jalilsynth.workers.dev'];
 
+/**
+ * Idiomas del formulario. Lista propia (no importa src/i18n) para que el Worker no cargue los textos del sitio;
+ * src/lib/contact.test.ts comprueba que coincide con `languages` de ui.ts.
+ */
+export const CONTACT_LANGS = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch' } as const;
+export type ContactLang = keyof typeof CONTACT_LANGS;
+const isContactLang = (v: string): v is ContactLang => Object.hasOwn(CONTACT_LANGS, v);
+
 export const readSecret = async (s: SecretRef) => (typeof s === 'string' ? s : s.get());
 
 export interface ContactEnv {
@@ -46,7 +54,7 @@ export interface ContactInput {
   name: string;
   email: string;
   message: string;
-  lang: 'en' | 'es';
+  lang: ContactLang;
   token: string;
   honeypot: string;
 }
@@ -62,7 +70,7 @@ export function parse(form: FormData): ContactInput {
     name: s('name'),
     email: s('email'),
     message: s('message'),
-    lang: s('lang') === 'es' ? 'es' : 'en',
+    lang: isContactLang(s('lang')) ? (s('lang') as ContactLang) : 'en',
     token: s('cf-turnstile-response'),
     honeypot: s('website'),
   };
@@ -124,8 +132,8 @@ export async function sendMail(i: ContactInput, env: ContactEnv, f: Fetch = fetc
         from: env.CONTACT_FROM ?? 'Sitio personal <onboarding@resend.dev>',
         to: [env.CONTACT_TO.trim()],
         reply_to: i.email,
-        subject: `[sitio] ${i.name}`,
-        text: `${i.message}\n\n— ${i.name} <${i.email}> · ${i.lang}`,
+        subject: `[sitio · ${i.lang.toUpperCase()}] ${i.name}`,
+        text: `${i.message}\n\n— ${i.name} <${i.email}>\nIdioma del visitante: ${CONTACT_LANGS[i.lang]} (${i.lang})`,
       }),
     });
     return r.ok;
@@ -134,12 +142,12 @@ export async function sendMail(i: ContactInput, env: ContactEnv, f: Fetch = fetc
   }
 }
 
-const page = (lang: 'en' | 'es', status: 'sent' | 'error', err?: ContactError) =>
-  `${lang === 'es' ? '/es' : ''}/contact/${status}/${err ? `?e=${err}` : ''}`;
+const page = (lang: ContactLang, status: 'sent' | 'error', err?: ContactError) =>
+  `${lang === 'en' ? '' : `/${lang}`}/contact/${status}/${err ? `?e=${err}` : ''}`;
 
 export async function handleContact(req: Request, env: ContactEnv, f: Fetch = fetch): Promise<Response> {
   const wantsJson = (req.headers.get('accept') ?? '').includes('application/json');
-  const reply = (lang: 'en' | 'es', ok: boolean, err?: ContactError, status = ok ? 200 : 400) =>
+  const reply = (lang: ContactLang, ok: boolean, err?: ContactError, status = ok ? 200 : 400) =>
     wantsJson
       ? Response.json({ ok, error: err ?? null }, { status, headers: { 'cache-control': 'no-store' } })
       : new Response(null, { status: 303, headers: { location: page(lang, ok ? 'sent' : 'error', err), 'cache-control': 'no-store' } });

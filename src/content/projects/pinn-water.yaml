@@ -6,12 +6,21 @@ title: Atmospheric water harvesting with PINNs
 tagline:
   en: Physics-informed neural networks for capturing water from the air. UAEMex research seedbed grant, 2026.
   es: Redes neuronales informadas por física para captar agua del aire. Beca Semillero de Investigación UAEMex, 2026.
+  pt: "Redes neurais informadas pela física para captar água do ar. Bolsa Semillero de Investigación da UAEMex, 2026."
+  fr: "Réseaux de neurones informés par la physique pour capter l’eau de l’air. Bourse Semillero de Investigación de l’UAEMex, 2026."
+  de: "Physikinformierte neuronale Netze zur Gewinnung von Wasser aus der Luft. Stipendium Semillero de Investigación der UAEMex, 2026."
 problem:
   en: Modeling how a surface collects water from humid air involves capillarity and transport equations that are expensive to solve and hard to fit to sparse measurements.
   es: Modelar cómo una superficie capta agua del aire húmedo implica capilaridad y ecuaciones de transporte costosas de resolver y difíciles de ajustar a mediciones escasas.
+  pt: "Modelar como uma superfície capta água do ar úmido envolve capilaridade e equações de transporte caras de resolver e difíceis de ajustar a medições escassas."
+  fr: "Modéliser la façon dont une surface capte l’eau de l’air humide fait intervenir la capillarité et des équations de transport coûteuses à résoudre et difficiles à ajuster à des mesures rares."
+  de: "Die Modellierung, wie eine Oberfläche Wasser aus feuchter Luft aufnimmt, umfasst Kapillarität und Transportgleichungen, die aufwendig zu lösen und schwer an spärliche Messungen anzupassen sind."
 approach:
   en: A neural network trained on data and on the physical equations at the same time, so the prediction respects the physics. Explained in the video «From capillarity to inference».
   es: Una red neuronal entrenada con datos y con las ecuaciones físicas a la vez, para que la predicción respete la física. Explicado en el video «De la capilaridad a la inferencia».
+  pt: "Uma rede neural treinada com dados e com as equações físicas ao mesmo tempo, para que a previsão respeite a física. Explicado no vídeo «Da capilaridade à inferência»."
+  fr: "Un réseau de neurones entraîné à la fois sur des données et sur les équations physiques, afin que la prédiction respecte la physique. Expliqué dans la vidéo « De la capillarité à l’inférence »."
+  de: "Ein neuronales Netz, das gleichzeitig mit Daten und mit den physikalischen Gleichungen trainiert wird, damit die Vorhersage die Physik respektiert. Erklärt im Video „Von der Kapillarität zur Inferenz“."
 stack: [Python, PINN, Scientific ML]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/captacion-agua-atmosferica-pinn' }

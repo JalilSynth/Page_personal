@@ -6,15 +6,27 @@ title: GridForecast
 tagline:
   en: Probabilistic forecasting of electricity demand and renewable generation.
   es: Pronóstico probabilístico de demanda eléctrica y generación renovable.
+  pt: "Previsão probabilística de demanda elétrica e geração renovável."
+  fr: "Prévision probabiliste de la demande d’électricité et de la production renouvelable."
+  de: "Probabilistische Prognosen für Strombedarf und erneuerbare Erzeugung."
 problem:
   en: Grid operators need forecasts that say how sure they are, not just a single number, and models that keep working when the data shifts.
   es: Los operadores de red necesitan pronósticos que digan qué tan seguros están, no solo un número, y modelos que sigan funcionando cuando cambian los datos.
+  pt: "Operadores de rede precisam de previsões que digam o quão seguras são, não só um número, e de modelos que continuem funcionando quando os dados mudam."
+  fr: "Les gestionnaires de réseau ont besoin de prévisions qui indiquent leur degré de confiance, pas seulement un chiffre, et de modèles qui continuent de fonctionner quand les données évoluent."
+  de: "Netzbetreiber brauchen Prognosen, die angeben, wie sicher sie sind, und nicht nur eine einzelne Zahl, sowie Modelle, die weiter funktionieren, wenn sich die Daten verschieben."
 approach:
   en: Live ingestion from ENTSO-E, calibrated prediction intervals with conformal prediction, backtesting, drift monitoring, automatic retraining, a dashboard and an LLM reporting layer.
   es: Ingesta en vivo de ENTSO-E, intervalos de predicción calibrados con conformal prediction, backtesting, monitoreo de drift, reentrenamiento automático, dashboard y una capa de reportes con LLM.
+  pt: "Ingestão ao vivo do ENTSO-E, intervalos de previsão calibrados com conformal prediction, backtesting, monitoramento de drift, retreinamento automático, dashboard e uma camada de relatórios com LLM."
+  fr: "Ingestion en direct depuis ENTSO-E, intervalles de prévision calibrés par conformal prediction, backtesting, suivi du drift, réentraînement automatique, dashboard et une couche de rapports par LLM."
+  de: "Live-Datenabruf von ENTSO-E, kalibrierte Prognoseintervalle mit Conformal Prediction, Backtesting, Drift-Monitoring, automatisches Nachtrainieren, ein Dashboard und eine Berichtsebene mit LLM."
 role:
   en: Team of three. I lead Data & Infrastructure and Modeling, and I own the budget. Two-week sprints on a GitHub Kanban board.
   es: Equipo de tres. Llevo Datos e Infraestructura y Modelado, y soy dueño del presupuesto. Sprints de dos semanas en un Kanban de GitHub.
+  pt: "Equipe de três. Cuido de Dados e Infraestrutura e de Modelagem, e sou responsável pelo orçamento. Sprints de duas semanas em um Kanban do GitHub."
+  fr: "Équipe de trois. Je pilote les données et l’infrastructure ainsi que la modélisation, et je gère le budget. Sprints de deux semaines sur un Kanban GitHub."
+  de: "Dreierteam. Ich leite Daten und Infrastruktur sowie Modellierung und verantworte das Budget. Zweiwöchige Sprints auf einem GitHub-Kanban-Board."
 stack: [Python, Conformal prediction, ENTSO-E, Backtesting, Drift monitoring, LLM reports]
 links:
   - { kind: repo, url: 'https://github.com/GridForecast/GridForecast' }

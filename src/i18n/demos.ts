@@ -3,8 +3,9 @@
  * Los textos que el navegador necesita para redibujar (`kpi`, `fc`) viajan en data-labels como JSON.
  */
 import type { Lang } from './ui';
+import { section, intlLocale } from './bundle';
 
-const shell = {
+export const shell = {
   en: {
     langName: 'Español',
     skip: 'Skip to the demo',
@@ -19,7 +20,7 @@ const shell = {
   },
 } as const;
 
-const kpi = {
+export const kpi = {
   en: {
     title: 'Casa Pomelo: store panel',
     metaDescription: 'Interactive KPI dashboard of a fictional online store: revenue, CAC, ROAS and cohort retention, on synthetic data.',
@@ -148,7 +149,7 @@ const kpi = {
   },
 } as const;
 
-const fc = {
+export const fc = {
   en: {
     title: 'Forecast lab',
     metaDescription: 'Interactive forecasting demo: seasonal naive vs Holt-Winters, prediction intervals and rolling backtests on synthetic demand.',
@@ -302,7 +303,8 @@ const fc = {
 export const demoText = { shell, kpi, fc };
 export type KpiLabels = (typeof kpi)['en'];
 export type FcLabels = (typeof fc)['en'];
-export const shellT = (lang: Lang) => shell[lang];
-export const kpiT = (lang: Lang): KpiLabels => kpi[lang] as unknown as KpiLabels;
-export const fcT = (lang: Lang): FcLabels => fc[lang] as unknown as FcLabels;
-export const locale = (lang: Lang) => (lang === 'es' ? 'es-MX' : 'en-US');
+export const shellT = (lang: Lang) => section('shell', shell, lang);
+export const kpiT = (lang: Lang): KpiLabels => section('kpi', kpi, lang) as unknown as KpiLabels;
+export const fcT = (lang: Lang): FcLabels => section('fc', fc, lang) as unknown as FcLabels;
+/** Locale de Intl para números y fechas de las demos. */
+export const locale = intlLocale;

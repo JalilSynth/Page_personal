@@ -1,0 +1,98 @@
+---
+/**
+ * Selector de idioma: los 5 idiomas, cada uno en su propio nombre. Lleva a la misma página en el
+ * otro idioma. <details>/<summary>: funciona sin JS y con teclado (Enter/Espacio abre y cierra).
+ * El script agrega Escape (cierra y devuelve el foco), clic fuera y salida del foco.
+ * Sin redirección automática por Accept-Language: el visitante elige.
+ * Variantes: `unsc` (cabecera del sitio) y `bar` (barra fija de las demos, toma --banner-*).
+ */
+import { languages, LANGS, type Lang } from '../i18n/ui';
+import { useT, stripLang, altPaths } from '../i18n/utils';
+import { htmlLang } from '../i18n/bundle';
+
+interface Props {
+  lang: Lang;
+  /** Rutas completas por idioma cuando la página no sigue el patrón /<lang>/<ruta>. */
+  paths?: Partial<Record<Lang, string>> | undefined;
+  variant?: 'unsc' | 'bar';
+}
+const { lang, paths, variant = 'unsc' } = Astro.props;
+const t = useT(lang);
+const urls = altPaths(stripLang(Astro.url.pathname), paths);
+const code = lang.toUpperCase();
+---
+<details class:list={['langsel', `langsel--${variant}`]} data-langsel>
+  <summary aria-label={`${code} · ${t('lang.label')}: ${languages[lang]}`}>
+    <span aria-hidden="true">{code}</span>
+    <svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+  </summary>
+  <ul aria-label={t('lang.label')}>
+    {LANGS.map((l) => (
+      <li>
+        <a href={urls[l]} hreflang={htmlLang[l]} lang={htmlLang[l]} aria-current={l === lang ? 'true' : undefined}>
+          {languages[l]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('details[data-langsel]')) {
+    const summary = d.querySelector('summary');
+    const close = (refocus: boolean) => {
+      if (!d.open) return;
+      d.open = false;
+      if (refocus) summary?.focus();
+    };
+    d.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+      }
+    });
+    d.addEventListener('focusout', (e) => {
+      if (!d.contains(e.relatedTarget as Node | null)) close(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!d.contains(e.target as Node)) close(false);
+    });
+  }
+</script>
+
+<style>
+  .langsel { position: relative; flex-shrink: 0; }
+  summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; min-width: 44px; padding-inline: var(--space-3, 0.75rem);
+  }
+  summary::-webkit-details-marker { display: none; }
+  .chev { transition: transform 160ms ease-out; }
+  .langsel[open] .chev { transform: rotate(180deg); }
+  ul {
+    position: absolute; right: 0; top: calc(100% + 4px); z-index: 60; min-width: 11rem;
+    list-style: none; margin: 0; padding: 4px;
+  }
+  a { display: flex; align-items: center; min-height: 44px; padding-inline: 0.75rem; text-decoration: none; white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+
+  /* Cabecera UNSC: mismo trazo que los enlaces del menú. */
+  .langsel--unsc summary, .langsel--unsc a {
+    font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--color-text-2);
+  }
+  .langsel--unsc summary { text-transform: uppercase; border: 1px solid var(--color-line-strong); }
+  .langsel--unsc summary:hover, .langsel--unsc[open] summary { color: var(--color-text); }
+  .langsel--unsc ul { background: var(--color-bg); border: 1px solid var(--color-line-strong); box-shadow: 0 12px 32px rgb(0 0 0 / 0.45); }
+  .langsel--unsc a { color: var(--color-text-2); letter-spacing: 0.04em; }
+  .langsel--unsc a:hover { color: var(--color-text); background: color-mix(in oklab, var(--color-primary) 10%, transparent); }
+  .langsel--unsc a[aria-current] { color: var(--color-primary); }
+  a[aria-current]::after { content: '✓'; margin-left: auto; padding-left: 1rem; }
+
+  /* Barra fija de las demos: colores de la página (--banner-*). */
+  .langsel--bar summary { min-height: var(--samplebar-h, 2.25rem); color: var(--banner-link, #fff); font-weight: 600; letter-spacing: 0.06em; padding-inline: 0.5rem; }
+  .langsel--bar summary:focus-visible, .langsel--bar a:focus-visible { outline: 2px solid var(--banner-link, #fff); outline-offset: -3px; }
+  .langsel--bar ul { background: var(--banner-bg, #111); border: 1px solid color-mix(in oklab, var(--banner-fg, #fff) 25%, transparent); box-shadow: 0 10px 24px rgb(0 0 0 / 0.25); }
+  .langsel--bar a { color: var(--banner-fg, #fff); font-size: 0.875rem; }
+  .langsel--bar a:hover { color: var(--banner-link, #fff); }
+  .langsel--bar a[aria-current] { color: var(--banner-link, #fff); font-weight: 700; }
+</style>

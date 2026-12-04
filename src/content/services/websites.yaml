@@ -3,67 +3,109 @@ order: 1
 draft: false
 geo: true
 samples: true
-title: { en: "Websites", es: "Páginas web" }
+title: { en: "Websites", es: "Páginas web", pt: "Sites", fr: "Sites web", de: "Websites" }
 tagline:
   en: "Fast static sites with Lighthouse 90+ on mobile, built in Astro and deployed on Cloudflare."
   es: "Sitios estáticos rápidos con Lighthouse 90+ en móvil, hechos en Astro y desplegados en Cloudflare."
+  pt: "Sites estáticos rápidos, com Lighthouse 90+ no celular, feitos em Astro e publicados na Cloudflare."
+  fr: "Des sites statiques rapides, avec Lighthouse 90+ sur mobile, réalisés en Astro et déployés sur Cloudflare."
+  de: "Schnelle statische Websites mit Lighthouse 90+ auf dem Smartphone, gebaut mit Astro und auf Cloudflare veröffentlicht."
 problem:
   en: "Your site is slow, looks like everyone else's, or does not exist and customers find you only on social media. Each of those costs you inquiries."
   es: "Tu sitio es lento, se ve como el de todos o no existe y los clientes te encuentran solo en redes. Cada una de esas cosas te cuesta mensajes."
+  pt: "Seu site é lento, parece igual ao de todo mundo ou não existe, e os clientes só encontram você nas redes sociais. Cada uma dessas coisas custa mensagens para você."
+  fr: "Votre site est lent, ressemble à tous les autres ou n’existe pas, et vos clients ne vous trouvent que sur les réseaux sociaux. Chacun de ces cas vous coûte des messages."
+  de: "Ihre Website ist langsam, sieht aus wie alle anderen oder existiert nicht, und Kunden finden Sie nur in den sozialen Netzwerken. Jedes davon kostet Sie Anfragen."
 process:
   - en: "Brief in one call: what you sell, to whom and what a visitor should do."
     es: "Brief en una llamada: qué vendes, a quién y qué debe hacer un visitante."
+    pt: "Briefing em uma conversa: o que você vende, para quem e o que o visitante deve fazer."
+    fr: "Brief en un appel : ce que vous vendez, à qui et ce que doit faire un visiteur."
+    de: "Briefing in einem Gespräch: was Sie verkaufen, an wen und was ein Besucher tun soll."
   - en: "Copy and structure first, then design with your colors and photos."
     es: "Primero el texto y la estructura, luego el diseño con tus colores y tus fotos."
+    pt: "Primeiro o texto e a estrutura, depois o design com as suas cores e as suas fotos."
+    fr: "D’abord le texte et la structure, puis le design avec vos couleurs et vos photos."
+    de: "Zuerst Text und Struktur, dann das Design mit Ihren Farben und Fotos."
   - en: "Build in Astro with a contact form or WhatsApp button, on-page SEO and accessibility checks."
     es: "Construcción en Astro con formulario o botón de WhatsApp, SEO en página y revisión de accesibilidad."
+    pt: "Construção em Astro com formulário ou botão de WhatsApp, SEO na página e revisão de acessibilidade."
+    fr: "Réalisation en Astro avec formulaire ou bouton WhatsApp, SEO on-page et contrôle de l’accessibilité."
+    de: "Umsetzung in Astro mit Kontaktformular oder WhatsApp-Button, On-Page-SEO und Barrierefreiheitsprüfung."
   - en: "Deploy on Cloudflare, connect your domain and hand over the repository."
     es: "Despliegue en Cloudflare, conexión de tu dominio y entrega del repositorio."
+    pt: "Publicação na Cloudflare, conexão do seu domínio e entrega do repositório."
+    fr: "Déploiement sur Cloudflare, connexion de votre domaine et remise du dépôt."
+    de: "Veröffentlichung auf Cloudflare, Anbindung Ihrer Domain und Übergabe des Repositorys."
 metric:
-  label: { en: "Mobile Lighthouse score and contact rate", es: "Puntaje Lighthouse en móvil y tasa de contacto" }
+  label: { en: "Mobile Lighthouse score and contact rate", es: "Puntaje Lighthouse en móvil y tasa de contacto", pt: "Pontuação Lighthouse no celular e taxa de contato", fr: "Score Lighthouse sur mobile et taux de contact", de: "Lighthouse-Wert auf dem Smartphone und Kontaktquote" }
   how:
     en: "Lighthouse performance 90 or higher on mobile at delivery, and the share of visitors who send a message or tap WhatsApp, counted with a cookie-free counter."
     es: "Rendimiento Lighthouse de 90 o más en móvil al entregar, y el porcentaje de visitantes que envía un mensaje o toca WhatsApp, contado con un contador sin cookies."
+    pt: "Desempenho Lighthouse de 90 ou mais no celular na entrega, e a porcentagem de visitantes que enviam uma mensagem ou tocam no WhatsApp, medida com um contador sem cookies."
+    fr: "Performance Lighthouse de 90 ou plus sur mobile à la livraison, et part des visiteurs qui envoient un message ou touchent WhatsApp, mesurée avec un compteur sans cookies."
+    de: "Lighthouse-Performance von 90 oder mehr auf dem Smartphone bei der Übergabe sowie der Anteil der Besucher, die eine Nachricht senden oder auf WhatsApp tippen, gezählt mit einem Zähler ohne Cookies."
 packages:
   - id: landing
-    name: { en: "Landing", es: "Landing" }
+    name: { en: "Landing", es: "Landing", pt: "Landing", fr: "Landing", de: "Landingpage" }
     mxn: { amount: 6900 }
     usd: { amount: 450 }
     deliverables:
       en: ["1 Astro page", "Copywriting", "Form or WhatsApp button", "On-page SEO", "AI search optimization (GEO/AEO)", "Deployment"]
       es: ["1 página en Astro", "Copy", "Formulario o WhatsApp", "SEO en página", "Optimización para buscadores de IA (GEO/AEO)", "Deploy"]
+      pt: ["1 página em Astro", "Copy", "Formulário ou WhatsApp", "SEO na página", "Otimização para buscadores de IA (GEO/AEO)", "Deploy"]
+      fr: ["1 page en Astro", "Rédaction", "Formulaire ou WhatsApp", "SEO on-page", "Optimisation pour les moteurs de recherche IA (GEO/AEO)", "Déploiement"]
+      de: ["1 Seite in Astro", "Texte", "Formular oder WhatsApp", "On-Page-SEO", "Optimierung für KI-Suchmaschinen (GEO/AEO)", "Deployment"]
   - id: business
-    name: { en: "Business / restaurant", es: "Negocio / restaurante" }
+    name: { en: "Business / restaurant", es: "Negocio / restaurante", pt: "Negócio / restaurante", fr: "Commerce / restaurant", de: "Geschäft / Restaurant" }
     mxn: { amount: 14900 }
     usd: { amount: 950 }
     deliverables:
       en: ["Up to 6 sections", "Menu or catalog", "Google Business profile", "Bilingual", "AI search optimization (GEO/AEO)"]
       es: ["Hasta 6 secciones", "Menú o catálogo", "Google Business", "Bilingüe", "Optimización para buscadores de IA (GEO/AEO)"]
+      pt: ["Até 6 seções", "Cardápio ou catálogo", "Google Business", "Bilíngue", "Otimização para buscadores de IA (GEO/AEO)"]
+      fr: ["Jusqu’à 6 sections", "Menu ou catalogue", "Google Business", "Bilingue", "Optimisation pour les moteurs de recherche IA (GEO/AEO)"]
+      de: ["Bis zu 6 Abschnitte", "Speisekarte oder Katalog", "Google Business", "Zweisprachig", "Optimierung für KI-Suchmaschinen (GEO/AEO)"]
   - id: store
-    name: { en: "Store", es: "Tienda" }
+    name: { en: "Store", es: "Tienda", pt: "Loja", fr: "Boutique", de: "Shop" }
     mxn: { amount: 24900 }
     usd: { amount: 1600 }
     deliverables:
       en: ["Catalog", "Cart", "Stripe or Mercado Pago checkout", "Up to 50 products", "AI search optimization (GEO/AEO)"]
       es: ["Catálogo", "Carrito", "Checkout Stripe o Mercado Pago", "Hasta 50 productos", "Optimización para buscadores de IA (GEO/AEO)"]
+      pt: ["Catálogo", "Carrinho", "Checkout com Stripe ou Mercado Pago", "Até 50 produtos", "Otimização para buscadores de IA (GEO/AEO)"]
+      fr: ["Catalogue", "Panier", "Checkout Stripe ou Mercado Pago", "Jusqu’à 50 produits", "Optimisation pour les moteurs de recherche IA (GEO/AEO)"]
+      de: ["Katalog", "Warenkorb", "Checkout mit Stripe oder Mercado Pago", "Bis zu 50 Produkte", "Optimierung für KI-Suchmaschinen (GEO/AEO)"]
   - id: extras
-    name: { en: "Extras", es: "Extras" }
+    name: { en: "Extras", es: "Extras", pt: "Extras", fr: "Extras", de: "Extras" }
     mxn: { amount: 3500, monthly: 790, monthlyJoin: or }
     usd: { amount: 220, monthly: 50, monthlyJoin: or }
     deliverables:
       en: ["Anatomy technical animation (one-time)", "Maintenance (monthly)"]
       es: ["Animación técnica Anatomy (pago único)", "Mantenimiento (mensual)"]
+      pt: ["Animação técnica Anatomy (pagamento único)", "Manutenção (mensal)"]
+      fr: ["Animation technique Anatomy (paiement unique)", "Maintenance (mensuelle)"]
+      de: ["Technische Animation Anatomy (Einmalzahlung)", "Wartung (monatlich)"]
 tools: ["Astro", "Cloudflare Workers", "Pagefind", "Lighthouse", "Git"]
 faq:
-  - q: { en: "Who owns the site?", es: "¿De quién es el sitio?" }
+  - q: { en: "Who owns the site?", es: "¿De quién es el sitio?", pt: "De quem é o site?", fr: "À qui appartient le site ?", de: "Wem gehört die Website?" }
     a:
       en: "You. The code goes to a repository in your account and the domain is registered in your name."
       es: "Tuyo. El código va a un repositorio en tu cuenta y el dominio se registra a tu nombre."
-  - q: { en: "What does hosting cost?", es: "¿Cuánto cuesta el hospedaje?" }
+      pt: "Seu. O código vai para um repositório na sua conta e o domínio é registrado em seu nome."
+      fr: "À vous. Le code est placé dans un dépôt sur votre compte et le domaine est enregistré à votre nom."
+      de: "Ihnen. Der Code geht in ein Repository in Ihrem Konto, und die Domain wird auf Ihren Namen registriert."
+  - q: { en: "What does hosting cost?", es: "¿Cuánto cuesta el hospedaje?", pt: "Quanto custa a hospedagem?", fr: "Combien coûte l’hébergement ?", de: "Was kostet das Hosting?" }
     a:
       en: "Cloudflare's free plan covers most small sites, so hosting is 0. You only pay for the domain, usually around 15 USD a year."
       es: "El plan gratuito de Cloudflare cubre casi todos los sitios chicos, así que el hospedaje cuesta 0. Solo pagas el dominio, normalmente unos 15 USD al año."
-  - q: { en: "Can I edit it myself?", es: "¿Lo puedo editar yo?" }
+      pt: "O plano gratuito da Cloudflare cobre quase todos os sites pequenos, então a hospedagem custa 0. Você paga só o domínio, normalmente uns 15 USD por ano."
+      fr: "Le plan gratuit de Cloudflare couvre presque tous les petits sites, donc l’hébergement coûte 0. Vous ne payez que le domaine, normalement environ 15 USD par an."
+      de: "Der kostenlose Plan von Cloudflare deckt fast alle kleinen Websites ab, das Hosting kostet also 0. Sie zahlen nur die Domain, in der Regel etwa 15 USD pro Jahr."
+  - q: { en: "Can I edit it myself?", es: "¿Lo puedo editar yo?", pt: "Posso editar o site eu mesmo?", fr: "Puis-je le modifier moi-même ?", de: "Kann ich sie selbst bearbeiten?" }
     a:
       en: "Text changes are done in plain files with a short guide. If you prefer not to touch code, the monthly maintenance covers edits."
       es: "Los cambios de texto se hacen en archivos simples con una guía corta. Si prefieres no tocar código, el mantenimiento mensual cubre las ediciones."
+      pt: "As alterações de texto são feitas em arquivos simples, com um guia curto. Se você prefere não mexer em código, a manutenção mensal cobre as edições."
+      fr: "Les modifications de texte se font dans des fichiers simples, avec un court guide. Si vous préférez ne pas toucher au code, la maintenance mensuelle couvre les modifications."
+      de: "Textänderungen erfolgen in einfachen Dateien, mit einer kurzen Anleitung. Wenn Sie lieber keinen Code anfassen, deckt die monatliche Wartung die Änderungen ab."

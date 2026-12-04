@@ -1,0 +1,14 @@
+---
+import View from '../../../views/Service.astro';
+import { getPublishedServices } from '../../../lib/services';
+import { EXTRA_LANGS } from '../../../i18n/ui';
+
+// Solo servicios publicados (los borradores no generan página), en pt, fr y de.
+export async function getStaticPaths() {
+  const services = await getPublishedServices();
+  return EXTRA_LANGS.flatMap((lang) => services.map((service) => ({ params: { lang, slug: service.id }, props: { service } })));
+}
+const { lang } = Astro.params as { lang: (typeof EXTRA_LANGS)[number] };
+const { service } = Astro.props;
+---
+<View lang={lang} service={service} />

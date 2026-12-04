@@ -3,35 +3,11 @@
  * Bloque GEO/AEO reutilizable. Se muestra en las fichas de servicio con `geo: true`.
  * El texto vive aquí (una sola vez) para no copiarlo en cada ficha.
  */
+import { geoT } from '../i18n/components';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const copy = {
-  es: {
-    title: 'Que te encuentren en Google… y en ChatGPT, Gemini, Perplexity y Copilot',
-    text: 'Cada vez más clientes preguntan a asistentes de IA en lugar de buscar en Google. Optimizamos tu sitio para que los modelos de lenguaje entiendan quién eres, qué ofreces y dónde estás (GEO/AEO):',
-    items: [
-      'Datos estructurados schema.org (LocalBusiness, Product, FAQPage, MedicalClinic, etc.)',
-      'Archivo llms.txt y contenido legible para rastreadores de IA',
-      'Preguntas frecuentes redactadas como las haría un cliente a un asistente',
-      'Perfil de Google Business, fichas y menciones consistentes (nombre, dirección, teléfono)',
-      'Revisión periódica de cómo te describen ChatGPT, Gemini y Perplexity',
-    ],
-    legal: 'Ningún proveedor puede garantizar apariciones en respuestas de IA; trabajamos para maximizar la probabilidad y medimos resultados.',
-  },
-  en: {
-    title: 'Get found on Google… and on ChatGPT, Gemini, Perplexity and Copilot',
-    text: 'More and more customers ask AI assistants instead of searching on Google. We optimize your site so language models understand who you are, what you offer and where you are (GEO/AEO):',
-    items: [
-      'schema.org structured data (LocalBusiness, Product, FAQPage, MedicalClinic, etc.)',
-      'An llms.txt file and content that AI crawlers can read',
-      'FAQs written the way a customer would ask an assistant',
-      'Consistent Google Business profile, listings and mentions (name, address, phone)',
-      'Periodic check of how ChatGPT, Gemini and Perplexity describe you',
-    ],
-    legal: 'No provider can guarantee appearances in AI answers; we work to maximize the probability and we measure results.',
-  },
-}[lang];
+const copy = geoT(lang);
 ---
 <section class="geo plate" aria-labelledby="s-geo">
   <h2 id="s-geo">{copy.title}</h2>

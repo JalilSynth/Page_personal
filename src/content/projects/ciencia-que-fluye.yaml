@@ -5,12 +5,21 @@ title: Ciencia que Fluye
 tagline:
   en: Website for research laboratories at the UAEMex Faculty of Sciences, built with a workflow of AI agents.
   es: Sitio web de laboratorios de la Facultad de Ciencias de la UAEMex, construido con un flujo de agentes de IA.
+  pt: "Site de laboratórios de pesquisa da Faculdade de Ciências da UAEMex, construído com um fluxo de agentes de IA."
+  fr: "Site web des laboratoires de recherche de la Faculté des sciences de l’UAEMex, construit avec un flux d’agents d’IA."
+  de: "Website der Forschungslabore der Naturwissenschaftlichen Fakultät der UAEMex, aufgebaut mit einem Workflow aus KI-Agenten."
 problem:
   en: The labs needed a place to publish news, videos and calls for students without depending on a dedicated web team.
   es: Los laboratorios necesitaban un lugar para publicar noticias, videos y convocatorias sin depender de un equipo web dedicado.
+  pt: "Os laboratórios precisavam de um lugar para publicar notícias, vídeos e chamadas para estudantes sem depender de uma equipe web dedicada."
+  fr: "Les laboratoires avaient besoin d’un endroit où publier actualités, vidéos et appels à candidatures destinés aux étudiants, sans dépendre d’une équipe web dédiée."
+  de: "Die Labore brauchten einen Ort, um Neuigkeiten, Videos und Ausschreibungen für Studierende zu veröffentlichen, ohne von einem eigenen Web-Team abhängig zu sein."
 approach:
   en: A static Astro site with a typed post system, featured carousel and static search, developed by specialized AI agents with human review at every merge.
   es: Un sitio estático en Astro con sistema de posts tipado, carrusel de destacados y búsqueda estática, desarrollado por agentes de IA especializados con revisión humana en cada merge.
+  pt: "Um site estático em Astro com sistema de posts tipado, carrossel de destaques e busca estática, desenvolvido por agentes de IA especializados com revisão humana a cada merge."
+  fr: "Un site statique en Astro avec un système de posts typé, un carrousel de contenus à la une et une recherche statique, développé par des agents d’IA spécialisés avec relecture humaine à chaque merge."
+  de: "Eine statische Astro-Website mit typisiertem Post-System, Karussell für Highlights und statischer Suche, entwickelt von spezialisierten KI-Agenten mit menschlicher Prüfung bei jedem Merge."
 stack: [Astro, TypeScript, MDX, Pagefind, Claude agents]
 # Enlace al sitio pendiente: se agrega cuando termine la migración a Cloudflare.
 links: []

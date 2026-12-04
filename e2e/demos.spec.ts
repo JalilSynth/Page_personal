@@ -1,5 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { sampleBarT } from '../src/i18n/components';
+import { shellT } from '../src/i18n/demos';
+import { htmlLang } from '../src/i18n/bundle';
+import type { Lang } from '../src/i18n/ui';
+
+/** Textos esperados de la barra y del sello «datos sintéticos» en cada idioma. */
+const bar = (l: Lang) => sampleBarT(l);
+const synth = (l: Lang) => shellT(l).synthetic;
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const demos = [
@@ -7,20 +16,27 @@ const demos = [
   ['es', '/es/demos/kpi-dashboard', 'dashboards-kpi'],
   ['en', '/demos/forecast-lab', 'forecasting'],
   ['es', '/es/demos/forecast-lab', 'forecasting'],
+  ...(['pt', 'fr', 'de'] as const).flatMap((l) => [
+    [l, `/${l}/demos/kpi-dashboard`, 'dashboards-kpi'] as const,
+    [l, `/${l}/demos/forecast-lab`, 'forecasting'] as const,
+  ]),
 ] as const;
 
 for (const [lang, path, slug] of demos) {
   test.describe(path, () => {
     test('barra delgada fija, enlace a la ficha, datos sintéticos y sin desborde', async ({ page }) => {
       await page.goto(path);
-      await expect(page.locator('html')).toHaveAttribute('lang', lang);
-      const bar = page.locator('.samplebar');
-      await expect(bar.locator('.samplebar__text')).toHaveText(lang === 'es' ? /Sitio de muestra de J\. Muñoz Robles\s*·\s*Volver/ : /Sample site by J\. Muñoz Robles\s*·\s*Back/);
-      await expect(bar.getByRole('link', { name: lang === 'es' ? 'Volver' : 'Back' })).toHaveAttribute('href', `${lang === 'es' ? '/es' : ''}/services/${slug}`);
-      await expect(bar.locator('.samplebar__lang')).toHaveAttribute('hreflang', lang === 'es' ? 'en' : 'es');
-      expect(await bar.evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
-      expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(40);
-      await expect(page.locator('.synth')).toContainText(lang === 'es' ? 'Datos sintéticos' : 'Synthetic data');
+      await expect(page.locator('html')).toHaveAttribute('lang', htmlLang[lang]);
+      const T = bar(lang);
+      const sb = page.locator('.samplebar');
+      await expect(sb.locator('.samplebar__text')).toHaveText(new RegExp(`${esc(T.by)}\\s*·\\s*${esc(T.back)}`));
+      await expect(sb.getByRole('link', { name: T.back, exact: true })).toHaveAttribute('href', `${lang === 'en' ? '' : `/${lang}`}/services/${slug}`);
+      // Selector de idioma con los 5 idiomas, que llevan a la misma demo.
+      await expect(sb.locator('details[data-langsel] a[hreflang]')).toHaveCount(5);
+      await expect(sb.locator('details[data-langsel] a[hreflang="de-DE"]')).toHaveAttribute('href', `/de${path.replace(/^\/(es|pt|fr|de)(?=\/)/, '')}`);
+      expect(await sb.evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
+      expect((await sb.boundingBox())!.height).toBeLessThanOrEqual(40);
+      await expect(page.locator('.synth')).toContainText(synth(lang));
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     });
     test('la barra fija no tapa el foco ni el contenido', async ({ page }) => {

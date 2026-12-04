@@ -1,60 +1,99 @@
 division: web
 order: 2
 draft: false
-title: { en: "SEO", es: "SEO" }
+title: { en: "SEO", es: "SEO", pt: "SEO", fr: "SEO", de: "SEO" }
 tagline:
   en: "Technical audit, local SEO and content that shows up in Google and in AI answers."
   es: "Auditoría técnica, SEO local y contenido que aparece en Google y en las respuestas de IA."
+  pt: "Auditoria técnica, SEO local e conteúdo que aparece no Google e nas respostas de IA."
+  fr: "Audit technique, SEO local et contenu qui apparaît dans Google et dans les réponses des IA."
+  de: "Technisches Audit, lokales SEO und Inhalte, die in Google und in KI-Antworten auftauchen."
 problem:
   en: "People search for what you sell and find your competitors. Often the cause is technical (slow pages, missing schema, no Google Business profile) and fixable."
   es: "La gente busca lo que vendes y encuentra a tu competencia. Muchas veces la causa es técnica (páginas lentas, sin schema, sin perfil de Google Business) y tiene arreglo."
+  pt: "As pessoas procuram o que você vende e encontram a concorrência. Muitas vezes a causa é técnica (páginas lentas, sem schema, sem perfil no Google Business) e tem solução."
+  fr: "Les gens cherchent ce que vous vendez et tombent sur vos concurrents. Souvent, la cause est technique (pages lentes, pas de schema, pas de fiche Google Business) et se corrige."
+  de: "Die Leute suchen nach dem, was Sie verkaufen, und finden Ihre Konkurrenz. Oft ist die Ursache technischer Art (langsame Seiten, fehlendes Schema, kein Google-Business-Profil) und behebbar."
 process:
   - en: "Audit: crawl, Core Web Vitals, indexing and Search Console data."
     es: "Auditoría: rastreo, Core Web Vitals, indexación y datos de Search Console."
+    pt: "Auditoria: rastreamento, Core Web Vitals, indexação e dados do Search Console."
+    fr: "Audit : exploration, Core Web Vitals, indexation et données de Search Console."
+    de: "Audit: Crawling, Core Web Vitals, Indexierung und Daten aus der Search Console."
   - en: "A 90-day plan ordered by expected impact and effort."
     es: "Un plan de 90 días ordenado por impacto esperado y esfuerzo."
+    pt: "Um plano de 90 dias ordenado por impacto esperado e esforço."
+    fr: "Un plan sur 90 jours classé par impact attendu et effort."
+    de: "Ein 90-Tage-Plan, geordnet nach erwarteter Wirkung und Aufwand."
   - en: "Monthly: Google Business, schema, articles and local citations."
     es: "Cada mes: Google Business, schema, artículos y citas locales."
+    pt: "Todo mês: Google Business, schema, artigos e citações locais."
+    fr: "Chaque mois : Google Business, schema, articles et citations locales."
+    de: "Jeden Monat: Google Business, Schema, Artikel und lokale Einträge."
   - en: "Monthly report with clicks, impressions and positions from Search Console."
     es: "Reporte mensual con clics, impresiones y posiciones desde Search Console."
+    pt: "Relatório mensal com cliques, impressões e posições do Search Console."
+    fr: "Rapport mensuel avec clics, impressions et positions issus de Search Console."
+    de: "Monatlicher Bericht mit Klicks, Impressionen und Positionen aus der Search Console."
 metric:
-  label: { en: "Organic clicks per month", es: "Clics orgánicos por mes" }
+  label: { en: "Organic clicks per month", es: "Clics orgánicos por mes", pt: "Cliques orgânicos por mês", fr: "Clics organiques par mois", de: "Organische Klicks pro Monat" }
   how:
     en: "Clicks and average position for your target queries in Google Search Console, compared month over month against the month before we started."
     es: "Clics y posición promedio de tus búsquedas objetivo en Google Search Console, comparados mes contra mes con el mes previo al inicio."
+    pt: "Cliques e posição média das suas buscas-alvo no Google Search Console, comparados mês a mês com o mês anterior ao início."
+    fr: "Clics et position moyenne de vos requêtes cibles dans Google Search Console, comparés d’un mois à l’autre avec le mois précédant le début."
+    de: "Klicks und durchschnittliche Position Ihrer Ziel-Suchanfragen in der Google Search Console, verglichen von Monat zu Monat mit dem Monat vor Projektbeginn."
 packages:
   - id: audit
-    name: { en: "Audit", es: "Auditoría" }
+    name: { en: "Audit", es: "Auditoría", pt: "Auditoria", fr: "Audit", de: "Audit" }
     mxn: { amount: 4900 }
     usd: { amount: 300 }
     deliverables:
       en: ["Technical audit", "Core Web Vitals", "90-day plan"]
       es: ["Técnica", "Core Web Vitals", "Plan de 90 días"]
+      pt: ["Técnica", "Core Web Vitals", "Plano de 90 dias"]
+      fr: ["Technique", "Core Web Vitals", "Plan sur 90 jours"]
+      de: ["Technisch", "Core Web Vitals", "90-Tage-Plan"]
   - id: local
-    name: { en: "Local", es: "Local" }
+    name: { en: "Local", es: "Local", pt: "Local", fr: "Local", de: "Lokal" }
     mxn: { amount: 7900, per: month }
     usd: { amount: 480, per: month }
     deliverables:
       en: ["Google Business", "4 articles", "Schema markup", "Local citations"]
       es: ["Google Business", "4 artículos", "Schema", "Citas locales"]
+      pt: ["Google Business", "4 artigos", "Schema", "Citações locais"]
+      fr: ["Google Business", "4 articles", "Schema", "Citations locales"]
+      de: ["Google Business", "4 Artikel", "Schema", "Lokale Einträge"]
   - id: growth
-    name: { en: "Growth", es: "Crecimiento" }
+    name: { en: "Growth", es: "Crecimiento", pt: "Crescimento", fr: "Croissance", de: "Wachstum" }
     mxn: { amount: 14900, per: month }
     usd: { amount: 900, per: month }
     deliverables:
       en: ["8 articles", "Link building", "Search Console analysis", "AI answer visibility"]
       es: ["8 artículos", "Enlaces", "Análisis en Search Console", "Respuestas de IA"]
+      pt: ["8 artigos", "Links", "Análise no Search Console", "Respostas de IA"]
+      fr: ["8 articles", "Liens", "Analyse dans Search Console", "Réponses des IA"]
+      de: ["8 Artikel", "Backlinks", "Analyse in der Search Console", "KI-Antworten"]
 tools: ["Google Search Console", "PageSpeed Insights", "Screaming Frog (free up to 500 URLs)", "Lighthouse"]
 faq:
-  - q: { en: "How long until I see results?", es: "¿Cuánto tarda en verse algo?" }
+  - q: { en: "How long until I see results?", es: "¿Cuánto tarda en verse algo?", pt: "Quanto tempo leva para aparecer algum resultado?", fr: "Combien de temps faut-il pour voir des résultats ?", de: "Wie lange dauert es, bis man etwas sieht?" }
     a:
       en: "Technical fixes can move Search Console numbers in 4 to 8 weeks. New content usually takes 3 to 6 months to rank. I do not promise a position."
       es: "Los arreglos técnicos pueden mover los números de Search Console en 4 a 8 semanas. El contenido nuevo suele tardar de 3 a 6 meses en posicionar. No prometo una posición."
-  - q: { en: "Do you write the articles?", es: "¿Tú escribes los artículos?" }
+      pt: "Correções técnicas podem mexer nos números do Search Console em 4 a 8 semanas. Conteúdo novo costuma levar de 3 a 6 meses para ranquear. Não prometo uma posição."
+      fr: "Les correctifs techniques peuvent faire bouger les chiffres de Search Console en 4 à 8 semaines. Un nouveau contenu met en général de 3 à 6 mois à se positionner. Je ne promets aucune position."
+      de: "Technische Korrekturen können die Zahlen der Search Console in 4 bis 8 Wochen bewegen. Neue Inhalte brauchen in der Regel 3 bis 6 Monate, um zu ranken. Eine bestimmte Position verspreche ich nicht."
+  - q: { en: "Do you write the articles?", es: "¿Tú escribes los artículos?", pt: "Você escreve os artigos?", fr: "Rédigez-vous les articles ?", de: "Schreiben Sie die Artikel selbst?" }
     a:
       en: "Yes, from your own expertise and customer questions, and you approve each one before it goes live."
       es: "Sí, a partir de tu experiencia y las preguntas de tus clientes, y tú apruebas cada uno antes de publicarlo."
-  - q: { en: "Do I need a new website?", es: "¿Necesito un sitio nuevo?" }
+      pt: "Sim, a partir da sua experiência e das perguntas dos seus clientes, e você aprova cada um antes de publicar."
+      fr: "Oui, à partir de votre expertise et des questions de vos clients, et vous approuvez chaque article avant sa publication."
+      de: "Ja, auf Grundlage Ihrer Erfahrung und der Fragen Ihrer Kunden, und Sie genehmigen jeden Artikel, bevor er veröffentlicht wird."
+  - q: { en: "Do I need a new website?", es: "¿Necesito un sitio nuevo?", pt: "Preciso de um site novo?", fr: "Ai-je besoin d’un nouveau site ?", de: "Brauche ich eine neue Website?" }
     a:
       en: "Not necessarily. The audit tells you whether your current site can be fixed or is the bottleneck."
       es: "No necesariamente. La auditoría te dice si tu sitio actual se puede arreglar o si es el cuello de botella."
+      pt: "Não necessariamente. A auditoria mostra se o seu site atual pode ser corrigido ou se ele é o gargalo."
+      fr: "Pas forcément. L’audit vous dit si votre site actuel peut être corrigé ou s’il est le goulot d’étranglement."
+      de: "Nicht unbedingt. Das Audit zeigt Ihnen, ob sich Ihre aktuelle Website beheben lässt oder ob sie der Engpass ist."

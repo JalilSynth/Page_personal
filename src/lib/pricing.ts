@@ -3,33 +3,39 @@
  * Funciones puras (sin astro:content) para poder probarlas con Vitest.
  */
 import type { Lang } from '../i18n/ui';
-import type { Money, ServiceData } from './services-schema';
+import { isExtra, locales, intlLocale } from '../i18n/bundle';
+import { tx, type Money, type ServiceData } from './services-schema';
 
 export type Currency = 'mxn' | 'usd';
 
-const group = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
-const PER: Record<Lang, Record<'month' | 'appointment', string>> = {
-  en: { month: '/mo', appointment: ' per attended appointment' },
-  es: { month: '/mes', appointment: ' por cita que asiste' },
+type PricingText = { per: Record<'month' | 'appointment', string>; or: string; quote: string; quoteFrom: string };
+const BASE: Record<'en' | 'es', PricingText> = {
+  en: { per: { month: '/mo', appointment: ' per attended appointment' }, or: 'or', quote: 'Quote', quoteFrom: 'Quote · from' },
+  es: { per: { month: '/mes', appointment: ' por cita que asiste' }, or: 'o', quote: 'Cotización', quoteFrom: 'Cotización · desde' },
 };
-const OR: Record<Lang, string> = { en: 'or', es: 'o' };
-
-const QUOTE: Record<Lang, string> = { en: 'Quote', es: 'Cotización' };
-
-const QUOTE_FROM: Record<Lang, string> = { en: 'Quote · from', es: 'Cotización · desde' };
+const P = (lang: Lang): PricingText => (isExtra(lang) ? locales[lang].pricing : BASE[lang]);
+/** Agrupación de miles según el idioma (Intl); los montos son idénticos en todos. */
+const groupFor = (lang: Lang) => {
+  // en/es conservan «6,900» (es-MX de Intl no agrupa números de 4 cifras).
+  if (!isExtra(lang)) return (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const nf = new Intl.NumberFormat(intlLocale(lang), { maximumFractionDigits: 0 });
+  return (n: number) => nf.format(n);
+};
 
 /** Cotización con piso publicado: `quote: true` y `amount` > 0. */
 export const isQuoteFrom = (m: Money) => !!m.quote && m.amount > 0;
 
 /** «$6,900 MXN», «$3,500 MXN/mes», «$34,900 MXN + $2,900 MXN/mes», «USD 850», «Cotización», «Cotización · desde $3,900 MXN». Siempre con código de moneda; sin IVA. */
 export function formatMoney(m: Money, cur: Currency, lang: Lang): string {
+  const group = groupFor(lang);
+  const t = P(lang);
   const fmt = (n: number) => (cur === 'mxn' ? `$${group(n)} MXN` : `USD ${group(n)}`);
-  if (m.quote) return m.amount > 0 ? `${QUOTE_FROM[lang]} ${fmt(m.amount)}` : QUOTE[lang];
+  if (m.quote) return m.amount > 0 ? `${t.quoteFrom} ${fmt(m.amount)}` : t.quote;
   let s = fmt(m.amount);
-  if (m.per) s += PER[lang][m.per];
-  if (m.monthly) s += ` ${m.monthlyJoin === 'or' ? OR[lang] : '+'} ${fmt(m.monthly)}${PER[lang].month}`;
-  if (m.extra) s += ` ${m.extra[lang]}`;
+  if (m.per) s += t.per[m.per];
+  if (m.monthly) s += ` ${m.monthlyJoin === 'or' ? t.or : '+'} ${fmt(m.monthly)}${t.per.month}`;
+  if (m.extra) s += ` ${tx(m.extra, lang)}`;
   return s;
 }
 

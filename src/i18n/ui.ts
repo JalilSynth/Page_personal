@@ -1,9 +1,16 @@
-export const languages = { en: 'English', es: 'Español' } as const;
+import { pt } from './locales/pt';
+import { fr } from './locales/fr';
+import { de } from './locales/de';
+
+/** Cada idioma en su propio nombre (selector de idioma). El orden es el del selector. */
+export const languages = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'en';
+export const LANGS = Object.keys(languages) as Lang[];
+/** Idiomas con prefijo /<lang>/ generados por src/pages/[lang]/ (el español tiene sus propias páginas en /es/). */
+export const EXTRA_LANGS = ['pt', 'fr', 'de'] as const satisfies readonly Lang[];
 
-export const ui = {
-  en: {
+const en = {
     'meta.title': 'Jalil Muñoz Robles · Physicist, data scientist & ML/AI engineer',
     'meta.description':
       'Physicist, data scientist and ML/AI engineer in Toluca, Mexico. Probabilistic forecasting, machine learning in production and data engineering.',
@@ -17,7 +24,6 @@ export const ui = {
     'nav.contact': 'Contact',
     'nav.skip': 'Skip to content',
     'lang.label': 'Language',
-    'lang.switch': 'Español',
 
     'home.subtitle': 'I make AI and data work in the real world.',
     'home.title': 'Jalil Muñoz Robles',
@@ -168,8 +174,13 @@ export const ui = {
     '404.body':
       'This page fell outside the 95% prediction interval. It does not exist, or it moved.',
     '404.home': 'Back to home',
-  },
-  es: {
+} as const;
+
+export type UIKey = keyof typeof en;
+/** Diccionario de un idioma: mismas claves que el inglés; el build falla si falta una. */
+export type UIDict = { readonly [K in UIKey]: (typeof en)[K] extends readonly string[] ? readonly string[] : string };
+
+const es: UIDict = {
     'meta.title': 'Jalil Muñoz Robles · Físico, científico de datos e ingeniero de ML/IA',
     'meta.description':
       'Físico, científico de datos e ingeniero de ML/IA en Toluca, México. Pronóstico probabilístico, machine learning en producción e ingeniería de datos.',
@@ -183,7 +194,6 @@ export const ui = {
     'nav.contact': 'Contacto',
     'nav.skip': 'Saltar al contenido',
     'lang.label': 'Idioma',
-    'lang.switch': 'English',
 
     'home.subtitle': 'Hago que la IA y los datos funcionen en el mundo real.',
     'home.title': 'Jalil Muñoz Robles',
@@ -334,7 +344,6 @@ export const ui = {
     '404.body':
       'Esta página quedó fuera del intervalo de predicción del 95 %. No existe o se movió.',
     '404.home': 'Volver al inicio',
-  },
-} as const;
+};
 
-export type UIKey = keyof (typeof ui)['en'];
+export const ui: Record<Lang, UIDict> = { en, es, pt: pt.ui, fr: fr.ui, de: de.ui };

@@ -5,12 +5,21 @@ title: Jaltus
 tagline:
   en: A GTA 6 YouTube channel with an automated clip pipeline.
   es: Canal de YouTube de GTA 6 con un pipeline automatizado de clips.
+  pt: "Canal de GTA 6 no YouTube com um pipeline automatizado de clipes."
+  fr: "Chaîne YouTube consacrée à GTA 6, avec un pipeline automatisé de clips."
+  de: "YouTube-Kanal zu GTA 6 mit automatisierter Clip-Pipeline."
 problem:
   en: Publishing consistently takes hours of cutting and formatting footage by hand.
   es: Publicar con constancia exige horas de cortar y formatear clips a mano.
+  pt: "Publicar com constância exige horas cortando e formatando clipes à mão."
+  fr: "Publier régulièrement exige des heures à découper et formater des clips à la main."
+  de: "Regelmäßig zu veröffentlichen kostet Stunden, in denen Clips von Hand geschnitten und formatiert werden."
 approach:
   en: A pipeline that turns recordings into ready-to-upload clips with minimal manual work.
   es: Un pipeline que convierte grabaciones en clips listos para subir con el mínimo trabajo manual.
+  pt: "Um pipeline que transforma gravações em clipes prontos para publicar, com o mínimo de trabalho manual."
+  fr: "Un pipeline qui transforme des enregistrements en clips prêts à publier, avec un minimum de travail manuel."
+  de: "Eine Pipeline, die Aufnahmen mit minimalem manuellem Aufwand in upload-fertige Clips verwandelt."
 stack: [Video automation, YouTube]
 # Enlace al canal pendiente (src/lib/site.ts → links.jaltus).
 links: []

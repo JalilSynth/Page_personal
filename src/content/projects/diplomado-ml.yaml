@@ -5,12 +5,21 @@ title: Machine Learning diploma · UAEMex
 tagline:
   en: Coursework and labs from the Machine Learning diploma at UAEMex (completed 2026).
   es: Trabajos y prácticas del Diplomado en Machine Learning de la UAEMex (concluido en 2026).
+  pt: "Trabalhos e práticas do Diplomado en Machine Learning da UAEMex (concluído em 2026)."
+  fr: "Travaux et exercices pratiques du Diplomado en Machine Learning de l’UAEMex (terminé en 2026)."
+  de: "Arbeiten und Übungen aus dem Diplomado en Machine Learning der UAEMex (2026 abgeschlossen)."
 problem:
   en: A structured record of the methods covered, from classical models to neural networks.
   es: Un registro ordenado de los métodos vistos, de modelos clásicos a redes neuronales.
+  pt: "Um registro organizado dos métodos estudados, de modelos clássicos a redes neurais."
+  fr: "Un relevé ordonné des méthodes étudiées, des modèles classiques aux réseaux de neurones."
+  de: "Eine geordnete Übersicht der behandelten Methoden, von klassischen Modellen bis zu neuronalen Netzen."
 approach:
   en: One notebook or script per lab, versioned on GitHub.
   es: Un notebook o script por práctica, versionado en GitHub.
+  pt: "Um notebook ou script por prática, versionado no GitHub."
+  fr: "Un notebook ou un script par exercice, versionné sur GitHub."
+  de: "Pro Übung ein Notebook oder Skript, versioniert auf GitHub."
 stack: [Python, pandas, scikit-learn]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/diplomado-machine-learning-uaemex' }

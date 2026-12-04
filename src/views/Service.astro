@@ -1,10 +1,11 @@
 ---
+import { tx } from '../lib/services-schema';
 import Base from '../layouts/Base.astro';
 import Button3D from '../components/Button3D.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import Price from '../components/Price.astro';
 import GeoBlock from '../components/GeoBlock.astro';
-import { useT, href } from '../i18n/utils';
+import { useT, href, samplesPath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import type { ServiceEntry } from '../lib/services';
 import { cheapest, cheapestAddon } from '../lib/pricing';
@@ -22,26 +23,26 @@ const contact = (pkgId?: string) => {
   return `${href(lang, '/contact')}?${q}`;
 };
 ---
-<Base lang={lang} title={d.title[lang]} description={d.tagline[lang]}>
+<Base lang={lang} title={tx(d.title, lang)} description={tx(d.tagline, lang)}>
   <div class="wrap page">
     <p class="crumb"><a href={href(lang, '/services')}>← {t('services.back')}</a></p>
     <p class="eyebrow">{t(`services.div.${d.division}`)}</p>
-    <h1>{d.title[lang]}</h1>
-    <p class="lead prose-ui">{d.tagline[lang]}</p>
+    <h1>{tx(d.title, lang)}</h1>
+    <p class="lead prose-ui">{tx(d.tagline, lang)}</p>
     <div class="from-box" data-light>
       <Price lang={lang} mxn={from?.mxn} usd={fromUsd?.usd} large />
-      {addonMxn && addonUsd && <Price lang={lang} mxn={addonMxn.mxn} usd={addonUsd.usd} label={addonMxn.name[lang]} />}
+      {addonMxn && addonUsd && <Price lang={lang} mxn={addonMxn.mxn} usd={addonUsd.usd} label={tx(addonMxn.name, lang)} />}
     </div>
 
     <section aria-labelledby="s-problem">
       <h2 id="s-problem">{t('services.problem')}</h2>
-      <p class="prose-ui">{d.problem[lang]}</p>
+      <p class="prose-ui">{tx(d.problem, lang)}</p>
     </section>
 
     <section aria-labelledby="s-process">
       <h2 id="s-process">{t('services.process')}</h2>
       <ol class="steps">
-        {d.process.map((s) => <li>{s[lang]}</li>)}
+        {d.process.map((s) => <li>{tx(s, lang)}</li>)}
       </ol>
     </section>
 
@@ -49,8 +50,8 @@ const contact = (pkgId?: string) => {
       <h2 id="s-metric">{t('services.metricTitle')}</h2>
       <div class="metric plate">
         <p class="eyebrow">{t('services.metric')}</p>
-        <p class="metric__label">{d.metric.label[lang]}</p>
-        <p class="metric__how">{d.metric.how[lang]}</p>
+        <p class="metric__label">{tx(d.metric.label, lang)}</p>
+        <p class="metric__how">{tx(d.metric.how, lang)}</p>
       </div>
     </section>
 
@@ -60,21 +61,21 @@ const contact = (pkgId?: string) => {
         <CurrencyToggle lang={lang} />
       </div>
       <p class="note">{t('services.packagesNote')}</p>
-      {d.notes.map((n) => <p class="note note--strong">{n[lang]}</p>)}
+      {d.notes.map((n) => <p class="note note--strong">{tx(n, lang)}</p>)}
       <ul class="pkgs" data-light>
         {d.packages.map((p) => (
           <li>
             <article class="pkg plate">
-              <h3>{p.name[lang]}</h3>
+              <h3>{tx(p.name, lang)}</h3>
               {p.addon && <p class="hud pkg__addon">{t('services.addon')}</p>}
               <Price lang={lang} mxn={p.mxn} usd={p.usd} large />
-              {p.note && <p class="pkg__note">{p.note[lang]}</p>}
+              {p.note && <p class="pkg__note">{tx(p.note, lang)}</p>}
               <p class="eyebrow">{t('services.deliverables')}</p>
               <ul class="list">
-                {p.deliverables[lang].map((x) => <li>{x}</li>)}
+                {tx(p.deliverables, lang).map((x) => <li>{x}</li>)}
               </ul>
               <div class="pkg__cta">
-                <Button3D href={contact(p.id)}>{t('services.choose')}<span class="sr-only"> {p.name[lang]} · {d.title[lang]}</span></Button3D>
+                <Button3D href={contact(p.id)}>{t('services.choose')}<span class="sr-only"> {tx(p.name, lang)} · {tx(d.title, lang)}</span></Button3D>
               </div>
             </article>
           </li>
@@ -88,7 +89,7 @@ const contact = (pkgId?: string) => {
       <section aria-labelledby="s-samples">
         <h2 id="s-samples">{t('services.samples')}</h2>
         <p class="prose-ui">{t('services.samplesNote')}</p>
-        <p data-light><Button3D href={lang === 'es' ? '/es/muestras' : '/samples'} variant="accent">{t('services.samplesOpen')}</Button3D></p>
+        <p data-light><Button3D href={samplesPath(lang)} variant="accent">{t('services.samplesOpen')}</Button3D></p>
       </section>
     )}
 
@@ -112,8 +113,8 @@ const contact = (pkgId?: string) => {
       <div class="faq">
         {d.faq.map((f) => (
           <details>
-            <summary>{f.q[lang]}</summary>
-            <p>{f.a[lang]}</p>
+            <summary>{tx(f.q, lang)}</summary>
+            <p>{tx(f.a, lang)}</p>
           </details>
         ))}
       </div>
@@ -141,7 +142,7 @@ const contact = (pkgId?: string) => {
   .metric { padding: var(--space-6); max-width: 44rem; border-left: 3px solid var(--color-accent); }
   .metric p { margin: 0; }
   .metric__label { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.1; margin-top: var(--space-2) !important; }
-  .metric__how { margin-top: var(--space-3) !important; color: var(--color-text-2); }
+  .metric__how { margin-top: var(--space-3) !important; color: var(--color-text-2); max-width: var(--measure); }
   .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
   .row h2 { margin: 0; }
   .note { color: var(--color-text-2); margin: var(--space-3) 0 0; max-width: var(--measure); }

@@ -1,42 +1,72 @@
 division: data-ai
 order: 5
 draft: false
-title: { en: "Marketing measurement", es: "Medición de marketing" }
+title: { en: "Marketing measurement", es: "Medición de marketing", pt: "Mensuração de marketing", fr: "Mesure marketing", de: "Marketing-Messung" }
 tagline:
   en: "A marketing mix model that says which channel earns its budget and where to move the next peso."
   es: "Un modelo de mezcla de marketing que dice qué canal se gana su presupuesto y a dónde mover el siguiente peso."
+  pt: "Um marketing mix model que diz qual canal merece o orçamento que recebe e para onde levar o próximo peso."
+  fr: "Un marketing mix model qui dit quel canal mérite son budget et où déplacer le prochain peso."
+  de: "Ein Marketing-Mix-Modell, das zeigt, welcher Kanal sein Budget verdient und wohin der nächste Peso fließen sollte."
 problem:
   en: "Every channel's dashboard claims credit for the same sale. You cannot tell which spend actually moved revenue, so budgets follow habit."
   es: "El panel de cada canal se atribuye la misma venta. No sabes qué gasto movió realmente los ingresos y el presupuesto sigue la costumbre."
+  pt: "O dashboard de cada canal leva o crédito pela mesma venda. Você não sabe qual investimento realmente moveu a receita, e o orçamento segue o hábito."
+  fr: "Le dashboard de chaque canal s’attribue la même vente. Vous ne savez pas quelle dépense a réellement fait bouger le chiffre d’affaires, et le budget suit l’habitude."
+  de: "Das Dashboard jedes Kanals schreibt sich denselben Verkauf zu. Sie wissen nicht, welche Ausgabe den Umsatz tatsächlich bewegt hat, und das Budget folgt der Gewohnheit."
 process:
   - en: "Collect weekly spend and sales per channel, at least 2 years if available."
     es: "Reúno gasto y ventas semanales por canal, mínimo 2 años si existen."
+    pt: "Reúno o investimento e as vendas semanais por canal, no mínimo 2 anos, se existirem."
+    fr: "Je rassemble les dépenses et les ventes hebdomadaires par canal, au moins 2 ans s’ils existent."
+    de: "Ich sammle die wöchentlichen Ausgaben und Verkäufe je Kanal, mindestens 2 Jahre, sofern vorhanden."
   - en: "Fit a Bayesian marketing mix model with PyMC-Marketing or Meridian."
     es: "Ajusto un modelo bayesiano de mezcla de marketing con PyMC-Marketing o Meridian."
+    pt: "Ajusto um marketing mix model bayesiano com PyMC-Marketing ou Meridian."
+    fr: "J’ajuste un marketing mix model bayésien avec PyMC-Marketing ou Meridian."
+    de: "Ich passe ein bayesianisches Marketing-Mix-Modell mit PyMC-Marketing oder Meridian an."
   - en: "Validate out of sample and show the uncertainty of each channel's return."
     es: "Valido fuera de muestra y muestro la incertidumbre del retorno de cada canal."
+    pt: "Valido fora da amostra e mostro a incerteza do retorno de cada canal."
+    fr: "Je valide hors échantillon et je montre l’incertitude du retour de chaque canal."
+    de: "Ich validiere außerhalb der Stichprobe und zeige die Unsicherheit des Ertrags jedes Kanals."
   - en: "Budget reallocation: a table with the proposed split and the expected change."
     es: "Reasignación de presupuesto: una tabla con el reparto propuesto y el cambio esperado."
+    pt: "Realocação de orçamento: uma tabela com a divisão proposta e a mudança esperada."
+    fr: "Réaffectation du budget : un tableau avec la répartition proposée et le changement attendu."
+    de: "Budgetumverteilung: eine Tabelle mit der vorgeschlagenen Aufteilung und der erwarteten Veränderung."
 metric:
-  label: { en: "Out-of-sample error of the model", es: "Error fuera de muestra del modelo" }
+  label: { en: "Out-of-sample error of the model", es: "Error fuera de muestra del modelo", pt: "Erro do modelo fora da amostra", fr: "Erreur du modèle hors échantillon", de: "Fehler des Modells außerhalb der Stichprobe" }
   how:
     en: "MAPE on the last 8 weeks held out, and the 90 % interval of each channel's return. If the model cannot predict held-out weeks, the report says not to trust it."
     es: "MAPE en las últimas 8 semanas reservadas y el intervalo de 90 % del retorno de cada canal. Si el modelo no predice las semanas reservadas, el informe dice que no se le crea."
+    pt: "MAPE nas últimas 8 semanas reservadas e o intervalo de 90 % do retorno de cada canal. Se o modelo não prevê as semanas reservadas, o relatório diz para não confiar nele."
+    fr: "MAPE sur les 8 dernières semaines mises de côté et intervalle à 90 % du retour de chaque canal. Si le modèle ne prédit pas les semaines mises de côté, le rapport dit de ne pas lui faire confiance."
+    de: "MAPE auf den letzten 8 zurückgehaltenen Wochen und das 90-%-Intervall des Ertrags jedes Kanals. Kann das Modell die zurückgehaltenen Wochen nicht vorhersagen, rät der Bericht davon ab, ihm zu vertrauen."
 packages:
   - id: attribution-mmm
-    name: { en: "Attribution / MMM", es: "Atribución / MMM" }
+    name: { en: "Attribution / MMM", es: "Atribución / MMM", pt: "Atribuição / MMM", fr: "Attribution / MMM", de: "Attribution / MMM" }
     mxn: { amount: 19900 }
     usd: { amount: 1150 }
     deliverables:
       en: ["Marketing mix model (PyMC-Marketing or Meridian)", "Budget reallocation"]
       es: ["Modelo de mezcla (PyMC-Marketing o Meridian)", "Reasignación de presupuesto"]
+      pt: ["Marketing mix model (PyMC-Marketing ou Meridian)", "Realocação de orçamento"]
+      fr: ["Marketing mix model (PyMC-Marketing ou Meridian)", "Réaffectation du budget"]
+      de: ["Marketing-Mix-Modell (PyMC-Marketing oder Meridian)", "Budgetumverteilung"]
 tools: ["Python", "PyMC-Marketing", "Google Meridian", "Robyn", "Looker Studio"]
 faq:
-  - q: { en: "How much ad spend do I need for this to make sense?", es: "¿Cuánta inversión necesito para que tenga sentido?" }
+  - q: { en: "How much ad spend do I need for this to make sense?", es: "¿Cuánta inversión necesito para que tenga sentido?", pt: "Quanto de investimento em anúncios preciso para isso fazer sentido?", fr: "Quel budget publicitaire me faut-il pour que cela ait du sens ?", de: "Wie viel Werbeausgaben brauche ich, damit das sinnvoll ist?" }
     a:
       en: "The model needs variation across weeks and at least two channels. In the first call I check your data and tell you if it will not work."
       es: "El modelo necesita variación entre semanas y al menos dos canales. En la primera llamada reviso tus datos y te digo si no va a funcionar."
-  - q: { en: "Does it replace platform attribution?", es: "¿Reemplaza la atribución de las plataformas?" }
+      pt: "O modelo precisa de variação entre as semanas e de pelo menos dois canais. Na primeira conversa, reviso seus dados e aviso se não vai funcionar."
+      fr: "Le modèle a besoin de variations d’une semaine à l’autre et d’au moins deux canaux. Lors du premier appel, j’examine vos données et je vous dis si cela ne fonctionnera pas."
+      de: "Das Modell braucht Schwankungen zwischen den Wochen und mindestens zwei Kanäle. Im ersten Gespräch prüfe ich Ihre Daten und sage Ihnen, wenn es nicht funktionieren wird."
+  - q: { en: "Does it replace platform attribution?", es: "¿Reemplaza la atribución de las plataformas?", pt: "Isso substitui a atribuição das plataformas?", fr: "Cela remplace-t-il l’attribution des plateformes ?", de: "Ersetzt es die Attribution der Plattformen?" }
     a:
       en: "No. It is a second opinion built from your own sales, not from clicks."
       es: "No. Es una segunda opinión construida con tus ventas, no con clics."
+      pt: "Não. É uma segunda opinião construída com as suas vendas, não com cliques."
+      fr: "Non. C’est un deuxième avis construit à partir de vos ventes, pas de clics."
+      de: "Nein. Es ist eine zweite Meinung, die auf Ihren eigenen Verkäufen beruht, nicht auf Klicks."

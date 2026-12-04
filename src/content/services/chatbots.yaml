@@ -1,63 +1,105 @@
 division: data-ai
 order: 6
 draft: false
-title: { en: "Chatbots", es: "Chatbots" }
+title: { en: "Chatbots", es: "Chatbots", pt: "Chatbots", fr: "Chatbots", de: "Chatbots" }
 tagline:
   en: "A WhatsApp or web bot that answers FAQs, captures leads and hands the rest to a person."
   es: "Un bot de WhatsApp o web que responde preguntas frecuentes, captura leads y pasa el resto a una persona."
+  pt: "Um bot de WhatsApp ou web que responde perguntas frequentes, captura leads e passa o resto para uma pessoa."
+  fr: "Un bot WhatsApp ou web qui répond aux questions fréquentes, capte des leads et transmet le reste à une personne."
+  de: "Ein WhatsApp- oder Web-Bot, der häufige Fragen beantwortet, Leads erfasst und den Rest an einen Menschen übergibt."
 problem:
   en: "The same 10 questions arrive all day, and leads cool off while nobody answers. Your team spends the day on messages instead of on sales."
   es: "Las mismas 10 preguntas llegan todo el día y los leads se enfrían mientras nadie contesta. Tu equipo se la pasa en mensajes en vez de vender."
+  pt: "As mesmas 10 perguntas chegam o dia todo e os leads esfriam enquanto ninguém responde. Sua equipe passa o dia em mensagens em vez de vender."
+  fr: "Les mêmes 10 questions arrivent toute la journée et les leads refroidissent pendant que personne ne répond. Votre équipe passe ses journées dans les messages au lieu de vendre."
+  de: "Dieselben 10 Fragen treffen den ganzen Tag ein, und Leads kühlen ab, solange niemand antwortet. Ihr Team verbringt den Tag mit Nachrichten, statt zu verkaufen."
 process:
   - en: "Collect your real conversations and pick the 10 to 20 questions that repeat most."
     es: "Junto tus conversaciones reales y elijo las 10 a 20 preguntas que más se repiten."
+    pt: "Reúno as suas conversas reais e escolho as 10 a 20 perguntas que mais se repetem."
+    fr: "Je rassemble vos conversations réelles et je retiens les 10 à 20 questions qui reviennent le plus."
+    de: "Ich sammle Ihre echten Gespräche und wähle die 10 bis 20 Fragen aus, die sich am häufigsten wiederholen."
   - en: "Design the flow with a clear exit to a human at every dead end."
     es: "Diseño el flujo con salida clara a una persona en cada callejón sin salida."
+    pt: "Desenho o fluxo com saída clara para uma pessoa em cada beco sem saída."
+    fr: "Je conçois le parcours avec une sortie claire vers une personne à chaque impasse."
+    de: "Ich entwerfe den Ablauf mit einem klaren Übergang an einen Menschen an jeder Sackgasse."
   - en: "Connect WhatsApp, web or Instagram, and your lead sheet or CRM."
     es: "Conecto WhatsApp, web o Instagram y tu hoja de leads o CRM."
+    pt: "Conecto WhatsApp, web ou Instagram e a sua planilha de leads ou CRM."
+    fr: "Je connecte WhatsApp, le web ou Instagram, ainsi que votre feuille de leads ou votre CRM."
+    de: "Ich verbinde WhatsApp, Web oder Instagram sowie Ihre Lead-Tabelle oder Ihr CRM."
   - en: "Two weeks of adjustments with real conversations, then a conversion report."
     es: "Dos semanas de ajustes con conversaciones reales y luego un reporte de conversión."
+    pt: "Duas semanas de ajustes com conversas reais e depois um relatório de conversão."
+    fr: "Deux semaines d’ajustements sur des conversations réelles, puis un rapport de conversion."
+    de: "Zwei Wochen Anpassungen anhand echter Gespräche, danach ein Konversionsbericht."
 metric:
-  label: { en: "Conversations resolved without a person", es: "Conversaciones resueltas sin intervención humana" }
+  label: { en: "Conversations resolved without a person", es: "Conversaciones resueltas sin intervención humana", pt: "Conversas resolvidas sem intervenção humana", fr: "Conversations résolues sans intervention humaine", de: "Ohne menschliches Eingreifen gelöste Gespräche" }
   how:
     en: "Share of conversations that end without a handoff, leads captured per week and median first-response time. Counted from the bot log."
     es: "Porcentaje de conversaciones que terminan sin pasar a una persona, leads capturados por semana y mediana del tiempo de primera respuesta. Se cuenta desde el registro del bot."
+    pt: "Percentual de conversas que terminam sem passar para uma pessoa, leads capturados por semana e mediana do tempo de primeira resposta. Contado a partir do registro do bot."
+    fr: "Part des conversations qui se terminent sans passage à une personne, leads captés par semaine et temps de première réponse médian. Calculé à partir du journal du bot."
+    de: "Anteil der Gespräche, die ohne Übergabe an einen Menschen enden, erfasste Leads pro Woche und Median der Zeit bis zur ersten Antwort. Gezählt aus dem Bot-Protokoll."
 notes:
   - en: "Meta charges separately for WhatsApp messages. That cost is paid by you to Meta and is not included in the prices."
     es: "Meta cobra aparte los mensajes de WhatsApp. Ese costo lo pagas tú a Meta y no está incluido en los precios."
+    pt: "A Meta cobra à parte as mensagens de WhatsApp. Esse custo é pago por você à Meta e não está incluído nos preços."
+    fr: "Meta facture séparément les messages WhatsApp. Ce coût est payé par vous à Meta et n’est pas inclus dans les prix."
+    de: "Meta berechnet WhatsApp-Nachrichten gesondert. Diese Kosten zahlen Sie direkt an Meta; sie sind in den Preisen nicht enthalten."
 packages:
   - id: basic
-    name: { en: "Basic", es: "Básico" }
+    name: { en: "Basic", es: "Básico", pt: "Básico", fr: "Essentiel", de: "Basis" }
     mxn: { amount: 7900, monthly: 990 }
     usd: { amount: 450, monthly: 60 }
     deliverables:
       en: ["FAQ on WhatsApp or web", "Lead capture", "Handoff to a person"]
       es: ["FAQ en WhatsApp o web", "Captura de leads", "Paso a humano"]
+      pt: ["FAQ no WhatsApp ou web", "Captura de leads", "Passagem para uma pessoa"]
+      fr: ["FAQ sur WhatsApp ou web", "Capture de leads", "Passage à une personne"]
+      de: ["FAQ in WhatsApp oder Web", "Lead-Erfassung", "Übergabe an einen Menschen"]
   - id: standard
-    name: { en: "Standard", es: "Estándar" }
+    name: { en: "Standard", es: "Estándar", pt: "Padrão", fr: "Standard", de: "Standard" }
     mxn: { amount: 16900, monthly: 1900 }
     usd: { amount: 950, monthly: 120 }
     deliverables:
       en: ["AI with your catalog (RAG)", "Scheduling", "Instagram + WhatsApp"]
       es: ["IA con catálogo (RAG)", "Agenda", "Instagram + WhatsApp"]
+      pt: ["IA com o seu catálogo (RAG)", "Agendamento", "Instagram + WhatsApp"]
+      fr: ["IA avec votre catalogue (RAG)", "Prise de rendez-vous", "Instagram + WhatsApp"]
+      de: ["KI mit Ihrem Katalog (RAG)", "Terminbuchung", "Instagram + WhatsApp"]
   - id: premium
-    name: { en: "Premium", es: "Premium" }
+    name: { en: "Premium", es: "Premium", pt: "Premium", fr: "Premium", de: "Premium" }
     mxn: { amount: 34900, monthly: 3900 }
     usd: { amount: 1900, monthly: 230 }
     deliverables:
       en: ["CRM or Sheets integration", "Conversion reports", "Dashboard"]
       es: ["CRM o Sheets", "Reportes de conversión", "Tablero"]
+      pt: ["Integração com CRM ou Sheets", "Relatórios de conversão", "Dashboard"]
+      fr: ["Intégration CRM ou Sheets", "Rapports de conversion", "Dashboard"]
+      de: ["CRM- oder Sheets-Integration", "Konversionsberichte", "Dashboard"]
 tools: ["WhatsApp Cloud API", "Cloudflare Workers", "Google Sheets", "Cal.com"]
 faq:
-  - q: { en: "What does the monthly fee cover?", es: "¿Qué cubre la mensualidad?" }
+  - q: { en: "What does the monthly fee cover?", es: "¿Qué cubre la mensualidad?", pt: "O que a mensalidade cobre?", fr: "Que couvre l’abonnement mensuel ?", de: "Was deckt die monatliche Gebühr ab?" }
     a:
       en: "Hosting, monitoring, fixes and answer updates. WhatsApp message fees charged by Meta are separate."
       es: "Hospedaje, monitoreo, correcciones y actualización de respuestas. Los cargos por mensajes de WhatsApp que cobra Meta van aparte."
-  - q: { en: "Will the AI make things up?", es: "¿La IA se va a inventar cosas?" }
+      pt: "Hospedagem, monitoramento, correções e atualização das respostas. As tarifas de mensagens de WhatsApp cobradas pela Meta são à parte."
+      fr: "L’hébergement, la surveillance, les corrections et la mise à jour des réponses. Les frais de messages WhatsApp facturés par Meta sont en sus."
+      de: "Hosting, Monitoring, Korrekturen und Aktualisierung der Antworten. Die von Meta berechneten Gebühren für WhatsApp-Nachrichten kommen separat hinzu."
+  - q: { en: "Will the AI make things up?", es: "¿La IA se va a inventar cosas?", pt: "A IA vai inventar coisas?", fr: "L’IA va-t-elle inventer des réponses ?", de: "Erfindet die KI Dinge?" }
     a:
       en: "In Standard and Premium it answers only from your catalog and FAQ. If it cannot find the answer it passes the chat to a person."
       es: "En Estándar y Premium responde solo con tu catálogo y tus preguntas frecuentes. Si no encuentra la respuesta, pasa el chat a una persona."
-  - q: { en: "Which channels can the bot use?", es: "¿En qué canales puede estar el bot?" }
+      pt: "No Padrão e no Premium ela responde apenas com o seu catálogo e as suas perguntas frequentes. Se não encontra a resposta, passa a conversa para uma pessoa."
+      fr: "Avec Standard et Premium, elle répond uniquement à partir de votre catalogue et de votre FAQ. Si elle ne trouve pas la réponse, elle passe la conversation à une personne."
+      de: "In Standard und Premium antwortet sie nur auf Grundlage Ihres Katalogs und Ihrer FAQ. Findet sie die Antwort nicht, übergibt sie den Chat an einen Menschen."
+  - q: { en: "Which channels can the bot use?", es: "¿En qué canales puede estar el bot?", pt: "Em quais canais o bot pode estar?", fr: "Sur quels canaux le bot peut-il être présent ?", de: "In welchen Kanälen kann der Bot laufen?" }
     a:
       en: "WhatsApp, a chat on your website and, from Standard, Instagram direct messages."
       es: "WhatsApp, un chat en tu sitio web y, desde Estándar, mensajes directos de Instagram."
+      pt: "WhatsApp, um chat no seu site e, a partir do Padrão, mensagens diretas do Instagram."
+      fr: "WhatsApp, un chat sur votre site web et, à partir de Standard, les messages privés Instagram."
+      de: "WhatsApp, ein Chat auf Ihrer Website und ab Standard Instagram-Direktnachrichten."

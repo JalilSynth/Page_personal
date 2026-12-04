@@ -2,60 +2,99 @@ division: data-ai
 order: 1
 draft: false
 demo: forecast-lab
-title: { en: "Forecasting", es: "Forecasting: pronóstico de demanda y ventas" }
+title: { en: "Forecasting", es: "Forecasting: pronóstico de demanda y ventas", pt: "Forecasting: previsão de demanda e vendas", fr: "Forecasting : prévision de la demande et des ventes", de: "Forecasting: Prognosen für Nachfrage und Umsatz" }
 tagline:
   en: "Probabilistic forecasts for demand, sales or load, with an interval you can plan around."
   es: "Pronósticos probabilísticos de demanda, ventas o carga, con un intervalo con el que sí se puede planear."
+  pt: "Previsões probabilísticas de demanda, vendas ou carga, com um intervalo em que você realmente consegue se basear para planejar."
+  fr: "Prévisions probabilistes de la demande, des ventes ou de la charge, avec un intervalle sur lequel vous pouvez réellement planifier."
+  de: "Probabilistische Prognosen für Nachfrage, Umsatz oder Last, mit einem Intervall, auf dessen Basis sich tatsächlich planen lässt."
 problem:
   en: "You order stock, schedule staff or set budgets from a single guess. When the guess is off there is no way to know by how much, so you either over-buy or run out."
   es: "Compras inventario, programas personal o fijas presupuesto con una sola cifra adivinada. Cuando falla no sabes por cuánto, y terminas comprando de más o quedándote sin producto."
+  pt: "Você compra estoque, escala pessoal ou define orçamento com um único número chutado. Quando ele erra, você não sabe por quanto, e acaba comprando demais ou ficando sem produto."
+  fr: "Vous commandez du stock, planifiez le personnel ou fixez des budgets à partir d’un seul chiffre deviné. Quand il se trompe, vous ne savez pas de combien, et vous finissez par acheter trop ou par tomber en rupture."
+  de: "Sie bestellen Ware, planen Personal oder legen Budgets fest, und das auf Basis einer einzigen geschätzten Zahl. Liegt sie daneben, wissen Sie nicht, um wie viel. Am Ende kaufen Sie zu viel ein oder haben nichts mehr auf Lager."
 process:
   - en: "Audit your history: gaps, outliers, holidays and promotions. You get a short data-quality note."
     es: "Auditoría de tu historial: huecos, atípicos, festivos y promociones. Recibes una nota breve de calidad de datos."
+    pt: "Auditoria do seu histórico: lacunas, valores atípicos, feriados e promoções. Você recebe uma nota curta sobre a qualidade dos dados."
+    fr: "Audit de votre historique : trous, valeurs aberrantes, jours fériés et promotions. Vous recevez une courte note sur la qualité des données."
+    de: "Prüfung Ihrer Historie: Lücken, Ausreißer, Feiertage und Aktionen. Sie erhalten eine kurze Notiz zur Datenqualität."
   - en: "Baseline first (naive and seasonal), then Prophet or gradient boosting, so every model has to beat something."
     es: "Primero una línea base (ingenua y estacional) y luego Prophet o gradient boosting, para que cada modelo tenga que ganarle a algo."
+    pt: "Primeiro uma linha de base (ingênua e sazonal) e depois Prophet ou gradient boosting, para que cada modelo precise superar alguma coisa."
+    fr: "D’abord un modèle de référence (naïf et saisonnier), puis Prophet ou gradient boosting, pour que chaque modèle ait quelque chose à battre."
+    de: "Zuerst eine Baseline (naiv und saisonal), dann Prophet oder Gradient Boosting, damit jedes Modell sich an etwas messen muss."
   - en: "Backtesting on rolling windows with error and interval coverage reported per series."
     es: "Backtesting en ventanas móviles, con el error y la cobertura del intervalo reportados por serie."
+    pt: "Backtesting em janelas móveis, com o erro e a cobertura do intervalo reportados por série."
+    fr: "Backtesting sur fenêtres glissantes, avec l’erreur et la couverture de l’intervalle rapportées par série."
+    de: "Backtesting auf rollierenden Zeitfenstern, mit Fehler und Intervallabdeckung je Zeitreihe."
   - en: "Delivery: report, code and, from the Standard package, a dashboard. Operativo adds the automatic pipeline."
     es: "Entrega: informe, código y, desde el paquete Estándar, un tablero. Operativo agrega el pipeline automático."
+    pt: "Entrega: relatório, código e, a partir do pacote Padrão, um dashboard. O Operativo acrescenta o pipeline automático."
+    fr: "Livraison : rapport, code et, à partir de la formule Standard, un dashboard. Operativo ajoute le pipeline automatique."
+    de: "Lieferung: Bericht, Code und, ab dem Paket Standard, ein Dashboard. Operativo ergänzt die automatische Pipeline."
 metric:
-  label: { en: "Error against the naive baseline", es: "Error contra la línea base ingenua" }
+  label: { en: "Error against the naive baseline", es: "Error contra la línea base ingenua", pt: "Erro em relação à linha de base ingênua", fr: "Erreur par rapport au modèle de référence naïf", de: "Fehler gegenüber der naiven Baseline" }
   how:
     en: "WAPE on rolling backtests versus a seasonal-naive forecast, plus the share of real values that fall inside the 80 % and 95 % intervals. Both numbers go in the report."
     es: "WAPE en backtests móviles contra un pronóstico estacional ingenuo, más el porcentaje de valores reales que cae dentro de los intervalos de 80 % y 95 %. Los dos números van en el informe."
+    pt: "WAPE em backtests móveis contra uma previsão sazonal ingênua, mais a porcentagem de valores reais que cai dentro dos intervalos de 80 % e 95 %. Os dois números vão no relatório."
+    fr: "WAPE sur des backtests glissants face à une prévision saisonnière naïve, plus la part des valeurs réelles qui tombe dans les intervalles à 80 % et 95 %. Les deux chiffres figurent dans le rapport."
+    de: "WAPE in rollierenden Backtests gegenüber einer saisonal-naiven Prognose, dazu der Anteil der tatsächlichen Werte, der innerhalb der 80-%- und 95-%-Intervalle liegt. Beide Zahlen stehen im Bericht."
 packages:
   - id: basic
-    name: { en: "Basic", es: "Básico" }
+    name: { en: "Basic", es: "Básico", pt: "Básico", fr: "Basique", de: "Basis" }
     mxn: { amount: 8900 }
     usd: { amount: 500 }
     deliverables:
       en: ["1 to 3 series", "Baseline + Prophet", "Backtesting", "Written report"]
       es: ["De 1 a 3 series", "Línea base + Prophet", "Backtesting", "Informe"]
+      pt: ["De 1 a 3 séries", "Linha de base + Prophet", "Backtesting", "Relatório"]
+      fr: ["De 1 à 3 séries", "Référence + Prophet", "Backtesting", "Rapport"]
+      de: ["1 bis 3 Zeitreihen", "Baseline + Prophet", "Backtesting", "Bericht"]
   - id: standard
-    name: { en: "Standard", es: "Estándar" }
+    name: { en: "Standard", es: "Estándar", pt: "Padrão", fr: "Standard", de: "Standard" }
     mxn: { amount: 19900 }
     usd: { amount: 1150 }
     deliverables:
       en: ["Up to 50 series", "Gradient boosting or hierarchical model", "Prediction intervals", "Dashboard"]
       es: ["Hasta 50 series", "GBM o modelo jerárquico", "Intervalos de predicción", "Tablero"]
+      pt: ["Até 50 séries", "GBM ou modelo hierárquico", "Intervalos de previsão", "Dashboard"]
+      fr: ["Jusqu’à 50 séries", "GBM ou modèle hiérarchique", "Intervalles de prévision", "Dashboard"]
+      de: ["Bis zu 50 Zeitreihen", "GBM oder hierarchisches Modell", "Prognoseintervalle", "Dashboard"]
   - id: operational
-    name: { en: "Operational", es: "Operativo" }
+    name: { en: "Operational", es: "Operativo", pt: "Operativo", fr: "Operativo", de: "Operativo" }
     mxn: { amount: 34900, monthly: 2900 }
     usd: { amount: 1950, monthly: 170 }
     deliverables:
       en: ["Automatic pipeline", "Scheduled retraining", "Drift alerts"]
       es: ["Pipeline automático", "Reentrenamiento programado", "Alertas de desvío"]
+      pt: ["Pipeline automático", "Retreinamento programado", "Alertas de desvio"]
+      fr: ["Pipeline automatique", "Réentraînement planifié", "Alertes de dérive"]
+      de: ["Automatische Pipeline", "Geplantes Nachtrainieren", "Drift-Warnungen"]
 tools: ["Python", "Prophet", "statsforecast", "LightGBM", "scikit-learn", "Looker Studio"]
 faq:
-  - q: { en: "How much history do I need?", es: "¿Cuánto historial necesito?" }
+  - q: { en: "How much history do I need?", es: "¿Cuánto historial necesito?", pt: "De quanto histórico eu preciso?", fr: "De quel historique ai-je besoin ?", de: "Wie viel Historie brauche ich?" }
     a:
       en: "At least two full seasonal cycles, for example 24 months for monthly seasonality. With less I tell you in the audit and propose a baseline only."
       es: "Al menos dos ciclos estacionales completos, por ejemplo 24 meses si hay estacionalidad anual. Con menos te lo digo en la auditoría y propongo solo una línea base."
-  - q: { en: "What if the model does not beat the baseline?", es: "¿Y si el modelo no le gana a la línea base?" }
+      pt: "Pelo menos dois ciclos sazonais completos, por exemplo 24 meses se houver sazonalidade anual. Com menos que isso, aviso você na auditoria e proponho apenas uma linha de base."
+      fr: "Au moins deux cycles saisonniers complets, par exemple 24 mois en cas de saisonnalité annuelle. Avec moins, je vous le dis dans l’audit et je ne propose qu’un modèle de référence."
+      de: "Mindestens zwei vollständige Saisonzyklen, etwa 24 Monate bei jährlicher Saisonalität. Bei weniger sage ich es Ihnen in der Prüfung und schlage nur eine Baseline vor."
+  - q: { en: "What if the model does not beat the baseline?", es: "¿Y si el modelo no le gana a la línea base?", pt: "E se o modelo não superar a linha de base?", fr: "Et si le modèle ne bat pas le modèle de référence ?", de: "Was, wenn das Modell die Baseline nicht schlägt?" }
     a:
       en: "The report says so and recommends the baseline. A model that does not earn its complexity does not ship."
       es: "El informe lo dice y recomienda la línea base. Un modelo que no justifica su complejidad no se entrega."
-  - q: { en: "Do I need to give you access to my systems?", es: "¿Tengo que darte acceso a mis sistemas?" }
+      pt: "O relatório diz isso e recomenda a linha de base. Um modelo que não justifica sua complexidade não é entregue."
+      fr: "Le rapport l’indique et recommande le modèle de référence. Un modèle qui ne justifie pas sa complexité n’est pas livré."
+      de: "Der Bericht sagt das und empfiehlt die Baseline. Ein Modell, das seine Komplexität nicht rechtfertigt, wird nicht ausgeliefert."
+  - q: { en: "Do I need to give you access to my systems?", es: "¿Tengo que darte acceso a mis sistemas?", pt: "Preciso dar acesso aos meus sistemas?", fr: "Dois-je vous donner accès à mes systèmes ?", de: "Muss ich Ihnen Zugriff auf meine Systeme geben?" }
     a:
       en: "No. A CSV or spreadsheet export is enough for Basic and Standard. Operational needs read access to the source."
       es: "No. Un CSV o una hoja exportada basta para Básico y Estándar. Operativo sí necesita acceso de lectura a la fuente."
+      pt: "Não. Um CSV ou uma planilha exportada basta para o Básico e o Padrão. O Operativo precisa de acesso de leitura à fonte."
+      fr: "Non. Un CSV ou une feuille de calcul exportée suffit pour Basique et Standard. Operativo, lui, a besoin d’un accès en lecture à la source."
+      de: "Nein. Für Basis und Standard genügt ein CSV oder eine exportierte Tabelle. Operativo braucht Lesezugriff auf die Quelle."

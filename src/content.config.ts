@@ -1,9 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { serviceSchema } from './lib/services-schema';
-
-const t = z.object({ en: z.string(), es: z.string() });
+import { serviceSchema, bilingual as t } from './lib/services-schema';
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/projects' }),

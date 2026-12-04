@@ -5,7 +5,8 @@
  *     https://mrjalil.com (misma ruta y query): 301 en GET/HEAD, 308 en los demás métodos
  *     (p. ej. POST /api/contact) para que el navegador repita el método y el cuerpo;
  *   - /muestras y /muestras/* → 301 a /es/muestras/* (atajo en español);
- *   - POST /api/contact (fase 1c).
+ *   - POST /api/contact (fase 1c);
+ *   - página 404 en el idioma de la ruta (/es/, /pt/, /fr/, /de/; sin prefijo, inglés).
  * Lo demás lo sirven los assets estáticos. Las URLs de vista previa de versiones
  * (<alias>-personal.jalilsynth.workers.dev) no se redirigen.
  */
@@ -33,6 +34,24 @@ export function muestrasRedirect(url: URL): Response | null {
   return Response.redirect(`${url.origin}/es${p}${url.search}`, 301);
 }
 
+/** Prefijo de idioma de una ruta, para elegir la página 404. */
+export function notFoundPath(pathname: string): string {
+  const m = pathname.match(/^\/(es|pt|fr|de)(\/|$)/);
+  return m ? `/${m[1]}/404/` : '/404';
+}
+
+/** Si el asset no existe, responde con la 404 del idioma (estado 404). */
+export async function withNotFound(req: Request, url: URL, assets: Env['ASSETS']): Promise<Response> {
+  const res = await assets.fetch(req);
+  if (res.status !== 404 || (req.method !== 'GET' && req.method !== 'HEAD')) return res;
+  const page = await assets.fetch(new Request(new URL(notFoundPath(url.pathname), url.origin), { method: 'GET' }));
+  if (!page.ok) return res;
+  // Conserva las cabeceras del asset (las de public/_headers: CSP, etc.).
+  const headers = new Headers(page.headers);
+  headers.set('cache-control', 'no-store');
+  return new Response(req.method === 'HEAD' ? null : page.body, { status: 404, headers });
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
@@ -40,6 +59,6 @@ export default {
     if (redirect) return redirect;
     if (url.pathname === '/api/contact') return handleContact(req, env);
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
-    return env.ASSETS.fetch(req);
+    return withNotFound(req, url, env.ASSETS);
   },
 };

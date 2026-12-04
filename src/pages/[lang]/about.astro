@@ -1,0 +1,9 @@
+---
+import View from '../../views/About.astro';
+import { EXTRA_LANGS } from '../../i18n/ui';
+
+// pt, fr y de comparten esta página; el español tiene la suya en /es/ y el inglés en la raíz.
+export const getStaticPaths = () => EXTRA_LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params as { lang: (typeof EXTRA_LANGS)[number] };
+---
+<View lang={lang} />

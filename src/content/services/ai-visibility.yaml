@@ -1,52 +1,91 @@
 division: web
 order: 4
 draft: false
-title: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA" }
+title: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA", pt: "Auditoria de visibilidade em IA", fr: "Audit de visibilité dans les IA", de: "KI-Sichtbarkeitsaudit" }
 tagline:
   en: "Find out what ChatGPT, Gemini, Perplexity and Copilot say about your business, and what to fix so they describe you correctly."
   es: "Descubre qué dicen ChatGPT, Gemini, Perplexity y Copilot de tu negocio y qué corregir para que te describan bien."
+  pt: "Descubra o que ChatGPT, Gemini, Perplexity e Copilot dizem sobre o seu negócio e o que corrigir para que descrevam você corretamente."
+  fr: "Découvrez ce que ChatGPT, Gemini, Perplexity et Copilot disent de votre entreprise, et ce qu’il faut corriger pour qu’ils la décrivent correctement."
+  de: "Finden Sie heraus, was ChatGPT, Gemini, Perplexity und Copilot über Ihr Unternehmen sagen und was Sie korrigieren müssen, damit sie es richtig beschreiben."
 problem:
   en: "More and more customers ask an AI assistant instead of searching on Google. If your site has no structured data and your listings disagree with each other, the assistant guesses, names a competitor or gets your address wrong."
   es: "Cada vez más clientes le preguntan a un asistente de IA en lugar de buscar en Google. Si tu sitio no tiene datos estructurados y tus fichas se contradicen, el asistente adivina, nombra a un competidor o se equivoca de dirección."
+  pt: "Cada vez mais clientes perguntam a um assistente de IA em vez de pesquisar no Google. Se o seu site não tem dados estruturados e os seus perfis se contradizem, o assistente chuta, cita um concorrente ou erra o endereço."
+  fr: "De plus en plus de clients posent leurs questions à un assistant d’IA plutôt que de chercher sur Google. Si votre site n’a pas de données structurées et que vos fiches se contredisent, l’assistant devine, cite un concurrent ou se trompe d’adresse."
+  de: "Immer mehr Kunden fragen einen KI-Assistenten, statt bei Google zu suchen. Wenn Ihre Website keine strukturierten Daten hat und Ihre Einträge einander widersprechen, rät der Assistent, nennt einen Wettbewerber oder gibt die falsche Adresse an."
 process:
   - en: "Test 20 to 30 questions a customer would ask, in each assistant, and record how it answers about you and your competitors."
     es: "Pruebo de 20 a 30 preguntas que haría un cliente, en cada asistente, y registro cómo responde sobre ti y sobre tu competencia."
+    pt: "Testo de 20 a 30 perguntas que um cliente faria, em cada assistente, e registro como ele responde sobre você e sobre a concorrência."
+    fr: "Je teste de 20 à 30 questions qu’un client poserait, dans chaque assistant, et je consigne comment il répond sur vous et sur vos concurrents."
+    de: "Ich teste 20 bis 30 Fragen, die ein Kunde stellen würde, in jedem Assistenten und halte fest, wie er über Sie und Ihre Wettbewerber antwortet."
   - en: "Review your site: schema.org markup, llms.txt, crawler access, FAQ wording and consistency of name, address and phone across listings."
     es: "Reviso tu sitio: marcado schema.org, llms.txt, acceso de rastreadores, redacción de las preguntas frecuentes y consistencia de nombre, dirección y teléfono en tus fichas."
+    pt: "Reviso o seu site: marcação schema.org, llms.txt, acesso de rastreadores, redação das perguntas frequentes e consistência de nome, endereço e telefone nos seus perfis."
+    fr: "Je passe en revue votre site : balisage schema.org, llms.txt, accès des robots d’exploration, rédaction de la FAQ et cohérence du nom, de l’adresse et du téléphone dans vos fiches."
+    de: "Ich prüfe Ihre Website: schema.org-Markup, llms.txt, Zugriff für Crawler, Formulierung der FAQ sowie Konsistenz von Name, Adresse und Telefonnummer in Ihren Einträgen."
   - en: "Deliver a report with the gaps ranked by effort and impact, and the exact fixes."
     es: "Entrego un informe con las brechas ordenadas por esfuerzo e impacto, y las correcciones exactas."
+    pt: "Entrego um relatório com as lacunas ordenadas por esforço e impacto, e as correções exatas."
+    fr: "Je remets un rapport avec les écarts classés par effort et par impact, et les corrections précises."
+    de: "Ich liefere einen Bericht mit den Lücken, geordnet nach Aufwand und Wirkung, und den genauen Korrekturen."
   - en: "Repeat the same questions 30 days after the fixes and compare."
     es: "Repito las mismas preguntas 30 días después de las correcciones y comparo."
+    pt: "Repito as mesmas perguntas 30 dias após as correções e comparo."
+    fr: "Je repose les mêmes questions 30 jours après les corrections et je compare."
+    de: "Ich stelle dieselben Fragen 30 Tage nach den Korrekturen erneut und vergleiche."
 metric:
-  label: { en: "Test questions where the assistant describes you correctly", es: "Preguntas de prueba donde el asistente te describe bien" }
+  label: { en: "Test questions where the assistant describes you correctly", es: "Preguntas de prueba donde el asistente te describe bien", pt: "Perguntas de teste em que o assistente descreve você corretamente", fr: "Questions de test pour lesquelles l’assistant vous décrit correctement", de: "Testfragen, bei denen der Assistent Sie korrekt beschreibt" }
   how:
     en: "The same list of questions, asked before and 30 days after the fixes. We count the answers that name you with correct data. The result is in the final report."
     es: "La misma lista de preguntas, antes y 30 días después de las correcciones. Contamos las respuestas que te nombran con datos correctos. El resultado va en el informe final."
+    pt: "A mesma lista de perguntas, feita antes e 30 dias depois das correções. Contamos as respostas que citam você com dados corretos. O resultado vai no relatório final."
+    fr: "La même liste de questions, posée avant puis 30 jours après les corrections. Nous comptons les réponses qui vous citent avec des données exactes. Le résultat figure dans le rapport final."
+    de: "Dieselbe Fragenliste, gestellt vor und 30 Tage nach den Korrekturen. Wir zählen die Antworten, die Sie mit korrekten Daten nennen. Das Ergebnis steht im Abschlussbericht."
 packages:
   - id: audit
-    name: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA" }
+    name: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA", pt: "Auditoria de visibilidade em IA", fr: "Audit de visibilité dans les IA", de: "KI-Sichtbarkeitsaudit" }
     mxn: { amount: 3900, quote: true }
     usd: { amount: 250, quote: true }
     note:
       en: "Price depends on the number of locations and languages. Tell me about your business and I send a quote."
       es: "El precio depende de las sedes y los idiomas. Cuéntame de tu negocio y te envío una cotización."
+      pt: "O preço depende do número de unidades e de idiomas. Conte-me sobre o seu negócio e eu envio um orçamento."
+      fr: "Le prix dépend du nombre d’établissements et de langues. Parlez-moi de votre entreprise et je vous envoie un devis."
+      de: "Der Preis hängt von der Anzahl der Standorte und Sprachen ab. Erzählen Sie mir von Ihrem Unternehmen, dann schicke ich Ihnen ein Angebot."
     deliverables:
       en: ["Test of 20 to 30 questions in ChatGPT, Gemini, Perplexity and Copilot", "Site and listings review", "Report with ranked fixes", "Re-test at 30 days"]
       es: ["Prueba de 20 a 30 preguntas en ChatGPT, Gemini, Perplexity y Copilot", "Revisión del sitio y de las fichas", "Informe con correcciones priorizadas", "Nueva prueba a los 30 días"]
+      pt: ["Teste de 20 a 30 perguntas no ChatGPT, Gemini, Perplexity e Copilot", "Revisão do site e dos perfis", "Relatório com correções priorizadas", "Novo teste aos 30 dias"]
+      fr: ["Test de 20 à 30 questions dans ChatGPT, Gemini, Perplexity et Copilot", "Revue du site et des fiches", "Rapport avec corrections priorisées", "Nouveau test à 30 jours"]
+      de: ["Test mit 20 bis 30 Fragen in ChatGPT, Gemini, Perplexity und Copilot", "Prüfung von Website und Einträgen", "Bericht mit priorisierten Korrekturen", "Erneuter Test nach 30 Tagen"]
 notes:
   - en: "No provider can guarantee appearances in AI answers. We work to maximize the probability and we measure results."
     es: "Ningún proveedor puede garantizar apariciones en respuestas de IA; trabajamos para maximizar la probabilidad y medimos resultados."
+    pt: "Nenhum fornecedor pode garantir aparições em respostas de IA; trabalhamos para maximizar a probabilidade e medimos os resultados."
+    fr: "Aucun prestataire ne peut garantir d’apparaître dans les réponses des IA ; je travaille à maximiser cette probabilité et je mesure les résultats."
+    de: "Kein Anbieter kann Erwähnungen in KI-Antworten garantieren; wir arbeiten darauf hin, die Wahrscheinlichkeit zu erhöhen, und messen die Ergebnisse."
 tools: ["Google Search Console", "Schema Markup Validator", "Rich Results Test", "Google Business Profile", "Google Sheets"]
 faq:
-  - q: { en: "Can you guarantee my business will appear in ChatGPT?", es: "¿Pueden garantizar que mi negocio salga en ChatGPT?" }
+  - q: { en: "Can you guarantee my business will appear in ChatGPT?", es: "¿Pueden garantizar que mi negocio salga en ChatGPT?", pt: "Você pode garantir que o meu negócio apareça no ChatGPT?", fr: "Pouvez-vous garantir que mon entreprise apparaîtra dans ChatGPT ?", de: "Können Sie garantieren, dass mein Unternehmen in ChatGPT erscheint?" }
     a:
       en: "No, and nobody honest can. The assistants change their answers and their sources. What I can do is remove the causes that make them get you wrong, and measure the change with the same questions."
       es: "No, y nadie que sea honesto puede. Los asistentes cambian sus respuestas y sus fuentes. Lo que sí hago es quitar las causas por las que se equivocan contigo y medir el cambio con las mismas preguntas."
-  - q: { en: "Do you make the fixes too?", es: "¿También hago las correcciones?" }
+      pt: "Não, e ninguém honesto pode. Os assistentes mudam suas respostas e suas fontes. O que eu faço é eliminar as causas que levam o assistente a errar sobre você e medir a mudança com as mesmas perguntas."
+      fr: "Non, et personne d’honnête ne le peut. Les assistants changent leurs réponses et leurs sources. Ce que je peux faire, c’est supprimer les causes qui les poussent à se tromper sur vous et mesurer le changement avec les mêmes questions."
+      de: "Nein, und das kann niemand seriös. Die Assistenten ändern ihre Antworten und ihre Quellen. Ich kann die Ursachen beseitigen, die sie bei Ihnen falsch liegen lassen, und die Veränderung mit denselben Fragen messen."
+  - q: { en: "Do you make the fixes too?", es: "¿También hago las correcciones?", pt: "Você também faz as correções?", fr: "Faites-vous aussi les corrections ?", de: "Setzen Sie die Korrekturen auch um?" }
     a:
       en: "The audit tells you what to change and how. If your site is one of mine, I apply the fixes. If it is on another platform, your developer can follow the report."
       es: "La auditoría te dice qué cambiar y cómo. Si tu sitio es de los míos, aplico las correcciones. Si está en otra plataforma, tu desarrollador puede seguir el informe."
-  - q: { en: "How is this different from SEO?", es: "¿En qué se diferencia del SEO?" }
+      pt: "A auditoria diz o que mudar e como. Se o seu site é um dos meus, eu aplico as correções. Se está em outra plataforma, o seu desenvolvedor pode seguir o relatório."
+      fr: "L’audit vous dit quoi changer et comment. Si votre site est l’un des miens, j’applique les corrections. S’il est sur une autre plateforme, votre développeur peut suivre le rapport."
+      de: "Das Audit sagt Ihnen, was Sie ändern müssen und wie. Wenn Ihre Website eine von mir ist, setze ich die Korrekturen um. Liegt sie auf einer anderen Plattform, kann Ihr Entwickler dem Bericht folgen."
+  - q: { en: "How is this different from SEO?", es: "¿En qué se diferencia del SEO?", pt: "Qual a diferença para o SEO?", fr: "En quoi est-ce différent du SEO ?", de: "Wie unterscheidet sich das von SEO?" }
     a:
       en: "SEO targets the Google results page. This audit looks at how language models read and summarize you. They share a base (structured data, consistent listings), so the report covers both."
       es: "El SEO apunta a la página de resultados de Google. Esta auditoría mira cómo te leen y resumen los modelos de lenguaje. Comparten base (datos estructurados, fichas consistentes), así que el informe cubre ambos."
+      pt: "O SEO mira a página de resultados do Google. Esta auditoria olha como os modelos de linguagem leem e resumem você. Eles compartilham uma base (dados estruturados, perfis consistentes), então o relatório cobre os dois."
+      fr: "Le SEO vise la page de résultats de Google. Cet audit examine comment les modèles de langage vous lisent et vous résument. Ils partagent une base (données structurées, fiches cohérentes), donc le rapport couvre les deux."
+      de: "SEO zielt auf die Google-Ergebnisseite. Dieses Audit untersucht, wie Sprachmodelle Sie lesen und zusammenfassen. Beide haben eine gemeinsame Grundlage (strukturierte Daten, konsistente Einträge), deshalb deckt der Bericht beides ab."

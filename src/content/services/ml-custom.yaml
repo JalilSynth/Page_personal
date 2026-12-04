@@ -1,60 +1,99 @@
 division: data-ai
 order: 3
 draft: false
-title: { en: "Custom machine learning", es: "Machine learning a la medida" }
+title: { en: "Custom machine learning", es: "Machine learning a la medida", pt: "Machine learning sob medida", fr: "Machine learning sur mesure", de: "Maßgeschneidertes Machine Learning" }
 tagline:
   en: "Churn, lead scoring or fraud models, judged by the metric that matters and explained with SHAP."
   es: "Modelos de abandono, calificación de leads o fraude, juzgados con la métrica que importa y explicados con SHAP."
+  pt: "Modelos de churn, lead scoring ou fraude, avaliados pela métrica que importa e explicados com SHAP."
+  fr: "Des modèles de churn, de lead scoring ou de fraude, jugés sur la métrique qui compte et expliqués avec SHAP."
+  de: "Modelle für Churn, Lead Scoring oder Betrug, bewertet an der Kennzahl, auf die es ankommt, und mit SHAP erklärt."
 problem:
   en: "You suspect your data can tell you which customers will leave, which leads will buy or which transactions are fraud, but you have no way to check without building it."
   es: "Sospechas que tus datos pueden decirte qué clientes se van, qué leads van a comprar o qué transacciones son fraude, pero no hay forma de comprobarlo sin construirlo."
+  pt: "Você suspeita que seus dados podem dizer quais clientes vão embora, quais leads vão comprar ou quais transações são fraude, mas não há como comprovar sem construir o modelo."
+  fr: "Vous soupçonnez que vos données peuvent vous dire quels clients vont partir, quels leads vont acheter ou quelles transactions sont frauduleuses, mais il n’y a aucun moyen de le vérifier sans construire le modèle."
+  de: "Sie vermuten, dass Ihre Daten verraten können, welche Kunden abwandern, welche Leads kaufen werden oder welche Transaktionen Betrug sind, aber ohne ein gebautes Modell lässt sich das nicht überprüfen."
 process:
   - en: "Define the target and the cost of each error, so we optimize something real."
     es: "Definimos el objetivo y el costo de cada tipo de error, para optimizar algo real."
+    pt: "Definimos o alvo e o custo de cada tipo de erro, para otimizar algo real."
+    fr: "Nous définissons la cible et le coût de chaque type d’erreur, pour optimiser quelque chose de concret."
+    de: "Wir legen das Ziel und die Kosten jeder Fehlerart fest, damit wir etwas Reales optimieren."
   - en: "Features and a baseline rule (your current process) to beat."
     es: "Variables y una regla base (tu proceso actual) a la que hay que ganarle."
+    pt: "Variáveis e uma regra de base (o seu processo atual) a ser superada."
+    fr: "Des variables et une règle de référence (votre processus actuel) à battre."
+    de: "Merkmale und eine Basisregel (Ihr aktueller Prozess), die es zu schlagen gilt."
   - en: "Train, tune and validate with a time-based split. Report PR-AUC, precision at k and SHAP explanations."
     es: "Entreno, ajusto y valido con corte temporal. Reporto PR-AUC, precisión en k y explicaciones SHAP."
+    pt: "Treino, ajusto e valido com divisão temporal. Reporto PR-AUC, precisão em k e explicações SHAP."
+    fr: "J’entraîne, j’ajuste et je valide avec une coupe temporelle. Je rapporte la PR-AUC, la précision à k et des explications SHAP."
+    de: "Ich trainiere, optimiere und validiere mit zeitlicher Trennung. Ich berichte PR-AUC, Precision at k und SHAP-Erklärungen."
   - en: "In production: the model served behind an endpoint, with monitoring and documentation."
     es: "En producción: el modelo servido detrás de un endpoint, con monitoreo y documentación."
+    pt: "Em produção: o modelo servido por trás de um endpoint, com monitoramento e documentação."
+    fr: "En production : le modèle servi derrière un endpoint, avec monitoring et documentation."
+    de: "In Produktion: das Modell hinter einem Endpoint bereitgestellt, mit Monitoring und Dokumentation."
 metric:
-  label: { en: "Lift over your current rule", es: "Mejora sobre tu regla actual" }
+  label: { en: "Lift over your current rule", es: "Mejora sobre tu regla actual", pt: "Ganho sobre a sua regra atual", fr: "Gain par rapport à votre règle actuelle", de: "Verbesserung gegenüber Ihrer aktuellen Regel" }
   how:
     en: "Precision at the top k predictions compared with your current rule on a held-out period. The proof of concept ends with this one number."
     es: "Precisión en las k primeras predicciones comparada con tu regla actual en un periodo reservado. La prueba de concepto termina con ese número."
+    pt: "Precisão nas k primeiras previsões, comparada com a sua regra atual em um período reservado. A prova de conceito termina com esse número."
+    fr: "Précision sur les k premières prédictions, comparée à votre règle actuelle sur une période mise de côté. La preuve de concept se termine sur ce chiffre."
+    de: "Precision bei den k wahrscheinlichsten Vorhersagen, verglichen mit Ihrer aktuellen Regel in einem zurückgehaltenen Zeitraum. Der Proof of Concept endet mit genau dieser Zahl."
 packages:
   - id: poc
-    name: { en: "Proof of concept", es: "Prueba de concepto" }
+    name: { en: "Proof of concept", es: "Prueba de concepto", pt: "Prova de conceito", fr: "Preuve de concept", de: "Proof of Concept" }
     mxn: { amount: 14900 }
     usd: { amount: 850 }
     deliverables:
       en: ["Churn, lead scoring or fraud", "Metrics report", "SHAP explanations"]
       es: ["Churn, lead scoring o fraude", "Métricas", "Explicaciones SHAP"]
+      pt: ["Churn, lead scoring ou fraude", "Métricas", "Explicações SHAP"]
+      fr: ["Churn, lead scoring ou fraude", "Métriques", "Explications SHAP"]
+      de: ["Churn, Lead Scoring oder Betrug", "Kennzahlen", "SHAP-Erklärungen"]
   - id: production
-    name: { en: "In production", es: "En producción" }
+    name: { en: "In production", es: "En producción", pt: "Em produção", fr: "En production", de: "Im Betrieb" }
     mxn: { amount: 34900 }
     usd: { amount: 1950 }
     deliverables:
       en: ["Model served behind an endpoint", "Monitoring", "Documentation"]
       es: ["Modelo servido", "Monitoreo", "Documentación"]
+      pt: ["Modelo servido", "Monitoramento", "Documentação"]
+      fr: ["Modèle servi", "Monitoring", "Documentation"]
+      de: ["Bereitgestelltes Modell", "Monitoring", "Dokumentation"]
   - id: retainer
-    name: { en: "Retainer", es: "Retainer" }
+    name: { en: "Retainer", es: "Retainer", pt: "Retainer", fr: "Retainer", de: "Retainer" }
     mxn: { amount: 9900, per: month }
     usd: { amount: 560, per: month }
     deliverables:
       en: ["Improvements", "Retraining"]
       es: ["Mejoras", "Reentrenos"]
+      pt: ["Melhorias", "Retreinamentos"]
+      fr: ["Améliorations", "Réentraînements"]
+      de: ["Verbesserungen", "Nachtrainings"]
 tools: ["Python", "scikit-learn", "XGBoost", "SHAP", "Optuna", "DuckDB"]
 faq:
-  - q: { en: "How many records do I need?", es: "¿Cuántos registros necesito?" }
+  - q: { en: "How many records do I need?", es: "¿Cuántos registros necesito?", pt: "De quantos registros eu preciso?", fr: "De combien d’enregistrements ai-je besoin ?", de: "Wie viele Datensätze brauche ich?" }
     a:
       en: "It depends on how rare the event is. As a rule, at least a few hundred examples of the rare class. I check this in the first week and tell you if it is not enough."
       es: "Depende de qué tan raro sea el evento. Como regla, al menos unos cientos de ejemplos de la clase rara. Lo reviso en la primera semana y te digo si no alcanza."
-  - q: { en: "Will you use my data to train anything else?", es: "¿Usarás mis datos para entrenar otra cosa?" }
+      pt: "Depende de quão raro é o evento. Como regra, pelo menos algumas centenas de exemplos da classe rara. Verifico isso na primeira semana e aviso você se não for suficiente."
+      fr: "Cela dépend de la rareté de l’événement. En règle générale, au moins quelques centaines d’exemples de la classe rare. Je le vérifie dans la première semaine et je vous dis si cela ne suffit pas."
+      de: "Das hängt davon ab, wie selten das Ereignis ist. Als Faustregel braucht es mindestens einige hundert Beispiele der seltenen Klasse. Ich prüfe das in der ersten Woche und sage Ihnen, wenn es nicht reicht."
+  - q: { en: "Will you use my data to train anything else?", es: "¿Usarás mis datos para entrenar otra cosa?", pt: "Você vai usar meus dados para treinar outra coisa?", fr: "Utiliserez-vous mes données pour entraîner autre chose ?", de: "Verwenden Sie meine Daten, um etwas anderes zu trainieren?" }
     a:
       en: "No. Your data stays in your environment or is deleted from mine when the project closes."
       es: "No. Tus datos se quedan en tu entorno o se borran del mío al cerrar el proyecto."
-  - q: { en: "Do you do deep learning?", es: "¿Haces deep learning?" }
+      pt: "Não. Seus dados ficam no seu ambiente ou são apagados do meu ao encerrar o projeto."
+      fr: "Non. Vos données restent dans votre environnement ou sont supprimées du mien à la clôture du projet."
+      de: "Nein. Ihre Daten bleiben in Ihrer Umgebung oder werden bei Projektabschluss aus meiner gelöscht."
+  - q: { en: "Do you do deep learning?", es: "¿Haces deep learning?", pt: "Você faz deep learning?", fr: "Faites-vous du deep learning ?", de: "Machen Sie Deep Learning?" }
     a:
       en: "Only when it beats gradient boosting on your data. For tabular data it usually does not."
       es: "Solo cuando le gana a gradient boosting con tus datos. En datos tabulares casi nunca lo hace."
+      pt: "Só quando ele supera o gradient boosting com os seus dados. Em dados tabulares, quase nunca supera."
+      fr: "Seulement quand il bat le gradient boosting sur vos données. Sur des données tabulaires, ce n’est presque jamais le cas."
+      de: "Nur, wenn es auf Ihren Daten Gradient Boosting schlägt. Bei tabellarischen Daten ist das fast nie der Fall."

@@ -1,4 +1,5 @@
 ---
+import { turnstileLang } from '../i18n/bundle';
 import Base from '../layouts/Base.astro';
 import Button3D from '../components/Button3D.astro';
 import { useT } from '../i18n/utils';
@@ -49,7 +50,7 @@ const prefill = { service: t('contact.prefill.service'), package: t('contact.pre
         <label for="c-website">{t('contact.honeypot')}</label>
         <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
-      <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" data-language={lang} data-size="flexible"></div>
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" data-language={turnstileLang[lang]} data-size="flexible"></div>
       <p class="privacy">{t('contact.privacy')}</p>
       <div class="actions" data-light>
         <Button3D type="submit">{t('contact.send')}</Button3D>

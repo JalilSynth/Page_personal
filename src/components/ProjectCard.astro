@@ -1,4 +1,5 @@
 ---
+import { tx } from '../lib/services-schema';
 import type { CollectionEntry } from 'astro:content';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -13,13 +14,13 @@ const H = `h${level}` as 'h2' | 'h3';
   <header>
     <span class={`chip chip--${d.status}`}>{t(`status.${d.status}`)}</span>
     <H class="name">{d.title}</H>
-    <p class="tag">{d.tagline[lang]}</p>
+    <p class="tag">{tx(d.tagline, lang)}</p>
   </header>
   {full && (
     <dl>
-      <dt class="eyebrow">{t('projects.problem')}</dt><dd>{d.problem[lang]}</dd>
-      <dt class="eyebrow">{t('projects.approach')}</dt><dd>{d.approach[lang]}</dd>
-      {d.role && <><dt class="eyebrow">{t('projects.role')}</dt><dd>{d.role[lang]}</dd></>}
+      <dt class="eyebrow">{t('projects.problem')}</dt><dd>{tx(d.problem, lang)}</dd>
+      <dt class="eyebrow">{t('projects.approach')}</dt><dd>{tx(d.approach, lang)}</dd>
+      {d.role && <><dt class="eyebrow">{t('projects.role')}</dt><dd>{tx(d.role, lang)}</dd></>}
     </dl>
   )}
   <ul class="stack" aria-label={t('projects.stack')}>

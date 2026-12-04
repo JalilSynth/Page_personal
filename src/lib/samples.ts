@@ -1,6 +1,11 @@
 /** Catálogo de sitios de muestra (índice /samples y /es/muestras) y registro de créditos. */
+import type { Lang } from '../i18n/ui';
+import { isExtra, locales } from '../i18n/bundle';
+
+export type SampleSlug = 'tierra-alta' | 'clinica-alba' | 'grupo-basalto' | 'rivera-ochoa' | 'academia-polar' | 'cafecito-riquito';
+
 export interface Sample {
-  slug: string;
+  slug: SampleSlug;
   name: string;
   /** Capturas: archivo en src/assets/samples/<slug>.png (generado con scripts/capture-samples.mjs). */
   sector: { es: string; en: string };
@@ -250,3 +255,9 @@ export const credits: Credit[] = [
     use: { es: 'Ninguna: no se usan fotos de terceros', en: 'None: no third-party photos are used' },
   },
 ];
+
+/** Textos de la ficha del índice en el idioma pedido (pt/fr/de vienen de src/i18n/locales). */
+export function sampleText(s: Sample, lang: Lang): { sector: string; blurb: string; tags: readonly string[] } {
+  if (isExtra(lang)) return locales[lang].samples[s.slug];
+  return { sector: s.sector[lang], blurb: s.blurb[lang], tags: s.tags[lang] };
+}

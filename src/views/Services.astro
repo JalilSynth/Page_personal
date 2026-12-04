@@ -1,4 +1,5 @@
 ---
+import { tx } from '../lib/services-schema';
 import Base from '../layouts/Base.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import Price from '../components/Price.astro';
@@ -40,12 +41,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <li>
                 <article class="card plate">
                   <p class="hud code">{pad(i + 1)}.{j + 1}</p>
-                  <h3><a href={href(lang, `/services/${s.id}`)}>{s.data.title[lang]}</a></h3>
-                  <p class="tag">{s.data.tagline[lang]}</p>
-                  <p class="metric"><span class="eyebrow">{t('services.metric')}</span><br />{s.data.metric.label[lang]}</p>
+                  <h3><a href={href(lang, `/services/${s.id}`)}>{tx(s.data.title, lang)}</a></h3>
+                  <p class="tag">{tx(s.data.tagline, lang)}</p>
+                  <p class="metric"><span class="eyebrow">{t('services.metric')}</span><br />{tx(s.data.metric.label, lang)}</p>
                   <div class="foot">
                     <Price lang={lang} mxn={c?.mxn} usd={cu?.usd} />
-                    {am && au && <Price lang={lang} mxn={am.mxn} usd={au.usd} label={am.name[lang]} />}
+                    {am && au && <Price lang={lang} mxn={am.mxn} usd={au.usd} label={tx(am.name, lang)} />}
                     <p class="hud">{s.data.packages.length} {t(s.data.packages.length === 1 ? 'services.packageOne' : 'services.packagesCount')}</p>
                   </div>
                 </article>

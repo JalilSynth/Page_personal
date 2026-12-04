@@ -3,15 +3,17 @@ import Base from '../layouts/Base.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { nowUpdated } from '../lib/site';
+import { intlLocale } from '../i18n/bundle';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const updated = new Intl.DateTimeFormat(intlLocale(lang), { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${nowUpdated}T00:00:00Z`));
 ---
 <Base lang={lang} title={t('now.title')}>
   <div class="wrap page">
     <h1>{t('now.title')}</h1>
     <p class="lead prose-ui">{t('now.lead')}</p>
-    <p class="hud">{t('now.updated')}: <b><time datetime={nowUpdated}>{nowUpdated}</time></b></p>
+    <p class="hud">{t('now.updated')}: <b><time datetime={nowUpdated}>{updated}</time></b></p>
     <ol class="items">{t('now.items').map((i) => <li>{i}</li>)}</ol>
   </div>
 </Base>
