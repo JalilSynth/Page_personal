@@ -22,7 +22,7 @@ export const ui = {
     'home.subtitle': 'I make AI and data work in the real world.',
     'home.title': 'Jalil Muñoz Robles',
     'home.lead':
-      'I build probabilistic forecasts and machine-learning systems that run in production: from the physics of the problem to the pipeline that keeps it honest.',
+      'I design and ship AI systems that work outside the notebook: LLM apps and agents, machine-learning models and the data pipelines underneath them, built with a physicist’s habit of checking what is actually true.',
     'home.cta.projects': 'See projects',
     'home.cta.contact': 'Get in touch',
     'home.open': 'Open to data science and ML roles · Remote, Toluca or Mexico City · EN / ES / DE',
@@ -188,7 +188,7 @@ export const ui = {
     'home.subtitle': 'Hago que la IA y los datos funcionen en el mundo real.',
     'home.title': 'Jalil Muñoz Robles',
     'home.lead':
-      'Construyo pronósticos probabilísticos y sistemas de machine learning que corren en producción: desde la física del problema hasta el pipeline que lo mantiene honesto.',
+      'Diseño y llevo a producción sistemas de IA que funcionan fuera del notebook: aplicaciones con LLMs y agentes, modelos de machine learning y los pipelines de datos que los sostienen, con el hábito de físico de comprobar qué es cierto.',
     'home.cta.projects': 'Ver proyectos',
     'home.cta.contact': 'Contacto',
     'home.open': 'Busco roles de ciencia de datos y ML · Remoto, Toluca o CDMX · ES / EN / DE',
