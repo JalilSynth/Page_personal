@@ -6,8 +6,8 @@
  * está a la vista; espera a `load` y a un momento ocioso para no competir con
  * el primer render.
  *
- * También lleva el avance del scroll sobre el hero (--hero-p, 0–1) para el
- * alejamiento de la cámara, el desvanecido del texto (--hero-q) y, sin WebGL,
+ * También lleva el avance del scroll sobre el hero (p, 0–1) para el
+ * alejamiento de la cámara, el desvanecido del texto y, sin WebGL,
  * el cambio del póster a la vista de los 8 planetas. El espacio de scroll lo
  * reserva el CSS desde el primer render; si no lo hay (reduced-motion), no hace nada.
  */
@@ -18,36 +18,54 @@ interface Labels {
   planets: Record<string, string>;
 }
 
-/** Avance del scroll: p sobre la pista de la escena pegada; q sobre la salida del texto. */
+/**
+ * Avance del scroll: p sobre la pista de la escena pegada; q sobre la salida del texto.
+ * Escribe `opacity` directo en los pocos elementos que la usan (no variables CSS en
+ * el hero: invalidarían el estilo de todo el póster SVG en cada frame). El valor de p
+ * queda en data-p para las pruebas. Lo medido del layout se cachea hasta un resize.
+ */
 function trackScroll(host: HTMLElement, onP: (p: number) => void): void {
   const stage = host.querySelector<HTMLElement>('.hero__stage');
   const inner = host.querySelector<HTMLElement>('.hero__inner');
   const header = document.querySelector<HTMLElement>('header.top');
+  const poster = host.querySelector<SVGElement>('[data-poster]');
+  const all = [...host.querySelectorAll<SVGElement>('.poster--all')];
   if (!stage || !inner) return;
+  const clamp = (x: number) => Math.min(1, Math.max(0, x));
   let raf = 0;
   let last = -1;
-  const measure = () => {
-    raf = 0;
-    if (getComputedStyle(host).getPropertyValue('--hero-on').trim() !== '1') return; // sin pista (reduced-motion)
+  let box: { on: boolean; top: number; run: number; out: number; y0: number } | null = null;
+  const layout = () => {
+    const on = getComputedStyle(host).getPropertyValue('--hero-on').trim() === '1'; // sin pista con reduced-motion
     const top = header ? header.getBoundingClientRect().height : 0;
     host.style.setProperty('--hdr', `${top}px`);
-    const r = host.getBoundingClientRect();
-    const run = r.height - stage.offsetHeight;
-    const y = top - r.top;
-    const p = run > 0 ? Math.min(1, Math.max(0, y / run)) : 0;
-    const q = Math.min(1, Math.max(0, y / (inner.offsetTop + inner.offsetHeight)));
-    host.style.setProperty('--hero-q', q.toFixed(3));
+    return { on, top, run: host.offsetHeight - stage.offsetHeight, out: inner.offsetTop + inner.offsetHeight, y0: host.getBoundingClientRect().top + scrollY };
+  };
+  const measure = () => {
+    raf = 0;
+    box ??= layout();
+    if (!box.on) return;
+    const y = scrollY + box.top - box.y0;
+    const p = box.run > 0 ? clamp(y / box.run) : 0;
+    const q = clamp(y / box.out);
+    inner.style.opacity = q > 0.15 ? String(1 - clamp((q - 0.15) / 0.35)) : '';
     host.classList.toggle('is-away', q > 0.5);
     // En reposo el canvas mide solo su marco inicial; al alejarse crece a toda la escena.
     host.classList.toggle('is-far', y > 0);
+    // Sin WebGL: el póster pasa a la vista de los 8 planetas con el mismo scroll.
+    const live = host.classList.contains('is-live');
+    const k = live ? 0 : clamp((p - 0.3) * 4);
+    if (poster) poster.style.opacity = live || !k ? '' : String(1 - k);
+    for (const a of all) a.style.opacity = live || !k ? '' : String(k);
     if (p === last) return;
     last = p;
-    host.style.setProperty('--hero-p', p.toFixed(4));
+    host.dataset.p = p.toFixed(4);
     onP(p);
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(measure); };
   addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue, { passive: true });
+  addEventListener('resize', () => { box = null; queue(); }, { passive: true });
+  new ResizeObserver(() => { box = null; queue(); }).observe(host);
   measure();
 }
 

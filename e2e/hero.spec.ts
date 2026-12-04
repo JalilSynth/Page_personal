@@ -14,7 +14,7 @@ const run = (page: Page) =>
     return h.offsetHeight - h.querySelector<HTMLElement>('.hero__stage')!.offsetHeight;
   });
 const progress = (page: Page) =>
-  page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('[data-hero]')!).getPropertyValue('--hero-p') || '0'));
+  page.evaluate(() => parseFloat(document.querySelector<HTMLElement>('[data-hero]')!.dataset.p || '0'));
 
 test('la escena 3D arranca sobre el póster y no hay errores', async ({ page }) => {
   const errors = watchErrors(page);

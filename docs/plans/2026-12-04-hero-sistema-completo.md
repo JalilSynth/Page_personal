@@ -2,7 +2,7 @@
 
 - Fecha: 2026-12-04 · Rama: `hero-sistema-completo`
 - Aprobación: mensaje de Jalil por Telegram (2026-12-04, id 183). Ese mensaje cuenta como aprobación del plan.
-- Estado: en curso. No se fusiona a `main` sin el sí de Jalil.
+- Estado: implementado en la rama; vista previa enviada. No se fusiona a `main` sin el sí de Jalil.
 
 ## Comportamiento
 1. Al cargar, el hero se ve igual que hoy: mismo encuadre de Júpiter, FOV 38, la misma luz y la misma placa de vidrio. Nada cambia hasta que el usuario hace scroll.
@@ -14,7 +14,7 @@
 7. Con `prefers-reduced-motion` no hay alejamiento ni rocas: se ve el encuadre inicial fijo (el póster) y el hero no reserva espacio extra de scroll. Sin WebGL, el póster SVG incluye una vista de los 8 planetas que aparece con el mismo scroll.
 
 ## Decisiones técnicas
-1. **Layout**. `.hero` pasa a ser la pista de scroll. Dentro hay una «escena» (`.hero__stage`: póster, canvas y etiquetas) con `position: sticky` justo debajo del encabezado, y el texto (`.hero__inner`) en la misma celda de grid. El texto no depende de la altura de la escena. El espacio extra de scroll se reserva solo con CSS (`padding-bottom`) bajo `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`. Así existe desde el primer render y no hay CLS. El progreso `p ∈ [0, 1]` va en una variable CSS (`--hero-p`) que escribe `hero-boot.ts` con un listener pasivo de scroll y un rAF.
+1. **Layout**. `.hero` pasa a ser la pista de scroll: un grid de dos filas. La fila 1 es el hero de siempre (el texto, `.hero__inner`) y la fila 2 es la pista. La «escena» (`.hero__stage`: póster, canvas y etiquetas) abarca las dos filas con `position: sticky` justo debajo del encabezado; un sticky solo viaja dentro de su área de grid. El texto no depende de la altura de la escena. La pista se reserva solo con CSS bajo `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`, así que existe desde el primer render y no hay CLS. `hero-boot.ts` lleva el avance `p ∈ [0, 1]` con un listener pasivo de scroll y un rAF. Escribe `opacity` directo en el texto y en el póster; no usa variables CSS en el hero, que invalidarían el estilo de todo el SVG en cada frame. El avance queda en `data-p`.
 2. **Marco**. En móvil, hoy el canvas es una franja de 440 px. Ahora ocupa toda la escena, pero solo se dibuja el «marco» con `setViewOffset` y `setScissor`. En `p = 0` el marco es la franja de 440 px, así que la imagen es idéntica y el costo de dibujo es el de hoy. Con el scroll, el marco crece hasta el alto visible. En escritorio el marco es el canvas completo desde el inicio.
 3. **Cámara**. Va por la misma longitud (`camLon`, la del encuadre de Júpiter). El radio crece en escala logarítmica, `ρ(p) = ρ0·(ρ1/ρ0)^p`, y la elevación sube de 14° a ~24° (34° en pantallas verticales). El punto de mira pasa del encuadre actual al Sol. `ρ1` se calcula al redimensionar: es el menor radio en el que la órbita de Neptuno y el Sol caben en el 84 % del área visible.
 4. **Luz**. El material toon ya no decae con la distancia: usa la dirección hacia el Sol (`dot(n, sol − p)`), no una `PointLight` con 1/r². Por eso los planetas exteriores se ven con la misma exposición y la fase es la geométrica real. Queda documentado en la spec y en la ficha.

@@ -86,16 +86,13 @@ const labels = {
    * pegada bajo el encabezado y el texto (.hero__inner) sube con el scroll. Fila 1: el hero
    * de siempre; fila 2: la pista (0 sin JS o con reduced-motion). La escena abarca las dos
    * filas porque un sticky solo viaja dentro de su área de grid. El espacio lo reserva este
-   * CSS desde el primer render (sin CLS); hero-boot.ts escribe --hero-p y --hero-q.
+   * CSS desde el primer render (sin CLS); hero-boot.ts escribe el avance (data-p) y las opacidades.
    */
   .hero { --hero-track: 0px; --hero-on: 0; position: relative; display: grid; grid-template-rows: minmax(min(92svh, 820px), auto) var(--hero-track); overflow-x: clip; }
   .hero__stage { grid-area: 1 / 1 / 3 / 2; position: relative; top: var(--hdr, 0px); align-self: start; height: min(92svh, 820px); overflow: clip; border-bottom: 1px solid var(--color-line); }
   .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 600ms var(--ease-out); pointer-events: none; }
   .hero.is-live .hero__canvas { opacity: 1; }
   .hero.is-live :global(.poster) { opacity: 0; transition: opacity 600ms var(--ease-out); }
-  /* Sin WebGL: el póster pasa a la vista de los 8 planetas con el mismo scroll. */
-  .hero:not(.is-live) :global([data-poster]) { opacity: calc(1 - clamp(0, (var(--hero-p, 0) - 0.3) * 4, 1)); }
-  .hero:not(.is-live) :global(.poster--all) { opacity: clamp(0, (var(--hero-p, 0) - 0.3) * 4, 1); }
   /* Etiquetas HUD de la escena (las crea src/scene/zoom.ts). */
   .hero :global(.hero__labels) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
   .hero :global(.hero__labels text) { fill: var(--color-text); paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; }
@@ -104,7 +101,6 @@ const labels = {
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .hero { --hero-track: 150svh; --hero-on: 1; }
     .hero__stage { position: sticky; }
-    .hero__inner { opacity: calc(1 - clamp(0, (var(--hero-q, 0) - 0.15) / 0.35, 1)); }
     .hero.is-away .hero__inner { visibility: hidden; }
   }
   /* Móvil: la escena ocupa el alto visible; al cargar solo se dibuja la franja de 440 px de siempre (--hero-frame0). */
