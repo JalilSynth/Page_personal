@@ -7,7 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://personal.jalilsynth.workers.dev',
   trailingSlash: 'ignore',
-  // /muestras es el atajo en español: Astro genera páginas con meta-refresh (sirven en Workers Static Assets).
+  // /muestras es el atajo en español. En producción el Worker responde 301 antes (worker/index.ts);
+  // estas páginas con meta-refresh quedan de respaldo y para astro preview (e2e).
   redirects: { '/muestras': '/es/muestras', '/muestras/creditos': '/es/muestras/creditos', '/muestras/tierra-alta': '/es/muestras/tierra-alta' },
   integrations: [
     mdx(),
