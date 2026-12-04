@@ -1,0 +1,59 @@
+---
+import AcademiaPolar from '../../../../layouts/AcademiaPolar.astro';
+import { BASE, courses, groups, groupLabel, dateEs, levels } from '../../../../lib/academia-polar';
+---
+<AcademiaPolar current="inscripcion" title="Inscripción (simulada)" description="Inscripción simulada de Academia Polar, un sitio de muestra: eliges alumno, nivel, curso y horario; no se envía ni se guarda nada.">
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Inscripción</nav>
+    <p class="eyebrow">Inscripción</p>
+    <h1>Inscribe a tu <em>peque</em></h1>
+    <p class="lead muted">Escribe el nombre del alumno o alumna y elige nivel, curso y horario.</p>
+    <p class="notice"><strong>Esto es una demostración.</strong> No se envía nada, no se guarda nada y no se aparta ningún lugar. Escribe un nombre inventado: no uses datos reales.</p>
+    <noscript><p class="notice">La inscripción simulada necesita JavaScript para mostrar los cursos y horarios.</p></noscript>
+
+    <form class="enroll" data-enroll hidden novalidate>
+      <div>
+        <label for="en-alumno"><span class="step">1</span>Nombre del alumno o alumna</label>
+        <input id="en-alumno" name="alumno" type="text" autocomplete="off" maxlength="60" aria-describedby="en-alumno-h en-alumno-e" required />
+        <p class="hint" id="en-alumno-h">Un nombre inventado, por ejemplo «Alumno Ejemplo».</p>
+        <p class="err" id="en-alumno-e" data-err="alumno" hidden></p>
+      </div>
+      <div>
+        <label for="en-nivel"><span class="step">2</span>Nivel</label>
+        <select id="en-nivel" name="nivel" aria-describedby="en-nivel-e" required>
+          <option value="">Elige un nivel</option>
+          {levels.map((l) => <option value={l.key}>{l.name} ({l.ages})</option>)}
+        </select>
+        <p class="err" id="en-nivel-e" data-err="nivel" hidden></p>
+      </div>
+      <div>
+        <label for="en-curso"><span class="step">3</span>Curso</label>
+        <select id="en-curso" name="curso" aria-describedby="en-curso-e" required disabled>
+          <option value="">Primero elige un nivel</option>
+          {courses.map((c) => <option value={c.slug} data-level={c.level}>{c.name}</option>)}
+        </select>
+        <p class="err" id="en-curso-e" data-err="curso" hidden></p>
+      </div>
+      <div>
+        <label for="en-horario"><span class="step">4</span>Horario</label>
+        <select id="en-horario" name="horario" aria-describedby="en-horario-e" required disabled>
+          <option value="">Primero elige un curso</option>
+          {groups.map((g) => <option value={g.id} data-course={g.course}>{`Desde el ${dateEs(g.start)} · ${groupLabel(g)}`}</option>)}
+        </select>
+        <p class="err" id="en-horario-e" data-err="horario" hidden></p>
+      </div>
+      <p class="summary" data-summary>Todavía no has elegido nada.</p>
+      <div><button class="btn" type="submit">Simular inscripción</button></div>
+    </form>
+
+    <section class="done" data-done hidden aria-labelledby="en-done">
+      <h2 id="en-done">Inscripción simulada (demostración)</h2>
+      <p data-result></p>
+      <p class="notice"><strong>No se inscribió a nadie.</strong> Esto es un sitio de muestra: no se envió ni se guardó ningún dato, no se apartó ningún lugar y nadie te espera.</p>
+      <div class="done__actions">
+        <button class="btn" type="button" data-again>Probar otra inscripción</button>
+        <a class="btn btn--ghost" href={BASE}>Volver al inicio</a>
+      </div>
+    </section>
+  </div>
+</AcademiaPolar>

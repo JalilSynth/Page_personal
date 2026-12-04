@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { credits } from '../../lib/samples';
+import type { Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = {
+  es: {
+    title: 'Créditos de los sitios de muestra',
+    lead: 'Cada recurso que usan los sitios de muestra, con su autor, su licencia y dónde obtenerlo. Solo se usan recursos con licencia libre para uso comercial y todo se sirve desde este mismo sitio, sin cargar nada de terceros.',
+    cols: ['Recurso', 'Tipo', 'Autor', 'Licencia', 'Fuente', 'Dónde se usa'],
+    caption: 'Recursos usados en los sitios de muestra',
+    back: 'Volver a los sitios de muestra',
+    ofl: 'La licencia SIL OFL 1.1 permite usar, modificar y redistribuir las fuentes, también en proyectos comerciales, siempre que no se vendan por separado.',
+  },
+  en: {
+    title: 'Sample sites credits',
+    lead: 'Every asset the sample sites use, with its author, license and where to get it. Only assets with a free license for commercial use are included, and everything is served from this site: nothing loads from third parties.',
+    cols: ['Asset', 'Type', 'Author', 'License', 'Source', 'Where it is used'],
+    caption: 'Assets used in the sample sites',
+    back: 'Back to the sample sites',
+    ofl: 'The SIL OFL 1.1 license allows using, modifying and redistributing the fonts, including in commercial projects, as long as they are not sold on their own.',
+  },
+}[lang];
+const paths = { en: '/samples/credits', es: '/es/muestras/creditos' } as const;
+const back = lang === 'es' ? '/es/muestras' : '/samples';
+---
+<Base lang={lang} title={T.title} description={T.lead} paths={paths}>
+  <div class="wrap page">
+    <h1>{T.title}</h1>
+    <p class="lead prose-ui">{T.lead}</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label={T.caption}>
+      <table>
+        <caption class="sr-only">{T.caption}</caption>
+        <thead><tr>{T.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {credits.map((c) => (
+            <tr>
+              <th scope="row">{c.resource[lang]}</th>
+              <td>{c.type[lang]}</td>
+              <td>{c.author}</td>
+              <td>{c.license}</td>
+              <td>{c.url ? <a href={c.url} rel="noopener noreferrer">{c.url.replace('https://', '')}</a> : '—'}</td>
+              <td>{c.use[lang]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note prose-ui">{T.ofl}</p>
+    <p class="note"><a href={back}>{T.back}</a></p>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-16); padding-bottom: var(--space-16); }
+  .lead { margin-top: var(--space-4); margin-bottom: var(--space-8); font-size: var(--text-lead); color: var(--color-text-2); }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--color-line); }
+  table { border-collapse: collapse; width: 100%; min-width: 64rem; font-size: 0.9375rem; }
+  th, td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-line); }
+  thead th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-2); background: var(--color-surface); }
+  tbody th { font-weight: 600; }
+  td a { overflow-wrap: anywhere; }
+  .note { margin-top: var(--space-6); color: var(--color-text-2); }
+  .note a { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

@@ -1,0 +1,107 @@
+/* Casa Pomelo: panel de operación. Identidad propia, distinta de UNSC.
+   Cerámica y esmalte: verde-gris de salvia, tinta verdosa, un solo acento de esmalte verde azulado.
+   Composición: riel de filtros a la izquierda y un tablero de lectura con cifras sin tarjetas. */
+.demo--kpi {
+  --bg: #eef2ef;
+  --surface: #ffffff;
+  --ink: #12201c;
+  --ink-2: #435750;
+  --line: #cbd6cf;
+  --line-strong: #7f948b;
+  --primary: #0b6e66;
+  --link: #0b5f58;
+  --focus: #0b6e66;
+  --good: #0f6b3a;
+  --bad: #a1262b;
+  --banner-bg: #12201c;
+  --banner-fg: #eef2ef;
+  --banner-link: #a8e6dc;
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --heat-0: #dde6e1;
+  --heat-1: #e4f1ee;
+  --heat-2: #bfe0da;
+  --heat-3: #86c4bb;
+  --heat-4: #4f9f96;
+  --heat-5: #0a5a53;
+}
+
+.kpi { padding-bottom: 4rem; }
+.head { padding-block: 2.5rem 1.75rem; display: grid; gap: 0.75rem; max-width: 52rem; }
+.head h1 { font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem); font-weight: 650; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; }
+.head__lead { color: var(--ink-2); font-size: 1.0625rem; max-width: 62ch; }
+.synth { background: var(--surface); border-left: 4px solid var(--primary); padding: 0.75rem 1rem; font-size: 0.9375rem; max-width: 62ch; }
+.synth strong { margin-right: 0.35rem; }
+.noscript { background: var(--surface); padding: 0.75rem 1rem; border: 1px solid var(--line-strong); }
+
+.layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .layout { grid-template-columns: 14.5rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .rail { position: sticky; top: calc(var(--samplebar-h, 0px) + 1rem); }
+}
+.rail { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; }
+@media (min-width: 900px) { .rail { flex-direction: column; flex-wrap: nowrap; gap: 1.5rem; } }
+.field { border: 0; padding: 0; margin: 0; min-width: 0; }
+.field legend { font-weight: 700; padding: 0; margin-bottom: 0.25rem; }
+.opt { display: flex; align-items: center; gap: 0.65rem; min-height: 44px; cursor: pointer; }
+.opt input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--primary); flex: none; }
+.field__hint { font-size: 0.8125rem; color: var(--ink-2); max-width: 22ch; }
+
+.board { display: grid; gap: 0; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.ledger { display: grid; gap: 1.75rem 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .ledger { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .ledger { grid-template-columns: repeat(4, 1fr); } }
+.fig { border-top: 3px solid var(--ink); padding-top: 0.6rem; display: grid; gap: 0.15rem; align-content: start; }
+.fig__name { font-weight: 650; color: var(--ink-2); font-size: 0.9375rem; }
+.fig__val { font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.fig__val.is-na { color: var(--ink-2); }
+.fig__delta { font-size: 0.875rem; font-weight: 600; }
+.fig__delta.is-good { color: var(--good); }
+.fig__delta.is-bad { color: var(--bad); }
+.fig__delta.is-flat { color: var(--ink-2); font-weight: 400; }
+.fig__note { font-size: 0.8125rem; color: var(--ink-2); }
+.subfigs { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.subfigs dt { font-size: 0.8125rem; color: var(--ink-2); }
+.subfigs dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.block { margin-top: 3rem; }
+.block h2 { font-size: 1.25rem; font-weight: 650; }
+.block__lead { color: var(--ink-2); max-width: 62ch; margin: 0.25rem 0 1rem; font-size: 0.9375rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 0.875rem; margin-bottom: 0.5rem; }
+.legend li { display: flex; align-items: center; gap: 0.5rem; }
+.trend { background: var(--surface); border: 1px solid var(--line); padding: 0.75rem 0.5rem 0.25rem; }
+.ch-grid { stroke: var(--line); stroke-width: 1; }
+.ch-tick { fill: var(--ink-2); font-size: 12px; }
+.ch-cur { stroke: var(--primary); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ch-prev { stroke: var(--ink-2); stroke-width: 1.75; fill: none; stroke-dasharray: 5 4; }
+.ch-cursor { stroke: var(--ink); stroke-width: 1; }
+.ch-dot { fill: var(--primary); stroke: var(--surface); stroke-width: 2; }
+.ch-dot--prev { fill: var(--ink-2); }
+.inspect { display: grid; gap: 0.25rem; margin-top: 0.75rem; max-width: 40rem; }
+.inspect label { font-weight: 650; }
+.inspect input[type='range'] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--primary); }
+.inspect__out { font-variant-numeric: tabular-nums; }
+.alt { margin-top: 1rem; border-top: 1px solid var(--line); }
+.alt .tablewrap { margin-bottom: 1rem; max-height: 22rem; overflow-y: auto; }
+
+.tablewrap { background: var(--surface); border: 1px solid var(--line); }
+.tablewrap table { font-size: 0.9375rem; }
+thead th { font-size: 0.8125rem; font-weight: 650; color: var(--ink-2); border-bottom: 2px solid var(--ink); background: var(--surface); position: sticky; top: 0; }
+tbody th { font-weight: 500; }
+tbody tr + tr > * { border-top: 1px solid var(--line); }
+.share { display: flex; align-items: center; gap: 0.6rem; }
+.bar { flex: none; }
+.bar__bg { fill: var(--line); }
+.bar__fg { fill: var(--primary); }
+
+.cohorts td.c { text-align: center; font-size: 0.8125rem; min-width: 3.4rem; padding: 0.4rem 0.25rem; border: 2px solid var(--surface); }
+.cohorts .lv0 { background: var(--heat-0); color: var(--ink); }
+.cohorts .lv1 { background: var(--heat-1); color: var(--ink); }
+.cohorts .lv2 { background: var(--heat-2); color: var(--ink); }
+.cohorts .lv3 { background: var(--heat-3); color: var(--ink); }
+.cohorts .lv4 { background: var(--heat-4); color: var(--ink); }
+.cohorts .lv5 { background: var(--heat-5); color: #ffffff; }
+.cohorts .na { background: transparent; }
+
+.defs { display: grid; gap: 1rem; padding-block: 0.5rem 0; max-width: 62ch; }
+.defs dt { font-weight: 650; }
+.defs dd { color: var(--ink-2); }

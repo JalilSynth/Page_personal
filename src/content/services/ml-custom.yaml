@@ -1,0 +1,60 @@
+division: data-ai
+order: 3
+draft: false
+title: { en: "Custom machine learning", es: "Machine learning a la medida" }
+tagline:
+  en: "Churn, lead scoring or fraud models, judged by the metric that matters and explained with SHAP."
+  es: "Modelos de abandono, calificación de leads o fraude, juzgados con la métrica que importa y explicados con SHAP."
+problem:
+  en: "You suspect your data can tell you which customers will leave, which leads will buy or which transactions are fraud, but you have no way to check without building it."
+  es: "Sospechas que tus datos pueden decirte qué clientes se van, qué leads van a comprar o qué transacciones son fraude, pero no hay forma de comprobarlo sin construirlo."
+process:
+  - en: "Define the target and the cost of each error, so we optimize something real."
+    es: "Definimos el objetivo y el costo de cada tipo de error, para optimizar algo real."
+  - en: "Features and a baseline rule (your current process) to beat."
+    es: "Variables y una regla base (tu proceso actual) a la que hay que ganarle."
+  - en: "Train, tune and validate with a time-based split. Report PR-AUC, precision at k and SHAP explanations."
+    es: "Entreno, ajusto y valido con corte temporal. Reporto PR-AUC, precisión en k y explicaciones SHAP."
+  - en: "In production: the model served behind an endpoint, with monitoring and documentation."
+    es: "En producción: el modelo servido detrás de un endpoint, con monitoreo y documentación."
+metric:
+  label: { en: "Lift over your current rule", es: "Mejora sobre tu regla actual" }
+  how:
+    en: "Precision at the top k predictions compared with your current rule on a held-out period. The proof of concept ends with this one number."
+    es: "Precisión en las k primeras predicciones comparada con tu regla actual en un periodo reservado. La prueba de concepto termina con ese número."
+packages:
+  - id: poc
+    name: { en: "Proof of concept", es: "Prueba de concepto" }
+    mxn: { amount: 14900 }
+    usd: { amount: 850 }
+    deliverables:
+      en: ["Churn, lead scoring or fraud", "Metrics report", "SHAP explanations"]
+      es: ["Churn, lead scoring o fraude", "Métricas", "Explicaciones SHAP"]
+  - id: production
+    name: { en: "In production", es: "En producción" }
+    mxn: { amount: 34900 }
+    usd: { amount: 1950 }
+    deliverables:
+      en: ["Model served behind an endpoint", "Monitoring", "Documentation"]
+      es: ["Modelo servido", "Monitoreo", "Documentación"]
+  - id: retainer
+    name: { en: "Retainer", es: "Retainer" }
+    mxn: { amount: 9900, per: month }
+    usd: { amount: 560, per: month }
+    deliverables:
+      en: ["Improvements", "Retraining"]
+      es: ["Mejoras", "Reentrenos"]
+tools: ["Python", "scikit-learn", "XGBoost", "SHAP", "Optuna", "DuckDB"]
+faq:
+  - q: { en: "How many records do I need?", es: "¿Cuántos registros necesito?" }
+    a:
+      en: "It depends on how rare the event is. As a rule, at least a few hundred examples of the rare class. I check this in the first week and tell you if it is not enough."
+      es: "Depende de qué tan raro sea el evento. Como regla, al menos unos cientos de ejemplos de la clase rara. Lo reviso en la primera semana y te digo si no alcanza."
+  - q: { en: "Will you use my data to train anything else?", es: "¿Usarás mis datos para entrenar otra cosa?" }
+    a:
+      en: "No. Your data stays in your environment or is deleted from mine when the project closes."
+      es: "No. Tus datos se quedan en tu entorno o se borran del mío al cerrar el proyecto."
+  - q: { en: "Do you do deep learning?", es: "¿Haces deep learning?" }
+    a:
+      en: "Only when it beats gradient boosting on your data. For tabular data it usually does not."
+      es: "Solo cuando le gana a gradient boosting con tus datos. En datos tabulares casi nunca lo hace."

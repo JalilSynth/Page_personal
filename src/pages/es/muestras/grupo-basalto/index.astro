@@ -1,0 +1,103 @@
+---
+import GrupoBasalto from '../../../../layouts/GrupoBasalto.astro';
+import Includes from '../../../../components/grupo-basalto/Includes.astro';
+import ProjectCard from '../../../../components/grupo-basalto/ProjectCard.astro';
+import { BASE, contractorJsonLd, faq, faqJsonLd, featured, quality, services, stats, steps, testimonials } from '../../../../lib/grupo-basalto';
+import { heroSvg } from '../../../../lib/grupo-basalto-art';
+const site = Astro.site!.origin;
+---
+<GrupoBasalto
+  title="Constructora y desarrolladora"
+  description="Grupo Basalto, constructora y desarrolladora ficticia. Sitio de muestra con portafolio filtrable, fichas de proyecto, proceso de obra, cotización simulada y datos estructurados."
+  jsonld={[contractorJsonLd(site), faqJsonLd()]}
+>
+  <section class="hero" aria-labelledby="g-hero">
+    <div class="hero__art" set:html={heroSvg()} />
+    <div class="hero__in">
+      <div class="wrap">
+        <p class="eyebrow">Constructora y desarrolladora</p>
+        <h1 id="g-hero">Obra que <em>se entrega</em> como se planeó.</h1>
+        <p class="lead">Vivienda, comercio e industria, con presupuesto por partidas, programa de obra y reporte semanal.</p>
+        <div class="hero__cta">
+          <a class="btn" href={`${BASE}/cotizacion`}>Pedir cotización</a>
+          <a class="btn btn--ghost" href={`${BASE}/proyectos`}>Ver proyectos</a>
+        </div>
+        <p class="hero__note">Empresa ficticia: no se construye nada y la cotización es una simulación.</p>
+      </div>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+
+  <section class="stats" aria-label="Cifras de ejemplo">
+    <div class="wrap">
+      <dl>
+        {stats.map((s) => <div><dt>{s.n}</dt><dd>{s.l} <span class="ejemplo">Ejemplo</span></dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sect" id="servicios" aria-labelledby="g-serv">
+    <div class="wrap">
+      <header><p class="eyebrow">Servicios</p><h2 id="g-serv">Qué construimos</h2></header>
+      <ul class="cells cells--4">
+        {services.map((s, i) => <li><span class="svc__n">0{i + 1}</span><h3>{s.name}</h3><p>{s.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect" id="proyectos" aria-labelledby="g-proy">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Portafolio</p>
+        <h2 id="g-proy">Obras destacadas</h2>
+        <p class="muted">Proyectos, clientes y cifras inventados para esta muestra. Los dibujos están hechos por código, no son fotos.</p>
+      </header>
+      <ul class="pcards">
+        {featured.map((p) => <ProjectCard p={p} />)}
+      </ul>
+      <p class="more"><a class="btn btn--ghost" href={`${BASE}/proyectos`}>Ver todos los proyectos</a></p>
+    </div>
+  </section>
+
+  <section class="sect" id="proceso" aria-labelledby="g-proc">
+    <div class="wrap">
+      <header><p class="eyebrow">Proceso</p><h2 id="g-proc">De la visita a la entrega</h2></header>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sect" id="calidad" aria-labelledby="g-cal">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Calidad y seguridad</p>
+        <h2 id="g-cal">Normas y constancias</h2>
+      </header>
+      <ul class="cells cells--4">
+        {quality.map((q) => <li><span class="q-tag">{q.tag}</span><h3>{q.name}</h3><p>{q.text}</p></li>)}
+      </ul>
+      <p class="q-note">Grupo Basalto no existe, así que no posee ninguna certificación. Las tarjetas son ejemplos de dónde irían las constancias de una empresa real, con su folio verificable.</p>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="g-test">
+    <div class="wrap">
+      <header><p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p><h2 id="g-test">Lo que dirían nuestros clientes</h2></header>
+      <div class="quotes">
+        {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sect faq" id="preguntas" aria-labelledby="g-faq">
+    <div class="wrap">
+      <header><p class="eyebrow">Preguntas frecuentes</p><h2 id="g-faq">Antes de cotizar</h2></header>
+      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="sect" aria-label="Qué incluye este sitio">
+    <Includes />
+  </section>
+</GrupoBasalto>

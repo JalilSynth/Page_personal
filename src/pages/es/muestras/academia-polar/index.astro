@@ -1,0 +1,110 @@
+---
+import AcademiaPolar from '../../../../layouts/AcademiaPolar.astro';
+import Includes from '../../../../components/academia-polar/Includes.astro';
+import Calendar from '../../../../components/academia-polar/Calendar.astro';
+import { BASE, courses, faq, faqJsonLd, levels, orgJsonLd, stats, subjectName, teachers, testimonials } from '../../../../lib/academia-polar';
+import { avatarSvg, heroSvg } from '../../../../lib/academia-polar-art';
+const site = Astro.site!.origin;
+---
+<AcademiaPolar
+  title="Cursos y regularización para primaria, secundaria y preparatoria"
+  description="Academia Polar, academia ficticia de cursos y regularización. Sitio de muestra con oferta por nivel y materia, inscripción simulada, calendario de grupos, preguntas frecuentes y datos estructurados."
+  jsonld={[orgJsonLd(site), faqJsonLd()]}
+>
+  <section class="hero" aria-labelledby="p-hero">
+    <div class="wrap">
+      <div class="hero__copy">
+        <p class="eyebrow">Cursos y regularización</p>
+        <h1 id="p-hero">Aprender se siente mejor <em>en equipo</em>.</h1>
+        <p class="lead">Matemáticas, física, química, inglés y preparación para exámenes de ingreso, en grupos pequeños y con profes que explican sin prisa.</p>
+        <div class="hero__cta">
+          <a class="btn" href={`${BASE}/cursos`}>Ver los cursos</a>
+          <a class="btn btn--yellow" href={`${BASE}/inscripcion`}>Inscribirme</a>
+        </div>
+        <p class="hero__note">Academia ficticia: no imparte cursos y la inscripción es una simulación. No se prometen resultados.</p>
+      </div>
+      <div class="hero__art" set:html={heroSvg()} />
+    </div>
+  </section>
+
+  <section class="sect stats" aria-label="Cifras de ejemplo">
+    <div class="wrap">
+      <dl>
+        {stats.map((s) => <div><dt>{s.n}</dt><dd>{s.l} <span class="ejemplo">Ejemplo</span></dd></div>)}
+      </dl>
+      <p class="note">Cifras inventadas para la demostración. Ninguna academia puede garantizar resultados.</p>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="p-niv">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Por nivel</p>
+        <h2 id="p-niv">Un curso para cada etapa</h2>
+        <p class="muted">Elige el nivel y mira qué hay. Son {courses.length} cursos de ejemplo.</p>
+      </header>
+      <ul class="courses levels">
+        {levels.map((l) => (
+          <li class={`course course--${l.key === 'primaria' ? 'ingles' : l.key === 'secundaria' ? 'matematicas' : 'ingreso'}`}>
+            <div class="course__top"><div><p class="course__subject">{l.ages}</p><h3>{l.name}</h3></div></div>
+            <div class="course__body">
+              <p>{courses.filter((c) => c.level === l.key).length} cursos: {[...new Set(courses.filter((c) => c.level === l.key).map((c) => subjectName(c.subject)))].join(', ')}.</p>
+              <a class="btn btn--ghost" href={`${BASE}/cursos?nivel=${l.key}`}>Ver cursos de {l.name.toLowerCase()}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect" id="profesores" aria-labelledby="p-prof">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Profesores</p>
+        <h2 id="p-prof">Quienes te acompañan en clase</h2>
+        <p class="muted">Nombres inventados. Los avatares ilustrados sustituyen a las fotos.</p>
+      </header>
+      <ul class="teachers">
+        {teachers.map((t) => (
+          <li class="teacher">
+            <span class="teacher__av" set:html={avatarSvg(t)} />
+            <h3>{t.name}</h3>
+            <p class="role">{t.role}</p>
+            <p>{t.bio}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect" id="calendario" aria-labelledby="p-cal">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Calendario <span class="ejemplo">Ejemplo</span></p>
+        <h2 id="p-cal">Cuándo empiezan los grupos</h2>
+        <p class="muted">Fechas y horarios de ejemplo. Al elegir uno en la inscripción simulada no se aparta ningún lugar.</p>
+      </header>
+      <Calendar />
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="p-test">
+    <div class="wrap">
+      <header><p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p><h2 id="p-test">Lo que dirían las familias</h2></header>
+      <div class="quotes">
+        {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sect faq" id="preguntas" aria-labelledby="p-faq">
+    <div class="wrap">
+      <header><p class="eyebrow">Preguntas frecuentes</p><h2 id="p-faq">Para madres, padres y tutores</h2></header>
+      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="sect" aria-label="Qué incluye este sitio">
+    <Includes />
+  </section>
+</AcademiaPolar>

@@ -5,14 +5,14 @@ import Footer from '../components/Footer.astro';
 import { useT, stripLang, href } from '../i18n/utils';
 import { languages, type Lang } from '../i18n/ui';
 
-interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean }
-const { lang, title, description, noindex = false } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; paths?: Record<Lang, string> | undefined }
+const { lang, title, description, noindex = false, paths } = Astro.props;
 const t = useT(lang);
 const fullTitle = title ? `${title} · Jalil Muñoz Robles` : t('meta.title');
 const desc = description ?? t('meta.description');
 const path = stripLang(Astro.url.pathname);
 const site = Astro.site!;
-const canonical = new URL(href(lang, path), site).href;
+const canonical = new URL(paths?.[lang] ?? href(lang, path), site).href;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -23,9 +23,9 @@ const canonical = new URL(href(lang, path), site).href;
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {(Object.keys(languages) as Lang[]).map((l) => (
-      <link rel="alternate" hreflang={l} href={new URL(href(l, path), site).href} />
+      <link rel="alternate" hreflang={l} href={new URL(paths?.[l] ?? href(l, path), site).href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths?.en ?? href('en', path), site).href} />
     <meta name="theme-color" content="#070b12" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
@@ -38,7 +38,7 @@ const canonical = new URL(href(lang, path), site).href;
   </head>
   <body>
     <a class="skip" href="#main">{t('nav.skip')}</a>
-    <Header lang={lang} />
+    <Header lang={lang} paths={paths} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

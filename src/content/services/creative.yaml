@@ -1,0 +1,56 @@
+division: content
+order: 3
+draft: true
+title: { en: "Creative", es: "Creativo" }
+tagline:
+  en: "Ad concepts, hooks and UGC scripts organized in a hook × body × CTA matrix."
+  es: "Conceptos de anuncios, hooks y guiones UGC organizados en una matriz hook × body × CTA."
+problem:
+  en: "Your ads fatigue in two weeks because you test one idea at a time. You need a steady supply of angles, not one lucky creative."
+  es: "Tus anuncios se desgastan en dos semanas porque pruebas una idea a la vez. Necesitas un flujo constante de ángulos, no un creativo con suerte."
+process:
+  - en: "Research angles in the Meta Ad Library and your own customer comments."
+    es: "Investigo ángulos en la Biblioteca de anuncios de Meta y en los comentarios de tus clientes."
+  - en: "Write concepts and hooks."
+    es: "Escribo conceptos y hooks."
+  - en: "Produce statics and videos, or scripts for your creators."
+    es: "Produzco estáticos y videos, o guiones para tus creadores."
+  - en: "Read results and feed the next batch."
+    es: "Leo los resultados y alimento el siguiente lote."
+metric:
+  label: { en: "Click-through rate per hook", es: "CTR por hook" }
+  how:
+    en: "CTR and cost per result of each hook in the matrix, from your ad account, with the winner and loser of every batch."
+    es: "CTR y costo por resultado de cada hook de la matriz, desde tu cuenta de anuncios, con el ganador y el perdedor de cada lote."
+packages:
+  - id: basic
+    name: { en: "Basic", es: "Básico" }
+    mxn: { amount: 4900 }
+    usd: { amount: 300 }
+    deliverables:
+      en: ["3 concepts", "6 static ads", "9 hooks"]
+      es: ["3 conceptos", "6 estáticos", "9 hooks"]
+  - id: standard
+    name: { en: "Standard", es: "Estándar" }
+    mxn: { amount: 11900, per: month }
+    usd: { amount: 700, per: month }
+    deliverables:
+      en: ["Angles", "4 concepts", "12 static ads + 4 videos"]
+      es: ["Ángulos", "4 conceptos", "12 estáticos + 4 videos"]
+  - id: premium
+    name: { en: "Premium", es: "Premium" }
+    mxn: { amount: 22900, per: month }
+    usd: { amount: 1400, per: month }
+    deliverables:
+      en: ["Briefs", "UGC scripts", "Hook × body × CTA matrix", "Analysis"]
+      es: ["Briefs", "Guiones UGC", "Matriz hook × body × CTA", "Análisis"]
+tools: ["Meta Ad Library", "Penpot", "DaVinci Resolve (free version)", "Google Sheets"]
+faq:
+  - q: { en: "Do you run the ads?", es: "¿Tú corres los anuncios?" }
+    a:
+      en: "Not in this service. The creative can be loaded by you or by the Ads service."
+      es: "No en este servicio. Los creativos los puedes cargar tú o el servicio de Trafficker."
+  - q: { en: "Who pays for creators in UGC scripts?", es: "¿Quién paga a los creadores de UGC?" }
+    a:
+      en: "You do, directly. The price covers the scripts and briefs, not the creator's fee."
+      es: "Tú, directamente. El precio cubre los guiones y briefs, no la tarifa del creador."

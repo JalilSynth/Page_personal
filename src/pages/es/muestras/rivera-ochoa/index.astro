@@ -1,0 +1,139 @@
+---
+import RiveraOchoa from '../../../../layouts/RiveraOchoa.astro';
+import Includes from '../../../../components/rivera-ochoa/Includes.astro';
+import { BASE, areas, articles, dateEs, faq, faqJsonLd, firmJsonLd, personBySlug, stats, steps, team, testimonials } from '../../../../lib/rivera-ochoa';
+import { areaIcon, heroSvg, monogramSvg } from '../../../../lib/rivera-ochoa-art';
+const site = Astro.site!.origin;
+---
+<RiveraOchoa
+  title="Despacho contable y legal para PyMEs"
+  description="Rivera & Ochoa, despacho contable y legal ficticio para PyMEs. Sitio de muestra con áreas de práctica, equipo de ejemplo, calculadora de ejemplo con tasas del RESICO, blog, agenda simulada y datos estructurados."
+  jsonld={[firmJsonLd(site), faqJsonLd()]}
+>
+  <section class="hero" aria-labelledby="r-hero">
+    <div class="hero__art" set:html={heroSvg()} />
+    <div class="hero__in">
+      <div class="wrap">
+        <p class="eyebrow">Despacho contable y legal</p>
+        <h1 id="r-hero">Cuentas claras y papeles <em>en orden</em> para tu empresa.</h1>
+        <p class="lead">Contabilidad, impuestos, nómina y asuntos legales para PyMEs, con una sola persona de contacto y un resumen mensual que se entiende.</p>
+        <div class="hero__cta">
+          <a class="btn" href={`${BASE}/asesoria`}>Agendar asesoría</a>
+          <a class="btn btn--ghost" href={`${BASE}/calculadora`}>Probar la calculadora</a>
+        </div>
+        <p class="hero__note">Despacho ficticio: no presta servicios y la agenda es una simulación.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Cifras de ejemplo">
+    <div class="wrap">
+      <dl>
+        {stats.map((s) => <div><dt>{s.n}</dt><dd>{s.l} <span class="ejemplo">Ejemplo</span></dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sect" id="areas" aria-labelledby="r-areas">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Áreas de práctica</p>
+        <h2 id="r-areas">Lo contable y lo legal, bajo un mismo techo</h2>
+        <p class="muted">Seis áreas de ejemplo. Los honorarios son cifras inventadas y no constituyen una oferta.</p>
+      </header>
+      <ul class="cells">
+        {areas.map((a) => (
+          <li class="area">
+            <span class="area__icon" set:html={areaIcon(a.icon)} />
+            <h3>{a.name}</h3>
+            <p>{a.text}</p>
+            <p class="who"><strong>Para:</strong> {a.who}</p>
+            <p class="fee">Honorarios: {a.fee} <span class="ejemplo">Ejemplo</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect" id="equipo" aria-labelledby="r-eq">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Socios y equipo</p>
+        <h2 id="r-eq">Las personas detrás de tu cuenta</h2>
+        <p class="muted">Nombres inventados. Los monogramas sustituyen a las fotos y las cédulas son de ejemplo; no se afirma pertenencia a ningún colegio o asociación.</p>
+      </header>
+      <ul class="team">
+        {team.map((p) => (
+          <li class="person">
+            <span class="person__mono" set:html={monogramSvg(p)} />
+            <h3>{p.name}</h3>
+            <p class="role">{p.role}</p>
+            <p>{p.bio}</p>
+            <p class="ced">{p.cedula}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect" id="proceso" aria-labelledby="r-proc">
+    <div class="wrap">
+      <header><p class="eyebrow">Cómo trabajamos</p><h2 id="r-proc">De la primera charla al cierre de cada mes</h2></header>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="r-calc">
+    <div class="wrap">
+      <div class="calc-teaser">
+        <div>
+          <p class="eyebrow">Calculadora de ejemplo</p>
+          <h2 id="r-calc">Haz una estimación de ejemplo</h2>
+          <p>ISR mensual con las tasas reales del RESICO para una persona física e IVA trasladado contra acreditable. De ejemplo, no es asesoría fiscal.</p>
+        </div>
+        <a class="btn" href={`${BASE}/calculadora`}>Abrir la calculadora</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="blog" aria-labelledby="r-blog">
+    <div class="wrap">
+      <header><p class="eyebrow">Blog <span class="ejemplo">Ejemplo</span></p><h2 id="r-blog">Para leer con calma</h2><p class="muted">Tres artículos de ejemplo, de contenido general.</p></header>
+      <ul class="posts">
+        {articles.map((a) => (
+          <li class="post">
+            <time datetime={a.date}>{dateEs(a.date)}</time>
+            <div>
+              <h3><a href={`${BASE}/blog/${a.slug}`}>{a.title}</a></h3>
+              <p>{a.excerpt}</p>
+              <p class="meta by">Por {personBySlug(a.author).name} · {a.read} min <span class="ejemplo">Ejemplo</span></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a class="btn btn--ghost" href={`${BASE}/blog`}>Ver todo el blog</a></p>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="r-test">
+    <div class="wrap">
+      <header><p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p><h2 id="r-test">Lo que dirían nuestros clientes</h2></header>
+      <div class="quotes">
+        {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sect faq" id="preguntas" aria-labelledby="r-faq">
+    <div class="wrap">
+      <header><p class="eyebrow">Preguntas frecuentes</p><h2 id="r-faq">Antes de agendar</h2></header>
+      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="sect" aria-label="Qué incluye este sitio">
+    <Includes />
+  </section>
+</RiveraOchoa>

@@ -1,0 +1,36 @@
+---
+import AcademiaPolar from '../../../../layouts/AcademiaPolar.astro';
+import CourseCard from '../../../../components/academia-polar/CourseCard.astro';
+import { BASE, courses, coursesJsonLd, levels, subjects } from '../../../../lib/academia-polar';
+const site = Astro.site!.origin;
+---
+<AcademiaPolar current="cursos" title="Cursos por nivel y materia" description="Oferta de cursos de ejemplo de Academia Polar, un sitio de muestra: matemáticas, física, química, inglés y preparación para examen de ingreso, con filtro por nivel y materia." jsonld={[coursesJsonLd(site)]}>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Cursos</nav>
+    <p class="eyebrow">Cursos</p>
+    <h1>Encuentra el <em>curso</em></h1>
+    <p class="lead muted">Filtra por nivel y materia. Colegiaturas y fechas de ejemplo; sin garantía de resultados.</p>
+
+    <form class="filters" data-filters hidden>
+      <fieldset>
+        <legend>Nivel</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="nivel" value="todos" checked /><span>Todos</span></label>
+          {levels.map((l) => <label class="chip"><input type="radio" name="nivel" value={l.key} /><span>{l.name}<small>{l.ages}</small></span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Materia</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="materia" value="todos" checked /><span>Todas</span></label>
+          {subjects.map((s) => <label class="chip"><input type="radio" name="materia" value={s.key} /><span>{s.name}</span></label>)}
+        </div>
+      </fieldset>
+    </form>
+    <p class="count" data-count aria-hidden="true">Mostrando {courses.length} cursos.</p>
+    <ul class="courses" data-courses>
+      {courses.map((c) => <CourseCard course={c} tag="h2" />)}
+    </ul>
+    <p class="notice" data-empty hidden>Ningún curso con esos filtros. Prueba con otro nivel o con «Todas» las materias.</p>
+  </div>
+</AcademiaPolar>

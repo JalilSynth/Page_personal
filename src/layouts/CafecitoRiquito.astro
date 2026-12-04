@@ -1,0 +1,88 @@
+---
+/**
+ * Armazón de «Un cafecito riquito riquito» (sitio de muestra, en español). Identidad propia: cafetería cálida (tinta de
+ * tostado, crema, caramelo y terracota; menú de pizarra con puntos guía). Trae la SampleBar fija, cabecera de una sola línea
+ * en móvil, pie, botón flotante de WhatsApp (número de ejemplo, compacto en móvil) y el script de filtro y pedido simulado.
+ */
+import '../styles/demo-shell.css';
+import '../styles/cafecito-riquito.css';
+import SampleBar from '../components/SampleBar.astro';
+import f700 from '@fontsource/fraunces/files/fraunces-latin-700-normal.woff2?url';
+import k400 from '@fontsource/karla/files/karla-latin-400-normal.woff2?url';
+import { brandSvg } from '../lib/cafecito-riquito-art';
+import { ADDRESS, BASE, HOURS, PHONE_TEXT, SITE_NAME, WHATSAPP } from '../lib/cafecito-riquito';
+
+interface Props { title: string; description: string; jsonld?: object[]; current?: 'inicio' | 'menu' | 'pedido' }
+const { title, description, jsonld = [], current = 'inicio' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site!).href;
+const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
+const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sitio de ejemplo de Un cafecito riquito riquito.')}`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#2a1810" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_MX" />
+    <link rel="preload" href={f700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={k400} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href={`${BASE}/llms.txt`} title="llms.txt (ejemplo)" />
+    {jsonld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)} />)}
+  </head>
+  <body class="cr">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <SampleBar lang="es" back="/muestras" altHref="/samples" />
+    <header class="cr-head">
+      <div class="wrap cr-head__in">
+        <a class="cr-brand" href={BASE}><Fragment set:html={brandSvg()} /><span>{SITE_NAME}</span></a>
+        <nav class="cr-nav" aria-label={SITE_NAME}>
+          <ul>
+            <li><a href={`${BASE}/menu`} aria-current={current === 'menu' ? 'page' : undefined}>Menú</a></li>
+            <li><a href={`${BASE}#visita`}>Visítanos</a></li>
+            <li><a href={`${BASE}#preguntas`}>Preguntas</a></li>
+            <li><a class="cta" href={`${BASE}/pedido`} aria-current={current === 'pedido' ? 'page' : undefined}>Pedir</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="cr-foot">
+      <div class="wrap">
+        <p class="fine"><strong>Un cafecito riquito riquito es un sitio de muestra.</strong> La marca, los productos, los precios, los horarios, los teléfonos, la dirección y los testimonios son ficticios; no se vende ni se prepara nada. Hecho por J. Muñoz Robles.</p>
+        <div>
+          <h2>Local (ficticio)</h2>
+          <address>
+            <span>{ADDRESS.street}</span>
+            <span>{ADDRESS.city}, C.P. {ADDRESS.zip}</span>
+            <span>Teléfono: {PHONE_TEXT} <span class="ejemplo">Ejemplo</span></span>
+            {HOURS.map((h) => <span>{h.days}: {h.text} (ejemplo)</span>)}
+          </address>
+        </div>
+        <ul>
+          <li><a href={`${BASE}/llms.txt`}>llms.txt de ejemplo</a></li>
+          <li><a href="/es/muestras/creditos">Créditos y licencias</a></li>
+          <li><a href="/es/muestras">Más sitios de muestra</a></li>
+        </ul>
+      </div>
+    </footer>
+    <a class="wa" href={wa} rel="noopener noreferrer" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.4.6.6-2.3-.2-.3A8 8 0 0 1 12 4zm-3 4c-.3 0-.7.1-1 .5-.3.4-1 1.1-1 2.6s1.1 3 1.2 3.2c.2.2 2.1 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-1.8-.9c-.3-.1-.5-.2-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5L9.9 8.4C9.7 8 9.5 8 9.3 8z"/></svg>
+      <span class="wa__t">WhatsApp</span><small>Ejemplo</small><span class="sr-only">: número de muestra, no atiende nadie</span>
+    </a>
+    <p class="sr-only" role="status" data-live></p>
+    <script>
+      import '../scripts/cafecito-riquito';
+    </script>
+  </body>
+</html>

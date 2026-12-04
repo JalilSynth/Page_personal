@@ -1,0 +1,19 @@
+---
+/** Tarjeta de proyecto del portafolio (con atributos que usa el filtro). */
+import { BASE, m2f, statuses, types, type Project } from '../../lib/grupo-basalto';
+import { projectSvg } from '../../lib/grupo-basalto-art';
+interface Props { p: Project; level?: 2 | 3 }
+const { p, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+<li data-project data-type={p.type} data-status={p.status} data-year={p.year}>
+  <article class="pcard">
+    <div class="pcard__art" set:html={projectSvg(p)} />
+    <div class="pcard__body">
+      <p class="meta"><span>{types[p.type]}</span><span class={`st-${p.status}`}>{statuses[p.status]}</span><span>{p.year}</span></p>
+      <H><a href={`${BASE}/proyectos/${p.slug}`}>{p.name}</a></H>
+      <p>{p.blurb}</p>
+      <p class="spec">{m2f(p.m2)} · {p.levels} {p.levels === 1 ? 'nivel' : 'niveles'} <span class="ejemplo">Ejemplo</span></p>
+    </div>
+  </article>
+</li>

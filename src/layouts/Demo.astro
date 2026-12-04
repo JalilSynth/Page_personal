@@ -1,0 +1,53 @@
+---
+/**
+ * Armazón de las demos (/demos/*). No usa el cromo de UNSC (Header, Footer, tokens): cada demo
+ * trae su propia identidad. Lo común es la barra fija SampleBar («Sitio de muestra de J. Muñoz Robles ·
+ * Volver», que lleva a la ficha del servicio que la produce) y el cambio de idioma.
+ */
+import '../styles/demo-shell.css';
+import SampleBar from '../components/SampleBar.astro';
+import { href, stripLang } from '../i18n/utils';
+import { shellT } from '../i18n/demos';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  demo: 'kpi' | 'forecast';
+  service: { slug: string; title: string };
+}
+const { lang, title, description, demo, service } = Astro.props;
+const T = shellT(lang);
+const path = stripLang(Astro.url.pathname);
+const site = Astro.site!;
+const canonical = new URL(href(lang, path), site).href;
+const fullTitle = `${title} · Jalil Muñoz Robles`;
+const bg = demo === 'kpi' ? '#eef2ef' : '#e9eef6';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en', path), site).href} />
+    <link rel="alternate" hreflang="es" href={new URL(href('es', path), site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+    <meta name="theme-color" content={bg} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class={`demo demo--${demo}`}>
+    <a class="skip" href="#demo">{T.skip}</a>
+    <SampleBar lang={lang} back={`/services/${service.slug}`} />
+    <main id="demo" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

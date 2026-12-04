@@ -1,0 +1,41 @@
+---
+import TierraAlta from '../../../../layouts/TierraAlta.astro';
+import { BASE, imgUrl, productUrl, products } from '../../../../lib/tierra-alta';
+const info = Object.fromEntries(products.map((p) => [p.slug, { n: p.name, p: p.price, u: productUrl(p.slug), i: imgUrl(p.slug) }]));
+---
+<TierraAlta title="Carrito" description="Carrito simulado de Tierra Alta, sitio de muestra. No se cobra nada." current="carrito">
+  <div class="wrap cart" data-cart-root data-products={JSON.stringify(info)}>
+    <p class="eyebrow">Carrito de prueba</p>
+    <h1 tabindex="-1">Tu carrito</h1>
+    <p class="notice"><strong>Esto es una demostración.</strong> No se cobra nada, no se envía nada y no se guardan datos personales. Tu carrito vive solo en este navegador (localStorage).</p>
+
+    <div data-cart-empty>
+      <p class="spaced">Tu carrito está vacío.</p>
+      <a class="btn" href={`${BASE}#catalogo`} data-empty-link>Ver el catálogo</a>
+    </div>
+
+    <div data-cart-full hidden>
+      <ul class="lines" data-lines aria-label="Productos en el carrito"></ul>
+      <div class="totals">
+        <div><span>Subtotal</span><span data-sub>—</span></div>
+        <div><span>Envío (ejemplo)</span><span data-ship>—</span></div>
+        <p class="muted small" data-hint></p>
+        <div class="grand"><span>Total</span><span data-total>—</span></div>
+      </div>
+      <p class="mt"><button class="btn" type="button" data-pay>Ir al pago de prueba</button></p>
+      <form class="checkout" data-checkout hidden aria-labelledby="co-t">
+        <h2 id="co-t">Pago de prueba</h2>
+        <p class="notice notice--flat"><strong>Demo:</strong> no escribas datos reales ni de tarjetas. Aquí no hay cobro: el botón solo simula un pedido.</p>
+        <div><label for="co-n">Nombre (cualquiera)</label><input id="co-n" type="text" name="nombre" autocomplete="off" required /></div>
+        <div><label for="co-e">Correo (inventado)</label><input id="co-e" type="email" name="correo" autocomplete="off" required placeholder="nombre@ejemplo.com" /></div>
+        <button class="btn btn--olive" type="submit">Simular pedido</button>
+      </form>
+    </div>
+
+    <div class="done" data-done hidden tabindex="-1" role="status">
+      <h2>Pedido de prueba <span data-order></span></h2>
+      <p>Listo: así se vería la confirmación. <strong>No se cobró nada ni se enviará nada</strong> porque Tierra Alta es un sitio de muestra.</p>
+      <p class="mt"><a class="btn" href={BASE}>Volver a la tienda</a></p>
+    </div>
+  </div>
+</TierraAlta>

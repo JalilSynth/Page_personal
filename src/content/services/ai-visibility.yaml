@@ -1,0 +1,52 @@
+division: web
+order: 4
+draft: false
+title: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA" }
+tagline:
+  en: "Find out what ChatGPT, Gemini, Perplexity and Copilot say about your business, and what to fix so they describe you correctly."
+  es: "Descubre qué dicen ChatGPT, Gemini, Perplexity y Copilot de tu negocio y qué corregir para que te describan bien."
+problem:
+  en: "More and more customers ask an AI assistant instead of searching on Google. If your site has no structured data and your listings disagree with each other, the assistant guesses, names a competitor or gets your address wrong."
+  es: "Cada vez más clientes le preguntan a un asistente de IA en lugar de buscar en Google. Si tu sitio no tiene datos estructurados y tus fichas se contradicen, el asistente adivina, nombra a un competidor o se equivoca de dirección."
+process:
+  - en: "Test 20 to 30 questions a customer would ask, in each assistant, and record how it answers about you and your competitors."
+    es: "Pruebo de 20 a 30 preguntas que haría un cliente, en cada asistente, y registro cómo responde sobre ti y sobre tu competencia."
+  - en: "Review your site: schema.org markup, llms.txt, crawler access, FAQ wording and consistency of name, address and phone across listings."
+    es: "Reviso tu sitio: marcado schema.org, llms.txt, acceso de rastreadores, redacción de las preguntas frecuentes y consistencia de nombre, dirección y teléfono en tus fichas."
+  - en: "Deliver a report with the gaps ranked by effort and impact, and the exact fixes."
+    es: "Entrego un informe con las brechas ordenadas por esfuerzo e impacto, y las correcciones exactas."
+  - en: "Repeat the same questions 30 days after the fixes and compare."
+    es: "Repito las mismas preguntas 30 días después de las correcciones y comparo."
+metric:
+  label: { en: "Test questions where the assistant describes you correctly", es: "Preguntas de prueba donde el asistente te describe bien" }
+  how:
+    en: "The same list of questions, asked before and 30 days after the fixes. We count the answers that name you with correct data. The result is in the final report."
+    es: "La misma lista de preguntas, antes y 30 días después de las correcciones. Contamos las respuestas que te nombran con datos correctos. El resultado va en el informe final."
+packages:
+  - id: audit
+    name: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA" }
+    mxn: { amount: 3900, quote: true }
+    usd: { amount: 250, quote: true }
+    note:
+      en: "Price depends on the number of locations and languages. Tell me about your business and I send a quote."
+      es: "El precio depende de las sedes y los idiomas. Cuéntame de tu negocio y te envío una cotización."
+    deliverables:
+      en: ["Test of 20 to 30 questions in ChatGPT, Gemini, Perplexity and Copilot", "Site and listings review", "Report with ranked fixes", "Re-test at 30 days"]
+      es: ["Prueba de 20 a 30 preguntas en ChatGPT, Gemini, Perplexity y Copilot", "Revisión del sitio y de las fichas", "Informe con correcciones priorizadas", "Nueva prueba a los 30 días"]
+notes:
+  - en: "No provider can guarantee appearances in AI answers. We work to maximize the probability and we measure results."
+    es: "Ningún proveedor puede garantizar apariciones en respuestas de IA; trabajamos para maximizar la probabilidad y medimos resultados."
+tools: ["Google Search Console", "Schema Markup Validator", "Rich Results Test", "Google Business Profile", "Google Sheets"]
+faq:
+  - q: { en: "Can you guarantee my business will appear in ChatGPT?", es: "¿Pueden garantizar que mi negocio salga en ChatGPT?" }
+    a:
+      en: "No, and nobody honest can. The assistants change their answers and their sources. What I can do is remove the causes that make them get you wrong, and measure the change with the same questions."
+      es: "No, y nadie que sea honesto puede. Los asistentes cambian sus respuestas y sus fuentes. Lo que sí hago es quitar las causas por las que se equivocan contigo y medir el cambio con las mismas preguntas."
+  - q: { en: "Do you make the fixes too?", es: "¿También hago las correcciones?" }
+    a:
+      en: "The audit tells you what to change and how. If your site is one of mine, I apply the fixes. If it is on another platform, your developer can follow the report."
+      es: "La auditoría te dice qué cambiar y cómo. Si tu sitio es de los míos, aplico las correcciones. Si está en otra plataforma, tu desarrollador puede seguir el informe."
+  - q: { en: "How is this different from SEO?", es: "¿En qué se diferencia del SEO?" }
+    a:
+      en: "SEO targets the Google results page. This audit looks at how language models read and summarize you. They share a base (structured data, consistent listings), so the report covers both."
+      es: "El SEO apunta a la página de resultados de Google. Esta auditoría mira cómo te leen y resumen los modelos de lenguaje. Comparten base (datos estructurados, fichas consistentes), así que el informe cubre ambos."

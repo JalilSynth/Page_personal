@@ -1,0 +1,23 @@
+---
+import { BASE, groupsOf, dateEs, levelName, subjectName, teacherBySlug } from '../../lib/academia-polar';
+import type { Course } from '../../lib/academia-polar';
+import { subjectIcon } from '../../lib/academia-polar-art';
+interface Props { course: Course; tag?: 'h2' | 'h3' }
+const { course: c, tag: H = 'h3' } = Astro.props;
+const next = groupsOf(c.slug).map((g) => g.start).sort()[0];
+---
+<li class={`course course--${c.subject}`} data-level={c.level} data-subject={c.subject}>
+  <div class="course__top">
+    <Fragment set:html={subjectIcon(c.subject)} />
+    <div><p class="course__subject">{subjectName(c.subject)}</p><span class="badge">{levelName(c.level)}</span></div>
+  </div>
+  <div class="course__body">
+    <H>{c.name}</H>
+    <p>{c.text}</p>
+    <ul class="course__topics">{c.topics.map((t) => <li>{t}</li>)}</ul>
+    <p class="course__meta">{c.weeks} semanas · Profe {teacherBySlug(c.teacher).name}</p>
+    <p class="course__next">Próximo inicio: <strong>{next ? dateEs(next) : 'por definir'}</strong></p>
+    <p class="course__fee">{c.fee} <span class="ejemplo">Ejemplo</span></p>
+    <a class="btn btn--yellow" href={`${BASE}/inscripcion?curso=${c.slug}`}>Inscribirme<span class="sr-only"> a {c.name}</span></a>
+  </div>
+</li>

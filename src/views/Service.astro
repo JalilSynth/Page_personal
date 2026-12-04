@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import Button3D from '../components/Button3D.astro';
+import CurrencyToggle from '../components/CurrencyToggle.astro';
+import Price from '../components/Price.astro';
+import GeoBlock from '../components/GeoBlock.astro';
+import { useT, href } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import type { ServiceEntry } from '../lib/services';
+import { cheapest, cheapestAddon } from '../lib/pricing';
+interface Props { lang: Lang; service: ServiceEntry }
+const { lang, service } = Astro.props;
+const d = service.data;
+const t = useT(lang);
+const from = cheapest(d, 'mxn');
+const fromUsd = cheapest(d, 'usd');
+const addonMxn = cheapestAddon(d, 'mxn');
+const addonUsd = cheapestAddon(d, 'usd');
+const contact = (pkgId?: string) => {
+  const q = new URLSearchParams({ service: service.id });
+  if (pkgId) q.set('package', pkgId);
+  return `${href(lang, '/contact')}?${q}`;
+};
+---
+<Base lang={lang} title={d.title[lang]} description={d.tagline[lang]}>
+  <div class="wrap page">
+    <p class="crumb"><a href={href(lang, '/services')}>← {t('services.back')}</a></p>
+    <p class="eyebrow">{t(`services.div.${d.division}`)}</p>
+    <h1>{d.title[lang]}</h1>
+    <p class="lead prose-ui">{d.tagline[lang]}</p>
+    <div class="from-box" data-light>
+      <Price lang={lang} mxn={from?.mxn} usd={fromUsd?.usd} large />
+      {addonMxn && addonUsd && <Price lang={lang} mxn={addonMxn.mxn} usd={addonUsd.usd} label={addonMxn.name[lang]} />}
+    </div>
+
+    <section aria-labelledby="s-problem">
+      <h2 id="s-problem">{t('services.problem')}</h2>
+      <p class="prose-ui">{d.problem[lang]}</p>
+    </section>
+
+    <section aria-labelledby="s-process">
+      <h2 id="s-process">{t('services.process')}</h2>
+      <ol class="steps">
+        {d.process.map((s) => <li>{s[lang]}</li>)}
+      </ol>
+    </section>
+
+    <section aria-labelledby="s-metric">
+      <h2 id="s-metric">{t('services.metricTitle')}</h2>
+      <div class="metric plate">
+        <p class="eyebrow">{t('services.metric')}</p>
+        <p class="metric__label">{d.metric.label[lang]}</p>
+        <p class="metric__how">{d.metric.how[lang]}</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-packages">
+      <div class="row">
+        <h2 id="s-packages">{t('services.packages')}</h2>
+        <CurrencyToggle lang={lang} />
+      </div>
+      <p class="note">{t('services.packagesNote')}</p>
+      {d.notes.map((n) => <p class="note note--strong">{n[lang]}</p>)}
+      <ul class="pkgs" data-light>
+        {d.packages.map((p) => (
+          <li>
+            <article class="pkg plate">
+              <h3>{p.name[lang]}</h3>
+              {p.addon && <p class="hud pkg__addon">{t('services.addon')}</p>}
+              <Price lang={lang} mxn={p.mxn} usd={p.usd} large />
+              {p.note && <p class="pkg__note">{p.note[lang]}</p>}
+              <p class="eyebrow">{t('services.deliverables')}</p>
+              <ul class="list">
+                {p.deliverables[lang].map((x) => <li>{x}</li>)}
+              </ul>
+              <div class="pkg__cta">
+                <Button3D href={contact(p.id)}>{t('services.choose')}<span class="sr-only"> {p.name[lang]} · {d.title[lang]}</span></Button3D>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {d.geo && <GeoBlock lang={lang} />}
+
+    {d.samples && (
+      <section aria-labelledby="s-samples">
+        <h2 id="s-samples">{t('services.samples')}</h2>
+        <p class="prose-ui">{t('services.samplesNote')}</p>
+        <p data-light><Button3D href={lang === 'es' ? '/es/muestras' : '/samples'} variant="accent">{t('services.samplesOpen')}</Button3D></p>
+      </section>
+    )}
+
+    {d.demo && (
+      <section aria-labelledby="s-demo">
+        <h2 id="s-demo">{t('services.demo')}</h2>
+        <p class="prose-ui">{t('services.demoNote')}</p>
+        <p data-light><Button3D href={href(lang, `/demos/${d.demo}`)} variant="accent">{t('services.demoOpen')}</Button3D></p>
+      </section>
+    )}
+
+    <section aria-labelledby="s-tools">
+      <h2 id="s-tools">{t('services.tools')}</h2>
+      <ul class="tools">
+        {d.tools.map((x) => <li>{x}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="s-faq">
+      <h2 id="s-faq">{t('services.faq')}</h2>
+      <div class="faq">
+        {d.faq.map((f) => (
+          <details>
+            <summary>{f.q[lang]}</summary>
+            <p>{f.a[lang]}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="cta plate" aria-labelledby="s-cta">
+      <h2 id="s-cta">{t('services.cta.title')}</h2>
+      <p class="prose-ui">{t('services.cta.body')}</p>
+      <p data-light><Button3D href={contact()} variant="accent">{t('services.cta.button')}</Button3D></p>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-12); }
+  .page > section { margin-top: var(--space-16); }
+  .page > section > h2 { margin-bottom: var(--space-4); }
+  .from-box { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+  .pkg__addon { margin: 0; color: var(--color-accent); }
+  .crumb { margin: 0 0 var(--space-6); }
+  .crumb a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: var(--space-4); max-width: var(--measure); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-3); }
+  .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); color: var(--color-accent); }
+  .metric { padding: var(--space-6); max-width: 44rem; border-left: 3px solid var(--color-accent); }
+  .metric p { margin: 0; }
+  .metric__label { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.1; margin-top: var(--space-2) !important; }
+  .metric__how { margin-top: var(--space-3) !important; color: var(--color-text-2); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .row h2 { margin: 0; }
+  .note { color: var(--color-text-2); margin: var(--space-3) 0 0; max-width: var(--measure); }
+  .note--strong { color: var(--color-text); }
+  .pkgs { list-style: none; padding: 0; margin: var(--space-8) 0 0; display: grid; gap: var(--space-6); }
+  @media (min-width: 720px) { .pkgs { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .pkgs { grid-template-columns: repeat(3, 1fr); } }
+  .pkg { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); height: 100%; }
+  .pkg h3 { margin: 0; font-size: 1.5rem; }
+  .pkg__note { margin: 0; color: var(--color-text-2); font-size: 0.9375rem; }
+  .list { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--space-1); }
+  .pkg__cta { margin-top: auto; padding-top: var(--space-4); }
+  .tools { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tools li { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text-2); background: var(--color-surface-2); padding: var(--space-1) var(--space-3); }
+  .faq { max-width: var(--measure); border-top: 1px solid var(--color-line); }
+  details { border-bottom: 1px solid var(--color-line); }
+  summary { display: flex; align-items: center; min-height: 44px; padding-block: var(--space-3); cursor: pointer; font-weight: 600; }
+  details p { margin: 0 0 var(--space-4); color: var(--color-text-2); }
+  .cta { padding: var(--space-8) var(--space-6); max-width: 44rem; }
+  .cta h2 { margin-bottom: var(--space-3); }
+  .cta p[data-light] { margin-top: var(--space-6); }
+  section[aria-labelledby='s-samples'] p[data-light], section[aria-labelledby='s-demo'] p[data-light] { margin-top: var(--space-6); }
+</style>

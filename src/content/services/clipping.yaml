@@ -1,0 +1,56 @@
+division: content
+order: 4
+draft: true
+title: { en: "Clipping", es: "Clipping" }
+tagline:
+  en: "Short clips cut from your long episodes, scheduled on up to 3 platforms."
+  es: "Clips cortos sacados de tus episodios largos, programados en hasta 3 plataformas."
+problem:
+  en: "You publish a long episode and its best 30 seconds never reach anyone who does not already follow you."
+  es: "Publicas un episodio largo y sus mejores 30 segundos nunca llegan a quien todavía no te sigue."
+process:
+  - en: "Transcribe the episode and mark the strongest moments."
+    es: "Transcribo el episodio y marco los momentos más fuertes."
+  - en: "Cut, caption and format each clip vertically."
+    es: "Corto, subtitulo y doy formato vertical a cada clip."
+  - en: "You approve the batch."
+    es: "Tú apruebas el lote."
+  - en: "Scheduled publishing and a metrics report."
+    es: "Publicación programada y reporte de métricas."
+metric:
+  label: { en: "Views per clip", es: "Vistas por clip" }
+  how:
+    en: "Median views and followers gained per clip, from each platform's analytics, reported monthly."
+    es: "Mediana de vistas y seguidores ganados por clip, desde las analíticas de cada plataforma, reportada cada mes."
+packages:
+  - id: basic
+    name: { en: "Basic", es: "Básico" }
+    mxn: { amount: 3500, per: month }
+    usd: { amount: 220, per: month }
+    deliverables:
+      en: ["15 clips from 1 episode per week"]
+      es: ["15 clips de 1 episodio por semana"]
+  - id: standard
+    name: { en: "Standard", es: "Estándar" }
+    mxn: { amount: 7900, per: month }
+    usd: { amount: 480, per: month }
+    deliverables:
+      en: ["40 clips", "3 platforms", "Scheduled posting"]
+      es: ["40 clips", "3 plataformas", "Programados"]
+  - id: premium
+    name: { en: "Premium", es: "Premium" }
+    mxn: { amount: 14900, per: month, extra: { en: "+ bonus", es: "+ bono" } }
+    usd: { amount: 900, per: month, extra: { en: "+ CPM", es: "+ CPM" } }
+    deliverables:
+      en: ["80+ clips", "Network of accounts", "Metrics"]
+      es: ["80+ clips", "Red de cuentas", "Métricas"]
+tools: ["Whisper", "FFmpeg", "DaVinci Resolve (free version)", "Google Sheets"]
+faq:
+  - q: { en: "How is the Premium bonus calculated?", es: "¿Cómo se calcula el bono de Premium?" }
+    a:
+      en: "It is agreed in writing before starting, based on views actually counted by the platforms."
+      es: "Se acuerda por escrito antes de empezar, con base en las vistas que contabilicen las plataformas."
+  - q: { en: "Do you need my raw files?", es: "¿Necesitas mis archivos originales?" }
+    a:
+      en: "The published episode is enough; the original file gives better quality."
+      es: "Basta con el episodio publicado; el archivo original da mejor calidad."

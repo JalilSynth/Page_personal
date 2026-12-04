@@ -1,0 +1,62 @@
+division: growth
+order: 3
+draft: true
+title: { en: "Shadow operator", es: "Shadow operator" }
+tagline:
+  en: "I run the product, landing, checkout and launch behind your name, and we split what is collected."
+  es: "Opero producto, landing, checkout y lanzamiento detrás de tu nombre, y repartimos lo que se cobre."
+problem:
+  en: "You have an audience and an idea but not the time or the technical team to turn it into a product that sells."
+  es: "Tienes audiencia y una idea, pero no el tiempo ni el equipo técnico para convertirla en un producto que venda."
+process:
+  - en: "Diagnostic: your audience, product idea and a revenue projection."
+    es: "Diagnóstico: tu audiencia, la idea de producto y una proyección de ingresos."
+  - en: "Build the product, landing and checkout."
+    es: "Construyo el producto, la landing y el checkout."
+  - en: "4 weeks of launch stories and follow-up."
+    es: "4 semanas de historias de lanzamiento y seguimiento."
+  - en: "Reports of sales actually collected, shared with you."
+    es: "Reportes de ventas efectivamente cobradas, compartidos contigo."
+metric:
+  label: { en: "Net revenue collected", es: "Ingresos netos cobrados" }
+  how:
+    en: "Paid orders minus refunds and fees, from the payment provider, visible to both sides. The percentage applies only to this number."
+    es: "Pedidos pagados menos reembolsos y comisiones, desde el proveedor de pagos, visibles para ambas partes. El porcentaje aplica solo sobre este número."
+notes:
+  - en: "Written contract with the percentage applied to what is actually collected, term, refunds and access to metrics."
+    es: "Contrato escrito con el porcentaje sobre lo efectivamente cobrado, plazo, reembolsos y acceso a métricas."
+packages:
+  - id: diagnostic
+    name: { en: "Diagnostic", es: "Diagnóstico" }
+    mxn: { amount: 4900 }
+    usd: { amount: 290 }
+    note:
+      en: "Deducted if you sign the next package."
+      es: "Se descuenta si se firma."
+    deliverables:
+      en: ["Audience", "Product idea", "Projection"]
+      es: ["Audiencia", "Idea de producto", "Proyección"]
+  - id: launch
+    name: { en: "Launch", es: "Lanzamiento" }
+    mxn: { amount: 0, extra: { en: "+ 30–40 % of sales", es: "+ 30–40 % de ventas" } }
+    usd: { amount: 0, extra: { en: "+ 30–40 %", es: "+ 30–40 %" } }
+    deliverables:
+      en: ["Product", "Landing", "Checkout", "4 weeks of stories"]
+      es: ["Producto", "Landing", "Checkout", "4 semanas de historias"]
+  - id: partner
+    name: { en: "Partner", es: "Socio" }
+    mxn: { amount: 9900, per: month, extra: { en: "+ 20 %", es: "+ 20 %" } }
+    usd: { amount: 600, per: month, extra: { en: "+ 20 %", es: "+ 20 %" } }
+    deliverables:
+      en: ["Ongoing operation", "Reports"]
+      es: ["Operación continua", "Reportes"]
+tools: ["Astro", "Cloudflare Workers", "Stripe", "Mercado Pago", "Cal.com"]
+faq:
+  - q: { en: "Who owns the product?", es: "¿De quién es el producto?" }
+    a:
+      en: "The contract states it. The default is that you own the product and brand, and I operate it for the agreed percentage."
+      es: "El contrato lo dice. Por defecto el producto y la marca son tuyos y yo los opero por el porcentaje acordado."
+  - q: { en: "What if nothing sells?", es: "¿Y si no se vende nada?" }
+    a:
+      en: "The Launch package has nothing upfront: the percentage applies only to what is actually collected."
+      es: "El paquete Lanzamiento no cobra nada por adelantado: el porcentaje aplica solo a lo efectivamente cobrado."

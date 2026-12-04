@@ -1,0 +1,69 @@
+division: data-ai
+order: 2
+draft: false
+demo: kpi-dashboard
+title: { en: "Dashboards and KPIs", es: "Dashboards y KPI" }
+tagline:
+  en: "One screen with the 10 numbers that run your business, refreshed without anyone copying and pasting."
+  es: "Una pantalla con los 10 números que mueven tu negocio, actualizada sin que nadie copie y pegue."
+problem:
+  en: "Your numbers live in spreadsheets, an ads panel and a payment app. Someone spends hours each month stitching them together, and two people still quote different totals."
+  es: "Tus cifras viven en hojas de cálculo, un panel de anuncios y una app de cobros. Alguien gasta horas cada mes juntándolas y aun así dos personas dicen totales distintos."
+process:
+  - en: "Data audit: where each number comes from, what is missing and what is double-counted."
+    es: "Auditoría de datos: de dónde sale cada número, qué falta y qué se cuenta doble."
+  - en: "Agree on 10 KPIs with one written definition each."
+    es: "Acordamos 10 KPIs con una definición escrita para cada uno."
+  - en: "Build the dashboard in Looker Studio or Evidence, from 1 source up to 3."
+    es: "Construyo el tablero en Looker Studio o Evidence, de 1 hasta 3 fuentes."
+  - en: "Automatic refresh and alerts, plus a walkthrough so your team can read it alone."
+    es: "Actualización automática y alertas, más una explicación para que tu equipo lo lea solo."
+metric:
+  label: { en: "Hours per month spent building reports", es: "Horas al mes dedicadas a armar reportes" }
+  how:
+    en: "We write down the hours before the project and measure again 30 days after delivery. The difference is in the final note."
+    es: "Anotamos las horas antes del proyecto y volvemos a medir 30 días después de la entrega. La diferencia va en la nota final."
+packages:
+  - id: diagnostic
+    name: { en: "Diagnostic", es: "Diagnóstico" }
+    mxn: { amount: 4900 }
+    usd: { amount: 290 }
+    deliverables:
+      en: ["Data audit", "10 proposed KPIs", "Report"]
+      es: ["Auditoría de datos", "10 KPIs propuestos", "Informe"]
+  - id: dashboard
+    name: { en: "Dashboard", es: "Tablero" }
+    mxn: { amount: 6900 }
+    usd: { amount: 400 }
+    deliverables:
+      en: ["1 dashboard (Looker Studio or Evidence)", "Up to 10 KPIs", "1 data source"]
+      es: ["1 tablero (Looker Studio o Evidence)", "Hasta 10 KPIs", "1 fuente"]
+  - id: connected
+    name: { en: "Connected dashboard", es: "Tablero conectado" }
+    mxn: { amount: 14900 }
+    usd: { amount: 850 }
+    deliverables:
+      en: ["Up to 3 sources", "Automatic refresh", "Alerts"]
+      es: ["Hasta 3 fuentes", "Actualización automática", "Alertas"]
+  - id: monitoring
+    name: { en: "Monitoring", es: "Monitoreo" }
+    addon: true
+    mxn: { amount: 3500, per: month }
+    usd: { amount: 210, per: month }
+    deliverables:
+      en: ["Maintenance", "Monthly reading of the numbers"]
+      es: ["Mantenimiento", "Lectura mensual de los números"]
+tools: ["Looker Studio", "Evidence", "Metabase OSS", "DuckDB", "Google Sheets"]
+faq:
+  - q: { en: "Which sources can you connect?", es: "¿Qué fuentes puedes conectar?" }
+    a:
+      en: "Google Sheets, CSV, databases with read access, Google Analytics, Meta Ads and Google Ads. If your source has an API I check it in the diagnostic before quoting the connected package."
+      es: "Google Sheets, CSV, bases de datos con acceso de lectura, Google Analytics, Meta Ads y Google Ads. Si tu fuente tiene API la reviso en el diagnóstico antes de cotizar el tablero conectado."
+  - q: { en: "Can I start with only the diagnostic?", es: "¿Puedo empezar solo con el diagnóstico?" }
+    a:
+      en: "Yes. It is a standalone deliverable and you keep the KPI definitions even if you build the dashboard elsewhere."
+      es: "Sí. Es un entregable independiente y te quedas con las definiciones de los KPIs aunque construyas el tablero en otro lado."
+  - q: { en: "Who owns the dashboard?", es: "¿De quién es el tablero?" }
+    a:
+      en: "You do. It lives in your Google account or your repository, not in mine."
+      es: "Tuyo. Vive en tu cuenta de Google o en tu repositorio, no en el mío."

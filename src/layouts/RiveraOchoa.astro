@@ -1,0 +1,92 @@
+---
+/**
+ * Armazón de «Rivera & Ochoa» (sitio de muestra, en español). Identidad propia: sobria y clásica (serifa,
+ * azul marino y marfil), sin el cromo de UNSC ni el de las otras demos. Trae la SampleBar fija, cabecera, pie,
+ * botón flotante de WhatsApp (número de ejemplo) y el script de calculadoras y agenda simuladas.
+ */
+import '../styles/demo-shell.css';
+import '../styles/rivera-ochoa.css';
+import SampleBar from '../components/SampleBar.astro';
+import c700 from '@fontsource/libre-caslon-text/files/libre-caslon-text-latin-700-normal.woff2?url';
+import s400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2?url';
+import { brandSvg } from '../lib/rivera-ochoa-art';
+import { ADDRESS, BASE, PHONE_TEXT, SITE_NAME, WHATSAPP } from '../lib/rivera-ochoa';
+
+interface Props { title: string; description: string; jsonld?: object[]; current?: 'inicio' | 'calculadora' | 'blog' | 'asesoria'; type?: 'website' | 'article' }
+const { title, description, jsonld = [], current = 'inicio', type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site!).href;
+const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
+const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sitio de ejemplo de Rivera & Ochoa.')}`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#14233f" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_MX" />
+    <link rel="preload" href={c700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={s400} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href={`${BASE}/llms.txt`} title="llms.txt (ejemplo)" />
+    {jsonld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)} />)}
+  </head>
+  <body class="ro">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <SampleBar lang="es" back="/muestras" altHref="/samples" />
+    <header class="ro-head">
+      <div class="wrap ro-head__in">
+        <a class="ro-brand" href={BASE}><Fragment set:html={brandSvg()} />{SITE_NAME}</a>
+        <nav class="ro-nav" aria-label="Rivera & Ochoa">
+          <ul>
+            <li><a href={`${BASE}#areas`}>Áreas</a></li>
+            <li><a href={`${BASE}#equipo`}>Equipo</a></li>
+            <li><a href={`${BASE}/calculadora`} aria-current={current === 'calculadora' ? 'page' : undefined}>Calculadora</a></li>
+            <li><a href={`${BASE}/blog`} aria-current={current === 'blog' ? 'page' : undefined}>Blog</a></li>
+            <li><a href={`${BASE}#preguntas`}>Preguntas</a></li>
+            <li><a class="cta" href={`${BASE}/asesoria`} aria-current={current === 'asesoria' ? 'page' : undefined}>Agendar asesoría</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="ro-foot">
+      <div class="wrap">
+        <div>
+          <p class="fine"><strong>Rivera &amp; Ochoa es un sitio de muestra.</strong> La marca, los socios, las cédulas, los teléfonos, las direcciones, los honorarios, las cifras y los testimonios son ficticios; no se presta ningún servicio ni se da asesoría. No se afirma pertenencia a ningún colegio o asociación. Hecho por J. Muñoz Robles.</p>
+        </div>
+        <div>
+          <h2>Oficina (ficticia)</h2>
+          <address>
+            <span>{ADDRESS.street}</span>
+            <span>{ADDRESS.city}, C.P. {ADDRESS.zip}</span>
+            <span>Teléfono: {PHONE_TEXT} <span class="ejemplo">Ejemplo</span></span>
+            <span>Lunes a viernes, 9:00 a 18:00 (ejemplo)</span>
+          </address>
+        </div>
+        <ul>
+          <li><a href={`${BASE}/llms.txt`}>llms.txt de ejemplo</a></li>
+          <li><a href="/es/muestras/creditos">Créditos y licencias</a></li>
+          <li><a href="/es/muestras">Más sitios de muestra</a></li>
+        </ul>
+      </div>
+    </footer>
+    <a class="wa" href={wa} rel="noopener noreferrer" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.4.6.6-2.3-.2-.3A8 8 0 0 1 12 4zm-3 4c-.3 0-.7.1-1 .5-.3.4-1 1.1-1 2.6s1.1 3 1.2 3.2c.2.2 2.1 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-1.8-.9c-.3-.1-.5-.2-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5L9.9 8.4C9.7 8 9.5 8 9.3 8z"/></svg>
+      <span>WhatsApp</span><small>Ejemplo</small><span class="sr-only">: número de muestra, no atiende nadie</span>
+    </a>
+    <p class="sr-only" role="status" data-live></p>
+    <script>
+      import '../scripts/rivera-ochoa';
+    </script>
+  </body>
+</html>

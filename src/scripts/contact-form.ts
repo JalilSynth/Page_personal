@@ -3,6 +3,8 @@
  * (el Worker redirige a /contact/sent o /contact/error); con JS se envía con
  * fetch, se pide JSON y el resultado se anuncia en la región de estado.
  */
+import { prefillMessage, type PrefillLabels } from '../lib/contact-prefill';
+
 type Messages = Record<'sending' | 'sent' | 'invalid' | 'captcha' | 'rate' | 'send', string>;
 
 declare global {
@@ -16,6 +18,12 @@ export function enhanceContact(): void {
   const msg = JSON.parse(form.dataset.messages ?? '{}') as Messages;
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   let busy = false;
+
+  // /contact?service=<slug>&package=<id>: antepone servicio y paquete al mensaje (sin JS el formulario sigue igual).
+  const area = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+  if (area && !area.value) {
+    area.value = prefillMessage(location.search, JSON.parse(form.dataset.prefill ?? '{}') as PrefillLabels);
+  }
 
   const show = (kind: 'ok' | 'error' | 'busy', text: string) => {
     status.dataset.kind = kind;

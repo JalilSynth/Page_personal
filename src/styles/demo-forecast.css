@@ -1,0 +1,103 @@
+/* Forecast lab: banco de pruebas. Identidad propia, distinta de UNSC y del panel de la tienda.
+   Fondo azul-gris liso, tinta azul marino, violeta para lo que el modelo dice y verde azulado
+   para la línea base. Composición: barra de controles arriba, gráfica ancha y columna de marcadores. */
+.demo--forecast {
+  --bg: #e9eef6;
+  --paper-line: #d2dbeb;
+  --surface: #f8faff;
+  --ink: #0f1a2e;
+  --ink-2: #3b4a66;
+  --line: #aebbd4;
+  --line-strong: #6b7da0;
+  --violet: #5428c9;
+  --teal: #0a6580;
+  --link: #3a1fa8;
+  --focus: #5428c9;
+  --good: #0b6a3b;
+  --bad: #a3262b;
+  --warn: #7a4300;
+  --banner-bg: #0f1a2e;
+  --banner-fg: #e9eef6;
+  --banner-link: #cdbffd;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
+}
+
+.lab { padding-bottom: 4rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.head { padding-top: 2.5rem; display: grid; gap: 0.75rem; max-width: 52rem; }
+.head h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
+.head__lead { color: var(--ink-2); font-size: 1.0625rem; max-width: 64ch; }
+.synth { font-family: var(--mono); font-size: 0.8125rem; background: var(--surface); border: 1px solid var(--line-strong); padding: 0.6rem 0.85rem; max-width: 64ch; }
+.synth strong { margin-right: 0.35rem; }
+.noscript { background: var(--surface); padding: 0.75rem 1rem; border: 1px solid var(--line-strong); }
+
+.panel { background: var(--surface); border: 1px solid var(--line-strong); padding: 0 1.25rem 1.25rem; min-width: 0; }
+.panel__title { font-family: var(--mono); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.7rem 0; margin: 0 -1.25rem 0.75rem; padding-inline: 1.25rem; border-bottom: 1px solid var(--line-strong); background: var(--ink); color: var(--bg); }
+.panel__lead { color: var(--ink-2); font-size: 0.9375rem; max-width: 62ch; margin-bottom: 0.75rem; }
+
+.controls__grid { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); align-items: start; }
+.field { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 0.25rem; align-content: start; }
+.field legend, .field > label { font-weight: 700; font-size: 0.9375rem; padding: 0; }
+.field output { font-family: var(--mono); font-weight: 600; color: var(--violet); }
+.field input[type='range'] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--violet); }
+.field__hint { font-size: 0.8125rem; color: var(--ink-2); }
+
+.seg { display: flex; gap: 0; border: 1px solid var(--ink); width: fit-content; max-width: 100%; }
+.seg--stack { flex-direction: column; width: 100%; }
+.seg label { position: relative; display: block; flex: 1; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span { white-space: nowrap; display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 0.4rem 1rem; font-weight: 650; }
+.seg small { white-space: normal; font-weight: 400; font-size: 0.8125rem; }
+.seg label + label span { border-left: 1px solid var(--ink); }
+.seg--stack label + label span { border-left: 0; border-top: 1px solid var(--ink); }
+.seg input:checked + span { background: var(--ink); color: var(--bg); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.stage { display: grid; gap: 1.5rem; align-items: start; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .stage { grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); } }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.8125rem; margin-bottom: 0.5rem; }
+.legend li { display: flex; align-items: center; gap: 0.5rem; }
+.legend [hidden] { display: none; }
+.ch-grid { stroke: var(--paper-line); stroke-width: 1; }
+.ch-tick { fill: var(--ink-2); font-size: 12px; font-family: var(--mono) !important; }
+.ch-origin { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 3; }
+.ch-origin-label { fill: var(--ink-2); font-size: 12px; }
+.ch-band { fill: var(--violet); fill-opacity: 0.16; }
+.ch-base { stroke: var(--teal); stroke-width: 1.75; stroke-dasharray: 6 3; fill: none; }
+.ch-after { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 3 3; fill: none; }
+.ch-hist { stroke: var(--ink); stroke-width: 2; fill: none; stroke-linejoin: round; }
+.ch-fc { stroke: var(--violet); stroke-width: 2.75; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ch-fc-dot { fill: var(--violet); }
+
+.lead-sm { font-size: 0.875rem; color: var(--ink-2); margin-bottom: 0.75rem; }
+.stats { display: grid; gap: 0; }
+.stat { padding: 0.75rem 0; border-top: 1px solid var(--line); display: grid; gap: 0.1rem; }
+.stat:first-child { border-top: 0; }
+.stat__name { font-family: var(--mono); font-size: 0.8125rem; font-weight: 700; }
+.stat__val { font-family: var(--mono); font-size: 1.875rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.stat__extra { font-size: 0.875rem; font-weight: 600; }
+.stat__note { font-size: 0.8125rem; color: var(--ink-2); }
+.tone--good { color: var(--good); }
+.tone--bad { color: var(--bad); }
+.tone--warn { color: var(--warn); }
+.tone--flat { color: var(--ink-2); font-weight: 400; }
+.cov-title { font-family: var(--mono); font-size: 0.8125rem; font-weight: 700; margin: 0.75rem 0 0.5rem; }
+.cov { width: 100%; margin-bottom: 0.5rem; }
+.cov th, .cov td { padding: 0.4rem 0.6rem; text-align: left; }
+.cov .num { text-align: right; }
+.cov td.is-sel { font-weight: 700; background: color-mix(in oklab, var(--violet) 10%, transparent); }
+.cov tr.is-level th { font-weight: 700; }
+.calib { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--line-strong); border-left-width: 4px; font-size: 0.9375rem; }
+
+.alt { margin-top: 0.75rem; border-top: 1px solid var(--line); }
+.alt .tablewrap { margin-bottom: 0.5rem; }
+.tablewrap { border: 1px solid var(--line); }
+.tablewrap table { font-size: 0.875rem; font-family: var(--mono); }
+thead th { font-size: 0.8125rem; border-bottom: 2px solid var(--ink); }
+tbody tr + tr > * { border-top: 1px solid var(--line); }
+
+.defs { display: grid; gap: 1rem; padding-block: 0.5rem 0; max-width: 64ch; }
+.defs dt { font-weight: 700; }
+.defs dd { color: var(--ink-2); }
+.defs-panel { padding-top: 0.5rem; }

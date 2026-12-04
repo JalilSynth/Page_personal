@@ -1,0 +1,20 @@
+---
+import { BASE, catName, mxn } from '../../lib/cafecito-riquito';
+import type { Item } from '../../lib/cafecito-riquito';
+import { catIcon } from '../../lib/cafecito-riquito-art';
+interface Props { item: Item; tag?: 'h2' | 'h3' }
+const { item: i, tag: H = 'h3' } = Astro.props;
+---
+<li class={`item item--${i.cat}`} data-cat={i.cat}>
+  <Fragment set:html={catIcon(i.cat)} />
+  <div class="item__body">
+    <div class="item__head">
+      <H>{i.name}</H>
+      <span class="item__dots" aria-hidden="true"></span>
+      <p class="item__price">{mxn(i.price)} <span class="ejemplo">Ejemplo</span></p>
+    </div>
+    <p class="item__text">{i.text}</p>
+    <p class="item__cat">{catName(i.cat)}</p>
+    <a class="item__add" href={`${BASE}/pedido?add=${i.id}`}>Pedir<span class="sr-only"> {i.name}</span></a>
+  </div>
+</li>

@@ -2,14 +2,16 @@
 import { useT, href, stripLang, other } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; /** Rutas completas por idioma cuando la página no sigue el patrón /es/<misma ruta> (p. ej. /samples ↔ /es/muestras). */ paths?: Record<Lang, string> | undefined }
+const { lang, paths } = Astro.props;
 const t = useT(lang);
 const path = stripLang(Astro.url.pathname).replace(/\/$/, '') || '/';
 const items = [
   ['/', 'nav.home'],
   ['/about', 'nav.about'],
   ['/projects', 'nav.projects'],
+  ['/services', 'nav.services'],
+  ['/samples', 'nav.samples'],
   ['/now', 'nav.now'],
   ['/contact', 'nav.contact'],
 ] as const;
@@ -23,23 +25,25 @@ const alt = other(lang);
     </a>
     <nav aria-label={t('nav.label')}>
       <ul>
-        {items.map(([p, k]) => (
-          <li><a href={href(lang, p)} aria-current={path === p ? 'page' : undefined}>{t(k)}</a></li>
-        ))}
+        {items.map(([p, k]) => {
+          const url = p === '/samples' ? (lang === 'es' ? '/es/muestras' : '/samples') : href(lang, p);
+          const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+          return <li><a href={url} aria-current={here === url ? 'page' : p !== '/' && here.startsWith(url + '/') ? 'true' : undefined}>{t(k)}</a></li>;
+        })}
       </ul>
     </nav>
-    <a class="lang" href={href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${t('lang.label')}: ${t('lang.switch')}`}>
+    <a class="lang" href={paths?.[alt] ?? href(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} · ${t('lang.label')}: ${t('lang.switch')}`}>
       {alt.toUpperCase()}
     </a>
   </div>
 </header>
 
 <style>
-  .top { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--color-bg) 92%, transparent); border-bottom: 1px solid var(--color-line); }
+  .top { max-width: 100vw; overflow-x: clip; position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--color-bg) 92%, transparent); border-bottom: 1px solid var(--color-line); }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); min-height: 3.5rem; padding-block: var(--space-2); }
-  .brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text); text-decoration: none; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .brand { min-width: 0; display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text); text-decoration: none; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .mark { width: 14px; height: 14px; background: var(--color-accent); clip-path: polygon(30% 0, 100% 0, 100% 70%, 70% 100%, 0 100%, 0 30%); }
-  nav { order: 3; width: 100%; overflow-x: auto; }
+  nav { order: 3; width: 100%; min-width: 0; overflow-x: auto; }
   ul { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
   nav a, .lang {
     display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-3);
@@ -47,8 +51,8 @@ const alt = other(lang);
   }
   @media (max-width: 767px) { nav a { padding-inline: var(--space-2); font-size: 0.75rem; } }
   nav a:hover, .lang:hover { color: var(--color-text); }
-  nav a[aria-current='page'] { color: var(--color-primary); box-shadow: inset 0 -2px 0 var(--color-primary); }
-  .lang { margin-left: auto; border: 1px solid var(--color-line-strong); }
+  nav a[aria-current] { color: var(--color-primary); box-shadow: inset 0 -2px 0 var(--color-primary); }
+  .lang { margin-left: auto; flex-shrink: 0; border: 1px solid var(--color-line-strong); }
   @media (min-width: 768px) {
     nav { order: 0; width: auto; margin-left: auto; }
     .lang { margin-left: 0; }

@@ -1,0 +1,84 @@
+---
+/**
+ * Armazón de «Tierra Alta» (sitio de muestra, en español). Identidad propia: no usa el cromo de UNSC.
+ * Trae la SampleBar fija, la cabecera de la tienda, el pie, el botón flotante de WhatsApp (número de
+ * ejemplo) y el script del carrito, que se carga en su propio chunk.
+ */
+import '../styles/demo-shell.css';
+import '../styles/tierra-alta.css';
+import SampleBar from '../components/SampleBar.astro';
+import fr400 from '@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url';
+import dm400 from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url';
+import { BASE, SITE_NAME, WHATSAPP } from '../lib/tierra-alta';
+
+interface Props { title: string; description: string; jsonld?: object[]; current?: 'inicio' | 'carrito' | 'producto' }
+const { title, description, jsonld = [], current = 'inicio' } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
+const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi la tienda de ejemplo Tierra Alta.')}`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#2f3a1a" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_MX" />
+    <link rel="preload" href={fr400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dm400} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href={`${BASE}/llms.txt`} title="llms.txt (ejemplo)" />
+    {jsonld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)} />)}
+  </head>
+  <body class="ta">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <SampleBar lang="es" back="/muestras" altHref="/samples" />
+    <header class="ta-head">
+      <div class="wrap ta-head__in">
+        <a class="ta-brand" href={BASE}>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 12 8l6 11 4-6 7 14z" fill="#a8472a"/><circle cx="24" cy="8" r="3" fill="#4a5430"/></svg>
+          {SITE_NAME}
+        </a>
+        <nav class="ta-nav" aria-label="Tienda">
+          <ul>
+            <li><a href={`${BASE}#catalogo`}>Catálogo</a></li>
+            <li><a href={`${BASE}#envios`}>Envíos</a></li>
+            <li><a href={`${BASE}#preguntas`}>Preguntas</a></li>
+            <li><a class="ta-cartlink" href={`${BASE}/carrito`} aria-current={current === 'carrito' ? 'page' : undefined}>Carrito<b data-cart-count data-zero>0<span class="sr-only"> productos</span></b></a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="ta-foot">
+      <div class="wrap">
+        <div>
+          <p class="fine"><strong>Tierra Alta es un sitio de muestra.</strong> La marca, los artesanos, los precios, las cifras y los testimonios son ficticios; no se vende ni se cobra nada. Hecho por J. Muñoz Robles.</p>
+        </div>
+        <ul>
+          <li><a href={`${BASE}/llms.txt`}>llms.txt de ejemplo</a></li>
+          <li><a href="/es/muestras/creditos">Créditos y licencias</a></li>
+          <li><a href="/es/muestras">Más sitios de muestra</a></li>
+        </ul>
+      </div>
+    </footer>
+    <a class="wa" href={wa} rel="noopener noreferrer" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.4.6.6-2.3-.2-.3A8 8 0 0 1 12 4zm-3 4c-.3 0-.7.1-1 .5-.3.4-1 1.100-1 2.600s1.100 3 1.200 3.200c.2.200 2.100 3.400 5.300 4.600 2.600 1 3.100.8 3.700.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400l-1.800-.9c-.3-.1-.5-.2-.7.100l-.9 1.100c-.2.200-.3.200-.6.100-.3-.2-1.200-.4-2.300-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.4-.5.300-.5c.1-.2 0-.4 0-.5L9.900 8.400C9.700 8 9.500 8 9.300 8z"/></svg>
+      <span>WhatsApp</span><small>Ejemplo</small><span class="sr-only">: número de muestra, no atiende nadie</span>
+    </a>
+    <p class="sr-only" role="status" data-live></p>
+    <script>
+      import '../scripts/tierra-alta';
+    </script>
+  </body>
+</html>

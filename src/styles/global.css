@@ -74,3 +74,8 @@
   .skip:focus { top: var(--space-4); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* Toggle MXN/USD: el script fija html[data-currency]; sin JS no hay atributo y se ven ambos precios.
+   Fuera de @layer a propósito: debe ganarle al display de los estilos de componente. */
+html[data-currency='mxn'] [data-cur='usd'],
+html[data-currency='usd'] [data-cur='mxn'] { display: none; }

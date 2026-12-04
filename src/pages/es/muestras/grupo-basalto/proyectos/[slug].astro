@@ -1,0 +1,53 @@
+---
+import GrupoBasalto from '../../../../../layouts/GrupoBasalto.astro';
+import ProjectCard from '../../../../../components/grupo-basalto/ProjectCard.astro';
+import { BASE, m2f, projectJsonLd, projects, statuses, types, type Project } from '../../../../../lib/grupo-basalto';
+import { projectSvg } from '../../../../../lib/grupo-basalto-art';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: projects[i - 1], next: projects[i + 1] } }));
+}
+const { p, prev, next } = Astro.props as { p: Project; prev?: Project; next?: Project };
+const site = Astro.site!.origin;
+const similar = projects.filter((x) => x.type === p.type && x.slug !== p.slug).slice(0, 3);
+---
+<GrupoBasalto current="proyectos" title={p.name} description={`${p.name}: proyecto ${types[p.type].toLowerCase()} ficticio de Grupo Basalto (${statuses[p.status].toLowerCase()}, ${p.year}). ${p.blurb} Sitio de muestra.`} jsonld={[projectJsonLd(p, site)]}>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / <a href={`${BASE}/proyectos`}>Proyectos</a> / <span aria-current="page">{p.name}</span></nav>
+    <p class="eyebrow">{types[p.type]} · {statuses[p.status]} · {p.year}</p>
+    <h1>{p.name}</h1>
+    <p class="lead muted">{p.blurb}</p>
+    <div class="fx">
+      <div class="fx__art" set:html={projectSvg(p)} />
+      <dl class="fx__data">
+        <div><dt>Superficie <span class="ejemplo">Ejemplo</span></dt><dd>{m2f(p.m2)}</dd></div>
+        <div><dt>Niveles</dt><dd>{p.levels}</dd></div>
+        <div><dt>Duración de obra <span class="ejemplo">Ejemplo</span></dt><dd>{p.months} meses</dd></div>
+        <div><dt>Cliente (ficticio)</dt><dd>{p.client}</dd></div>
+        <div><dt>Ubicación (ficticia)</dt><dd>{p.place}</dd></div>
+      </dl>
+    </div>
+    <div class="scope">
+      <div>
+        <h2>Alcance</h2>
+        <ul>{p.scope.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div>
+        <h2>¿Algo parecido?</h2>
+        <p class="muted">Cuéntanos tipo de obra, superficie y plazo y calcula un rango de ejemplo.</p>
+        <p class="mt"><a class="btn" href={`${BASE}/cotizacion`}>Pedir cotización</a></p>
+      </div>
+    </div>
+    <p class="notice">Proyecto, cliente, cifras y ubicación ficticios: este dibujo es una ilustración hecha por código, no una foto de una obra real.</p>
+    <nav class="pn" aria-label="Otros proyectos">
+      {prev ? <a class="btn btn--ghost" href={`${BASE}/proyectos/${prev.slug}`}>← {prev.name}</a> : <span />}
+      {next ? <a class="btn btn--ghost" href={`${BASE}/proyectos/${next.slug}`}>{next.name} →</a> : <span />}
+    </nav>
+    {similar.length > 0 && (
+      <section class="sect" aria-labelledby="p-sim">
+        <header><h2 id="p-sim">Más proyectos {types[p.type].toLowerCase()}es</h2></header>
+        <ul class="pcards">{similar.map((s) => <ProjectCard p={s} />)}</ul>
+      </section>
+    )}
+  </div>
+</GrupoBasalto>

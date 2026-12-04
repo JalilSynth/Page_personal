@@ -1,0 +1,71 @@
+---
+import CafecitoRiquito from '../../../../layouts/CafecitoRiquito.astro';
+import { BASE, cats, items, mxn } from '../../../../lib/cafecito-riquito';
+import { MAX_QTY, pickupSlots } from '../../../../lib/cafecito-riquito-logic';
+const slots = pickupSlots();
+---
+<CafecitoRiquito current="pedido" title="Pedido para recoger (simulado)" description="Pedido para recoger simulado de Un cafecito riquito riquito, un sitio de muestra: eliges productos y hora de recogida; no se envía, no se guarda y no se cobra nada.">
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Pedido</nav>
+    <p class="eyebrow">Pedido para recoger</p>
+    <h1>Arma tu <em>pedido</em></h1>
+    <p class="lead muted">Elige productos, la hora y un nombre. El total usa los precios de ejemplo.</p>
+    <p class="notice"><strong>Esto es una demostración.</strong> No se envía nada, no se guarda nada, no se cobra y nadie prepara tu pedido. Escribe un nombre inventado: no uses datos reales.</p>
+    <noscript><p class="notice">El pedido simulado necesita JavaScript para sumar el total.</p></noscript>
+
+    <form class="order" data-order hidden novalidate>
+      <section aria-labelledby="od-1">
+        <h2 id="od-1"><span class="step">1</span>Elige tus productos</h2>
+        {cats.map((c) => (
+          <div class="order__group">
+            <h3>{c.name}</h3>
+            <ul>
+              {items.filter((i) => i.cat === c.key).map((i) => (
+                <li class="qty" data-id={i.id} data-price={i.price}>
+                  <label for={`q-${i.id}`}>{i.name}<span class="qty__price">{mxn(i.price)} <span class="ejemplo">Ejemplo</span></span></label>
+                  <div class="qty__ctl">
+                    <button type="button" data-dec aria-label={`Quitar uno: ${i.name}`}>−</button>
+                    <input id={`q-${i.id}`} name={i.id} type="number" inputmode="numeric" min="0" max={MAX_QTY} value="0" />
+                    <button type="button" data-inc aria-label={`Agregar uno: ${i.name}`}>+</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="err" id="od-items-e" data-err="items" hidden></p>
+      </section>
+      <div>
+        <label for="od-name"><span class="step">2</span>Nombre para el pedido</label>
+        <input id="od-name" name="nombre" type="text" autocomplete="off" maxlength="40" aria-describedby="od-name-h od-name-e" required />
+        <p class="hint" id="od-name-h">Un nombre inventado, por ejemplo «Cliente Ejemplo».</p>
+        <p class="err" id="od-name-e" data-err="nombre" hidden></p>
+      </div>
+      <div>
+        <label for="od-time"><span class="step">3</span>Hora de recogida (hoy)</label>
+        <select id="od-time" name="hora" aria-describedby="od-time-e" required>
+          <option value="">Elige una hora</option>
+          {slots.map((s) => <option value={s}>{s} h</option>)}
+        </select>
+        <p class="err" id="od-time-e" data-err="hora" hidden></p>
+      </div>
+      <div class="summary" data-summary>
+        <p class="summary__title">Resumen</p>
+        <p data-summary-text>Todavía no has elegido nada.</p>
+        <p class="summary__total">Total de ejemplo: <strong data-total>{mxn(0)}</strong></p>
+      </div>
+      <div><button class="btn" type="submit">Simular pedido</button></div>
+    </form>
+
+    <section class="done" data-done hidden aria-labelledby="od-done">
+      <h2 id="od-done">Pedido simulado (demostración)</h2>
+      <p data-result></p>
+      <p class="done__total">Total de ejemplo: <strong data-result-total></strong></p>
+      <p class="notice"><strong>No se pidió nada.</strong> Esto es un sitio de muestra: no se envió ni se guardó ningún dato, no se cobró y nadie te espera.</p>
+      <div class="done__actions">
+        <button class="btn" type="button" data-again>Probar otro pedido</button>
+        <a class="btn btn--ghost" href={BASE}>Volver al inicio</a>
+      </div>
+    </section>
+  </div>
+</CafecitoRiquito>

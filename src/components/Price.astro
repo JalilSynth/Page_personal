@@ -1,0 +1,46 @@
+---
+/**
+ * Precio en las dos monedas. Ambas van en el HTML: sin JS se ven las dos;
+ * con JS global.css oculta la que no eligió el visitante.
+ */
+import type { Money } from '../lib/services-schema';
+import { formatMoney, isQuoteFrom } from '../lib/pricing';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+/** `mxn`/`usd` ausentes = sin paquete que defina el «desde»: se muestra «Cotización». `label` antecede al «desde» (p. ej. «Monitoreo»). */
+interface Props { lang: Lang; mxn?: Money | undefined; usd?: Money | undefined; from?: boolean; large?: boolean; label?: string }
+const { lang, mxn: mxnIn, usd: usdIn, from = true, large = false, label } = Astro.props;
+const quote: Money = { amount: 0, quote: true, monthlyJoin: 'plus' };
+const mxn = mxnIn ?? quote;
+const usd = usdIn ?? quote;
+const t = useT(lang);
+/** Cotización sin piso: una sola etiqueta, igual en las dos monedas. */
+const bareQuote = (m: Money) => !!m.quote && !isQuoteFrom(m);
+---
+<p class:list={['price', { 'price--lg': large }]}>
+  {bareQuote(mxn) && bareQuote(usd) ? (
+    <span class="cur">
+      {label && <span class="from">{label}</span>}
+      <b class="amt">{formatMoney(mxn, 'mxn', lang)}</b>
+    </span>
+  ) : (<>
+  <span class="cur" data-cur="mxn">
+    {label && <span class="from">{label}</span>}
+    {from && !mxn.quote && <span class="from">{t('services.from')}</span>}
+    <b class="amt">{formatMoney(mxn, 'mxn', lang)}</b>
+    {!bareQuote(mxn) && <span class="vat">{t('services.vat')}</span>}
+  </span>
+  <span class="cur" data-cur="usd">
+    {label && <span class="from">{label}</span>}
+    {from && !usd.quote && <span class="from">{t('services.from')}</span>}
+    <b class="amt">{formatMoney(usd, 'usd', lang)}</b>
+  </span>
+  </>)}
+</p>
+<style>
+  .price { display: grid; gap: var(--space-1); margin: 0; }
+  .cur { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
+  .from, .vat { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-2); }
+  .amt { font-family: var(--font-display); font-size: 1.375rem; letter-spacing: 0.02em; color: var(--color-text); }
+  .price--lg .amt { font-size: 1.75rem; }
+</style>

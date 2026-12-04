@@ -1,0 +1,24 @@
+---
+import RiveraOchoa from '../../../../../layouts/RiveraOchoa.astro';
+import { BASE, articles, dateEs, personBySlug } from '../../../../../lib/rivera-ochoa';
+---
+<RiveraOchoa current="blog" title="Blog (artículos de ejemplo)" description="Blog de Rivera & Ochoa, un sitio de muestra: tres artículos de ejemplo de contenido general sobre orden documental, contratación y formas de operar un negocio.">
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Blog</nav>
+    <p class="eyebrow">Blog <span class="ejemplo">Ejemplo</span></p>
+    <h1>Artículos <em>de ejemplo</em></h1>
+    <p class="lead muted">Contenido general que un despacho podría publicar. No es asesoría: no cita leyes ni da recomendaciones específicas.</p>
+    <ul class="posts mt">
+      {articles.map((a) => (
+        <li class="post">
+          <time datetime={a.date}>{dateEs(a.date)}</time>
+          <div>
+            <h2><a href={`${BASE}/blog/${a.slug}`}>{a.title}</a></h2>
+            <p>{a.excerpt}</p>
+            <p class="meta by">Por {personBySlug(a.author).name} · {a.read} min de lectura <span class="ejemplo">Ejemplo</span></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</RiveraOchoa>

@@ -23,13 +23,14 @@ const messages = {
   rate: t('contact.error.rate'),
   send: t('contact.error.send'),
 };
+const prefill = { service: t('contact.prefill.service'), package: t('contact.prefill.package') };
 ---
 <Base lang={lang} title={t('contact.title')}>
   <div class="wrap page">
     <h1>{t('contact.title')}</h1>
     <p class="lead prose-ui">{t('contact.lead')}</p>
 
-    <form class="form plate" method="post" action="/api/contact" data-contact data-messages={JSON.stringify(messages)}>
+    <form class="form plate" method="post" action="/api/contact" data-contact data-messages={JSON.stringify(messages)} data-prefill={JSON.stringify(prefill)}>
       <input type="hidden" name="lang" value={lang} />
       <div class="field">
         <label for="c-name">{t('contact.name')}</label>

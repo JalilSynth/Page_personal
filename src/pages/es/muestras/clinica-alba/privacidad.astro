@@ -1,0 +1,43 @@
+---
+import ClinicaAlba from '../../../../layouts/ClinicaAlba.astro';
+import { BASE, SITE_NAME } from '../../../../lib/clinica-alba';
+---
+<ClinicaAlba current="privacidad" title="Aviso de privacidad (plantilla de ejemplo)" description="Plantilla de ejemplo de aviso de privacidad para el sitio de una clínica. Es un sitio de muestra y la plantilla no es asesoría legal.">
+  <div class="wrap page legal">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Aviso de privacidad</nav>
+    <h1>Aviso de privacidad <span class="ejemplo">Plantilla de ejemplo</span></h1>
+    <p class="notice notice--warn"><strong>Plantilla de ejemplo, no es asesoría legal.</strong> Sirve para mostrar qué secciones suele llevar este aviso en el sitio de una clínica. Antes de usarla, un abogado debe adaptarla a la clínica real y a la ley que le aplique.</p>
+    <p class="notice"><strong>En este sitio de muestra no se recopila ningún dato.</strong> La agenda es una simulación: no guarda ni envía nada.</p>
+
+    <h2>1. Quién es responsable</h2>
+    <p>[Nombre o razón social de la clínica], con domicilio en [dirección], es responsable del tratamiento de tus datos personales. Para este ejemplo: {SITE_NAME}, una clínica ficticia.</p>
+
+    <h2>2. Qué datos se recaban</h2>
+    <ul>
+      <li>Datos de identificación y contacto: nombre, teléfono y correo.</li>
+      <li>Datos de la cita: especialidad, médico, fecha y hora.</li>
+      <li>Datos de salud, solo los que tú proporciones en consulta; son datos sensibles y requieren consentimiento expreso.</li>
+    </ul>
+
+    <h2>3. Para qué se usan</h2>
+    <ul>
+      <li>Agendar, confirmar y recordarte tus citas.</li>
+      <li>Atenderte en consulta e integrar tu expediente.</li>
+      <li>Facturación y obligaciones legales.</li>
+    </ul>
+
+    <h2>4. Con quién se comparten</h2>
+    <p>[Indicar si se comparten con laboratorios, aseguradoras u otros terceros, y bajo qué condiciones. En este ejemplo no se comparte nada.]</p>
+
+    <h2>5. Tus derechos</h2>
+    <p>Puedes solicitar el acceso, la rectificación, la cancelación de tus datos o oponerte a su uso (derechos ARCO), y revocar tu consentimiento. Se indica aquí el medio para hacerlo: [correo o domicilio del responsable].</p>
+
+    <h2>6. Cookies y tecnologías similares</h2>
+    <p>Este sitio de muestra no usa cookies de seguimiento ni analítica. Si un sitio real las usa, aquí se explica cuáles y cómo desactivarlas.</p>
+
+    <h2>7. Cambios al aviso</h2>
+    <p>Los cambios se publican en esta página con la fecha de actualización: [fecha].</p>
+
+    <p class="mt"><a class="btn btn--ghost" href={BASE}>Volver al inicio</a></p>
+  </div>
+</ClinicaAlba>

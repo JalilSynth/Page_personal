@@ -1,0 +1,51 @@
+---
+import RiveraOchoa from '../../../../layouts/RiveraOchoa.astro';
+import { BASE, areas } from '../../../../lib/rivera-ochoa';
+---
+<RiveraOchoa current="asesoria" title="Agenda de asesoría (simulada)" description="Agenda de asesoría simulada de Rivera & Ochoa, un sitio de muestra: eliges área, modalidad, día y hora; no se agenda nada ni se envían datos.">
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Asesoría</nav>
+    <p class="eyebrow">Asesoría</p>
+    <h1>Agenda una <em>asesoría</em></h1>
+    <p class="lead muted">Elige el área, la modalidad, el día y la hora.</p>
+    <p class="notice"><strong>Esto es una demostración.</strong> No se agenda nada, no se guarda nada y no se envía ningún dato a ningún lado. Los horarios son ficticios y nadie te atenderá.</p>
+    <noscript><p class="notice">La agenda simulada necesita JavaScript para mostrar los horarios.</p></noscript>
+
+    <form class="agenda" data-agenda hidden novalidate>
+      <div>
+        <label for="ag-area"><span class="step">1</span>Área</label>
+        <select id="ag-area" name="area">
+          <option value="">Elige un área</option>
+          {areas.map((a) => <option value={a.slug}>{a.name}</option>)}
+        </select>
+      </div>
+      <fieldset>
+        <legend><span class="step">2</span>Modalidad</legend>
+        <div class="radios" data-modes>
+          <label><input type="radio" name="mode" value="video" checked />Videollamada</label>
+          <label><input type="radio" name="mode" value="oficina" />En la oficina (ficticia)</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="step">3</span>Día</legend>
+        <div class="chips" data-days hidden></div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="step">4</span>Hora</legend>
+        <div class="chips" data-times hidden></div>
+      </fieldset>
+      <p class="summary" data-summary>Todavía no has elegido nada.</p>
+      <div><button class="btn" type="submit" data-submit disabled>Simular asesoría</button></div>
+    </form>
+
+    <section class="done" data-done hidden aria-labelledby="ag-done">
+      <h2 id="ag-done">Asesoría simulada (demostración)</h2>
+      <p data-result></p>
+      <p class="notice"><strong>No se agendó nada.</strong> Esto es un sitio de muestra: no se guardó ningún dato, no se envió nada y nadie te espera.</p>
+      <div class="done__actions">
+        <button class="btn" type="button" data-again>Probar otra asesoría</button>
+        <a class="btn btn--ghost" href={BASE}>Volver al inicio</a>
+      </div>
+    </section>
+  </div>
+</RiveraOchoa>

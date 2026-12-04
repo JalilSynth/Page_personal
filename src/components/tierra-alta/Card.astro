@@ -1,0 +1,13 @@
+---
+import { categories, mxn, productUrl, type Product } from '../../lib/tierra-alta';
+import { productSvg } from '../../lib/tierra-alta-art';
+interface Props { p: Product; level?: 2 | 3 }
+const { p, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+<article class="pcard">
+  <div class="art" set:html={productSvg(p)} />
+  <p class="meta">{categories[p.category]} · {p.technique}</p>
+  <H><a href={productUrl(p.slug)}>{p.name}</a></H>
+  <p class="price">{mxn(p.price)} <span class="ejemplo">Ejemplo</span></p>
+</article>

@@ -1,0 +1,11 @@
+---
+import View from '../../views/Service.astro';
+import { getPublishedServices } from '../../lib/services';
+
+// Solo servicios publicados: los borradores (draft: true) no generan página.
+export async function getStaticPaths() {
+  return (await getPublishedServices()).map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+const { service } = Astro.props;
+---
+<View lang="en" service={service} />

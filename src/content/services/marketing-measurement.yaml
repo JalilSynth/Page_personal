@@ -1,0 +1,42 @@
+division: data-ai
+order: 5
+draft: false
+title: { en: "Marketing measurement", es: "Medición de marketing" }
+tagline:
+  en: "A marketing mix model that says which channel earns its budget and where to move the next peso."
+  es: "Un modelo de mezcla de marketing que dice qué canal se gana su presupuesto y a dónde mover el siguiente peso."
+problem:
+  en: "Every channel's dashboard claims credit for the same sale. You cannot tell which spend actually moved revenue, so budgets follow habit."
+  es: "El panel de cada canal se atribuye la misma venta. No sabes qué gasto movió realmente los ingresos y el presupuesto sigue la costumbre."
+process:
+  - en: "Collect weekly spend and sales per channel, at least 2 years if available."
+    es: "Reúno gasto y ventas semanales por canal, mínimo 2 años si existen."
+  - en: "Fit a Bayesian marketing mix model with PyMC-Marketing or Meridian."
+    es: "Ajusto un modelo bayesiano de mezcla de marketing con PyMC-Marketing o Meridian."
+  - en: "Validate out of sample and show the uncertainty of each channel's return."
+    es: "Valido fuera de muestra y muestro la incertidumbre del retorno de cada canal."
+  - en: "Budget reallocation: a table with the proposed split and the expected change."
+    es: "Reasignación de presupuesto: una tabla con el reparto propuesto y el cambio esperado."
+metric:
+  label: { en: "Out-of-sample error of the model", es: "Error fuera de muestra del modelo" }
+  how:
+    en: "MAPE on the last 8 weeks held out, and the 90 % interval of each channel's return. If the model cannot predict held-out weeks, the report says not to trust it."
+    es: "MAPE en las últimas 8 semanas reservadas y el intervalo de 90 % del retorno de cada canal. Si el modelo no predice las semanas reservadas, el informe dice que no se le crea."
+packages:
+  - id: attribution-mmm
+    name: { en: "Attribution / MMM", es: "Atribución / MMM" }
+    mxn: { amount: 19900 }
+    usd: { amount: 1150 }
+    deliverables:
+      en: ["Marketing mix model (PyMC-Marketing or Meridian)", "Budget reallocation"]
+      es: ["Modelo de mezcla (PyMC-Marketing o Meridian)", "Reasignación de presupuesto"]
+tools: ["Python", "PyMC-Marketing", "Google Meridian", "Robyn", "Looker Studio"]
+faq:
+  - q: { en: "How much ad spend do I need for this to make sense?", es: "¿Cuánta inversión necesito para que tenga sentido?" }
+    a:
+      en: "The model needs variation across weeks and at least two channels. In the first call I check your data and tell you if it will not work."
+      es: "El modelo necesita variación entre semanas y al menos dos canales. En la primera llamada reviso tus datos y te digo si no va a funcionar."
+  - q: { en: "Does it replace platform attribution?", es: "¿Reemplaza la atribución de las plataformas?" }
+    a:
+      en: "No. It is a second opinion built from your own sales, not from clicks."
+      es: "No. Es una segunda opinión construida con tus ventas, no con clics."
