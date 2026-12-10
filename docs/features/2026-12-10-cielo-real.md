@@ -33,7 +33,10 @@ Las estrellas eran un catálogo con semilla, al azar en la pantalla: no correspo
 ## Estado
 - Hecho y probado: orientación, bake, vista fija, póster, sucesos, `/credits`, CSP, lector KTX2, cubemap KTX2 en móvil y escritorio. Capturas de la escena animada revisadas.
 - Pruebas del hero (`e2e/hero.spec.ts`): bloquean los KTX2 del cielo. Con SwiftShader y varios navegadores a la vez, subir el cubemap saturaba la CPU y rompía las pruebas de etiquetas. El cielo se prueba aparte en `e2e/sky.spec.ts`, con tiempos holgados.
-- Pendiente: vista previa para Jalil y su visto bueno antes de fusionar.
+- Escritorio: las caras de 2K solo con ancho CSS × DPR ≥ 1280 px físicos y sin Save-Data; si no, el cubo de 1K (`wants2k` en `src/scene/skymap.ts`).
+- Tope del chunk 3D subido a 150 KB gz por Jalil (hoy 141.3 KB; prueba en `e2e/hero.spec.ts`).
+- Vista previa: Worker aparte `personal-preview` (`wrangler.preview.jsonc`), solo workers.dev, noindex y sin API.
+- Pendiente: desplegar la vista previa (falta verificar el dominio) y el visto bueno de Jalil antes de fusionar.
 
 ## Archivos
 - `src/lib/celestial.ts`, `src/lib/ktx2-format.ts` (nuevos, con pruebas)

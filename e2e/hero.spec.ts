@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 
 // Estas pruebas son de la escena (física, cámara, etiquetas), no del cielo: sin el KTX2 del
@@ -5,6 +7,13 @@ import { expect, test, type Page } from '@playwright/test';
 // navegadores a la vez, subir el cubemap satura la CPU. El cielo se prueba en sky.spec.ts.
 test.beforeEach(async ({ page }) => {
   await page.route('**/sky/v1/*.ktx2', (r) => r.abort());
+});
+
+test('chunk 3D principal ≤ 150 KB gz (tope subido por Jalil el 2026-12-10; antes 140)', () => {
+  const dir = 'dist/_astro';
+  const f = readdirSync(dir).find((n) => /^hero\.[\w-]+\.js$/.test(n));
+  expect(f, 'falta el chunk hero en dist/_astro (corre npm run build)').toBeTruthy();
+  expect(gzipSync(readFileSync(`${dir}/${f}`), { level: 9 }).length).toBeLessThanOrEqual(150 * 1024);
 });
 
 const watchErrors = (page: Page) => {

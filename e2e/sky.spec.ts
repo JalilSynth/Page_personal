@@ -132,6 +132,21 @@ test.describe('escena animada', () => {
     if (isMobile) expect(total).toBeLessThanOrEqual(3 * MB);
   });
 
+  for (const c of [
+    { name: 'pantalla de 1024 px con DPR 1', viewport: { width: 1024, height: 768 }, saveData: false },
+    { name: 'Save-Data en pantalla grande', viewport: { width: 1440, height: 900 }, saveData: true },
+  ]) {
+    test(`escritorio con ${c.name}: cubo de 1K, no las caras de 2K`, async ({ page, isMobile }) => {
+      test.skip(isMobile, 'regla de escritorio');
+      await page.setViewportSize(c.viewport);
+      if (c.saveData) await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
+      const sky = watchSky(page);
+      await page.goto('/?still=1');
+      await skyReady(page);
+      expect(sky.reqs.filter((r) => r.path.endsWith('.ktx2')).map((r) => r.path)).toEqual(['/sky/v1/sky-1k.ktx2']);
+    });
+  }
+
   test('el texto del hero cumple AA sobre el cielo real', async ({ page }) => {
     await page.goto('/?still=1');
     await expect(page.locator('[data-hero]')).toHaveClass(/is-live/, { timeout: 15_000 });

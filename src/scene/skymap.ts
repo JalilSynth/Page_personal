@@ -57,8 +57,22 @@ export interface SkyMap {
  * Archivos según el modo y la pantalla. El cubo de 2K va en 6 KTX2 (una cara cada uno):
  * el encoder WASM no pasa de 12.6 Mpix por archivo.
  */
-export const skyFiles = (still: boolean, small: boolean): string[] =>
-  still ? [`still-eq-${small ? 2048 : 4096}.webp`] : small ? ['sky-1k.ktx2'] : [0, 1, 2, 3, 4, 5].map((i) => `sky-2k-${i}.ktx2`);
+export const skyFiles = (still: boolean, small: boolean, hi = !small): string[] =>
+  still ? [`still-eq-${small ? 2048 : 4096}.webp`] : hi ? [0, 1, 2, 3, 4, 5].map((i) => `sky-2k-${i}.ktx2`) : ['sky-1k.ktx2'];
+
+/**
+ * Ancho mínimo del canvas en píxeles físicos (ancho CSS × DPR, con el DPR topado en 2 como el
+ * renderer) para pedir las caras de 2K. Con el FOV vertical de 38° y pantalla 16:10, el cielo
+ * abarca ~58° de ancho: a 1280 px físicos son ~22 px por grado, y una cara de 1K da 11.4 (se
+ * ampliaría ×2); la de 2K da 22.8 (~1:1). Por debajo, el 1K basta. Decisión de Jalil (2026-12-10).
+ */
+export const SKY_2K_MIN_PX = 1280;
+
+/** 2K solo en pantallas grandes que lo aprovechan y sin Save-Data; si no, el cubo de 1K (1.1 MB). */
+export const wants2k = (small: boolean, cssWidth: number, dpr: number, saveData: boolean): boolean =>
+  !small && !saveData && cssWidth * Math.min(dpr, 2) >= SKY_2K_MIN_PX;
+
+const saveData = () => (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 const VERT = /* glsl */ `
   uniform mat4 uInvProj; uniform mat3 uCamRot, uToSky;
@@ -142,7 +156,8 @@ export function createSkyMap(o: SkyOpts): SkyMap {
     : import('./ktx2').then(({ useKtx2 }) => {
         const reader = useKtx2(o.renderer);
         release = reader.release;
-        return reader.loadCube(skyFiles(false, o.small).map((f) => SKY_BASE + f));
+        const hi = wants2k(o.small, o.renderer.domElement.clientWidth, devicePixelRatio, saveData());
+        return reader.loadCube(skyFiles(false, o.small, hi).map((f) => SKY_BASE + f));
       });
   load
     .then((t) => {

@@ -67,7 +67,7 @@
 ## Presupuestos
 | Qué | Límite |
 |---|---|
-| Chunk 3D principal | ≤ 140 KB gz (debe bajar al quitar las estrellas) |
+| Chunk 3D principal | ≤ 150 KB gz (era 140; ver «Decisiones de Jalil, id 239») |
 | Chunk `skymap` (cargador) | ≤ 25 KB gz, perezoso |
 | Transcodificador Basis (`basis_transcoder.wasm` + `.js`) | ≈ 245 KB + 15 KB gz, perezoso y en caché inmutable. **No es textura; ver pregunta 2** |
 | Texturas en móvil (`sky-1k.ktx2`; hoy no hay otras) | ≤ 3 MB en total; se espera ~1–1.5 MB |
@@ -121,3 +121,8 @@ Cambios respecto a lo propuesto, con su razón:
 - El lector prefiere BC1 sobre BC7 para ETC1S: la mitad de memoria de GPU.
 - Pruebas nuevas: el lector contra una textura de referencia; la CSP con `'wasm-unsafe-eval'` y sin `'unsafe-eval'`; el encoder fuera del bundle.
 - Antes de hero-realista: propuesta para liberar ≥ 10 KB del chunk 3D (stubs de WebXR, PMREM/entornos, sombras y morph targets en `WebGLRenderer`: ~11.7 KB gz medidos). Espera decisión de Jalil.
+
+## Decisiones de Jalil (Telegram, 2026-12-10, id 239)
+- **Tope del chunk 3D: 150 KB gz** (antes 140). Decisión de Jalil, no del agente. Los stubs de `WebGLRenderer` (WebXR, PMREM/entornos, sombras y morph targets: ~11.7 KB gz medidos) **no se hacen**: quedan como plan B si el chunk vuelve a acercarse al tope. Prueba: `e2e/hero.spec.ts` (gzip nivel 9; hoy 141.3 KB).
+- **2K en escritorio solo si lo justifica la pantalla** y no hay Save-Data: ancho CSS × DPR (topado en 2) ≥ 1280 px físicos. Si no, el cubo de 1K. Regla en `src/scene/skymap.ts` (`wants2k`), con pruebas unitarias y e2e.
+- **Vista previa** en un Worker aparte `personal-preview` (`wrangler.preview.jsonc`, `worker/preview.ts`): solo workers.dev, sin routes ni custom domains, `X-Robots-Tag: noindex, nofollow` en todo y `/api/*` apagado. Antes de desplegar hay que verificar que mrjalil.com sigue en el Worker `personal`. Se borra con `wrangler delete` cuando Jalil apruebe o descarte.
