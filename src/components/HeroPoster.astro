@@ -4,8 +4,12 @@
  * cinturón de asteroides, calculado en el build. En la fase 1 la escena
  * three.js se monta encima de este mismo póster.
  * Fuera de escala, declarado: r = 6·UA^0.55, tamaños ∝ R^0.55, vista oblicua.
+ *
+ * Fondo (2026-12-10): el cielo real de la NASA (Deep Star Maps 2020, NASA/Goddard SVS),
+ * visto con la cámara inicial de la escena en la longitud del bake (scripts/sky/bake.py,
+ * POSTER_GAIN y fondo ya horneados). Créditos en /credits.
  */
-import { starCatalog, rng, compressR, AU } from '../lib/sky';
+import { rng, compressR, AU } from '../lib/sky';
 import { W, H, SUN, S, K, R_BELT, VIEW_16_10, posterCam, posterPlanets, overview, project as proj } from '../lib/poster';
 
 interface Props { date: Date; alt: string; names: Record<string, string> }
@@ -19,16 +23,6 @@ const CAM = posterCam(date, VIEW_16_10);
 const project = (lon: number, r: number) => proj(lon, r, CAM);
 const rad = (d: number) => (d * Math.PI) / 180;
 const f = (n: number) => Math.round(n * 10) / 10;
-
-// Estrellas (150, semilla fija), fuera del disco solar
-const stars = starCatalog(150).map((s, i) => ({
-  i,
-  x: f(s.x * W),
-  y: f(s.y * H),
-  r: f(Math.max(0.5, 1.7 - 0.24 * (s.mag - 1))),
-  o: f(Math.max(0.25, 1 - 0.14 * (s.mag - 1))),
-  tone: s.tone,
-})).filter((s) => Math.hypot(s.x - SUN.x, s.y - SUN.y) > SUN.r * 2.2);
 
 // Órbitas
 const orbits = (['mercury', 'venus', 'earth', 'mars'] as const).map((p) => ({
@@ -100,7 +94,7 @@ const rocks = lanes.map((ly, i) => {
   </defs>
 
   <rect class="sky" width={W} height={H} />
-  <g>{stars.map((s) => <circle class={`star ${s.tone}`} cx={s.x} cy={s.y} r={s.r} opacity={s.o} />)}</g>
+  <image href="/sky/v1/poster-1920.webp" width={W} height={H} preserveAspectRatio="xMidYMid slice" />
 
   <g class="orbits">
     {orbits.map((o) => <ellipse cx={SUN.x} cy={SUN.y} rx={o.rx} ry={o.ry} />)}
@@ -238,9 +232,6 @@ const rocks = lanes.map((ly, i) => {
     .poster { inset: 0 -30% auto auto; width: auto; height: 440px; aspect-ratio: 16 / 9; }
   }
   .sky { fill: var(--color-bg); }
-  .star.white { fill: var(--star-white); }
-  .star.blue { fill: var(--star-blue); }
-  .star.gold { fill: var(--star-gold); }
   .orbits ellipse { fill: none; stroke: var(--scene-orbit); stroke-width: 1; stroke-dasharray: 2 6; }
   .belt { fill: var(--scene-rock); opacity: 0.55; }
   .sun .rim { fill: var(--scene-sun-rim); }

@@ -62,12 +62,16 @@ describe('sucesos del cielo', () => {
 
   it('la frecuencia simulada se acerca a 1/media (Poisson)', () => {
     const s = new SkyScheduler(7);
-    let meteors = 0;
-    const T = 21 * 2000;
-    for (let t = 0; t < T; t += 0.5) meteors += s.tick(0.5).filter((e) => e === 'meteor').length;
-    const mean = screenMean(SKY_EVENTS.find((e) => e.id === 'meteor')!.realMinutes);
-    expect(meteors / (T / mean)).toBeGreaterThan(0.9);
-    expect(meteors / (T / mean)).toBeLessThan(1.1);
+    const mean = screenMean(SKY_EVENTS.find((e) => e.id === 'comet')!.realMinutes);
+    const T = mean * 2000;
+    let comets = 0;
+    for (let t = 0; t < T; t += 2) comets += s.tick(2).filter((e) => e === 'comet').length;
+    expect(comets / (T / mean)).toBeGreaterThan(0.9);
+    expect(comets / (T / mean)).toBeLessThan(1.1);
+  });
+
+  it('sin meteoros, bólidos ni satélites: desde 2.7 UA no existen', () => {
+    expect(SKY_EVENTS.map((e) => e.id).sort()).toEqual(['comet', 'nova', 'supernova']);
   });
 
   it('misma semilla, mismos sucesos', () => {

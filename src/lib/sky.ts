@@ -1,6 +1,8 @@
 /**
  * Datos del póster del hero, calculados en el build (cero JS en el cliente).
  * La versión three.js de la fase 1 reutiliza estas mismas funciones.
+ * Las estrellas ya no salen de aquí (2026-12-10): el fondo es el cielo real
+ * de la NASA (src/lib/celestial.ts, src/scene/skymap.ts).
  */
 
 /** PRNG mulberry32: misma semilla, mismo cielo en cada visita. */
@@ -13,32 +15,6 @@ export function rng(seed: number) {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-export interface Star {
-  x: number; // 0..1
-  y: number; // 0..1
-  mag: number; // magnitud aparente simulada, 1 (brillante) a 6 (débil)
-  tone: 'white' | 'blue' | 'gold';
-}
-
-/**
- * Catálogo con semilla. El número de estrellas crece como 10^(0.5 m) con la
- * magnitud, así que se muestrea m por la inversa de esa distribución en [1, 6].
- */
-export function starCatalog(n: number, seed = 1187): Star[] {
-  const r = rng(seed);
-  const k = 0.5 * Math.LN10;
-  const lo = Math.exp(k * 1);
-  const hi = Math.exp(k * 6);
-  const stars: Star[] = [];
-  for (let i = 0; i < n; i++) {
-    const u = r();
-    const mag = Math.log(lo + u * (hi - lo)) / k;
-    const c = r();
-    stars.push({ x: r(), y: r(), mag, tone: c < 0.8 ? 'white' : c < 0.95 ? 'blue' : 'gold' });
-  }
-  return stars;
 }
 
 /**

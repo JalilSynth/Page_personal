@@ -26,7 +26,14 @@ export default defineConfig({
   },
   // CSP con hashes de los scripts y estilos que Astro genera (sin unsafe-inline).
   // Las cabeceras que no caben en <meta> (frame-ancestors, etc.) van en public/_headers.
-  security: { csp: true },
+  // Cielo real (2026-12-10): el lector KTX2 (src/scene/ktx2.ts) compila el WASM de
+  // Basis Universal en su worker ('wasm-unsafe-eval': solo WebAssembly, no eval de JS).
+  // El worker se sirve desde el sitio: worker-src cae en script-src 'self'. Nada más se abre.
+  security: {
+    csp: {
+      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+    },
+  },
   markdown: { syntaxHighlight: false }, // Shiki usa estilos en línea incompatibles con la CSP; se decide en la fase de posts
   vite: { plugins: [tailwindcss()] },
 });

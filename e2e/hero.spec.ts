@@ -126,7 +126,8 @@ test.describe('con prefers-reduced-motion', () => {
       expect(hit).toBe(false);
     }
     expect(await run(page)).toBeLessThanOrEqual(400); // solo lo que el texto ya ocupaba en móvil; en escritorio 0
-    // el bucle se detuvo: no hay más cuadros
+    // el bucle se detuvo: no hay más cuadros (el cielo fijo, al llegar, pinta uno más: se espera antes)
+    await expect(page.locator('[data-hero-canvas][data-sky="ready"]')).toHaveCount(1, { timeout: 20_000 });
     const frames = await page.evaluate(() => new Promise<number>((done) => {
       const gl = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]')!.getContext('webgl2')!;
       let n = 0;
