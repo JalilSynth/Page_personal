@@ -53,8 +53,12 @@ export interface SkyMap {
   dispose(): void;
 }
 
-/** Archivo según el modo y la pantalla. */
-export const skyFile = (still: boolean, small: boolean) => (still ? `still-eq-${small ? 2048 : 4096}.webp` : `sky-${small ? '1k' : '2k'}.ktx2`);
+/**
+ * Archivos según el modo y la pantalla. El cubo de 2K va en 6 KTX2 (una cara cada uno):
+ * el encoder WASM no pasa de 12.6 Mpix por archivo.
+ */
+export const skyFiles = (still: boolean, small: boolean): string[] =>
+  still ? [`still-eq-${small ? 2048 : 4096}.webp`] : small ? ['sky-1k.ktx2'] : [0, 1, 2, 3, 4, 5].map((i) => `sky-2k-${i}.ktx2`);
 
 const VERT = /* glsl */ `
   uniform mat4 uInvProj; uniform mat3 uCamRot, uToSky;
@@ -91,7 +95,7 @@ const FRAG = /* glsl */ `
   }`;
 
 async function loadStill(small: boolean): Promise<Texture> {
-  const res = await fetch(SKY_BASE + skyFile(true, small));
+  const res = await fetch(SKY_BASE + skyFiles(true, small)[0]);
   if (!res.ok) throw new Error(`sky: ${res.status}`);
   const t = new Texture(await createImageBitmap(await res.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }));
   t.flipY = false;
@@ -138,7 +142,7 @@ export function createSkyMap(o: SkyOpts): SkyMap {
     : import('./ktx2').then(({ useKtx2 }) => {
         const reader = useKtx2(o.renderer);
         release = reader.release;
-        return reader.loadCube(SKY_BASE + skyFile(false, o.small));
+        return reader.loadCube(skyFiles(false, o.small).map((f) => SKY_BASE + f));
       });
   load
     .then((t) => {

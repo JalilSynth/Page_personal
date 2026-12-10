@@ -49,8 +49,11 @@ const capsOf = (r: WebGLRenderer): GpuCaps => {
 };
 
 export interface Ktx2Reader {
-  /** Carga un cubemap KTX2 (6 caras) ya transcodificado para esta GPU. */
-  loadCube(url: string): Promise<Texture>;
+  /**
+   * Carga un cubemap ya transcodificado para esta GPU: un KTX2 de 6 caras, o 6 KTX2 2D
+   * (+X, −X, +Y, −Y, +Z, −Z; el encoder WASM no pasa de 12.6 Mpix por archivo).
+   */
+  loadCube(urls: string[]): Promise<Texture>;
   /** Suelta el lector; con el último usuario se cierra el worker. */
   release(): void;
 }
@@ -67,18 +70,22 @@ export function useKtx2(renderer: WebGLRenderer): Ktx2Reader {
   const caps = capsOf(renderer);
   let released = false;
   return {
-    loadCube(url) {
+    loadCube(urls) {
       const w = worker;
       if (!w) return Promise.reject(new Error('ktx2: lector cerrado'));
-      const id = ++seq;
-      const req: Ktx2Request = { id, url: new URL(url, location.href).href, base: new URL(TRANSCODER_PATH, location.href).href, caps };
-      return new Promise<Texture>((resolve, reject) => {
-        pending.set(id, (r) => {
-          if (!r.ok) return reject(new Error(r.error));
-          if (r.faces.length !== 6) return reject(new Error('ktx2: no es un cubemap'));
-          resolve(new CompressedCube(r.faces.map((mipmaps) => ({ width: r.width, height: r.height, mipmaps })), r.engine));
+      const base = new URL(TRANSCODER_PATH, location.href).href;
+      const one = (url: string) =>
+        new Promise<Extract<Ktx2Reply, { ok: true }>>((resolve, reject) => {
+          const id = ++seq;
+          pending.set(id, (r) => (r.ok ? resolve(r) : reject(new Error(r.error))));
+          const req: Ktx2Request = { id, url: new URL(url, location.href).href, base, caps };
+          w.postMessage(req);
         });
-        w.postMessage(req);
+      return Promise.all(urls.map(one)).then((rs) => {
+        const faces = rs.flatMap((r) => r.faces);
+        const r0 = rs[0]!;
+        if (faces.length !== 6 || rs.some((r) => r.engine !== r0.engine || r.width !== r0.width)) throw new Error('ktx2: no es un cubemap');
+        return new CompressedCube(faces.map((mipmaps) => ({ width: r0.width, height: r0.height, mipmaps })), r0.engine);
       });
     },
     release() {

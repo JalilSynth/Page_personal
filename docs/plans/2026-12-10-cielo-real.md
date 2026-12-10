@@ -3,7 +3,7 @@
 - Fecha: 2026-12-10 · Rama propuesta: `cielo-real`
 - Origen: encargo de Jalil en el chat (2026-12-10), sección «FONDO (cielo real)».
 - Aprobación: Jalil por Telegram (2026-12-10, id 224): «Sí al plan del cielo real. Respuestas: 1a, 2a, 3b».
-- Estado: **en construcción** en la rama `cielo-real`. Falta el KTX2 del cubemap (ver «Actualización»). No se fusiona sin vista previa con capturas y el sí de Jalil.
+- Estado: **construido** en la rama `cielo-real`. No se fusiona sin vista previa con capturas y el sí de Jalil.
 
 ## Lo que hay hoy
 - `src/lib/sky.ts` → `starCatalog()`: estrellas con semilla, distribuidas al azar en la pantalla (x, y en 0..1). No corresponden a ninguna dirección del cielo.
@@ -114,3 +114,10 @@ Cambios respecto a lo propuesto, con su razón:
 - **El sRGB se decodifica en el shader** (texturas en NoColorSpace): así no dependen de las variantes sRGB de los formatos comprimidos.
 - **Exposición**: `SKY_GAIN` = 0.45 en lineal sobre `--color-bg`. Las pruebas de contraste pasan en escritorio y móvil con la vista fija; falta medir la escena animada cuando exista el KTX2.
 - **Bloqueo**: el permiso de la laptop negó `npm install -D ktx2-encoder` (MIT; encoder WASM de Basis Universal, Apache-2.0) y también correr ese encoder desde una copia temporal. KTX-Software no está en winget y su instalador pide administrador. Falta que Jalil decida: (a) aprobar la devDependency, o (b) instalar KTX-Software 4.4.2. `scripts/sky/encode.mjs` ya está listo para (a).
+
+## Actualización 2026-12-10 (KTX2)
+- Jalil aprobó la opción (a) por Telegram (id 235) e instaló `ktx2-encoder` 0.6.0 exacto como devDependency. Solo lo usa `scripts/sky/encode.mjs`; una prueba e2e comprueba que no entra a `dist/`.
+- ETC1S calidad 255: 1K = 1.1 MB en un archivo; 2K = 4.6 MB en 6 archivos (una cara cada uno: el encoder WASM no pasa de 12.6 Mpix por archivo). UASTC se descartó (5.3 MB solo en 1K).
+- El lector prefiere BC1 sobre BC7 para ETC1S: la mitad de memoria de GPU.
+- Pruebas nuevas: el lector contra una textura de referencia; la CSP con `'wasm-unsafe-eval'` y sin `'unsafe-eval'`; el encoder fuera del bundle.
+- Antes de hero-realista: propuesta para liberar ≥ 10 KB del chunk 3D (stubs de WebXR, PMREM/entornos, sombras y morph targets en `WebGLRenderer`: ~11.7 KB gz medidos). Espera decisión de Jalil.

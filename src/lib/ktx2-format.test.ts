@@ -12,10 +12,10 @@ describe('formato de destino KTX2', () => {
     for (const [k, v] of Object.entries(TRANSCODER)) expect(tf[k]).toBe(v);
   });
 
-  it('ETC1S: ETC2 en móvil, BC7 en escritorio, BC1 sin BC7, nunca ASTC', () => {
+  it('ETC1S: ETC2 en móvil, BC1 en escritorio (mitad de memoria que BC7), BC7 sin BC1, nunca ASTC', () => {
     expect(pickFormat('etc1s', { ...none, etc2: true, astc: true })).toEqual({ transcoder: TRANSCODER.ETC1, engine: ENGINE.RGB_ETC2_Format });
-    expect(pickFormat('etc1s', { ...none, bptc: true, dxt: true })).toEqual({ transcoder: TRANSCODER.BC7_M5, engine: ENGINE.RGBA_BPTC_Format });
-    expect(pickFormat('etc1s', { ...none, dxt: true })).toEqual({ transcoder: TRANSCODER.BC1, engine: ENGINE.RGBA_S3TC_DXT1_Format });
+    expect(pickFormat('etc1s', { ...none, bptc: true, dxt: true })).toEqual({ transcoder: TRANSCODER.BC1, engine: ENGINE.RGBA_S3TC_DXT1_Format });
+    expect(pickFormat('etc1s', { ...none, bptc: true })).toEqual({ transcoder: TRANSCODER.BC7_M5, engine: ENGINE.RGBA_BPTC_Format });
     expect(pickFormat('etc1s', { ...none, astc: true })).toEqual({ transcoder: TRANSCODER.RGBA32, engine: ENGINE.RGBAFormat });
   });
 

@@ -1,5 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 
+// Estas pruebas son de la escena (física, cámara, etiquetas), no del cielo: sin el KTX2 del
+// cielo, que falla en silencio por diseño. Con SwiftShader (GPU por software) y varios
+// navegadores a la vez, subir el cubemap satura la CPU. El cielo se prueba en sky.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.route('**/sky/v1/*.ktx2', (r) => r.abort());
+});
+
 const watchErrors = (page: Page) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

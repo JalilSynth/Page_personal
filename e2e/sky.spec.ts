@@ -3,6 +3,7 @@
  * presupuesto de texturas, vista fija sin KTX2, póster sin WebGL, contraste AA del
  * texto encima del cielo y página de créditos.
  */
+import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const MB = 1024 * 1024;
@@ -20,7 +21,7 @@ const watchSky = (page: Page) => {
   });
   ctx.on('response', async (r) => {
     const path = new URL(r.url()).pathname;
-    if (path.endsWith('.ktx2')) sizes.set(path, (await r.body()).length);
+    if (path.endsWith('.ktx2')) sizes.set(path, (await r.body().catch(() => Buffer.alloc(0))).length);
   });
   return { reqs, sizes, paths: () => reqs.map((r) => r.path) };
 };
@@ -37,7 +38,8 @@ const markLive = (page: Page) =>
     }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
   });
 
-const skyReady = (page: Page) => expect(page.locator('[data-hero-canvas][data-sky="ready"]')).toHaveCount(1, { timeout: 20_000 });
+// Holgado: en CI la GPU es SwiftShader (por software) y corren varios navegadores a la vez.
+const skyReady = (page: Page) => expect(page.locator('[data-hero-canvas][data-sky="ready"]')).toHaveCount(1, { timeout: 60_000 });
 
 /**
  * Contraste del texto del hero contra el fondo real que tiene detrás: se oculta el texto
@@ -107,6 +109,7 @@ async function worstContrast(page: Page) {
 }
 
 test.describe('escena animada', () => {
+  test.describe.configure({ timeout: 90_000 });
   test('el cubemap KTX2 llega después del primer cuadro y del LCP; 1K en móvil (≤ 3 MB), 2K en escritorio', async ({ page, isMobile }) => {
     const sky = watchSky(page);
     await markLive(page);
@@ -115,7 +118,8 @@ test.describe('escena animada', () => {
     await skyReady(page);
     const live = await page.evaluate(() => (window as unknown as { __live: number }).__live);
     const ktx = sky.reqs.filter((r) => r.path.endsWith('.ktx2'));
-    expect(ktx.map((r) => r.path)).toEqual([isMobile ? '/sky/v1/sky-1k.ktx2' : '/sky/v1/sky-2k.ktx2']);
+    // 2K: una cara por archivo (el encoder WASM no pasa de 12.6 Mpix por archivo)
+    expect(ktx.map((r) => r.path).sort()).toEqual(isMobile ? ['/sky/v1/sky-1k.ktx2'] : [0, 1, 2, 3, 4, 5].map((i) => `/sky/v1/sky-2k-${i}.ktx2`));
     for (const r of sky.reqs) expect(r.t, r.path).toBeGreaterThanOrEqual(live - 5);
     // el LCP ya pasó cuando se pide el lector
     const lcp = await page.evaluate(() => new Promise<number>((done) => {
@@ -171,6 +175,56 @@ test('sin WebGL: el póster trae el cielo real y no se baja nada de la escena', 
   await page.waitForLoadState('networkidle');
   await expect(page.locator('[data-hero]')).not.toHaveClass(/is-live/);
   expect(sky.paths()).toEqual([]);
+});
+
+test('CSP: solo se abre WebAssembly (wasm-unsafe-eval), nunca unsafe-eval', async ({ page }) => {
+  await page.goto('/');
+  const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
+  const script = csp!.split(';').map((d) => d.trim()).find((d) => d.startsWith('script-src'))!;
+  expect(script.split(/\s+/)).toContain("'wasm-unsafe-eval'");
+  expect(script.split(/\s+/)).not.toContain("'unsafe-eval'");
+  expect(script.split(/\s+/)).not.toContain("'unsafe-inline'");
+});
+
+test('el encoder de KTX2 (ktx2-encoder, solo del bake) no entra al sitio publicado', () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+  const hits = walk('dist').filter((f) => /\.(js|mjs|wasm|html)$/.test(f) && /BasisEncoder|basis_encoder|ktx2-encoder/.test(readFileSync(f, 'latin1')));
+  expect(hits).toEqual([]);
+});
+
+test('lector KTX2 propio: transcodifica la textura de referencia con las caras en orden y la fila 0 arriba', async ({ page }) => {
+  // e2e/fixtures/ktx2-ref-cube.ktx2: cubo ETC1S de 64 px hecho con scripts/sky/encode.mjs. Cada cara
+  // tiene su color (+X rojo, −X verde, +Y azul, −Y amarillo, +Z magenta, −Z cian) y un cuadro
+  // blanco de 16 px arriba a la izquierda. Se pide RGBA sin comprimir para leer los píxeles.
+  const worker = readdirSync('dist/_astro').find((f) => /^ktx2\.worker-.*\.js$/.test(f));
+  expect(worker, 'falta el worker en dist/_astro (corre npm run build)').toBeTruthy();
+  const ref = `data:application/octet-stream;base64,${readFileSync('e2e/fixtures/ktx2-ref-cube.ktx2').toString('base64')}`;
+  await page.goto('/credits');
+  const out = await page.evaluate(
+    ({ worker, ref }) =>
+      new Promise<{ ok: boolean; error?: string; width?: number; engine?: number; faces?: { mips: number; c: number[]; tl: number[] }[] }>((done) => {
+        const w = new Worker(`/_astro/${worker}`);
+        w.onmessage = (e) => {
+          const r = e.data;
+          if (!r.ok) return done({ ok: false, error: r.error });
+          const px = (d: Uint8Array, x: number, y: number) => [d[(y * 64 + x) * 4]!, d[(y * 64 + x) * 4 + 1]!, d[(y * 64 + x) * 4 + 2]!];
+          done({ ok: true, width: r.width, engine: r.engine, faces: r.faces.map((m: { data: Uint8Array }[]) => ({ mips: m.length, c: px(m[0]!.data, 48, 48), tl: px(m[0]!.data, 4, 4) })) });
+          w.terminate();
+        };
+        w.postMessage({ id: 1, url: ref, base: new URL('/vendor/basis-r187/', location.href).href, caps: { astc: false, bptc: false, dxt: false, etc2: false, etc1: false } });
+      }),
+    { worker: worker!, ref },
+  );
+  expect(out.error).toBeUndefined();
+  expect(out.width).toBe(64);
+  expect(out.engine).toBe(1023); // RGBAFormat
+  const want = [[220, 40, 40], [40, 200, 60], [40, 80, 220], [220, 200, 40], [200, 40, 200], [40, 200, 200]];
+  expect(out.faces).toHaveLength(6);
+  out.faces!.forEach((f, i) => {
+    expect(f.mips, `cara ${i}: mipmaps`).toBe(7); // 64 → 1
+    f.c.forEach((v, k) => expect(Math.abs(v - want[i]![k]!), `cara ${i} canal ${k}: ${f.c}`).toBeLessThanOrEqual(24));
+    f.tl.forEach((v) => expect(v, `cara ${i}: marcador arriba a la izquierda`).toBeGreaterThan(225));
+  });
 });
 
 for (const path of ['/credits', '/es/credits', '/pt/credits', '/fr/credits', '/de/credits']) {
