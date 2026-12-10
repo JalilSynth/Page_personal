@@ -1,4 +1,20 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
+
+// Estas pruebas son de la escena (física, cámara, etiquetas), no del cielo: sin el KTX2 del
+// cielo, que falla en silencio por diseño. Con SwiftShader (GPU por software) y varios
+// navegadores a la vez, subir el cubemap satura la CPU. El cielo se prueba en sky.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.route('**/sky/v1/*.ktx2', (r) => r.abort());
+});
+
+test('chunk 3D principal ≤ 150 KB gz (tope subido por Jalil el 2026-12-10; antes 140)', () => {
+  const dir = 'dist/_astro';
+  const f = readdirSync(dir).find((n) => /^hero\.[\w-]+\.js$/.test(n));
+  expect(f, 'falta el chunk hero en dist/_astro (corre npm run build)').toBeTruthy();
+  expect(gzipSync(readFileSync(`${dir}/${f}`), { level: 9 }).length).toBeLessThanOrEqual(150 * 1024);
+});
 
 const watchErrors = (page: Page) => {
   const errors: string[] = [];
@@ -126,7 +142,8 @@ test.describe('con prefers-reduced-motion', () => {
       expect(hit).toBe(false);
     }
     expect(await run(page)).toBeLessThanOrEqual(400); // solo lo que el texto ya ocupaba en móvil; en escritorio 0
-    // el bucle se detuvo: no hay más cuadros
+    // el bucle se detuvo: no hay más cuadros (el cielo fijo, al llegar, pinta uno más: se espera antes)
+    await expect(page.locator('[data-hero-canvas][data-sky="ready"]')).toHaveCount(1, { timeout: 20_000 });
     const frames = await page.evaluate(() => new Promise<number>((done) => {
       const gl = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]')!.getContext('webgl2')!;
       let n = 0;

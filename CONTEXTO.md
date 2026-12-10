@@ -70,7 +70,7 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 | Pieza | Propuesta | Nota |
 |---|---|---|
 | Framework | Astro (estático, islas), TypeScript estricto, Tailwind 4, MDX | El mismo de Ciencia que Fluye |
-| Animación | CSS y GSAP para la interfaz; **three.js (solo núcleo, WebGL2)** para el hero y los juegos | JS inicial ≤ 60 KB gz. three.js va en un chunk aparte (≤ 140 KB gz) que se carga después del primer render y solo si hace falta. 60 fps en móvil |
+| Animación | CSS y GSAP para la interfaz; **three.js (solo núcleo, WebGL2)** para el hero y los juegos | JS inicial ≤ 60 KB gz. three.js va en un chunk aparte (≤ 150 KB gz; era 140, Jalil lo subió el 2026-12-10) que se carga después del primer render y solo si hace falta. 60 fps en móvil |
 | Búsqueda | Pagefind | Índice estático, sin servidor |
 | Hosting | Cloudflare Workers con Static Assets (recomendado; Cloudflare ya sugiere Workers en lugar de Pages para proyectos nuevos) | Gratis, sin tarjeta, admite `_headers` para la CSP; la misma cuenta y plataforma que Ciencia que Fluye. GitHub Pages solo si el repo es público y se acepta no tener cabeceras propias |
 | Dominio | Subdominio gratuito al inicio (`*.github.io` o `*.pages.dev`) | Dominio propio después, si Jalil quiere pagarlo |

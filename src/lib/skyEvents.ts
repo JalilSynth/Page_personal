@@ -6,10 +6,14 @@
  * Rarezas reales (a simple vista, cielo oscuro), con fuentes en
  * docs/features/2026-11-28-hero-3d.md. Son órdenes de magnitud: varían con el
  * sitio, la hora y la temporada.
+ *
+ * Desde 2026-12-10 (cielo real) ya no hay meteoros, bólidos ni satélites: la
+ * cámara está a 2.7 UA y esos son fenómenos de la atmósfera y de la órbita
+ * terrestre. Quedan cometas, novas y supernovas (decisión de Jalil).
  */
 import { rng } from './sky';
 
-export type SkyEventId = 'meteor' | 'satellite' | 'bolide' | 'comet' | 'nova' | 'supernova';
+export type SkyEventId = 'comet' | 'nova' | 'supernova';
 
 export interface SkyEvent {
   id: SkyEventId;
@@ -21,9 +25,6 @@ const HOUR = 60;
 const YEAR = 365.25 * 24 * HOUR;
 
 export const SKY_EVENTS: SkyEvent[] = [
-  { id: 'satellite', realMinutes: 4 }, // 10–20 por hora tras el anochecer (Sky & Telescope)
-  { id: 'meteor', realMinutes: 10 }, // ~6 esporádicos por hora (IMO: 3–9 según la hora)
-  { id: 'bolide', realMinutes: 200 * HOUR }, // magnitud −6 o más brillante: ~1 cada 200 h (AMS)
   { id: 'comet', realMinutes: YEAR }, // cometas tenues a simple vista: casi uno al año (Astronomy)
   { id: 'nova', realMinutes: 2 * YEAR }, // 47 novas a simple vista en 112 años (Space.com)
   { id: 'supernova', realMinutes: 200 * YEAR }, // 5 vistas en el último milenio (Universe Today)

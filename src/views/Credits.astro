@@ -1,0 +1,151 @@
+---
+/**
+ * Créditos y licencias de todo el sitio (2026-12-10, decisión de Jalil: /credits en los
+ * 5 idiomas, enlazada desde el pie). La línea de crédito de la NASA va literal, en inglés,
+ * como la pide la fuente. Sin logos de la NASA ni nada que sugiera respaldo.
+ * Fuente de verdad de las licencias: docs/credits.md.
+ */
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+type L = Record<Lang, string>;
+const T = {
+  title: { en: 'Credits and licenses', es: 'Créditos y licencias', pt: 'Créditos e licenças', fr: 'Crédits et licences', de: 'Danksagungen und Lizenzen' },
+  lead: {
+    en: 'The data, code and fonts this site uses, with their authors and licenses. Everything is served from this site; nothing loads from third parties.',
+    es: 'Los datos, el código y las fuentes que usa este sitio, con sus autores y licencias. Todo se sirve desde este mismo sitio; nada se carga de terceros.',
+    pt: 'Os dados, o código e as fontes que este site usa, com seus autores e licenças. Tudo é servido por este próprio site; nada é carregado de terceiros.',
+    fr: 'Les données, le code et les polices utilisés par ce site, avec leurs auteurs et leurs licences. Tout est servi par ce site ; rien n’est chargé depuis des tiers.',
+    de: 'Die Daten, der Code und die Schriften dieser Website mit ihren Urhebern und Lizenzen. Alles wird von dieser Website ausgeliefert; nichts wird von Dritten geladen.',
+  },
+  sky: { en: 'Background sky', es: 'Cielo de fondo', pt: 'Céu de fundo', fr: 'Ciel d’arrière-plan', de: 'Sternhimmel im Hintergrund' },
+  skyBody: {
+    en: 'The sky behind the solar system is the real sky: the Deep Star Maps 2020 from NASA’s Scientific Visualization Studio, built from the Hipparcos-2, Tycho-2 and Gaia DR2 star catalogs, rotated from equatorial to ecliptic coordinates so the Milky Way sits where it really is relative to the planets.',
+    es: 'El cielo detrás del sistema solar es el cielo real: los Deep Star Maps 2020 del Scientific Visualization Studio de la NASA, hechos con los catálogos de estrellas Hipparcos-2, Tycho-2 y Gaia DR2, girados de coordenadas ecuatoriales a eclípticas para que la Vía Láctea quede donde de verdad está respecto a los planetas.',
+    pt: 'O céu atrás do sistema solar é o céu real: os Deep Star Maps 2020 do Scientific Visualization Studio da NASA, feitos com os catálogos estelares Hipparcos-2, Tycho-2 e Gaia DR2, girados de coordenadas equatoriais para eclípticas para que a Via Láctea fique onde realmente está em relação aos planetas.',
+    fr: 'Le ciel derrière le système solaire est le vrai ciel : les Deep Star Maps 2020 du Scientific Visualization Studio de la NASA, construites à partir des catalogues d’étoiles Hipparcos-2, Tycho-2 et Gaia DR2, tournées des coordonnées équatoriales aux coordonnées écliptiques pour que la Voie lactée soit là où elle est vraiment par rapport aux planètes.',
+    de: 'Der Himmel hinter dem Sonnensystem ist der echte Himmel: die Deep Star Maps 2020 des Scientific Visualization Studio der NASA, erstellt aus den Sternkatalogen Hipparcos-2, Tycho-2 und Gaia DR2 und von äquatorialen in ekliptikale Koordinaten gedreht, damit die Milchstraße relativ zu den Planeten dort liegt, wo sie wirklich ist.',
+  },
+  creditAsked: { en: 'Credit as requested by the source:', es: 'Crédito como lo pide la fuente:', pt: 'Crédito como pedido pela fonte:', fr: 'Crédit tel que demandé par la source :', de: 'Nennung wie von der Quelle verlangt:' },
+  noEndorse: {
+    en: 'NASA content is used under NASA’s media usage guidelines. Its use does not imply any endorsement, review or approval by NASA.',
+    es: 'El contenido de la NASA se usa según sus lineamientos de uso de medios. Su uso no implica respaldo, revisión ni aprobación de la NASA.',
+    pt: 'O conteúdo da NASA é usado conforme suas diretrizes de uso de mídia. Seu uso não implica endosso, revisão nem aprovação da NASA.',
+    fr: 'Le contenu de la NASA est utilisé selon ses règles d’utilisation des médias. Son utilisation n’implique aucune approbation, relecture ni validation de la NASA.',
+    de: 'NASA-Inhalte werden gemäß den Medien-Nutzungsrichtlinien der NASA verwendet. Die Nutzung bedeutet keine Billigung, Prüfung oder Genehmigung durch die NASA.',
+  },
+  table: { en: 'Everything else', es: 'Todo lo demás', pt: 'Todo o resto', fr: 'Tout le reste', de: 'Alles andere' },
+  cols: {
+    en: ['Asset', 'Author', 'License', 'Source'],
+    es: ['Recurso', 'Autor', 'Licencia', 'Fuente'],
+    pt: ['Recurso', 'Autor', 'Licença', 'Fonte'],
+    fr: ['Ressource', 'Auteur', 'Licence', 'Source'],
+    de: ['Ressource', 'Urheber', 'Lizenz', 'Quelle'],
+  } as Record<Lang, string[]>,
+  basisNotice: {
+    en: 'The Basis Universal notice, as its license requires:',
+    es: 'El aviso de Basis Universal, como lo pide su licencia:',
+    pt: 'O aviso do Basis Universal, como exige sua licença:',
+    fr: 'L’avis de Basis Universal, comme l’exige sa licence :',
+    de: 'Der Hinweis von Basis Universal, wie es seine Lizenz verlangt:',
+  },
+  samples: {
+    en: 'The sample sites have their own credits page.',
+    es: 'Los sitios de muestra tienen su propia página de créditos.',
+    pt: 'Os sites de exemplo têm sua própria página de créditos.',
+    fr: 'Les sites d’exemple ont leur propre page de crédits.',
+    de: 'Die Beispielseiten haben eine eigene Seite mit Danksagungen.',
+  },
+} satisfies Record<string, L | Record<Lang, string[]>>;
+
+const rows: { name: L; author: string; license: string; url: string }[] = [
+  {
+    name: { en: 'Gaia DR2 star data (in the sky map)', es: 'Datos de estrellas de Gaia DR2 (en el mapa del cielo)', pt: 'Dados estelares do Gaia DR2 (no mapa do céu)', fr: 'Données stellaires de Gaia DR2 (dans la carte du ciel)', de: 'Sterndaten von Gaia DR2 (in der Himmelskarte)' },
+    author: 'ESA/Gaia/DPAC', license: 'ESA/Gaia/DPAC credit', url: 'https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/',
+  },
+  {
+    name: { en: 'Planet positions (mean orbital elements)', es: 'Posiciones de los planetas (elementos orbitales medios)', pt: 'Posições dos planetas (elementos orbitais médios)', fr: 'Positions des planètes (éléments orbitaux moyens)', de: 'Planetenpositionen (mittlere Bahnelemente)' },
+    author: 'E. M. Standish, NASA/JPL', license: 'NASA/JPL', url: 'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
+  },
+  {
+    name: { en: '3D engine', es: 'Motor 3D', pt: 'Motor 3D', fr: 'Moteur 3D', de: '3D-Engine' },
+    author: 'three.js authors', license: 'MIT', url: 'https://github.com/mrdoob/three.js',
+  },
+  {
+    name: { en: 'KTX2 texture transcoder', es: 'Transcodificador de texturas KTX2', pt: 'Transcodificador de texturas KTX2', fr: 'Transcodeur de textures KTX2', de: 'KTX2-Textur-Transcoder' },
+    author: 'Binomial LLC (Basis Universal)', license: 'Apache-2.0', url: 'https://github.com/BinomialLLC/basis_universal',
+  },
+  {
+    name: { en: 'Site framework', es: 'Framework del sitio', pt: 'Framework do site', fr: 'Framework du site', de: 'Website-Framework' },
+    author: 'Astro', license: 'MIT', url: 'https://github.com/withastro/astro',
+  },
+  {
+    name: { en: 'Styles', es: 'Estilos', pt: 'Estilos', fr: 'Styles', de: 'Stile' },
+    author: 'Tailwind Labs', license: 'MIT', url: 'https://github.com/tailwindlabs/tailwindcss',
+  },
+  {
+    name: { en: 'Fonts: Saira and Saira Condensed', es: 'Fuentes: Saira y Saira Condensed', pt: 'Fontes: Saira e Saira Condensed', fr: 'Polices : Saira et Saira Condensed', de: 'Schriften: Saira und Saira Condensed' },
+    author: 'Omnibus-Type (via Fontsource)', license: 'SIL OFL 1.1', url: 'https://fontsource.org/fonts/saira',
+  },
+];
+
+const NASA_CREDIT =
+  'NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).';
+const BASIS_NOTICE = 'Basis Universal™ Supercompressed GPU Texture Compression Library. Copyright © 2016–2026 Binomial LLC. All rights reserved except as granted under the Apache 2.0 license. “Basis Universal” is a trademark of Binomial LLC.';
+const short = (u: string) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
+---
+<Base lang={lang} title={T.title[lang]} description={T.lead[lang]}>
+  <div class="wrap page">
+    <h1>{T.title[lang]}</h1>
+    <p class="lead prose-ui">{T.lead[lang]}</p>
+
+    <section class="block" aria-labelledby="c-sky">
+      <h2 id="c-sky">{T.sky[lang]}</h2>
+      <p class="prose-ui">{T.skyBody[lang]}</p>
+      <p class="prose-ui">
+        <a href="https://svs.gsfc.nasa.gov/4851" rel="noopener noreferrer">Deep Star Maps 2020 · svs.gsfc.nasa.gov/4851</a>
+      </p>
+      <p class="prose-ui">{T.creditAsked[lang]}</p>
+      <blockquote class="credit" lang="en"><p>{NASA_CREDIT}</p></blockquote>
+      <p class="prose-ui note">{T.noEndorse[lang]}</p>
+    </section>
+
+    <section class="block" aria-labelledby="c-rest">
+      <h2 id="c-rest">{T.table[lang]}</h2>
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="c-rest">
+        <table>
+          <thead><tr>{T.cols[lang].map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{r.name[lang]}</th>
+                <td>{r.author}</td>
+                <td>{r.license}</td>
+                <td><a href={r.url} rel="noopener noreferrer">{short(r.url)}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="prose-ui">{T.basisNotice[lang]}</p>
+      <blockquote class="credit" lang="en"><p>{BASIS_NOTICE}</p></blockquote>
+    </section>
+
+    <p class="note"><a href={lang === 'es' ? '/es/muestras/creditos' : '/samples/credits'}>{T.samples[lang]}</a></p>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-16); }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  .block { margin-top: var(--space-12); max-width: var(--measure); }
+  .block > * + * { margin-top: var(--space-4); }
+  .credit { margin: var(--space-4) 0 0; padding: var(--space-4) var(--space-6); border-left: 2px solid var(--color-accent); background: var(--color-surface); font-family: var(--font-mono); font-size: 0.875rem; }
+  .note { margin-top: var(--space-6); color: var(--color-text-2); }
+  .tablewrap { overflow-x: auto; margin-top: var(--space-4); }
+  table { border-collapse: collapse; width: 100%; min-width: 36rem; }
+  th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  thead th { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text-2); }
+  a { overflow-wrap: anywhere; }
+</style>

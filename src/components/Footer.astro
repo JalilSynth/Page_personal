@@ -2,6 +2,7 @@
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { links } from '../lib/site';
+import { href } from '../i18n/utils';
 interface Props { lang: Lang }
 const t = useT(Astro.props.lang);
 const year = new Date().getFullYear();
@@ -13,6 +14,7 @@ const year = new Date().getFullYear();
       <li><a href={links.github} rel="me noopener">GitHub</a></li>
       {links.linkedin && <li><a href={links.linkedin} rel="me noopener">LinkedIn</a></li>}
       {links.jaltus && <li><a href={links.jaltus} rel="me noopener">Jaltus</a></li>}
+      <li><a href={href(Astro.props.lang, '/credits')}>{t('footer.credits')}</a></li>
     </ul>
   </div>
 </footer>

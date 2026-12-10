@@ -1,0 +1,16 @@
+{
+  // Vista previa de ramas (p. ej. cielo-real). Worker aparte del sitio: SIN routes ni custom
+  // domains, solo workers.dev. Nunca toca mrjalil.com (eso es del Worker `personal`).
+  // Desplegar (solo con el sí de Jalil): npm run build && npx wrangler deploy --config wrangler.preview.jsonc
+  // Borrar al aprobar o descartar:      npx wrangler delete --config wrangler.preview.jsonc
+  "name": "personal-preview",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": true,
+  "preview_urls": false,
+  "main": "worker/preview.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

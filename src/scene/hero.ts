@@ -4,13 +4,14 @@
  * Spec: docs/design/2026-11-26-direccion-unsc.md (con el reloj 1 día = 10 s).
  *
  * Tres capas, cada una con su escena y su cámara:
- *   1. Cielo (ortográfica): catálogo fijo de estrellas (sky.ts) y sucesos raros (skyEvents.ts).
+ *   0. Fondo: cielo real de la NASA en el marco eclíptico (skymap.ts, chunk aparte, perezoso).
+ *   1. Cielo (ortográfica): sucesos raros (skyEvents.ts): cometas y novas sobre estrellas reales.
  *   2. Sistema solar (perspectiva): Sol, planetas (orbits.ts) y cinturón lejano fijado de antemano.
  *   3. Plano de interacción (ortográfica): rocas con física (sim.ts), las únicas que sienten el cursor.
  * Las rocas del cinturón que se acercan a la cámara se encogen hasta desaparecer
  * justo donde empiezan las de primer plano.
  *
- * Colores: todos salen de tokens.css (--scene-*, --star-*, --color-*).
+ * Colores: todos salen de tokens.css (--scene-*, --color-*).
  */
 import {
   BackSide,
@@ -42,11 +43,13 @@ import {
   WebGLRenderer,
   type Material,
 } from 'three';
-import { rng, starCatalog } from '../lib/sky';
+import { rng } from '../lib/sky';
+import { BRIGHT_STARS, starDirection } from '../lib/celestial';
 import { BELT_W0, CAM_AU, PLANETS, frameElongation, SUN_R, SUN_ROT_DAYS, dayAt, dist, longitude, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
 import { DEFAULTS, Stepper, createBodies, type Body, type Lane, type Vec2 } from '../lib/sim';
 import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
 import type { ZoomHandle } from './zoom';
+import type { SkyMap } from './skymap';
 
 export interface HeroOptions {
   canvas: HTMLCanvasElement;
@@ -146,7 +149,6 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const small = canvas.clientWidth < 640;
   const N = small ? 4 : 7;
   const BELT = small ? 120 : 220;
-  const STARS = small ? 80 : 150;
   const rand = rng(20261126);
   const rr = (a: number, b: number) => a + (b - a) * rand();
 
@@ -486,47 +488,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     beltMesh.instanceMatrix.needsUpdate = beltInk.instanceMatrix.needsUpdate = true;
   };
 
-  // ---------- estrellas (mismo catálogo que el póster) ----------
-  const cat = starCatalog(STARS);
-  const sp: number[] = [];
-  const attrs: Record<string, number[]> = { aSize: [], aBase: [], aPhase: [], aFreq: [], aAmp: [], aTint: [], aPeriod: [] };
-  for (const s of cat) {
-    const k = 1 - (s.mag - 1) / 5;
-    sp.push(s.x - 0.5, 0.5 - s.y, -12);
-    attrs.aSize!.push(1.3 + 3 * k * k);
-    attrs.aBase!.push(0.3 + 0.7 * k ** 1.5);
-    attrs.aPhase!.push(rand() * 2 * Math.PI);
-    attrs.aFreq!.push(rr(2.5, 6)); // < 3 parpadeos por segundo
-    attrs.aAmp!.push(rr(0.06, 0.16));
-    attrs.aTint!.push(s.tone === 'white' ? 0 : s.tone === 'blue' ? 1 : 2);
-    attrs.aPeriod!.push(rand() < 0.03 ? rr(6, 16) : 0); // ~3 % variables
-  }
-  const sg = new BufferGeometry();
-  sg.setAttribute('position', new Float32BufferAttribute(sp, 3));
-  for (const [n, a] of Object.entries(attrs)) sg.setAttribute(n, new Float32BufferAttribute(a, 1));
-  const starMat = new ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: { uTime: { value: 0 }, uPix: { value: 1 }, uA: { value: col('--star-white') }, uB: { value: col('--star-blue') }, uC: { value: col('--star-gold') } },
-    vertexShader: /* glsl */ `attribute float aSize, aBase, aPhase, aFreq, aAmp, aTint, aPeriod; uniform float uTime, uPix; varying float vA, vTint;
-      void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-        float horizon = 1. + 1.5 * clamp(.5 - position.y, 0., 1.);
-        float tw = aAmp * horizon * (.6 * sin(uTime * aFreq + aPhase) + .4 * sin(uTime * aFreq * 1.7 + aPhase * 2.3));
-        float v = 0.; if (aPeriod > 0.) { float ph = fract(uTime / aPeriod + aPhase); v = (ph < .25 ? ph / .25 : 1. - (ph - .25) / .75) - .5; }
-        vA = clamp(aBase * (1. + tw + .9 * v), .05, 1.); vTint = aTint; gl_PointSize = aSize * uPix * (1. + .3 * v); }`,
-    fragmentShader: /* glsl */ `uniform vec3 uA, uB, uC; varying float vA, vTint;
-      void main() { if (length(gl_PointCoord - .5) > .5) discard; vec3 c = vTint < .5 ? uA : (vTint < 1.5 ? uB : uC); gl_FragColor = vec4(c, vA);
-        #include <colorspace_fragment>
-      }`,
-  });
-  const stars = new Points(sg, starMat);
-  stars.frustumCulled = false;
-  skyScene.add(stars);
   await pause();
 
   // ---------- sucesos del cielo ----------
   const text = col('--color-text');
-  const accent = col('--color-accent');
   const primaryMix = text.clone().lerp(col('--color-primary'), 0.5);
   const streakMat = () =>
     new ShaderMaterial({
@@ -540,8 +505,6 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const plane = new PlaneGeometry(1, 1).translate(-0.5, 0, 0);
   const disc = new CircleGeometry(1, 20);
   const dotMat = () => new MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0 });
-  const streak = new Mesh(plane, streakMat());
-  const sat = new Mesh(disc, dotMat());
   const nova = new Mesh(disc, dotMat());
   const comet = new Group();
   const cTail = new Mesh(plane, streakMat());
@@ -549,7 +512,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   comet.add(cTail, cHead);
   cHead.scale.setScalar(0.07);
   cTail.scale.set(2, 0.55, 1);
-  for (const m of [streak, sat, nova, comet]) {
+  for (const m of [nova, comet]) {
     m.position.z = -8;
     m.visible = false;
     skyScene.add(m);
@@ -561,25 +524,24 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   let clock = 0;
   let lastEvent: SkyEventId | null = null;
   const sched = new SkyScheduler();
-  type Streak = { t0: number; dur: number; fx: number; fy: number; dx: number; dy: number; speed: number; peak: number };
-  const active: { streak?: Streak; sat?: { t0: number; y: number; vx: number; x0: number; shadow: number }; comet?: { t0: number }; nova?: { t0: number; rise: number; hold: number; tau: number; peak: number } } = {};
+  const active: { comet?: { t0: number }; nova?: { t0: number; star: number; rise: number; hold: number; tau: number; peak: number } } = {};
+
+  /** Posición en la capa del cielo (ortográfica) de una estrella real, o null si queda fuera del marco. */
+  const NV = new Vector3();
+  const starAt = (i: number) => {
+    const s = BRIGHT_STARS[i]!;
+    const [x, y, z] = starDirection(s.ra, s.dec, camLon);
+    NV.set(x, y, z).multiplyScalar(pcam.far * 0.5).add(pcam.position).project(pcam);
+    if (NV.z >= 1 || Math.abs(NV.x) > 0.95 || Math.abs(NV.y) > 0.95) return null;
+    NV.z = 0;
+    NV.unproject(cam); // mismo marco (setViewOffset) en las dos cámaras
+    return { x: NV.x, y: NV.y };
+  };
 
   function fire(id: SkyEventId) {
     const t0 = clock;
-    lastEvent = id;
-    if (id === 'meteor' || id === 'bolide') {
-      const big = id === 'bolide';
-      const ang = rr(-2.6, -0.5);
-      active.streak = { t0, dur: big ? 1.3 : 0.55, fx: rr(-0.4, 0.4) * W, fy: rr(0, 0.45) * H, dx: Math.cos(ang), dy: Math.sin(ang), speed: big ? 9 : 14, peak: big ? 1 : 0.8 };
-      uni(streak).uColor!.value.copy(big ? accent : text);
-      streak.scale.set(big ? 3.4 : 2.1, big ? 0.13 : 0.05, 1);
-      streak.rotation.z = ang;
-    } else if (id === 'satellite') {
-      const left = rand() < 0.5;
-      active.sat = { t0, y: rr(-0.1, 0.45) * H, vx: (left ? 1 : -1) * 1.4, x0: (left ? -1 : 1) * (W / 2 + 0.5), shadow: rr(0.35, 0.9) };
-      sat.scale.setScalar(0.045);
-      basic(sat).color.copy(text);
-    } else if (id === 'comet') {
+    if (id === 'comet') {
+      lastEvent = id;
       active.comet = { t0 };
       comet.position.set(rr(-0.4, 0.1) * W, rr(0.15, 0.42) * H, -8);
       // La cola apunta lejos del Sol.
@@ -587,10 +549,13 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       basic(cHead).color.copy(text);
       uni(cTail).uColor!.value.copy(primaryMix);
     } else {
+      // Sobre una estrella real que esté en el marco; si no hay ninguna, no pasa nada.
       const sn = id === 'supernova';
-      const i = Math.floor(rand() * cat.length);
-      active.nova = { t0, rise: sn ? 2 : 1.5, hold: sn ? 20 : 0, tau: sn ? 25 : 12, peak: sn ? 1 : 0.85 };
-      nova.position.set(sp[i * 3]! * W, sp[i * 3 + 1]! * H, -8);
+      const seen = BRIGHT_STARS.map((_, i) => i).filter((i) => starAt(i));
+      if (!seen.length) return;
+      lastEvent = id;
+      const star = seen[Math.floor(rand() * seen.length)]!;
+      active.nova = { t0, star, rise: sn ? 2 : 1.5, hold: sn ? 20 : 0, tau: sn ? 25 : 12, peak: sn ? 1 : 0.85 };
       nova.scale.setScalar(sn ? 0.12 : 0.07);
       basic(nova).color.copy(text);
     }
@@ -598,31 +563,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
 
   function sky(dt: number) {
     clock += dt;
-    starMat.uniforms.uTime!.value = clock;
     if (!o.still) for (const id of sched.tick(dt)) fire(id);
-    const s = active.streak;
-    streak.visible = !!s;
-    if (s) {
-      const u = (clock - s.t0) / s.dur;
-      if (u >= 1) delete active.streak;
-      else {
-        const t = clock - s.t0;
-        streak.position.set(s.fx + s.dx * s.speed * t, s.fy + s.dy * s.speed * t, -8);
-        uni(streak).uAlpha!.value = s.peak * Math.sin(Math.PI * u);
-      }
-    }
-    const a = active.sat;
-    sat.visible = !!a;
-    if (a) {
-      const x = a.x0 + a.vx * (clock - a.t0);
-      const u = Math.abs(x - a.x0) / (W + 1);
-      if (u >= 1) delete active.sat;
-      else {
-        sat.position.set(x, a.y, -8);
-        // Se apaga al entrar en la sombra de la Tierra.
-        basic(sat).opacity = 0.75 * Math.min(1, Math.max(0, (a.shadow - u) / 0.06));
-      }
-    }
     const c = active.comet;
     comet.visible = !!c;
     if (c) {
@@ -640,8 +581,14 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     if (n) {
       const t = clock - n.t0;
       const k = t < n.rise ? t / n.rise : t < n.rise + n.hold ? 1 : Math.exp(-(t - n.rise - n.hold) / n.tau);
+      // Sigue a su estrella aunque la cámara se aleje con el scroll.
+      const at = starAt(n.star);
       if (t > n.rise + n.hold + 4 * n.tau) delete active.nova;
-      else basic(nova).opacity = n.peak * k;
+      else if (!at) nova.visible = false;
+      else {
+        nova.position.set(at.x, at.y, -8);
+        basic(nova).opacity = n.peak * k;
+      }
     }
   }
 
@@ -689,6 +636,33 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     });
   };
 
+  // ---------- cielo real (chunk aparte) ----------
+  // Se pide después del primer cuadro, en tiempo libre (el LCP ya pasó). Con reduced-motion
+  // (frozen) va la imagen estática y no se baja el lector KTX2.
+  let skyMap: SkyMap | null = null;
+  let skyAsked = false;
+  const loadSky = () => {
+    if (skyAsked) return;
+    skyAsked = true;
+    const go = () => {
+      if (dead()) return;
+      import('./skymap')
+        .then(({ createSkyMap }) => {
+          if (dead()) return;
+          skyMap = createSkyMap({
+            renderer, small, still: !!o.frozen, bg: col('--color-bg'),
+            onLoad: () => {
+              canvas.dataset.sky = 'ready'; // señal para las pruebas
+              if (!running) draw();
+            },
+          });
+        })
+        .catch(() => {}); // sin cielo: se queda el fondo oscuro
+    };
+    if (o.frozen || !('requestIdleCallback' in window)) setTimeout(go, 0);
+    else requestIdleCallback(go, { timeout: 2000 });
+  };
+
   let cursor: Vec2 | null = null;
   /** Rocas con física: 1 en el cinturón, 0 cuando la cámara ya salió (y su simulación se detiene). */
   const rockFade = () => 1 - MathUtils.smoothstep(prog, 0.04, 0.22);
@@ -712,6 +686,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       renderer.setScissorTest(true);
       renderer.setScissor(0, ch - frameH, cw, frameH);
     }
+    skyMap?.render(pcam, camLon);
     renderer.render(skyScene, cam);
     renderer.clearDepth();
     renderer.render(solar, pcam);
@@ -773,7 +748,6 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       else c.clearViewOffset();
       c.updateProjectionMatrix();
     }
-    stars.scale.set(W, H, 1);
   };
   const target0 = new Vector3();
 
@@ -790,7 +764,6 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     renderer.setSize(w, h, false);
     setFrame(frame0);
     params.width = W;
-    starMat.uniforms.uPix!.value = dpr;
     pcam.position.set(0, CAM_H, RC);
     // El Sol queda a la derecha, lejos del texto.
     const half = Math.atan((Math.tan(MathUtils.degToRad(FOV / 2)) * w) / frame0);
@@ -855,13 +828,13 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       sky(0);
       draw();
       running = false;
-      if (!ready) { ready = true; o.onReady?.(); }
+      if (!ready) { ready = true; o.onReady?.(); loadSky(); }
       return;
     }
     if (rockFade() > 0) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
     sky(dt);
     draw();
-    if (!ready) { ready = true; o.onReady?.(); }
+    if (!ready) { ready = true; o.onReady?.(); loadSky(); }
     if (++tick % 15 === 0) readout();
     raf = requestAnimationFrame(loop);
   };
@@ -919,6 +892,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     },
     destroy() {
       zoom?.destroy();
+      skyMap?.dispose();
       cancelAnimationFrame(raf);
       running = false;
       io.disconnect();

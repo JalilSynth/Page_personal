@@ -6,7 +6,7 @@ import Button3D from '../components/Button3D.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
-import { starCatalog, meanLongitude } from '../lib/sky';
+import { meanLongitude } from '../lib/sky';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -21,7 +21,7 @@ const labels = {
   planets: planetNames,
   idle: t('hero.hud.idle'),
   waiting: t('hero.hud.waiting'),
-  events: Object.fromEntries((['meteor', 'satellite', 'bolide', 'comet', 'nova', 'supernova'] as const).map((k) => [k, `${t(`sky.${k}`)} · ${t('hero.hud.real')}: ${t(`sky.real.${k}`)}`])),
+  events: Object.fromEntries((['comet', 'nova', 'supernova'] as const).map((k) => [k, `${t(`sky.${k}`)} · ${t('hero.hud.real')}: ${t(`sky.real.${k}`)}`])),
 };
 ---
 <Base lang={lang} kind="home">
@@ -43,7 +43,7 @@ const labels = {
       <dl class="hero__hud hud">
         <div><dt>{t('hero.hud.date')}</dt><dd><b data-r="date">{iso}</b></dd></div>
         <div><dt>{t('hero.hud.earth')}</dt><dd><b>{earth}°</b></dd></div>
-        <div><dt>{t('hero.hud.stars')}</dt><dd><b>{starCatalog(150).length}</b></dd></div>
+        <div><dt>{t('hero.hud.stars')}</dt><dd><b>1.7 × 10⁹</b></dd></div>
         <div class="live"><dt>{t('hero.hud.bodies')}</dt><dd><b data-r="bodies">—</b></dd></div>
         <div class="live"><dt>{t('hero.hud.nearest')}</dt><dd><b data-r="nearest">—</b></dd></div>
         <div class="live"><dt>{t('hero.hud.speed')}</dt><dd><b data-r="speed">—</b></dd></div>
