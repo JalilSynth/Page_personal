@@ -19,7 +19,6 @@
 .ta h3 { font-size: 1.375rem; }
 .ta p { max-width: 62ch; text-wrap: pretty; }
 .ta a { color: var(--link); }
-.ta .eyebrow { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra-dark); font-weight: 600; margin-bottom: 1rem; }
 .ta .muted { color: var(--muted); }
 .ta .ejemplo { display: inline-block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.1rem 0.45rem; border: 1px solid currentColor; border-radius: 2px; color: var(--terra-dark); vertical-align: middle; white-space: nowrap; }
 
@@ -32,7 +31,7 @@
 .ta-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.75rem; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.9375rem; }
 .ta-nav a:hover { color: var(--terra-dark); text-decoration: underline; text-underline-offset: 0.3em; }
 .ta-nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--terra); }
-.ta-cartlink b { margin-left: 0.4rem; min-width: 1.5rem; padding: 0.05rem 0.4rem; text-align: center; background: var(--olive-dark); color: var(--sand); border-radius: 999px; font-size: 0.8125rem; }
+.ta-cartlink b { display: inline-block; margin-left: 0.4rem; min-width: 1.5rem; padding: 0.05rem 0.4rem; text-align: center; background: var(--olive-dark); color: var(--sand); border-radius: 999px; font-size: 0.8125rem; }
 .ta-cartlink b[data-zero] { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 
 .wrap { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
@@ -130,6 +129,7 @@ blockquote footer { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted)
 .pdp { display: grid; gap: 2rem; padding-block: 1rem 0; }
 @media (min-width: 860px) { .pdp { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; } .pdp__info { position: sticky; top: calc(var(--samplebar-h) + 1.5rem); } }
 .pdp .art { border-radius: 2px; overflow: hidden; }
+.pdp__meta { margin-top: 0.6rem; color: var(--muted); }
 .pdp__price { margin-top: 1rem; font-size: 1.5rem; font-weight: 600; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .pdp__lead { margin-top: 1rem; color: var(--muted); font-size: 1.125rem; }
 .specs { margin-top: 1.5rem; display: grid; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
@@ -204,4 +204,44 @@ html { scroll-padding-bottom: 6rem; }
   .wa small { position: absolute; top: -0.7rem; right: -0.25rem; background: inherit; line-height: 1.4; }
   .ta-foot { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
   .ta { padding-bottom: 0; } /* el espacio para el botón lo pone el pie, sin franja clara debajo */
+}
+
+/* Movimiento (2026-12-11). En el DOM solo se anima transform, opacity y stroke-dashoffset.
+   Estado final por defecto: sin JS, sin WebGL o con reduced-motion se ve todo completo. */
+.ta-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 450ms ease-out; }
+.hero__art { position: relative; }
+.hero__art [data-pot] { transition: opacity 450ms ease-out; }
+.hero__art.is-3d .ta-canvas { opacity: 1; }
+.hero__art.is-3d [data-pot] { opacity: 0; }
+
+/* Visor 360° de la ficha (solo existe si hay WebGL2 y movimiento permitido). */
+.pdp .art { position: relative; }
+.spin360 { position: absolute; inset: 0; opacity: 0; transition: opacity 450ms ease-out; cursor: grab; touch-action: pan-y; }
+.spin360.is-drag { cursor: grabbing; }
+.pdp .art.is-3d .spin360 { opacity: 1; }
+.spin360:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
+.spin360__hint { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Vuelo al carrito: clon fijo de la miniatura (lo mueve la Web Animations API). */
+.ta-fly { position: fixed; z-index: 60; pointer-events: none; will-change: transform, opacity; border-radius: 2px; overflow: hidden; box-shadow: 0 8px 24px rgb(43 33 24 / 0.25); }
+.ta-fly svg { display: block; width: 100%; height: 100%; }
+
+/* Telar que se dibuja solo (pathLength=1 en cada trazo). */
+.weave-wrap svg { display: block; width: 100%; height: auto; border-radius: 2px; }
+.weave .draw { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.weave[data-draw='ready'] .draw { stroke-dashoffset: 1; }
+.weave[data-draw='go'] .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(0.4, 0, 0.2, 1); }
+.weave[data-draw='go'] .d2 .draw { transition-delay: 250ms; }
+.weave[data-draw='go'] .d3 .draw { transition-delay: 550ms; transition-duration: 1300ms; }
+.weave[data-draw='go'] .d4 .draw { transition-delay: 900ms; }
+.weave[data-draw='go'] .d5 .draw { transition-delay: 1150ms; }
+.weave[data-draw='go'] .d1 .draw:nth-child(even) { transition-delay: 120ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-canvas, .hero__art [data-pot], .spin360 { transition: none; }
+  .weave .draw, .weave[data-draw] .draw { stroke-dashoffset: 0; transition: none; }
+}
+@media (scripting: none) {
+  .weave .draw { stroke-dashoffset: 0; transition: none; }
+  .hero__art [data-pot] { opacity: 1; }
 }

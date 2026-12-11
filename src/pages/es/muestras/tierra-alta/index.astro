@@ -2,8 +2,8 @@
 import TierraAlta from '../../../../layouts/TierraAlta.astro';
 import Card from '../../../../components/tierra-alta/Card.astro';
 import Includes from '../../../../components/tierra-alta/Includes.astro';
-import { FREE_SHIPPING, SHIPPING_FEE, categories, faq, faqJsonLd, mxn, orgJsonLd, priceBands, products, stats, techniques, testimonials } from '../../../../lib/tierra-alta';
-import { heroSvg } from '../../../../lib/tierra-alta-art';
+import { FREE_SHIPPING, SHIPPING_FEE, categories, faq, faqJsonLd, mxn, orgJsonLd, priceBands, productUrl, products, stats, techniques, testimonials } from '../../../../lib/tierra-alta';
+import { heroSvg, weaveSvg } from '../../../../lib/tierra-alta-art';
 const site = Astro.site!.origin;
 ---
 <TierraAlta
@@ -14,7 +14,6 @@ const site = Astro.site!.origin;
   <div class="wrap">
     <section class="hero" aria-labelledby="t-hero">
       <div>
-        <p class="eyebrow">Cerámica y textiles hechos a mano</p>
         <h1 id="t-hero">Lo hecho a mano se nota en la mesa.</h1>
         <p class="lead">Barro bruñido, loza vidriada, telar de cintura y palma tejida: talleres de ejemplo, doce piezas para vivir con ellas todos los días.</p>
         <div class="hero__cta">
@@ -23,14 +22,13 @@ const site = Astro.site!.origin;
         </div>
         <p class="hero__note">Tienda ficticia: ningún producto es real y no se cobra nada.</p>
       </div>
-      <div class="hero__art" set:html={heroSvg()} />
+      <div class="hero__art" data-hero-pot set:html={heroSvg()} />
     </section>
 
     <div class="ta-grid">
       <div class="content">
         <section class="sect" id="catalogo" aria-labelledby="t-cat">
           <header>
-            <p class="eyebrow">Catálogo</p>
             <h2 id="t-cat">Piezas para casa</h2>
             <p class="muted">Precios de ejemplo en pesos mexicanos, con IVA incluido.</p>
           </header>
@@ -69,7 +67,6 @@ const site = Astro.site!.origin;
         <section class="sect" aria-labelledby="t-taller">
           <div class="two">
             <div>
-              <p class="eyebrow">Quiénes lo hacen</p>
               <h2 id="t-taller">Talleres pequeños, piezas contadas</h2>
             </div>
             <div>
@@ -81,9 +78,20 @@ const site = Astro.site!.origin;
           </div>
         </section>
 
+        <section class="sect textiles" id="textiles" aria-labelledby="t-tex">
+          <div class="two">
+            <div>
+              <h2 id="t-tex">Textiles de telar, hilo por hilo</h2>
+              <p class="mt">En el telar primero se tiende la urdimbre; después la trama pasa una y otra vez hasta que aparecen las grecas y los rombos. Un rebozo de telar de cintura lleva unas tres semanas; un camino de mesa, varios días.</p>
+              <p class="mt muted small">Patrón ilustrativo con los colores de la tienda; los tiempos son de ejemplo.</p>
+              <p class="mt"><a href={productUrl('rebozo-alba')}>Conoce el Rebozo Alba</a></p>
+            </div>
+            <div class="weave-wrap" set:html={weaveSvg()} />
+          </div>
+        </section>
+
         <section class="sect" id="envios" aria-labelledby="t-env">
           <header>
-            <p class="eyebrow">Envíos</p>
             <h2 id="t-env">Cómo llega tu pedido</h2>
             <p class="muted">Condiciones de ejemplo; en un sitio real se ajustan a tu paquetería.</p>
           </header>
@@ -96,8 +104,7 @@ const site = Astro.site!.origin;
 
         <section class="sect" aria-labelledby="t-test">
           <header>
-            <p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p>
-            <h2 id="t-test">Lo que dirían quienes compran</h2>
+            <h2 id="t-test">Lo que dirían quienes compran <span class="ejemplo">Ejemplo</span></h2>
           </header>
           <div class="quotes">
             {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
@@ -106,7 +113,6 @@ const site = Astro.site!.origin;
 
         <section class="sect faq" id="preguntas" aria-labelledby="t-faq">
           <header>
-            <p class="eyebrow">Preguntas frecuentes</p>
             <h2 id="t-faq">Antes de comprar</h2>
           </header>
           {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
