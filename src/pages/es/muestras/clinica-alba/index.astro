@@ -1,8 +1,8 @@
 ---
 import ClinicaAlba from '../../../../layouts/ClinicaAlba.astro';
 import Includes from '../../../../components/clinica-alba/Includes.astro';
-import { ADDRESS, BASE, PHONE_TEXT, clinicJsonLd, doctors, faq, faqJsonLd, hours, mxn, specialties, specialtyOf, stats, testimonials } from '../../../../lib/clinica-alba';
-import { avatarSvg, heroSvg, iconSvg } from '../../../../lib/clinica-alba-art';
+import { ADDRESS, BASE, PHONE_TEXT, clinicJsonLd, doctors, faq, faqJsonLd, hours, mxn, spaces, specialties, specialtyOf, stats, testimonials } from '../../../../lib/clinica-alba';
+import { avatarSvg, heroSvg, iconSvg, spaceSvg } from '../../../../lib/clinica-alba-art';
 const site = Astro.site!.origin;
 ---
 <ClinicaAlba
@@ -40,6 +40,28 @@ const site = Astro.site!.origin;
                 <h3>{s.name}</h3>
                 <p>{s.blurb}</p>
                 <p class="price">Consulta desde {mxn(s.price)} <span class="ejemplo">Ejemplo</span></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="sect" id="espacios" aria-labelledby="c-esc">
+          <header>
+            <p class="eyebrow">Recorrido</p>
+            <h2 id="c-esc">Así son nuestros espacios</h2>
+            <p class="muted">Ilustraciones de ejemplo: la clínica es ficticia. Con fotos propias, cada imagen se reemplaza por la real.</p>
+          </header>
+          <ul class="spaces">
+            {spaces.map((sp) => (
+              <li>
+                <figure class="space">
+                  <div class="space__media" data-ken>
+                    {sp.photo
+                      ? <img src={sp.photo} alt={sp.photoAlt ?? ''} width="520" height="340" loading="lazy" decoding="async" />
+                      : <Fragment set:html={spaceSvg(sp.slug)} />}
+                  </div>
+                  <figcaption><strong>{sp.name}.</strong> {sp.caption}</figcaption>
+                </figure>
               </li>
             ))}
           </ul>

@@ -195,3 +195,31 @@ html { scroll-padding-bottom: 6rem; }
   .ca-foot { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
   .ca { padding-bottom: 0; } /* el espacio para el botón lo pone el pie, sin franja clara debajo */
 }
+
+/* Recorrido por los espacios (2026-12-11). Estado por defecto = estado final: sin JS, o con movimiento
+   reducido, la imagen se ve quieta y completa. El script solo le aplica un acercamiento muy lento
+   (transform) ligado al scroll; la ilustración o la <img> futura caen dentro de .space__media. */
+.spaces { display: grid; gap: 2.5rem 2rem; }
+@media (min-width: 760px) { .spaces { grid-template-columns: repeat(3, 1fr); } }
+.space { margin: 0; }
+.space__media { aspect-ratio: 520 / 340; border-radius: 20px; overflow: hidden; background: var(--mist); contain: paint; }
+.space__media > svg, .space__media > img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.space figcaption { margin-top: 0.85rem; font-size: 0.9375rem; color: var(--muted); max-width: 40ch; }
+.space figcaption strong { color: var(--teal-dark); font-weight: 800; }
+
+/* Banda de disponibilidad de la agenda: scaleX de la razón libres/total (--r). Por defecto ya está llena
+   a su razón; el script solo la anima desde 0 la primera vez que entra en vista. */
+.chip .band { display: block; align-self: stretch; width: 100%; height: 4px; margin-top: 0.35rem; border-radius: 2px; background: var(--mist-2); overflow: hidden; }
+.chip .band i { display: block; width: 100%; height: 100%; border-radius: 2px; background: var(--teal); transform-origin: 0 50%; transform: scaleX(var(--r, 1)); }
+.chip input:checked + span .band { background: #3c7479; }
+.chip input:checked + span .band i { background: #d6ecea; }
+.agenda .hint { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Íconos de especialidad: los trazos se dibujan con stroke-dashoffset (script); por defecto se ven completos. */
+@media (prefers-reduced-motion: reduce) {
+  .space__media > svg, .space__media > img { transform: none !important; }
+}
+@media (scripting: none) {
+  .space__media > svg, .space__media > img { transform: none; }
+  .chip .band i { transform: scaleX(var(--r, 1)); }
+}
