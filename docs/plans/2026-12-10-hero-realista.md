@@ -36,4 +36,5 @@
 | Texturas de planetas (fuentes, descarga, conversión) | hecho: `tools/planets/`, 15 KTX2, móvil 788 KB, 2K 1.97 MB |
 | Materiales realistas | hecho: `src/scene/planets.ts` (Tierra 2 texturas empacadas, anillo con sombra, exposición 1/√a) |
 | Sol realista (Jalil, msg 257–258, confirmado en 260) | hecho: fotosfera con limbo, granulación y manchas; corona suave |
+| Sol naranja estilizado (Jalil, 2026-12-11, en claude.ai) | hecho: reemplaza al realista; llamaradas procedurales, corona que respira, /credits ×5 |
 | Pruebas, vista previa y capturas | pendiente |

@@ -51,3 +51,4 @@
 - 2026-12-11 · ci · Acciones de CI en Node 24 y fijadas por SHA de commit: checkout v7.0.1, setup-node v7.2.0, wrangler-action v4.1.3 (Wrangler 4), gitleaks-action v3.0.0.
 - 2026-12-11 · hero · Asteroides de Blender (procedurales, reproducibles): GLB de 239 KB con meshopt y KTX2, lector GLB propio y chunk perezoso de 9.8 KB gz; el lector KTX2 ahora lee texturas 2D. Ficha `docs/features/2026-12-11-asteroides-blender.md`.
 - 2026-12-11 · hero · Planetas con texturas reales de Solar System Scope (CC BY 4.0): KTX2 perezoso (1K móvil, 788 KB; 2K en pantallas grandes), Tierra con día/noche/nubes/brillo del océano, anillo de Saturno con alfa y sombra, exposición 1/√a. Ficha: `docs/features/2026-12-11-planetas-texturas.md`.
+- 2026-12-11 · hero · Sol naranja estilizado (reemplaza al realista): limbo y granulación, corona que respira y llamaradas procedurales que suben y se disuelven; póster en naranja; nota de licencia artística en `/credits` ×5.

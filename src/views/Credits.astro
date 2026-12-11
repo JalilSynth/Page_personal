@@ -36,6 +36,13 @@ const T = {
     fr: 'Le contenu de la NASA est utilisé selon ses règles d’utilisation des médias. Son utilisation n’implique aucune approbation, relecture ni validation de la NASA.',
     de: 'NASA-Inhalte werden gemäß den Medien-Nutzungsrichtlinien der NASA verwendet. Die Nutzung bedeutet keine Billigung, Prüfung oder Genehmigung durch die NASA.',
   },
+  sunNote: {
+    en: 'The Sun’s color is artistic license; seen from space, the Sun is white.',
+    es: 'El color del Sol es una licencia artística; visto desde el espacio, el Sol es blanco.',
+    pt: 'A cor do Sol é uma licença artística; visto do espaço, o Sol é branco.',
+    fr: 'La couleur du Soleil est une licence artistique ; vu de l’espace, le Soleil est blanc.',
+    de: 'Die Farbe der Sonne ist künstlerische Freiheit; vom Weltraum aus gesehen ist die Sonne weiß.',
+  },
   planets: { en: 'Planet textures', es: 'Texturas de los planetas', pt: 'Texturas dos planetas', fr: 'Textures des planètes', de: 'Planetentexturen' },
   planetsBody: {
     en: 'The planets wear the texture maps by Solar System Scope (CC BY 4.0), based on NASA data. As their own page says, some areas are fictional terrain and the colors are adjusted. They were converted to KTX2 for this site; Earth’s day, night-lights, cloud and ocean-shine maps are packed in pairs, and Saturn’s ring strip was averaged down.',
@@ -132,6 +139,7 @@ const short = (u: string) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
     <section class="block" aria-labelledby="c-planets">
       <h2 id="c-planets">{T.planets[lang]}</h2>
       <p class="prose-ui">{T.planetsBody[lang]}</p>
+      <p class="prose-ui" data-sun-note>{T.sunNote[lang]}</p>
       <p class="prose-ui">{T.creditAsked[lang]}</p>
       <blockquote class="credit" lang="en"><p>{PLANETS_CREDIT}</p></blockquote>
       <p class="prose-ui">

@@ -250,6 +250,7 @@ for (const path of ['/credits', '/es/credits', '/pt/credits', '/fr/credits', '/d
     await expect(page.locator('blockquote[lang="en"]').first()).toContainText('NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC.');
     await expect(page.locator('a[href="https://svs.gsfc.nasa.gov/4851"]')).toHaveCount(1);
     await expect(page.locator('img')).toHaveCount(0); // ningún logo
+    await expect(page.locator('[data-sun-note]')).toHaveCount(1); // color del Sol: licencia artística
     await expect(page.locator(`footer a[href="${path}"]`)).toHaveCount(1);
   });
 }

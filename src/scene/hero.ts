@@ -250,21 +250,22 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     vertexShader: /* glsl */ `varying vec3 vO, vV;
       void main() { vO = normalize(position); vV = normalize(normalMatrix * normal);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    // Fotosfera realista con brillo tomado con libertad: el centro llega al blanco cálido de la pantalla,
-    // no a una estrella cegadora. Oscurecimiento del limbo de Eddington-Barbier (u = 0.6, más rojo al
-    // borde), granulación de ±5 % que hierve, fáculas claras cerca del limbo y manchas con umbra y
-    // penumbra. Colores físicos (≈ 5800 K) en luz lineal; los tokens quedan para el póster.
+    // Sol naranja estilizado (licencia artística, ver /credits: desde el espacio el Sol es blanco), con
+    // la física del realista: núcleo amarillo-naranja que baja a un naranja profundo en el borde,
+    // oscurecimiento del limbo de Eddington-Barbier (u = 0.6), granulación de ±5 % que hierve,
+    // fáculas cerca del limbo y manchas con umbra y penumbra. Colores en luz lineal.
     fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uSpots[5]; varying vec3 vO, vV;
       ${NOISE}
       void main() {
         float mu = clamp(vV.z, 0., 1.);                       // 1 al centro del disco, 0 en el limbo
         float g = fbm(vO * 26. + vec3(0., uTime * .12, uTime * .07)); // granulación que hierve
         float b = fbm(vO * 4. - vec3(uTime * .03));                   // supergránulos
-        vec3 limb = vec3(1. - .5 * (1. - mu), 1. - .62 * (1. - mu), 1. - .8 * (1. - mu)); // más rojo al borde
+        // núcleo amarillo-naranja → borde naranja profundo (ni rojo ni amarillo plano)
+        vec3 hue = mix(vec3(.66, .09, .01), vec3(1., .48, .09), smoothstep(0., 1., mu));
         float I = (1. - .6 * (1. - sqrt(mu)));                           // Eddington-Barbier en μ
-        vec3 c = vec3(1., .74, .36) * limb * I;
-        c *= .95 + .1 * g + .04 * b;
-        c += vec3(.12, .08, .03) * smoothstep(.62, .8, b) * (1. - mu);   // fáculas, visibles cerca del limbo
+        vec3 c = hue * (.3 + .7 * I);
+        c *= .92 + .16 * g + .05 * b;
+        c += vec3(.14, .07, .015) * smoothstep(.62, .8, b) * (1. - mu);  // fáculas, visibles cerca del limbo
         // distancia de cuerda al centro de cada mancha: dot() tan cerca de 1 pierde precisión en mediump
         // y las manchas salen poligonales
         float sp = 9.;
@@ -286,8 +287,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const haloPulse = { value: reduceMotion.matches ? 0 : 1 };
   const onReduce = () => { haloPulse.value = reduceMotion.matches ? 0 : 1; };
   reduceMotion.addEventListener('change', onReduce);
-  // Corona realista: resplandor suave aditivo (no un anillo de color plano), con serpentinas lentas y
-  // protuberancias tenues de hidrógeno en el limbo. Termina exactamente en HALO_REACH (con uScale).
+  // Corona naranja suave (aditiva) que respira despacio, espículas que hierven en el limbo y
+  // llamaradas/protuberancias que suben y se disuelven: el enfoque del Sol animado anterior (lenguas
+  // en el plano que mira a la cámara) con forma y caída más realistas. Todo procedural, sin partículas.
+  // Termina exactamente en HALO_REACH (con uScale); las lenguas no pasan de 0.5 radios.
   const coronaMat = new ShaderMaterial({
     uniforms: { uTime: sunTime, uScale: haloScale, uPulse: haloPulse },
     vertexShader: /* glsl */ `varying vec2 vU; void main() { vU = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
@@ -295,19 +298,49 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       ${NOISE}
       void main() {
         float r = length(vU) * 2.1;                           // en radios solares
-        if (r < 1.) discard;                                  // el disco lo pinta la esfera
+        // bajo el disco: la esfera opaca lo tapa, pero con perspectiva su silueta no cae justo en r = 1;
+        // pintar un poco hacia dentro evita una media luna sin corona en el limbo
+        if (r < .9) discard;
         r = 1. + (r - 1.) * uScale;                           // uScale > 1 lo encoge
-        float t = (r - 1.) / ${(HALO_REACH - 1).toFixed(2)};
+        float t = max(r - 1., 0.) / ${(HALO_REACH - 1).toFixed(2)};
         if (t >= 1.) discard;
         float a = atan(vU.y, vU.x);
         vec3 ring = vec3(cos(a), sin(a), 0.) * 2.2;
+        // corona: respira con un periodo de ~9 s; caída rápida, el limbo siempre brilla más
+        float breath = 1. + .12 * uPulse * sin(uTime * .7);
         float rays = .75 + .5 * fbm(ring * .7 + vec3(0., 0., uTime * .05));          // serpentinas
-        // caída rápida: el borde del disco siempre brilla más que la corona
-        float k = exp(-t * 6.) * (1. - t) * rays * (.95 + .05 * uPulse * sin(uTime * .8));
-        vec3 c = vec3(1., .7, .38) * k * .32;
-        // protuberancias: lenguas rojizas finas pegadas al limbo
-        float f = fbm(ring * 1.6 + vec3(0., 0., uTime * .2));
-        c += vec3(.9, .22, .12) * smoothstep(.62, .8, f) * (1. - smoothstep(0., .12, t)) * .8;
+        float k = exp(-t * 5.5 / breath) * (1. - t) * rays * breath;
+        vec3 c = vec3(1., .4, .07) * k * .36;
+        // espículas: un borde fino que hierve
+        float sp = fbm(ring * 3. + vec3(0., 0., uTime * .3));
+        c += vec3(1., .36, .05) * smoothstep(.45, .75, sp) * (1. - smoothstep(0., .07, t)) * .35;
+        // llamaradas: 11 sectores, cada uno con su ciclo de 12–22 s; en cada ciclo solo ~6 de cada 10
+        // encienden (altura, inclinación y forma nuevas): la lengua sube, se deshilacha y se disuelve.
+        // Se evalúan el sector propio y los vecinos para que una lengua inclinada no se corte
+        float h = max(r - 1., 0.);                            // altura sobre el limbo, en radios
+        float s = a / 6.2831853 * 11.;
+        float fl = 0., base = 0.;
+        for (int j = -1; j <= 1; j++) {
+          float id = floor(s) + float(j);
+          float m = mod(id, 11.);                             // ±π caen en el mismo sector
+          float sd = h3(vec3(m, 4.1, 9.7)), sd2 = h3(vec3(m, 1.3, 2.9));
+          float cyc = uTime * (.045 + .035 * sd) + sd2;
+          float life = fract(cyc), k3 = h3(vec3(m, floor(cyc), 5.5)), k4 = h3(vec3(floor(cyc), m, 8.3));
+          float on = step(.4, k3);                            // ~6 de cada 10 ciclos encienden
+          float H = (.14 + .34 * k4) * smoothstep(0., .5, life);
+          float fade = on * smoothstep(0., .1, life) * (1. - smoothstep(.5, 1., life));
+          float u = h / max(H, .001);                         // 0 en la base, 1 en la punta
+          float x = s - (id + .5 + (k4 - .5) * .5);
+          x -= (k3 - .7) * 2.5 * h + .03 * sin(h * 11. - uTime * .8 + sd * 6.);
+          float w = (.1 + .12 * sd2) * (1. - .6 * clamp(u, 0., 1.));
+          float body = (1. - smoothstep(.25, 1., abs(x) / w)) * (1. - smoothstep(.55, 1., u));
+          float n = fbm(vec3(x * 4., h * 7. - uTime * .5, floor(cyc) * 3.1 + sd * 17.));
+          float q = body * max(smoothstep(.35, .75, n + .2 * (1. - u)), .7 * (1. - u) * (1. - u)) * fade * (1. - .6 * clamp(u, 0., 1.));
+          fl += q * (.55 + .7 * n);                           // filamentos: brillo desigual por dentro
+          base += q * (1. - clamp(u, 0., 1.));
+        }
+        fl = min(fl, 1.);
+        c += mix(vec3(.7, .12, .02), vec3(1., .45, .08), clamp(base, 0., 1.)) * fl * 1.05;
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }`,

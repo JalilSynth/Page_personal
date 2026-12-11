@@ -30,10 +30,24 @@ estado: experimental
   en `HALO_REACH`, así que el ajuste para no entrar a la placa sigue igual. Con reduced-motion, quieto.
 - El póster (sin WebGL) no cambia.
 
+## Sol naranja estilizado (Jalil, 2026-12-11; reemplaza al realista)
+- Disco: núcleo amarillo-naranja a borde naranja profundo, con el limbo de Eddington-Barbier, la
+  granulación (±8 %), las fáculas y las manchas del realista. Licencia artística declarada en `/credits` ×5
+  («visto desde el espacio, el Sol es blanco»).
+- Corona naranja aditiva que respira (±12 %, ~9 s), espículas en el limbo y llamaradas procedurales: 11
+  sectores con ciclos de 12–22 s; en cada ciclo ~6 de 10 encienden con altura (≤ 0.48 R), inclinación y
+  forma nuevas, suben, se deshilachan con fbm y se disuelven. Mismo plano que mira a la cámara, sin
+  partículas ni texturas. Todo dentro de `HALO_REACH` (el ajuste para no entrar a la placa no cambia).
+- Corona pintada desde r = 0.9 bajo el disco: con perspectiva la silueta de la esfera no cae justo en r = 1 y
+  quedaba una media luna sin corona en el limbo.
+- Luz sobre planetas y rocas sin cambio (`--scene-sun-light` 70 % hacia el blanco).
+- Póster: tokens `--scene-sun*` y `--scene-corona` en naranja. Reduced-motion: póster (y Sol quieto si la
+  preferencia cambia con la escena abierta).
+
 ## Pruebas
 - `src/lib/exposure.test.ts`, `src/lib/ktx2-format.test.ts` (alfa).
 - `e2e/planets.spec.ts`: llegan después del LCP sin errores; móvil solo 1K y < 2 MB; reduced-motion no baja nada.
 - `e2e/hero.spec.ts`: deja sin respuesta las texturas de planetas (prueba la escena).
 
 ## Pendiente
-Vista previa y capturas antes/después.
+Nada del Sol; fusión a main con el sí de Jalil.
