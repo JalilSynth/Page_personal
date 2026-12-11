@@ -14,14 +14,6 @@ const watch = (page: Page) => {
   return paths;
 };
 
-// La página manda el respaldo fijo en equipos de gama baja (≤ 4 núcleos o ≤ 4 GB). Los runners de CI tienen
-// 4 núcleos: en las pruebas de la escena 3D se simula un equipo normal para que la escena sí se monte.
-const asDesktop = (page: Page) =>
-  page.addInitScript(() => {
-    Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
-    Object.defineProperty(navigator, 'deviceMemory', { get: () => 8 });
-  });
-
 test.describe('Ultraviola', () => {
   test.describe.configure({ timeout: 90_000 });
 
@@ -29,7 +21,6 @@ test.describe('Ultraviola', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     const paths = watch(page);
-    await asDesktop(page);
     await page.goto(URL_UV);
     // en móvil la etiqueta de la cabecera se oculta; la nota de la portada siempre se ve
     await expect(page.locator('.uv-hero .note')).toBeVisible();
@@ -61,6 +52,21 @@ test.describe('Ultraviola', () => {
     await ctx.close();
   });
 
+  test('celular de gama media (4 GB, 4 núcleos): sí monta la escena 3D', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 4 });
+      Object.defineProperty(navigator, 'deviceMemory', { get: () => 4 });
+    });
+    await page.goto(URL_UV);
+    await expect(page.locator('[data-uv-stage].is-3d')).toHaveCount(1, { timeout: 60_000 });
+  });
+
+  test('gama muy baja (2 GB): respaldo fijo', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'deviceMemory', { get: () => 2 }));
+    await page.goto(URL_UV);
+    await expect(page.locator('body.uv-static')).toHaveCount(1);
+  });
+
   test('sin WebGL: respaldo fijo', async ({ page }) => {
     await page.addInitScript(() => {
       const orig = HTMLCanvasElement.prototype.getContext;
@@ -86,7 +92,6 @@ test.describe('Ultraviola', () => {
   });
 
   test('axe con la escena 3D', async ({ page }) => {
-    await asDesktop(page);
     await page.goto(URL_UV);
     await expect(page.locator('[data-uv-stage].is-3d')).toHaveCount(1, { timeout: 60_000 });
     const r = await new AxeBuilder({ page }).withTags(tags).analyze();

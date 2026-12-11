@@ -70,3 +70,4 @@
 - 2026-12-11 · muestras · Grupo Basalto dinámico: edificio que se levanta con el scroll (SVG por código), contadores que cuentan una vez, FLIP y orden en el portafolio, sin kickers; chunk perezoso 1.5 KB gz. Ficha `docs/features/2026-12-11-grupo-basalto-dinamica.md`.
 - 2026-12-11 · muestras · Tierra Alta dinámica: jarrón 3D en el torno que sube y gira con el scroll (chunk aparte, 135.8 KB gz), visor 360° del Jarrón Ceniza, vuelo de la miniatura al carrito, telar que se dibuja con stroke-dashoffset y sin kickers sobre encabezados. Ficha `docs/features/2026-12-11-tierra-alta-dinamica.md`.
 - 2026-12-11 · Umbral Nori: capas reales del rollo Umbral (chile serrano, ponzu, hamachi, arroz y nori) en la vista por capas; hamachi y ponzu generados en modo ilimitado (0 créditos).
+- 2026-12-11 · Ultraviola: el modelo 3D también gira en celulares de gama media (respaldo fijo solo con ≤ 2 GB, Save-Data, sin WebGL o movimiento reducido).

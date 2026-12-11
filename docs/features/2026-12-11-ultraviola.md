@@ -22,7 +22,7 @@ estado: experimental
   141.9 KB). DPR ≤ 1.5 en móvil, sin sombras ni postprocesado, dibuja solo cuando cambia el scroll (o en
   bucle en el capítulo de luces), pausa fuera de pantalla y con la pestaña oculta, listeners pasivos.
 - **Respaldo fijo** (capítulos con su imagen): reduced-motion (también por CSS), sin WebGL, Save-Data o gama
-  baja (deviceMemory ≤ 4 o ≤ 4 núcleos).
+  muy baja (deviceMemory ≤ 2); en celular la escena baja de calidad (DPR ≤ 1.5, sin antialias) en vez de quitarse.
 - **Sin JS:** el mismo respaldo fijo por `@media (scripting: none)` (sin clase del script, sin salto al cargar).
 - **Lighthouse móvil (2026-12-11):** 93–98 / 100 / 100 / 100, LCP 1.0 s, CLS 0.
 - **Rama:** `muestra-audio`, que incluye `hero-realista` (reusa `src/lib/glb.ts` y el pipeline): se fusiona
