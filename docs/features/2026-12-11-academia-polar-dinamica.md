@@ -40,3 +40,7 @@ Plan aprobado de dar vida a la muestra sin recargarla: que el temario se sienta 
 - Los lugares libres (y que haya grupos «llenos») son cifras inventadas; la sección lo dice. No se aparta nada en la inscripción simulada.
 - Si el sitio dejara de ser demo, el quiz debería salir de la portada o pasar a una página propia.
 - Las pruebas e2e no se corrieron en esta tarea; el caso sin JS depende de que Chromium resuelva `(scripting: none)` con `javaScriptEnabled: false`.
+
+## Pulido de diseño (2026-12-11)
+Sin etiquetas sobre los títulos (el detector las marca como genéricas): la insignia «Ejemplo» pasa al título. `text-wrap: pretty` en párrafos. Detector 0 en 1280 y 390; Lighthouse móvil 100/100/100/100, LCP 0.8 s, CLS 0.
+- Academia Polar: fondo hielo (#eef3fb) en vez de crema, más acorde a la marca.

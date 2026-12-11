@@ -5,7 +5,7 @@
  */
 import type { Subject, Teacher } from './academia-polar';
 
-const K = { ink: '#1a1446', violet: '#5b2ee0', violetSoft: '#e9e1ff', pink: '#d11a5a', yellow: '#ffd23f', teal: '#0a7a76', blue: '#1f5fd1', orange: '#b8470a', cream: '#fff7e8', white: '#ffffff', ice: '#cfe6ff' };
+const K = { ink: '#1a1446', violet: '#5b2ee0', violetSoft: '#e9e1ff', pink: '#d11a5a', yellow: '#ffd23f', teal: '#0a7a76', blue: '#1f5fd1', orange: '#b8470a', cream: '#eef3fb', white: '#ffffff', ice: '#cfe6ff' };
 
 /** Portada, 640 × 520: osito polar con birrete rodeado de formas y símbolos de cada materia (decorativa). */
 export function heroSvg(): string {

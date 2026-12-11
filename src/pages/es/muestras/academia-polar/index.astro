@@ -16,7 +16,6 @@ const site = Astro.site!.origin;
   <section class="hero" aria-labelledby="p-hero">
     <div class="wrap">
       <div class="hero__copy">
-        <p class="eyebrow">Cursos y regularización</p>
         <h1 id="p-hero">Aprender se siente mejor <em>en equipo</em>.</h1>
         <p class="lead">Matemáticas, física, química, inglés y preparación para exámenes de ingreso, en grupos pequeños y con profes que explican sin prisa.</p>
         <div class="hero__cta">
@@ -41,7 +40,6 @@ const site = Astro.site!.origin;
   <section class="sect" aria-labelledby="p-niv">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Por nivel</p>
         <h2 id="p-niv">Un curso para cada etapa</h2>
         <p class="muted">Elige el nivel y mira qué hay. Son {courses.length} cursos de ejemplo.</p>
       </header>
@@ -62,8 +60,8 @@ const site = Astro.site!.origin;
   <section class="sect" id="ruta" aria-labelledby="p-ruta">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Temario <span class="ejemplo">Ejemplo</span></p>
-        <h2 id="p-ruta">La ruta, de estrella en estrella</h2>
+        
+        <h2 id="p-ruta">La ruta, de estrella en estrella <span class="ejemplo">Ejemplo</span></h2>
         <p class="muted">Un camino por los niveles hasta el examen de ingreso. Al bajar, el trazo se dibuja y cada estrella se enciende cuando lo alcanza. Temas de ejemplo.</p>
       </header>
       <Ruta />
@@ -73,7 +71,6 @@ const site = Astro.site!.origin;
   <section class="sect" id="profesores" aria-labelledby="p-prof">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Profesores</p>
         <h2 id="p-prof">Quienes te acompañan en clase</h2>
         <p class="muted">Nombres inventados. Los avatares ilustrados sustituyen a las fotos.</p>
       </header>
@@ -93,8 +90,8 @@ const site = Astro.site!.origin;
   <section class="sect" id="calendario" aria-labelledby="p-cal">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Calendario <span class="ejemplo">Ejemplo</span></p>
-        <h2 id="p-cal">Cuándo empiezan los grupos</h2>
+        
+        <h2 id="p-cal">Cuándo empiezan los grupos <span class="ejemplo">Ejemplo</span></h2>
         <p class="muted">Fechas, horarios y lugares libres de ejemplo. Al elegir uno en la inscripción simulada no se aparta ningún lugar.</p>
       </header>
       <Calendar />
@@ -104,8 +101,8 @@ const site = Astro.site!.origin;
   <section class="sect" id="quiz" aria-labelledby="p-quiz">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Mini quiz <span class="ejemplo">Ejemplo</span></p>
-        <h2 id="p-quiz">¿Calentamos con 3 preguntas?</h2>
+        
+        <h2 id="p-quiz">¿Calentamos con 3 preguntas? <span class="ejemplo">Ejemplo</span></h2>
         <p class="muted">Elige una respuesta y pulsa «Comprobar». Es un juego de ejemplo: no se guarda nada, no mide tu nivel y no promete resultados.</p>
       </header>
       <Quiz />
@@ -114,7 +111,7 @@ const site = Astro.site!.origin;
 
   <section class="sect" aria-labelledby="p-test">
     <div class="wrap">
-      <header><p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p><h2 id="p-test">Lo que dirían las familias</h2></header>
+      <header><h2 id="p-test">Lo que dirían las familias <span class="ejemplo">Ejemplo</span></h2></header>
       <div class="quotes">
         {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
       </div>
@@ -123,7 +120,7 @@ const site = Astro.site!.origin;
 
   <section class="sect faq" id="preguntas" aria-labelledby="p-faq">
     <div class="wrap">
-      <header><p class="eyebrow">Preguntas frecuentes</p><h2 id="p-faq">Para madres, padres y tutores</h2></header>
+      <header><h2 id="p-faq">Para madres, padres y tutores</h2></header>
       {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>
