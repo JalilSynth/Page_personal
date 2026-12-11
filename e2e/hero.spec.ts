@@ -10,6 +10,8 @@ test.beforeEach(async ({ page }) => {
   // Asteroides de Blender (se prueban en rocks.spec.ts): la petición se queda sin respuesta. Abortarla
   // dejaría un «Failed to load resource» en la consola, que watchErrors cuenta como error.
   await page.route('**/models/**/*.glb', () => {});
+  // Texturas de los planetas (se prueban en planets.spec.ts): igual, sin respuesta.
+  await page.route('**/planets/v1/*.ktx2', () => {});
 });
 
 test('chunk 3D principal ≤ 150 KB gz (tope subido por Jalil el 2026-12-10; antes 140)', () => {

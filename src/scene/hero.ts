@@ -51,6 +51,9 @@ import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
 import type { ZoomHandle } from './zoom';
 import type { SkyMap } from './skymap';
 import type { RockKit } from './rocks';
+import type { PlanetKit } from './planets';
+
+const HERO_DEBUG = import.meta.env.PUBLIC_HERO_DEBUG === '1';
 
 export interface HeroOptions {
   canvas: HTMLCanvasElement;
@@ -319,7 +322,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     mars: (n, P) => (Math.abs(n.y) > 0.92 ? P[2]! : Math.sin(n.x * 3.3 + 2) * Math.cos(n.z * 4.4) + 0.4 * Math.sin(n.y * 5) > 0.5 ? P[1]! : P[0]!),
   };
 
-  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; orbit: Line }
+  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; orbit: Line; ring: Mesh | null }
   const placed: Placed[] = [];
   const orbitMat = new LineBasicMaterial({ color: col('--scene-orbit'), transparent: true, opacity: 0.9 });
   for (const p of PLANETS) {
@@ -332,6 +335,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     axis.add(spin);
     axis.rotation.z = MathUtils.degToRad(p.tilt);
     axis.scale.setScalar(r);
+    let ringMesh: Mesh | null = null;
     if (p.ring) {
       const [a, b] = pal(`--scene-ring-${p.id}`);
       const rg = new RingGeometry(1.3, 2.25, 56, 3);
@@ -346,6 +350,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       const ring = new Mesh(rg, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }));
       ring.rotation.x = Math.PI / 2;
       axis.add(ring);
+      ringMesh = ring;
     }
     const R = dist(p.a);
     const pts: number[] = [];
@@ -357,7 +362,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     og.setAttribute('position', new Float32BufferAttribute(pts, 3));
     const orbit = new Line(og, orbitMat);
     solar.add(axis, orbit);
-    placed.push({ p, r: R, axis, spin, orbit });
+    placed.push({ p, r: R, axis, spin, orbit, ring: ringMesh });
     await pause();
   }
 
@@ -671,6 +676,9 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     else requestIdleCallback(go, { timeout: 2000 });
   };
 
+  /** Luz del Sol para los materiales realistas: el tinte del estilo toon, 70 % hacia el blanco (≈ 5800 K). */
+  const realSun = () => col('--scene-sun-light').lerp(new Color(1, 1, 1), 0.7);
+
   // ---------- asteroides de Blender (chunk aparte) ----------
   // Solo en la escena animada, en tiempo libre después del primer cuadro: primero se ven las
   // rocas procedurales de color plano y luego se cambian por las del GLB (meshopt + KTX2).
@@ -688,7 +696,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
         .then((kit) => {
           if (dead()) return kit.dispose();
           rockKit = kit;
-          const tint = col('--scene-sun-light');
+          const tint = realSun();
           realBelt = kit.belt(BELT, kit.material(sunWorld, tint));
           beltGroup.remove(beltMesh, beltInk);
           beltGroup.add(...realBelt.meshes);
@@ -702,11 +710,61 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     else setTimeout(go, 0);
   };
 
+  // ---------- planetas con texturas reales (chunk aparte) ----------
+  // Igual que las rocas: color plano primero y la textura KTX2 cuando llega; solo en la escena animada.
+  let planetKit: PlanetKit | null = null;
+  const loadPlanetTex = () => {
+    const go = () =>
+      import('./planets')
+        .then(({ loadPlanets }) =>
+          loadPlanets(renderer, {
+            small, sun: sunWorld, tint: realSun(),
+            targets: placed.map((q) => ({ id: q.p.id, a: q.p.a, spin: q.spin, ring: q.ring, radius: () => q.axis.scale.x })),
+          }),
+        )
+        .then((kit) => {
+          if (dead()) return kit.dispose();
+          planetKit = kit;
+          canvas.dataset.planets = 'ready'; // señal para las pruebas
+          if (!running) draw();
+        })
+        .catch(() => {}); // sin texturas: se quedan los colores planos
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 0);
+  };
+
+  // Solo para revisar materiales y sacar capturas: en un build con PUBLIC_HERO_DEBUG=1 (el de producción
+  // lo elimina). window.__heroDebug.focus('earth', 4) → a 4 radios, con el lado de día a la vista.
+  // En `astro dev` no sirve: el worker del lector KTX2 solo funciona empaquetado.
+  let debugCam: (() => void) | null = null;
+  if (HERO_DEBUG) {
+    const at = new Vector3(), dir = new Vector3();
+    (window as unknown as { __heroDebug: unknown }).__heroDebug = {
+      focus(id: string, radii = 4, side = 0.6) {
+        const q = placed.find((x) => x.p.id === id);
+        if (!q) return;
+        debugCam = () => {
+          q.axis.getWorldPosition(at);
+          const r = q.axis.scale.x;
+          // entre el Sol y un costado: se ve el día, el terminador y algo de noche
+          dir.copy(at).negate().normalize().applyAxisAngle(new Vector3(0, 1, 0), side).add(new Vector3(0, 0.25, 0)).normalize();
+          pcam.position.copy(at).addScaledVector(dir, r * radii);
+          pcam.near = r * 0.2;
+          pcam.lookAt(at);
+          pcam.updateProjectionMatrix();
+        };
+        draw();
+      },
+      off() { debugCam = null; },
+    };
+  }
+
   let cursor: Vec2 | null = null;
   /** Rocas con física: 1 en el cinturón, 0 cuando la cámara ya salió (y su simulación se detiene). */
   const rockFade = () => 1 - MathUtils.smoothstep(prog, 0.04, 0.22);
   const draw = () => {
     placePlanets();
+    planetKit?.update(seconds);
     if (beltGroup.visible) placeBelt();
     const fade = rockFade();
     celRock.uniforms.uA!.value = rockInk.opacity = fade;
@@ -720,6 +778,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     well.visible = !!cursor && fade > 0;
     if (cursor) well.position.set(cursor.x, cursor.y, 5);
     zoom?.update(prog);
+    if (HERO_DEBUG) debugCam?.();
     renderer.setScissorTest(false);
     renderer.clear();
     if (frameH < ch) {
@@ -874,7 +933,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     if (rockFade() > 0) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
     sky(dt);
     draw();
-    if (!ready) { ready = true; o.onReady?.(); loadSky(); loadRocks(); }
+    if (!ready) { ready = true; o.onReady?.(); loadSky(); loadPlanetTex(); loadRocks(); }
     if (++tick % 15 === 0) readout();
     raf = requestAnimationFrame(loop);
   };
@@ -934,6 +993,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       zoom?.destroy();
       skyMap?.dispose();
       rockKit?.dispose();
+      planetKit?.dispose();
       cancelAnimationFrame(raf);
       running = false;
       io.disconnect();

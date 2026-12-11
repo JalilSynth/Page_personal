@@ -19,6 +19,13 @@ describe('formato de destino KTX2', () => {
     expect(pickFormat('etc1s', { ...none, astc: true })).toEqual({ transcoder: TRANSCODER.RGBA32, engine: ENGINE.RGBAFormat });
   });
 
+  it('ETC1S con alfa: ETC2 RGBA en móvil, BC3 en escritorio, nunca ETC1 ni BC1', () => {
+    expect(pickFormat('etc1s', { ...none, etc2: true, etc1: true }, true)).toEqual({ transcoder: TRANSCODER.ETC2, engine: ENGINE.RGBA_ETC2_EAC_Format });
+    expect(pickFormat('etc1s', { ...none, bptc: true, dxt: true }, true)).toEqual({ transcoder: TRANSCODER.BC3, engine: ENGINE.RGBA_S3TC_DXT5_Format });
+    expect(pickFormat('etc1s', { ...none, bptc: true }, true)).toEqual({ transcoder: TRANSCODER.BC7_M5, engine: ENGINE.RGBA_BPTC_Format });
+    expect(pickFormat('etc1s', { ...none, etc1: true }, true)).toEqual({ transcoder: TRANSCODER.RGBA32, engine: ENGINE.RGBAFormat });
+  });
+
   it('UASTC: ASTC primero, luego BC7, ETC2, ETC1, BC3', () => {
     expect(pickFormat('uastc', { astc: true, bptc: true, dxt: true, etc2: true, etc1: true }).engine).toBe(ENGINE.RGBA_ASTC_4x4_Format);
     expect(pickFormat('uastc', { ...none, bptc: true, etc2: true }).engine).toBe(ENGINE.RGBA_BPTC_Format);

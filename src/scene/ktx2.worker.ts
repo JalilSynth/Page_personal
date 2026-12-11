@@ -14,6 +14,7 @@ interface KTX2File {
   getFaces(): number;
   isETC1S(): boolean;
   isUASTC(): boolean;
+  getHasAlpha(): boolean;
   startTranscoding(): boolean;
   getImageLevelInfo(level: number, layer: number, face: number): { origWidth: number; origHeight: number };
   getImageTranscodedSizeInBytes(level: number, layer: number, face: number, format: number): number;
@@ -68,7 +69,7 @@ async function transcode({ url, data, base, caps }: Ktx2Request) {
     if (!f.isValid()) throw new Error('KTX2 inválido');
     const kind: BasisKind | null = f.isETC1S() ? 'etc1s' : f.isUASTC() ? 'uastc' : null;
     if (!kind) throw new Error('KTX2 sin Basis (ETC1S/UASTC)');
-    const { transcoder, engine } = pickFormat(kind, caps);
+    const { transcoder, engine } = pickFormat(kind, caps, f.getHasAlpha());
     if (!f.startTranscoding()) throw new Error('startTranscoding falló');
     const faces: Ktx2Mip[][] = [];
     for (let face = 0; face < f.getFaces(); face++) {
