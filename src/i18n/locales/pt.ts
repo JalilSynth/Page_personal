@@ -450,6 +450,16 @@ export const pt: LocaleBundle = {
         "schema.org",
         "llms.txt"
       ]
+    },
+    "ultraviola": {
+      "sector": "Produto · fones de ouvido (motion site)",
+      "blurb": "Fones fictícios: tour 3D em capítulos com a rolagem, destaques ancorados ao modelo, luzes RGB em shader e versão estática de reserva.",
+      "tags": [
+        "3D com rolagem",
+        "three.js",
+        "Blender",
+        "Reserva sem 3D"
+      ]
     }
   }
 };

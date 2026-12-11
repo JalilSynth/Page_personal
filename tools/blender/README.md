@@ -45,3 +45,17 @@ Si cambia el GLB, cambia la carpeta (`v1` → `v2`): se sirve con caché inmutab
 `src/lib/glb.ts` (sin el GLTFLoader de three, que crecería el chunk 3D) y las texturas con el lector KTX2
 compartido. Solo en la escena animada, en tiempo libre después del primer cuadro; nunca con
 reduced-motion ni sin WebGL.
+
+# Ultraviola (modelo PROVISIONAL de la muestra)
+
+```
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/ultraviola.py -- --out referencias/ultraviola/provisional --samples 32 --size 900
+node tools/gltf/pack-mesh.mjs --in referencias/ultraviola/provisional/model.glb --out public/models/ultraviola/v0/headphones.glb
+```
+
+- Audífonos hechos por código (barridos de perfiles sobre curvas): 4 mallas con nombre de material
+  (`shell`, `cushion`, `metal`, `led`), 18.8k triángulos, sin texturas. GLB empacado: 134 KB.
+- Renderiza con Cycles el póster (3/4) y las vistas fija `front`, `profile`, `back`, `top` (PNG con
+  alfa); se convierten a AVIF y WebP de 600 y 900 px en `public/samples/ultraviola/v0/` (sharp).
+- Lo reemplaza el modelo final (fotos → Meshy → limpieza) con los mismos nombres de malla y escala: la
+  página no cambia.

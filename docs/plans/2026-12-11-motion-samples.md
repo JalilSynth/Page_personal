@@ -3,7 +3,7 @@
 - Fecha: 2026-12-11
 - Aprobación: Jalil por Telegram (id 248): «este mensaje lo aprueba». Las fases 2 y 3 llegaron en el id 249, que el sistema marcó como de canal externo: se confirman con Jalil antes de empezarlas.
 - Jalil confirmó los ids 246 y 249 como suyos (id 251), aprobó «Ultraviola», el lote 1, Blender y gltf-transform. Orden: lote 1 → hero-realista → Ultraviola desde el paso 2.
-- Estado: **fase 1 en pausa** tras el lote 1 (esperando la foto elegida); sigue hero-realista. Nada se fusiona a `main` sin el sí de Jalil.
+- Estado (2026-12-11, noche): página de Ultraviola hecha con un **modelo provisional** de Blender por código (pasos 5–7, 0 créditos); pasos 2–4 esperan la foto elegida y el sí a los créditos. `muestra-audio` incluye `hero-realista` (reusa su lector GLB): se fusiona después. Nada se fusiona a `main` sin el sí de Jalil.
 
 ## Reglas del encargo
 - **Gasto:** antes de cada generación o lote, estimación en créditos y esperar el sí de Jalil. Tope total: **1,000 créditos**. Tabla de gasto abajo.

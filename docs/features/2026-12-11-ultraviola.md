@@ -1,0 +1,32 @@
+---
+feature: ultraviola
+fecha: 2026-12-11
+estado: experimental
+---
+# Ultraviola: motion site de muestra (fase 1, con modelo provisional)
+
+- **Qué:** `/es/muestras/ultraviola`, audífonos ficticios. Recorrido 3D en 5 capítulos (diseño,
+  almohadillas, drivers, batería, luces) que avanza con el scroll; puntos anclados al modelo (HTML
+  proyectado 3D→2D, aria-hidden: el texto completo está en cada capítulo); en el capítulo de luces la
+  tira y los anillos ciclan colores en shader.
+- **Marca:** «Ultraviola», logo SVG propio (`src/lib/ultraviola-art.ts`), Barlow Condensed + Lexend (sin
+  Fraunces). Etiqueta «Sitio de muestra · marca ficticia» en cabecera, portada y pie. Sin Higgsfield todavía:
+  0 créditos gastados en esta página.
+- **Modelo provisional** hecho por código en Blender (`tools/blender/ultraviola.py`, ver su README) y
+  empacado con meshopt (`tools/gltf/pack-mesh.mjs`, 134 KB). El final (fotos → Meshy → limpieza) lo
+  reemplaza con los mismos nombres de malla.
+- **Rendimiento:** póster AVIF (10 KB, precargado) como LCP; la escena entra en tiempo libre. Chunk propio
+  de 135 KB gz que importa three desde `three/src/Three.js` para no partir el chunk 3D del inicio (sigue en
+  141.9 KB). DPR ≤ 1.5 en móvil, sin sombras ni postprocesado, dibuja solo cuando cambia el scroll (o en
+  bucle en el capítulo de luces), pausa fuera de pantalla y con la pestaña oculta, listeners pasivos.
+- **Respaldo fijo** (capítulos con su imagen): reduced-motion (también por CSS), sin WebGL, Save-Data o gama
+  baja (deviceMemory ≤ 4 o ≤ 4 núcleos).
+- **Rama:** `muestra-audio`, que incluye `hero-realista` (reusa `src/lib/glb.ts` y el pipeline): se fusiona
+  después de esa.
+
+## Pruebas
+- `e2e/ultraviola.spec.ts`: etiqueta, escena 3D y punto anclado del capítulo de drivers, sin chunk del hero,
+  sin desborde; reduced-motion sin modelo ni chunk 3D y con imágenes fijas; sin WebGL; axe en los dos modos.
+
+## Pendiente
+Modelo final (pasos 2–4 del plan, con créditos aprobados por Jalil), Lighthouse móvil (no está instalado).

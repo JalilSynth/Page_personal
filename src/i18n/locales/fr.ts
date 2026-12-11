@@ -451,6 +451,16 @@ export const fr: LocaleBundle = {
         "schema.org",
         "llms.txt"
       ]
+    },
+    "ultraviola": {
+      "sector": "Produit · casque (motion site)",
+      "blurb": "Casque fictif : visite 3D en chapitres au défilement, repères ancrés au modèle, lumières RVB en shader et version statique de repli.",
+      "tags": [
+        "3D au défilement",
+        "three.js",
+        "Blender",
+        "Repli sans 3D"
+      ]
     }
   }
 };
