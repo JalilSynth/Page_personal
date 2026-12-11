@@ -39,6 +39,7 @@
     "@playwright/test": "^1.65.1",
     "@types/three": "^0.187.0",
     "ktx2-encoder": "0.6.0",
+    "lighthouse": "13.8.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.169.0",
