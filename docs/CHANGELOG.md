@@ -66,3 +66,4 @@
 - 2026-12-11 · umbral-nori · Foto real del rollo Umbral armado (Higgsfield, ya pagada) en carrusel y portada vía manifiesto; capas pendientes de regenerar 3 y 5.
 - 2026-12-11 · ultraviola · Look de estudio para el modelo 3D: entorno de softbox, AgX, materiales físicos con microrrelieve, sombra de contacto y LED difuso (`src/scene/studio-look.ts`).
 - 2026-12-11 · ultraviola · Modelo v1 por código a partir de la foto C (`tools/blender/ultraviola_c.py`): copas facetadas, molduras, horquillas y tira LED; 29.6k triángulos, GLB de 235 KB; imágenes fijas y puntos anclados actualizados.
+- 2026-12-11 · Umbral Nori: capas reales del rollo Umbral (chile serrano, ponzu, hamachi, arroz y nori) en la vista por capas; hamachi y ponzu generados en modo ilimitado (0 créditos).

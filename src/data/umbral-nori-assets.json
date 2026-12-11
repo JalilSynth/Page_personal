@@ -2,6 +2,13 @@
   "base": "/samples/umbral-nori/v1",
   "dishes": {
     "umbral": {
+      "layers": [
+        "0-herb",
+        "1-sauce",
+        "2-topping-fish",
+        "3-rice",
+        "4-nori"
+      ],
       "full": true
     }
   }
