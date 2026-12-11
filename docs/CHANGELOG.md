@@ -56,3 +56,4 @@
 - 2026-12-11 · hero · Tormentas solares: arcos magnéticos, fulguraciones y eyecciones de masa coronal con un programador probado (`src/lib/storms.ts`), regiones activas que se mueven y llamaradas más altas.
 - 2026-12-11 · hero · Superficie del Sol con textura dinámica: convección de Voronoi con domain warping, vetas de plasma y limbo con filo amarillo; póster con `feTurbulence`.
 - 2026-12-11 · muestras · Umbral Nori: carta completa como lista sin JS, pipeline de recortes reales (script + manifiesto, cae a las ilustraciones por código) y Lighthouse móvil 99–100.
+- 2026-12-11 · umbral-nori · Foto real del rollo Umbral armado (Higgsfield, ya pagada) en carrusel y portada vía manifiesto; capas pendientes de regenerar 3 y 5.
