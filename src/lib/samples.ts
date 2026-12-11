@@ -2,7 +2,7 @@
 import type { Lang } from '../i18n/ui';
 import { isExtra, locales } from '../i18n/bundle';
 
-export type SampleSlug = 'tierra-alta' | 'clinica-alba' | 'grupo-basalto' | 'rivera-ochoa' | 'academia-polar' | 'cafecito-riquito';
+export type SampleSlug = 'tierra-alta' | 'clinica-alba' | 'grupo-basalto' | 'rivera-ochoa' | 'academia-polar' | 'cafecito-riquito' | 'umbral-nori';
 
 export interface Sample {
   slug: SampleSlug;
@@ -82,6 +82,17 @@ export const samples: Sample[] = [
     url: '/es/muestras/cafecito-riquito',
     tags: { es: ['Menú con filtro', 'Pedido para recoger simulado', 'schema.org', 'llms.txt'], en: ['Filterable menu', 'Simulated pickup order', 'schema.org', 'llms.txt'] },
   },
+  {
+    slug: 'umbral-nori',
+    name: 'Umbral Nori',
+    sector: { es: 'Restaurante · sushi de autor (motion site)', en: 'Restaurant · signature sushi (motion site)' },
+    blurb: {
+      es: 'Sushi ficticio: carta giratoria con pestañas y filtro, vista explosionada de cada platillo por capas, precios en MXN y alérgenos.',
+      en: 'Fictional sushi bar: rotating menu with tabs and filter, layer-by-layer exploded view of each dish, MXN prices and allergens.',
+    },
+    url: '/es/muestras/umbral-nori',
+    tags: { es: ['Carrusel 3D en CSS', 'Vista explosionada', 'Alérgenos', 'schema.org'], en: ['CSS 3D carousel', 'Exploded view', 'Allergens', 'schema.org'] },
+  },
 ];
 
 export interface Credit {
@@ -94,6 +105,14 @@ export interface Credit {
 }
 
 export const credits: Credit[] = [
+  {
+    resource: { es: 'Ilustraciones provisionales de Umbral Nori (13 platillos por capas, logo)', en: 'Umbral Nori provisional illustrations (13 layered dishes, logo)' },
+    type: { es: 'Ilustración (SVG)', en: 'Illustration (SVG)' },
+    author: 'J. Muñoz Robles (generadas por código)',
+    license: 'Propias, sin restricciones (CC0)',
+    url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/lib/umbral-nori-art.ts',
+    use: { es: 'Carta, vista explosionada y portada de Umbral Nori', en: 'Umbral Nori menu, exploded view and hero' },
+  },
   {
     resource: { es: 'Young Serif (400, subconjunto latino)', en: 'Young Serif (400, Latin subset)' },
     type: { es: 'Fuente tipográfica', en: 'Typeface' },

@@ -1,0 +1,71 @@
+---
+/**
+ * Armazón de «Umbral Nori» (sitio de muestra, marca ficticia, en español): sushi de autor. Identidad propia:
+ * tinta de nori, crema de arroz, coral de salmón y verde wasabi; Young Serif para títulos y Karla para texto
+ * (sin Fraunces). SampleBar fija, cabecera, pie con aviso de marca ficticia y el script de la carta.
+ */
+import '../styles/demo-shell.css';
+import '../styles/umbral-nori.css';
+import SampleBar from '../components/SampleBar.astro';
+import fDisplay from '@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url';
+import fText from '@fontsource/karla/files/karla-latin-400-normal.woff2?url';
+import { logoSvg } from '../lib/umbral-nori-art';
+import { BASE, SITE_NAME } from '../lib/umbral-nori';
+
+interface Props { title: string; description: string; jsonld?: object[] }
+const { title, description, jsonld = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site!).href;
+const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#101614" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_MX" />
+    <link rel="preload" href={fDisplay} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fText} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {jsonld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)} />)}
+  </head>
+  <body class="un">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <SampleBar lang="es" back="/muestras" altHref="/samples" />
+    <header class="un-head">
+      <div class="un-wrap un-head__in">
+        <a class="un-brand" href={BASE}><Fragment set:html={logoSvg()} /><span>{SITE_NAME}</span></a>
+        <p class="un-tag">Sitio de muestra · marca ficticia</p>
+        <nav aria-label={SITE_NAME}>
+          <ul>
+            <li><a href="#carta">Carta</a></li>
+            <li><a href="#visita">Visítanos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="un-foot">
+      <div class="un-wrap">
+        <p><strong>Umbral Nori es un sitio de muestra · marca ficticia.</strong> El restaurante, la carta, los precios, la dirección y los teléfonos son inventados; no se vende ni se prepara nada. Las ilustraciones son provisionales, hechas por código. Hecho por J. Muñoz Robles.</p>
+        <ul>
+          <li><a href="/es/muestras/creditos">Créditos y licencias</a></li>
+          <li><a href="/es/muestras">Más sitios de muestra</a></li>
+        </ul>
+      </div>
+    </footer>
+    <p class="sr-only" role="status" data-un-live></p>
+    <script>
+      import '../scripts/umbral-nori';
+    </script>
+  </body>
+</html>

@@ -450,6 +450,16 @@ export const pt: LocaleBundle = {
         "schema.org",
         "llms.txt"
       ]
+    },
+    "umbral-nori": {
+      "sector": "Restaurante · sushi autoral (motion site)",
+      "blurb": "Sushi fictício: cardápio giratório com abas e filtro, vista explodida de cada prato por camadas, preços em MXN e alérgenos.",
+      "tags": [
+        "Carrossel 3D em CSS",
+        "Vista explodida",
+        "Alérgenos",
+        "schema.org"
+      ]
     }
   }
 };

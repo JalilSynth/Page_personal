@@ -451,6 +451,16 @@ export const fr: LocaleBundle = {
         "schema.org",
         "llms.txt"
       ]
+    },
+    "umbral-nori": {
+      "sector": "Restaurant · sushi d’auteur (motion site)",
+      "blurb": "Bar à sushi fictif : carte rotative avec onglets et filtre, vue éclatée de chaque plat par couches, prix en MXN et allergènes.",
+      "tags": [
+        "Carrousel 3D en CSS",
+        "Vue éclatée",
+        "Allergènes",
+        "schema.org"
+      ]
     }
   }
 };

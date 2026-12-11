@@ -450,6 +450,16 @@ export const de: LocaleBundle = {
         "schema.org",
         "llms.txt"
       ]
+    },
+    "umbral-nori": {
+      "sector": "Restaurant · Autoren-Sushi (Motion-Site)",
+      "blurb": "Fiktive Sushi-Bar: drehbare Karte mit Tabs und Filter, Explosionsansicht jedes Gerichts nach Schichten, Preise in MXN und Allergene.",
+      "tags": [
+        "CSS-3D-Karussell",
+        "Explosionsansicht",
+        "Allergene",
+        "schema.org"
+      ]
     }
   }
 };
