@@ -35,5 +35,5 @@
 | Lector GLB mínimo + asteroides en la escena | hecho (chunk 9.8 KB gz; chunk 3D 141.6 KB) |
 | Texturas de planetas (fuentes, descarga, conversión) | hecho: `tools/planets/`, 15 KTX2, móvil 788 KB, 2K 1.97 MB |
 | Materiales realistas | hecho: `src/scene/planets.ts` (Tierra 2 texturas empacadas, anillo con sombra, exposición 1/√a) |
-| Sol realista (Jalil, msg 257–258: realista, con libertad en el brillo) | pendiente |
+| Sol realista (Jalil, msg 257–258, confirmado en 260) | hecho: fotosfera con limbo, granulación y manchas; corona suave |
 | Pruebas, vista previa y capturas | pendiente |

@@ -22,10 +22,18 @@ estado: experimental
 - **Depuración:** `PUBLIC_HERO_DEBUG=1 npm run build` expone `window.__heroDebug.focus('earth', 4)` para
   acercar la cámara; el build normal lo elimina (probado: 0 apariciones).
 
+## Sol realista (Jalil, 2026-12-11: realista, con libertad en el brillo)
+- Fotosfera en `hero.ts`: oscurecimiento del limbo (Eddington-Barbier, u = 0.6, más rojo al borde),
+  granulación de ±5 % que hierve, fáculas y manchas con umbra y penumbra (distancia de cuerda: con `dot`
+  en mediump salían poligonales). Centro en blanco cálido de pantalla, no una estrella cegadora.
+- Corona: resplandor aditivo que cae rápido (el limbo siempre brilla más) y protuberancias tenues; termina
+  en `HALO_REACH`, así que el ajuste para no entrar a la placa sigue igual. Con reduced-motion, quieto.
+- El póster (sin WebGL) no cambia.
+
 ## Pruebas
 - `src/lib/exposure.test.ts`, `src/lib/ktx2-format.test.ts` (alfa).
 - `e2e/planets.spec.ts`: llegan después del LCP sin errores; móvil solo 1K y < 2 MB; reduced-motion no baja nada.
 - `e2e/hero.spec.ts`: deja sin respuesta las texturas de planetas (prueba la escena).
 
 ## Pendiente
-Sol realista (decisión de Jalil, 2026-12-11), vista previa y capturas antes/después.
+Vista previa y capturas antes/después.

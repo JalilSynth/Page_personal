@@ -14,6 +14,7 @@
  * Colores: todos salen de tokens.css (--scene-*, --color-*).
  */
 import {
+  AdditiveBlending,
   BackSide,
   BufferGeometry,
   CircleGeometry,
@@ -244,28 +245,33 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const sunMat = new ShaderMaterial({
     uniforms: {
       uTime: sunTime,
-      uCore: { value: col('--scene-sun-core') },
-      uSun: { value: col('--scene-sun') },
-      uEdge: { value: col('--scene-sun-rim') },
-      uSpot: { value: col('--scene-sun-spot') },
       uSpots: { value: spots },
     },
     vertexShader: /* glsl */ `varying vec3 vO, vV;
       void main() { vO = normalize(position); vV = normalize(normalMatrix * normal);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uCore, uSun, uEdge, uSpot, uSpots[5]; varying vec3 vO, vV;
+    // Fotosfera realista con brillo tomado con libertad: el centro llega al blanco cálido de la pantalla,
+    // no a una estrella cegadora. Oscurecimiento del limbo de Eddington-Barbier (u = 0.6, más rojo al
+    // borde), granulación de ±5 % que hierve, fáculas claras cerca del limbo y manchas con umbra y
+    // penumbra. Colores físicos (≈ 5800 K) en luz lineal; los tokens quedan para el póster.
+    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uSpots[5]; varying vec3 vO, vV;
       ${NOISE}
       void main() {
         float mu = clamp(vV.z, 0., 1.);                       // 1 al centro del disco, 0 en el limbo
-        float g = fbm(vO * 13. + vec3(0., uTime * .12, uTime * .07)); // granulación que hierve
-        float b = fbm(vO * 3.2 - vec3(uTime * .03));                  // supergránulos
-        // disco: limbo más oscuro y granulación en punteado fino que hierve
-        vec3 c = mu > .32 ? uSun : uEdge;
-        if (mu > .5 && g + .25 * b > .78) c = uCore;
-        if (mu > .2 && mu <= .32 && g > .7) c = uSun;
-        float sp = 0.;
-        for (int i = 0; i < 5; i++) sp = max(sp, dot(vO, uSpots[i]));
-        if (sp > .988) c = uSpot * .7; else if (sp > .978) c = uSpot;
+        float g = fbm(vO * 26. + vec3(0., uTime * .12, uTime * .07)); // granulación que hierve
+        float b = fbm(vO * 4. - vec3(uTime * .03));                   // supergránulos
+        vec3 limb = vec3(1. - .5 * (1. - mu), 1. - .62 * (1. - mu), 1. - .8 * (1. - mu)); // más rojo al borde
+        float I = (1. - .6 * (1. - sqrt(mu)));                           // Eddington-Barbier en μ
+        vec3 c = vec3(1., .74, .36) * limb * I;
+        c *= .95 + .1 * g + .04 * b;
+        c += vec3(.12, .08, .03) * smoothstep(.62, .8, b) * (1. - mu);   // fáculas, visibles cerca del limbo
+        // distancia de cuerda al centro de cada mancha: dot() tan cerca de 1 pierde precisión en mediump
+        // y las manchas salen poligonales
+        float sp = 9.;
+        vec3 o = normalize(vO);
+        for (int i = 0; i < 5; i++) sp = min(sp, length(o - uSpots[i]));
+        float pen = 1. - smoothstep(.075, .095, sp), umb = 1. - smoothstep(.048, .06, sp);
+        c *= mix(1., mix(.45, .12, umb), pen);
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }`,
@@ -280,33 +286,34 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const haloPulse = { value: reduceMotion.matches ? 0 : 1 };
   const onReduce = () => { haloPulse.value = reduceMotion.matches ? 0 : 1; };
   reduceMotion.addEventListener('change', onReduce);
+  // Corona realista: resplandor suave aditivo (no un anillo de color plano), con serpentinas lentas y
+  // protuberancias tenues de hidrógeno en el limbo. Termina exactamente en HALO_REACH (con uScale).
   const coronaMat = new ShaderMaterial({
-    uniforms: { uTime: sunTime, uScale: haloScale, uPulse: haloPulse, uIn: { value: col('--scene-sun-light') }, uOut: { value: col('--scene-corona') }, uFlame: { value: col('--scene-sun') }, uFlame2: { value: col('--scene-sun-rim') } },
+    uniforms: { uTime: sunTime, uScale: haloScale, uPulse: haloPulse },
     vertexShader: /* glsl */ `varying vec2 vU; void main() { vU = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: /* glsl */ `uniform float uTime, uScale, uPulse; uniform vec3 uIn, uOut, uFlame, uFlame2; varying vec2 vU;
+    fragmentShader: /* glsl */ `uniform float uTime, uScale, uPulse; varying vec2 vU;
       ${NOISE}
       void main() {
         float r = length(vU) * 2.1;                           // en radios solares
-        // fuera del disco el halo se encoge con uScale (en el disco, r queda igual)
-        if (r > 1.) r = 1. + (r - 1.) * uScale;
+        if (r < 1.) discard;                                  // el disco lo pinta la esfera
+        r = 1. + (r - 1.) * uScale;                           // uScale > 1 lo encoge
+        float t = (r - 1.) / ${(HALO_REACH - 1).toFixed(2)};
+        if (t >= 1.) discard;
         float a = atan(vU.y, vU.x);
         vec3 ring = vec3(cos(a), sin(a), 0.) * 2.2;
-        // llamaradas: lenguas que crecen y se apagan en el limbo
-        float f = fbm(ring + vec3(0., 0., uTime * .35));
-        float flame = 1. + .55 * pow(f, 3.);
-        vec3 c;
-        if (r < flame) c = r < 1. + .5 * (flame - 1.) ? uFlame : uFlame2;
-        else {
-          // corona: rayos lentos y una caída por bandas (sin difuminado)
-          float rays = .7 + .6 * fbm(ring * .7 + vec3(0., 0., uTime * .05));
-          float k = rays / (r * r) * (.92 + .08 * uPulse * sin(uTime * .8));
-          if (k < .5) discard;
-          c = k > .78 ? uIn * .7 + uOut * .2 : uOut * .55;
-        }
-        // sin return temprano: las llamaradas también pasan por la conversión de color
+        float rays = .75 + .5 * fbm(ring * .7 + vec3(0., 0., uTime * .05));          // serpentinas
+        // caída rápida: el borde del disco siempre brilla más que la corona
+        float k = exp(-t * 6.) * (1. - t) * rays * (.95 + .05 * uPulse * sin(uTime * .8));
+        vec3 c = vec3(1., .7, .38) * k * .32;
+        // protuberancias: lenguas rojizas finas pegadas al limbo
+        float f = fbm(ring * 1.6 + vec3(0., 0., uTime * .2));
+        c += vec3(.9, .22, .12) * smoothstep(.62, .8, f) * (1. - smoothstep(0., .12, t)) * .8;
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }`,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
   });
   const corona = new Mesh(new PlaneGeometry(SUN_R * 4.2, SUN_R * 4.2), coronaMat);
   corona.renderOrder = -1;
