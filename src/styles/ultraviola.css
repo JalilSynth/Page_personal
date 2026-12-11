@@ -84,7 +84,8 @@
   .uv-card dl { display: none; }
 }
 
-/* respaldo sin 3D (reduced-motion, sin WebGL o gama baja): cada capítulo con su imagen fija */
+/* respaldo sin 3D (reduced-motion, sin WebGL, gama baja o sin JS): cada capítulo con su imagen fija.
+   Sin JS va por @media (scripting: none), sin clase del script: con JS no hay salto al cargar. */
 .uv-static .uv-stage { display: none; }
 .uv-static .uv-chapters { margin-top: 0; }
 .uv-static .uv-ch { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; padding: 2rem 0; width: min(100% - 2rem, 76rem); margin-inline: auto; }
@@ -93,7 +94,7 @@
 .uv-static .uv-still { display: block; }
 .uv-static .uv-still img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: radial-gradient(60% 55% at 50% 45%, #24242a 0%, var(--bg) 70%); border-radius: 1rem; }
 @media (max-width: 48rem) { .uv-static .uv-ch { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .uv .uv-stage { display: none; }
   .uv .uv-chapters { margin-top: 0; }
   .uv .uv-ch { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; padding: 2rem 0; width: min(100% - 2rem, 76rem); margin-inline: auto; }
@@ -102,7 +103,7 @@
   .uv .uv-still { display: block; }
   .uv .uv-still img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 1rem; }
 }
-@media (prefers-reduced-motion: reduce) and (max-width: 48rem) { .uv .uv-ch { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 48rem), (scripting: none) and (max-width: 48rem) { .uv .uv-ch { grid-template-columns: 1fr; } }
 
 /* especificaciones y precio */
 .uv-sect { padding: 4rem 0; border-top: 1px solid var(--line); }

@@ -63,6 +63,19 @@ test.describe('Ultraviola', () => {
     await expect(page.locator('body.uv-static')).toHaveCount(1);
   });
 
+  test('sin JS: capítulos con su imagen fija y sin los huecos del recorrido', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto(URL_UV);
+    await expect(page.locator('[data-uv-stage]')).toBeHidden();
+    const ch = page.locator('[data-uv-ch]');
+    expect(await ch.count()).toBe(5);
+    for (let k = 0; k < 5; k++) await expect(ch.nth(k).locator('.uv-still img')).toBeVisible();
+    const box = await ch.nth(1).boundingBox();
+    expect(box!.height).toBeLessThan(900); // sin el min-height de 100svh del recorrido
+    await ctx.close();
+  });
+
   test('axe con la escena 3D', async ({ page }) => {
     await page.goto(URL_UV);
     await expect(page.locator('[data-uv-stage].is-3d')).toHaveCount(1, { timeout: 60_000 });

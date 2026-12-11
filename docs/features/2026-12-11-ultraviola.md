@@ -23,12 +23,14 @@ estado: experimental
   bucle en el capítulo de luces), pausa fuera de pantalla y con la pestaña oculta, listeners pasivos.
 - **Respaldo fijo** (capítulos con su imagen): reduced-motion (también por CSS), sin WebGL, Save-Data o gama
   baja (deviceMemory ≤ 4 o ≤ 4 núcleos).
+- **Sin JS:** el mismo respaldo fijo por `@media (scripting: none)` (sin clase del script, sin salto al cargar).
+- **Lighthouse móvil (2026-12-11):** 93–98 / 100 / 100 / 100, LCP 1.0 s, CLS 0.
 - **Rama:** `muestra-audio`, que incluye `hero-realista` (reusa `src/lib/glb.ts` y el pipeline): se fusiona
   después de esa.
 
 ## Pruebas
 - `e2e/ultraviola.spec.ts`: etiqueta, escena 3D y punto anclado del capítulo de drivers, sin chunk del hero,
-  sin desborde; reduced-motion sin modelo ni chunk 3D y con imágenes fijas; sin WebGL; axe en los dos modos.
+  sin desborde; reduced-motion sin modelo ni chunk 3D y con imágenes fijas; sin WebGL; sin JS (imágenes fijas, sin huecos); axe en los dos modos.
 
 ## Pendiente
-Modelo final (pasos 2–4 del plan, con créditos aprobados por Jalil), Lighthouse móvil (no está instalado).
+Modelo final (pasos 2–4 del plan, con créditos aprobados por Jalil).
