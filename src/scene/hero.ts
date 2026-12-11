@@ -14,6 +14,7 @@
  * Colores: todos salen de tokens.css (--scene-*, --color-*).
  */
 import {
+  AdditiveBlending,
   BackSide,
   BufferGeometry,
   CircleGeometry,
@@ -50,6 +51,10 @@ import { DEFAULTS, Stepper, createBodies, type Body, type Lane, type Vec2 } from
 import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
 import type { ZoomHandle } from './zoom';
 import type { SkyMap } from './skymap';
+import type { RockKit } from './rocks';
+import type { PlanetKit } from './planets';
+
+const HERO_DEBUG = import.meta.env.PUBLIC_HERO_DEBUG === '1';
 
 export interface HeroOptions {
   canvas: HTMLCanvasElement;
@@ -240,28 +245,33 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const sunMat = new ShaderMaterial({
     uniforms: {
       uTime: sunTime,
-      uCore: { value: col('--scene-sun-core') },
-      uSun: { value: col('--scene-sun') },
-      uEdge: { value: col('--scene-sun-rim') },
-      uSpot: { value: col('--scene-sun-spot') },
       uSpots: { value: spots },
     },
     vertexShader: /* glsl */ `varying vec3 vO, vV;
       void main() { vO = normalize(position); vV = normalize(normalMatrix * normal);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uCore, uSun, uEdge, uSpot, uSpots[5]; varying vec3 vO, vV;
+    // Fotosfera realista con brillo tomado con libertad: el centro llega al blanco cálido de la pantalla,
+    // no a una estrella cegadora. Oscurecimiento del limbo de Eddington-Barbier (u = 0.6, más rojo al
+    // borde), granulación de ±5 % que hierve, fáculas claras cerca del limbo y manchas con umbra y
+    // penumbra. Colores físicos (≈ 5800 K) en luz lineal; los tokens quedan para el póster.
+    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uSpots[5]; varying vec3 vO, vV;
       ${NOISE}
       void main() {
         float mu = clamp(vV.z, 0., 1.);                       // 1 al centro del disco, 0 en el limbo
-        float g = fbm(vO * 13. + vec3(0., uTime * .12, uTime * .07)); // granulación que hierve
-        float b = fbm(vO * 3.2 - vec3(uTime * .03));                  // supergránulos
-        // disco: limbo más oscuro y granulación en punteado fino que hierve
-        vec3 c = mu > .32 ? uSun : uEdge;
-        if (mu > .5 && g + .25 * b > .78) c = uCore;
-        if (mu > .2 && mu <= .32 && g > .7) c = uSun;
-        float sp = 0.;
-        for (int i = 0; i < 5; i++) sp = max(sp, dot(vO, uSpots[i]));
-        if (sp > .988) c = uSpot * .7; else if (sp > .978) c = uSpot;
+        float g = fbm(vO * 26. + vec3(0., uTime * .12, uTime * .07)); // granulación que hierve
+        float b = fbm(vO * 4. - vec3(uTime * .03));                   // supergránulos
+        vec3 limb = vec3(1. - .5 * (1. - mu), 1. - .62 * (1. - mu), 1. - .8 * (1. - mu)); // más rojo al borde
+        float I = (1. - .6 * (1. - sqrt(mu)));                           // Eddington-Barbier en μ
+        vec3 c = vec3(1., .74, .36) * limb * I;
+        c *= .95 + .1 * g + .04 * b;
+        c += vec3(.12, .08, .03) * smoothstep(.62, .8, b) * (1. - mu);   // fáculas, visibles cerca del limbo
+        // distancia de cuerda al centro de cada mancha: dot() tan cerca de 1 pierde precisión en mediump
+        // y las manchas salen poligonales
+        float sp = 9.;
+        vec3 o = normalize(vO);
+        for (int i = 0; i < 5; i++) sp = min(sp, length(o - uSpots[i]));
+        float pen = 1. - smoothstep(.075, .095, sp), umb = 1. - smoothstep(.048, .06, sp);
+        c *= mix(1., mix(.45, .12, umb), pen);
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }`,
@@ -276,33 +286,34 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const haloPulse = { value: reduceMotion.matches ? 0 : 1 };
   const onReduce = () => { haloPulse.value = reduceMotion.matches ? 0 : 1; };
   reduceMotion.addEventListener('change', onReduce);
+  // Corona realista: resplandor suave aditivo (no un anillo de color plano), con serpentinas lentas y
+  // protuberancias tenues de hidrógeno en el limbo. Termina exactamente en HALO_REACH (con uScale).
   const coronaMat = new ShaderMaterial({
-    uniforms: { uTime: sunTime, uScale: haloScale, uPulse: haloPulse, uIn: { value: col('--scene-sun-light') }, uOut: { value: col('--scene-corona') }, uFlame: { value: col('--scene-sun') }, uFlame2: { value: col('--scene-sun-rim') } },
+    uniforms: { uTime: sunTime, uScale: haloScale, uPulse: haloPulse },
     vertexShader: /* glsl */ `varying vec2 vU; void main() { vU = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: /* glsl */ `uniform float uTime, uScale, uPulse; uniform vec3 uIn, uOut, uFlame, uFlame2; varying vec2 vU;
+    fragmentShader: /* glsl */ `uniform float uTime, uScale, uPulse; varying vec2 vU;
       ${NOISE}
       void main() {
         float r = length(vU) * 2.1;                           // en radios solares
-        // fuera del disco el halo se encoge con uScale (en el disco, r queda igual)
-        if (r > 1.) r = 1. + (r - 1.) * uScale;
+        if (r < 1.) discard;                                  // el disco lo pinta la esfera
+        r = 1. + (r - 1.) * uScale;                           // uScale > 1 lo encoge
+        float t = (r - 1.) / ${(HALO_REACH - 1).toFixed(2)};
+        if (t >= 1.) discard;
         float a = atan(vU.y, vU.x);
         vec3 ring = vec3(cos(a), sin(a), 0.) * 2.2;
-        // llamaradas: lenguas que crecen y se apagan en el limbo
-        float f = fbm(ring + vec3(0., 0., uTime * .35));
-        float flame = 1. + .55 * pow(f, 3.);
-        vec3 c;
-        if (r < flame) c = r < 1. + .5 * (flame - 1.) ? uFlame : uFlame2;
-        else {
-          // corona: rayos lentos y una caída por bandas (sin difuminado)
-          float rays = .7 + .6 * fbm(ring * .7 + vec3(0., 0., uTime * .05));
-          float k = rays / (r * r) * (.92 + .08 * uPulse * sin(uTime * .8));
-          if (k < .5) discard;
-          c = k > .78 ? uIn * .7 + uOut * .2 : uOut * .55;
-        }
-        // sin return temprano: las llamaradas también pasan por la conversión de color
+        float rays = .75 + .5 * fbm(ring * .7 + vec3(0., 0., uTime * .05));          // serpentinas
+        // caída rápida: el borde del disco siempre brilla más que la corona
+        float k = exp(-t * 6.) * (1. - t) * rays * (.95 + .05 * uPulse * sin(uTime * .8));
+        vec3 c = vec3(1., .7, .38) * k * .32;
+        // protuberancias: lenguas rojizas finas pegadas al limbo
+        float f = fbm(ring * 1.6 + vec3(0., 0., uTime * .2));
+        c += vec3(.9, .22, .12) * smoothstep(.62, .8, f) * (1. - smoothstep(0., .12, t)) * .8;
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }`,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
   });
   const corona = new Mesh(new PlaneGeometry(SUN_R * 4.2, SUN_R * 4.2), coronaMat);
   corona.renderOrder = -1;
@@ -318,7 +329,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     mars: (n, P) => (Math.abs(n.y) > 0.92 ? P[2]! : Math.sin(n.x * 3.3 + 2) * Math.cos(n.z * 4.4) + 0.4 * Math.sin(n.y * 5) > 0.5 ? P[1]! : P[0]!),
   };
 
-  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; orbit: Line }
+  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; orbit: Line; ring: Mesh | null }
   const placed: Placed[] = [];
   const orbitMat = new LineBasicMaterial({ color: col('--scene-orbit'), transparent: true, opacity: 0.9 });
   for (const p of PLANETS) {
@@ -331,6 +342,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     axis.add(spin);
     axis.rotation.z = MathUtils.degToRad(p.tilt);
     axis.scale.setScalar(r);
+    let ringMesh: Mesh | null = null;
     if (p.ring) {
       const [a, b] = pal(`--scene-ring-${p.id}`);
       const rg = new RingGeometry(1.3, 2.25, 56, 3);
@@ -345,6 +357,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       const ring = new Mesh(rg, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }));
       ring.rotation.x = Math.PI / 2;
       axis.add(ring);
+      ringMesh = ring;
     }
     const R = dist(p.a);
     const pts: number[] = [];
@@ -356,7 +369,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     og.setAttribute('position', new Float32BufferAttribute(pts, 3));
     const orbit = new Line(og, orbitMat);
     solar.add(axis, orbit);
-    placed.push({ p, r: R, axis, spin, orbit });
+    placed.push({ p, r: R, axis, spin, orbit, ring: ringMesh });
     await pause();
   }
 
@@ -458,7 +471,11 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const beltMesh = new InstancedMesh(beltGeo, celSolar, BELT);
   const beltInk = new InstancedMesh(beltGeo, ink, BELT);
   beltMesh.frustumCulled = beltInk.frustumCulled = false;
-  solar.add(beltInk, beltMesh);
+  // En un grupo: el alejamiento lo oculta entero, y las rocas de Blender reemplazan a estas dentro.
+  const beltGroup = new Group();
+  beltGroup.add(beltInk, beltMesh);
+  solar.add(beltGroup);
+  let realBelt: ReturnType<RockKit['belt']> | null = null;
   const belt = Array.from({ length: BELT }, () => {
     const r = dist(rr(2.15, 3.3));
     return {
@@ -481,11 +498,13 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       const k = b.size * MathUtils.smoothstep(V.distanceTo(pcam.position), NEAR0, NEAR1);
       Q.setFromAxisAngle(b.ax, b.spin * seconds);
       M.compose(V, Q, SC.copy(b.sq).multiplyScalar(k));
+      if (realBelt) { realBelt.set(i, M); continue; }
       beltMesh.setMatrixAt(i, M);
       M.compose(V, Q, SC.multiplyScalar(1 + (0.012 / Math.max(k, 0.012)) * 0.9));
       beltInk.setMatrixAt(i, M);
     }
-    beltMesh.instanceMatrix.needsUpdate = beltInk.instanceMatrix.needsUpdate = true;
+    if (realBelt) realBelt.commit();
+    else beltMesh.instanceMatrix.needsUpdate = beltInk.instanceMatrix.needsUpdate = true;
   };
 
   await pause();
@@ -633,6 +652,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       m.scale.set(b.axes[0] * s, b.axes[1] * s, b.axes[2] * s);
       fg.add(m);
       rockMeshes.push(m);
+      if (rockKit) useRealRock(m, i);
     });
   };
 
@@ -663,14 +683,99 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     else requestIdleCallback(go, { timeout: 2000 });
   };
 
+  /** Luz del Sol para los materiales realistas: el tinte del estilo toon, 70 % hacia el blanco (≈ 5800 K). */
+  const realSun = () => col('--scene-sun-light').lerp(new Color(1, 1, 1), 0.7);
+
+  // ---------- asteroides de Blender (chunk aparte) ----------
+  // Solo en la escena animada, en tiempo libre después del primer cuadro: primero se ven las
+  // rocas procedurales de color plano y luego se cambian por las del GLB (meshopt + KTX2).
+  let rockKit: RockKit | null = null;
+  let rockMat: ShaderMaterial | null = null;
+  const useRealRock = (m: Mesh, i: number) => {
+    m.geometry = rockKit!.geos[i % rockKit!.geos.length]!;
+    m.material = rockMat!;
+    for (const c of m.children) c.visible = false; // sin el contorno de tinta del estilo toon
+  };
+  const loadRocks = () => {
+    const go = () =>
+      import('./rocks')
+        .then(({ loadRocks: load }) => load(renderer))
+        .then((kit) => {
+          if (dead()) return kit.dispose();
+          rockKit = kit;
+          const tint = realSun();
+          realBelt = kit.belt(BELT, kit.material(sunWorld, tint));
+          beltGroup.remove(beltMesh, beltInk);
+          beltGroup.add(...realBelt.meshes);
+          rockMat = kit.material(sunOrtho, tint);
+          rockMeshes.forEach(useRealRock);
+          canvas.dataset.rocks = 'ready'; // señal para las pruebas
+          if (!running) draw();
+        })
+        .catch(() => {}); // sin GLB: se quedan las procedurales
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 0);
+  };
+
+  // ---------- planetas con texturas reales (chunk aparte) ----------
+  // Igual que las rocas: color plano primero y la textura KTX2 cuando llega; solo en la escena animada.
+  let planetKit: PlanetKit | null = null;
+  const loadPlanetTex = () => {
+    const go = () =>
+      import('./planets')
+        .then(({ loadPlanets }) =>
+          loadPlanets(renderer, {
+            small, sun: sunWorld, tint: realSun(),
+            targets: placed.map((q) => ({ id: q.p.id, a: q.p.a, spin: q.spin, ring: q.ring, radius: () => q.axis.scale.x })),
+          }),
+        )
+        .then((kit) => {
+          if (dead()) return kit.dispose();
+          planetKit = kit;
+          canvas.dataset.planets = 'ready'; // señal para las pruebas
+          if (!running) draw();
+        })
+        .catch(() => {}); // sin texturas: se quedan los colores planos
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 0);
+  };
+
+  // Solo para revisar materiales y sacar capturas: en un build con PUBLIC_HERO_DEBUG=1 (el de producción
+  // lo elimina). window.__heroDebug.focus('earth', 4) → a 4 radios, con el lado de día a la vista.
+  // En `astro dev` no sirve: el worker del lector KTX2 solo funciona empaquetado.
+  let debugCam: (() => void) | null = null;
+  if (HERO_DEBUG) {
+    const at = new Vector3(), dir = new Vector3();
+    (window as unknown as { __heroDebug: unknown }).__heroDebug = {
+      focus(id: string, radii = 4, side = 0.6) {
+        const q = placed.find((x) => x.p.id === id);
+        if (!q) return;
+        debugCam = () => {
+          q.axis.getWorldPosition(at);
+          const r = q.axis.scale.x;
+          // entre el Sol y un costado: se ve el día, el terminador y algo de noche
+          dir.copy(at).negate().normalize().applyAxisAngle(new Vector3(0, 1, 0), side).add(new Vector3(0, 0.25, 0)).normalize();
+          pcam.position.copy(at).addScaledVector(dir, r * radii);
+          pcam.near = r * 0.2;
+          pcam.lookAt(at);
+          pcam.updateProjectionMatrix();
+        };
+        draw();
+      },
+      off() { debugCam = null; },
+    };
+  }
+
   let cursor: Vec2 | null = null;
   /** Rocas con física: 1 en el cinturón, 0 cuando la cámara ya salió (y su simulación se detiene). */
   const rockFade = () => 1 - MathUtils.smoothstep(prog, 0.04, 0.22);
   const draw = () => {
     placePlanets();
-    if (beltMesh.visible) placeBelt();
+    planetKit?.update(seconds);
+    if (beltGroup.visible) placeBelt();
     const fade = rockFade();
     celRock.uniforms.uA!.value = rockInk.opacity = fade;
+    if (rockMat) rockMat.uniforms.uA!.value = fade;
     bodies.forEach((b, i) => {
       const m = rockMeshes[i]!;
       m.visible = fade > 0;
@@ -680,6 +785,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     well.visible = !!cursor && fade > 0;
     if (cursor) well.position.set(cursor.x, cursor.y, 5);
     zoom?.update(prog);
+    if (HERO_DEBUG) debugCam?.();
     renderer.setScissorTest(false);
     renderer.clear();
     if (frameH < ch) {
@@ -796,7 +902,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
           pcam, solar, corona, canvas, target0, RC, CAM_H, small,
           names: o.names ?? {},
           planets: placed.map((q) => ({ id: q.p.id, size: size(q.p.R), obj: q.axis })),
-          belt: [beltMesh, beltInk],
+          belt: [beltGroup],
           rock: col('--scene-rock'),
           frame: () => ({ w: cw, h: ch, f0: frame0 }),
           setFrame,
@@ -834,7 +940,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     if (rockFade() > 0) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
     sky(dt);
     draw();
-    if (!ready) { ready = true; o.onReady?.(); loadSky(); }
+    if (!ready) { ready = true; o.onReady?.(); loadSky(); loadPlanetTex(); loadRocks(); }
     if (++tick % 15 === 0) readout();
     raf = requestAnimationFrame(loop);
   };
@@ -893,6 +999,8 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     destroy() {
       zoom?.destroy();
       skyMap?.dispose();
+      rockKit?.dispose();
+      planetKit?.dispose();
       cancelAnimationFrame(raf);
       running = false;
       io.disconnect();

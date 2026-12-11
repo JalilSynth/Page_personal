@@ -17,11 +17,12 @@ const watchSky = (page: Page) => {
   const ctx = page.context();
   ctx.on('request', (r) => {
     const path = new URL(r.url()).pathname;
-    if (path !== POSTER && /^\/sky\/|^\/vendor\/basis|ktx2/.test(path)) reqs.push({ path, t: Date.now() });
+    // solo el cielo y el lector (las texturas de los planetas se prueban en planets.spec.ts)
+    if (path !== POSTER && !path.startsWith('/planets/') && /^\/sky\/|^\/vendor\/basis|ktx2/.test(path)) reqs.push({ path, t: Date.now() });
   });
   ctx.on('response', async (r) => {
     const path = new URL(r.url()).pathname;
-    if (path.endsWith('.ktx2')) sizes.set(path, (await r.body().catch(() => Buffer.alloc(0))).length);
+    if (path.startsWith('/sky/') && path.endsWith('.ktx2')) sizes.set(path, (await r.body().catch(() => Buffer.alloc(0))).length);
   });
   return { reqs, sizes, paths: () => reqs.map((r) => r.path) };
 };

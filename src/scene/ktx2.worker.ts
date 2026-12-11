@@ -1,5 +1,5 @@
 /**
- * Worker clásico del lector KTX2 (ktx2.ts): baja el archivo, lo transcodifica con el
+ * Worker clásico del lector KTX2 (ktx2.ts): baja el archivo (o recibe sus bytes), lo transcodifica con el
  * transcodificador de Basis Universal de three r187 y devuelve las caras y mipmaps.
  * Se sirve desde el propio sitio (CSP: worker-src cae en script-src 'self'); el WASM
  * necesita 'wasm-unsafe-eval'.
@@ -14,6 +14,7 @@ interface KTX2File {
   getFaces(): number;
   isETC1S(): boolean;
   isUASTC(): boolean;
+  getHasAlpha(): boolean;
   startTranscoding(): boolean;
   getImageLevelInfo(level: number, layer: number, face: number): { origWidth: number; origHeight: number };
   getImageTranscodedSizeInBytes(level: number, layer: number, face: number, format: number): number;
@@ -23,7 +24,8 @@ interface KTX2File {
 }
 interface BasisModule { wasmBinary?: ArrayBuffer; onRuntimeInitialized?: () => void; initializeBasis(): void; KTX2File: new (data: Uint8Array) => KTX2File }
 
-export interface Ktx2Request { id: number; url: string; base: string; caps: GpuCaps }
+/** url: archivo .ktx2; data: bytes ya bajados (p. ej. una textura dentro de un GLB). */
+export interface Ktx2Request { id: number; url?: string; data?: ArrayBuffer; base: string; caps: GpuCaps }
 export interface Ktx2Mip { data: Uint8Array; width: number; height: number }
 export type Ktx2Reply =
   | { id: number; ok: true; width: number; height: number; engine: number; faces: Ktx2Mip[][] }
@@ -53,20 +55,21 @@ const init = (base: string) =>
       return m;
     }));
 
-async function transcode({ url, base, caps }: Ktx2Request) {
+async function transcode({ url, data, base, caps }: Ktx2Request) {
   const [m, buf] = await Promise.all([
     init(base),
-    fetch(url).then((r) => {
-      if (!r.ok) throw new Error(`${url}: ${r.status}`);
-      return r.arrayBuffer();
-    }),
+    data ??
+      fetch(url!).then((r) => {
+        if (!r.ok) throw new Error(`${url}: ${r.status}`);
+        return r.arrayBuffer();
+      }),
   ]);
   const f = new m.KTX2File(new Uint8Array(buf));
   try {
     if (!f.isValid()) throw new Error('KTX2 inválido');
     const kind: BasisKind | null = f.isETC1S() ? 'etc1s' : f.isUASTC() ? 'uastc' : null;
     if (!kind) throw new Error('KTX2 sin Basis (ETC1S/UASTC)');
-    const { transcoder, engine } = pickFormat(kind, caps);
+    const { transcoder, engine } = pickFormat(kind, caps, f.getHasAlpha());
     if (!f.startTranscoding()) throw new Error('startTranscoding falló');
     const faces: Ktx2Mip[][] = [];
     for (let face = 0; face < f.getFaces(); face++) {

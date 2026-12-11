@@ -31,7 +31,8 @@ export const ENGINE = {
 /** Formatos del transcodificador de Basis Universal. */
 export const TRANSCODER = { ETC1: 0, ETC2: 1, BC1: 2, BC3: 3, BC7_M5: 7, ASTC_4x4: 10, RGBA32: 13 } as const;
 
-interface Option { cap: keyof GpuCaps | null; etc1s: number; uastc: number; t: [number, number]; e: [number, number] }
+// t/e: [sin alfa, con alfa]. UASTC siempre usa la variante con alfa (como hasta ahora); ETC1S, según el archivo.
+interface Option { cap: keyof GpuCaps | null; etc1s: number; uastc: number; t: [number, number]; e: [number, number]; noAlpha?: true }
 
 // Prioridad: menor es mejor; Infinity = no se usa para ese tipo.
 const OPTIONS: Option[] = [
@@ -39,12 +40,13 @@ const OPTIONS: Option[] = [
   { cap: 'bptc', etc1s: 4, uastc: 2, t: [TRANSCODER.BC7_M5, TRANSCODER.BC7_M5], e: [ENGINE.RGBA_BPTC_Format, ENGINE.RGBA_BPTC_Format] },
   { cap: 'dxt', etc1s: 3, uastc: 5, t: [TRANSCODER.BC1, TRANSCODER.BC3], e: [ENGINE.RGBA_S3TC_DXT1_Format, ENGINE.RGBA_S3TC_DXT5_Format] },
   { cap: 'etc2', etc1s: 1, uastc: 3, t: [TRANSCODER.ETC1, TRANSCODER.ETC2], e: [ENGINE.RGB_ETC2_Format, ENGINE.RGBA_ETC2_EAC_Format] },
-  { cap: 'etc1', etc1s: 2, uastc: 4, t: [TRANSCODER.ETC1, TRANSCODER.ETC1], e: [ENGINE.RGB_ETC1_Format, ENGINE.RGB_ETC1_Format] },
+  { cap: 'etc1', etc1s: 2, uastc: 4, t: [TRANSCODER.ETC1, TRANSCODER.ETC1], e: [ENGINE.RGB_ETC1_Format, ENGINE.RGB_ETC1_Format], noAlpha: true },
   { cap: null, etc1s: 100, uastc: 100, t: [TRANSCODER.RGBA32, TRANSCODER.RGBA32], e: [ENGINE.RGBAFormat, ENGINE.RGBAFormat] },
 ];
 
-export function pickFormat(kind: BasisKind, caps: GpuCaps): { transcoder: number; engine: number } {
-  const i = kind === 'etc1s' ? 0 : 1;
-  const best = OPTIONS.filter((o) => (o.cap === null || caps[o.cap]) && Number.isFinite(o[kind])).sort((a, b) => a[kind] - b[kind])[0]!;
+/** alpha: el KTX2 trae canal alfa (ETC1S con dos rebanadas): ETC2 RGBA, BC3 o BC7; nunca ETC1 ni BC1. */
+export function pickFormat(kind: BasisKind, caps: GpuCaps, alpha = false): { transcoder: number; engine: number } {
+  const i = kind === 'uastc' || alpha ? 1 : 0;
+  const best = OPTIONS.filter((o) => (o.cap === null || caps[o.cap]) && Number.isFinite(o[kind]) && !(alpha && o.noAlpha)).sort((a, b) => a[kind] - b[kind])[0]!;
   return { transcoder: best.t[i]!, engine: best.e[i]! };
 }

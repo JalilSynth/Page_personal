@@ -2,11 +2,16 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 
-// Estas pruebas son de la escena (física, cámara, etiquetas), no del cielo: sin el KTX2 del
-// cielo, que falla en silencio por diseño. Con SwiftShader (GPU por software) y varios
+// Estas pruebas son de la escena (física, cámara, etiquetas), no del cielo ni de los modelos: sin el
+// KTX2 del cielo ni el GLB de los asteroides, que falla en silencio por diseño. Con SwiftShader (GPU por software) y varios
 // navegadores a la vez, subir el cubemap satura la CPU. El cielo se prueba en sky.spec.ts.
 test.beforeEach(async ({ page }) => {
   await page.route('**/sky/v1/*.ktx2', (r) => r.abort());
+  // Asteroides de Blender (se prueban en rocks.spec.ts): la petición se queda sin respuesta. Abortarla
+  // dejaría un «Failed to load resource» en la consola, que watchErrors cuenta como error.
+  await page.route('**/models/**/*.glb', () => {});
+  // Texturas de los planetas (se prueban en planets.spec.ts): igual, sin respuesta.
+  await page.route('**/planets/v1/*.ktx2', () => {});
 });
 
 test('chunk 3D principal ≤ 150 KB gz (tope subido por Jalil el 2026-12-10; antes 140)', () => {
@@ -72,7 +77,9 @@ test('scroll de ida y vuelta: la cámara se aleja hasta los 8 planetas, las roca
   await expect(page.locator('.hero__inner')).toBeHidden();
   // etiquetas de los 8 planetas visibles; rocas sin simulación
   const labels = page.locator('.hero__labels');
-  await expect(labels).toBeVisible();
+  // 15 s: las etiquetas llegan con el chunk del alejamiento (primer scroll); con SwiftShader y
+  // la suite en paralelo, 5 s no siempre alcanzan.
+  await expect(labels).toBeVisible({ timeout: 15_000 });
   await expect(labels.locator('text')).toHaveCount(8);
   await expect(labels.locator('g:visible text')).toHaveCount(8);
   await expect(page.locator('[data-r="bodies"]')).toHaveText('0', { timeout: 5_000 });
@@ -117,7 +124,7 @@ for (const [path, neptune] of [['/', 'NEPTUNE'], ['/es/', 'NEPTUNO'], ['/pt/', '
     await page.goto(`${path}?still=1`);
     await expect(page.locator('[data-hero]')).toHaveClass(/is-live/, { timeout: 15_000 });
     await page.evaluate((y) => scrollTo(0, y), await run(page));
-    await expect(page.locator('.hero__labels text', { hasText: new RegExp(`^${neptune}$`) })).toBeVisible();
+    await expect(page.locator('.hero__labels text', { hasText: new RegExp(`^${neptune}$`) })).toBeVisible({ timeout: 15_000 }); // ver arriba
     // el póster sin WebGL lleva los mismos nombres
     await expect(page.locator('.poster--all text', { hasText: new RegExp(`^${neptune}$`) }).first()).toHaveCount(1);
     expect(errors).toEqual([]);

@@ -36,6 +36,14 @@ const T = {
     fr: 'Le contenu de la NASA est utilisé selon ses règles d’utilisation des médias. Son utilisation n’implique aucune approbation, relecture ni validation de la NASA.',
     de: 'NASA-Inhalte werden gemäß den Medien-Nutzungsrichtlinien der NASA verwendet. Die Nutzung bedeutet keine Billigung, Prüfung oder Genehmigung durch die NASA.',
   },
+  planets: { en: 'Planet textures', es: 'Texturas de los planetas', pt: 'Texturas dos planetas', fr: 'Textures des planètes', de: 'Planetentexturen' },
+  planetsBody: {
+    en: 'The planets wear the texture maps by Solar System Scope (CC BY 4.0), based on NASA data. As their own page says, some areas are fictional terrain and the colors are adjusted. They were converted to KTX2 for this site; Earth’s day, night-lights, cloud and ocean-shine maps are packed in pairs, and Saturn’s ring strip was averaged down.',
+    es: 'Los planetas llevan los mapas de textura de Solar System Scope (CC BY 4.0), basados en datos de la NASA. Como aclara su propia página, algunas zonas son terreno ficticio y los colores están ajustados. Se convirtieron a KTX2 para este sitio; los mapas de día, luces nocturnas, nubes y brillo del océano de la Tierra van empacados en pares, y la tira del anillo de Saturno se promedió.',
+    pt: 'Os planetas usam os mapas de textura do Solar System Scope (CC BY 4.0), baseados em dados da NASA. Como a própria página deles esclarece, algumas áreas são terreno fictício e as cores foram ajustadas. Foram convertidos para KTX2 para este site; os mapas de dia, luzes noturnas, nuvens e brilho do oceano da Terra vão empacotados em pares, e a faixa do anel de Saturno foi reduzida por média.',
+    fr: 'Les planètes portent les textures de Solar System Scope (CC BY 4.0), basées sur des données de la NASA. Comme le précise leur propre page, certaines zones sont un terrain fictif et les couleurs sont ajustées. Elles ont été converties en KTX2 pour ce site ; les cartes de jour, de lumières nocturnes, de nuages et de reflets de l’océan de la Terre sont regroupées par paires, et la bande de l’anneau de Saturne a été moyennée.',
+    de: 'Die Planeten tragen die Texturkarten von Solar System Scope (CC BY 4.0), basierend auf NASA-Daten. Wie deren eigene Seite angibt, sind manche Bereiche fiktives Gelände und die Farben angepasst. Für diese Website wurden sie in KTX2 umgewandelt; die Karten der Erde für Tag, Nachtlichter, Wolken und Meeresglanz sind paarweise gepackt, und der Streifen des Saturnrings wurde gemittelt.',
+  },
   table: { en: 'Everything else', es: 'Todo lo demás', pt: 'Todo o resto', fr: 'Tout le reste', de: 'Alles andere' },
   cols: {
     en: ['Asset', 'Author', 'License', 'Source'],
@@ -78,6 +86,14 @@ const rows: { name: L; author: string; license: string; url: string }[] = [
     author: 'Binomial LLC (Basis Universal)', license: 'Apache-2.0', url: 'https://github.com/BinomialLLC/basis_universal',
   },
   {
+    name: { en: 'Asteroid models (made in Blender for this site)', es: 'Modelos de asteroides (hechos en Blender para este sitio)', pt: 'Modelos de asteroides (feitos no Blender para este site)', fr: 'Modèles d’astéroïdes (faits avec Blender pour ce site)', de: 'Asteroidenmodelle (für diese Website in Blender erstellt)' },
+    author: 'Jalil Muñoz Robles', license: '—', url: 'https://www.blender.org/',
+  },
+  {
+    name: { en: 'Mesh decompressor (meshoptimizer)', es: 'Descompresor de mallas (meshoptimizer)', pt: 'Descompressor de malhas (meshoptimizer)', fr: 'Décompresseur de maillages (meshoptimizer)', de: 'Mesh-Dekompressor (meshoptimizer)' },
+    author: 'Arseny Kapoulkine', license: 'MIT', url: 'https://github.com/zeux/meshoptimizer',
+  },
+  {
     name: { en: 'Site framework', es: 'Framework del sitio', pt: 'Framework do site', fr: 'Framework du site', de: 'Website-Framework' },
     author: 'Astro', license: 'MIT', url: 'https://github.com/withastro/astro',
   },
@@ -93,6 +109,7 @@ const rows: { name: L; author: string; license: string; url: string }[] = [
 
 const NASA_CREDIT =
   'NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).';
+const PLANETS_CREDIT = 'Solar System Scope (CC BY 4.0), based on NASA data.';
 const BASIS_NOTICE = 'Basis Universal™ Supercompressed GPU Texture Compression Library. Copyright © 2016–2026 Binomial LLC. All rights reserved except as granted under the Apache 2.0 license. “Basis Universal” is a trademark of Binomial LLC.';
 const short = (u: string) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
 ---
@@ -109,6 +126,18 @@ const short = (u: string) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
       </p>
       <p class="prose-ui">{T.creditAsked[lang]}</p>
       <blockquote class="credit" lang="en"><p>{NASA_CREDIT}</p></blockquote>
+      <p class="prose-ui note">{T.noEndorse[lang]}</p>
+    </section>
+
+    <section class="block" aria-labelledby="c-planets">
+      <h2 id="c-planets">{T.planets[lang]}</h2>
+      <p class="prose-ui">{T.planetsBody[lang]}</p>
+      <p class="prose-ui">{T.creditAsked[lang]}</p>
+      <blockquote class="credit" lang="en"><p>{PLANETS_CREDIT}</p></blockquote>
+      <p class="prose-ui">
+        <a href="https://www.solarsystemscope.com/textures/" rel="noopener noreferrer">solarsystemscope.com/textures</a>
+        · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>
+      </p>
       <p class="prose-ui note">{T.noEndorse[lang]}</p>
     </section>
 
