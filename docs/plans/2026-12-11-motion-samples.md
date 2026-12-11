@@ -2,7 +2,8 @@
 
 - Fecha: 2026-12-11
 - Aprobación: Jalil por Telegram (id 248): «este mensaje lo aprueba». Las fases 2 y 3 llegaron en el id 249, que el sistema marcó como de canal externo: se confirman con Jalil antes de empezarlas.
-- Estado: **fase 1 en curso** (rama `muestra-audio`). Nada se fusiona a `main` sin el sí de Jalil.
+- Jalil confirmó los ids 246 y 249 como suyos (id 251), aprobó «Ultraviola», el lote 1, Blender y gltf-transform. Orden: lote 1 → hero-realista → Ultraviola desde el paso 2.
+- Estado: **fase 1 en pausa** tras el lote 1 (esperando la foto elegida); sigue hero-realista. Nada se fusiona a `main` sin el sí de Jalil.
 
 ## Reglas del encargo
 - **Gasto:** antes de cada generación o lote, estimación en créditos y esperar el sí de Jalil. Tope total: **1,000 créditos**. Tabla de gasto abajo.
@@ -34,12 +35,12 @@ Estimaciones con `higgsfield generate cost` (2026-12-11). Saldo del workspace al
 
 | # | Fase | Qué | Estimado | Real | Aprobado |
 |---|---|---|---|---|---|
-| 1 | 1 | Foto de estilo frontal, 3 opciones (GPT Image 2.6 high 2K, 2 c/u) | 6 | — | pendiente |
+| 1 | 1 | Foto de estilo frontal, 3 opciones (GPT Image 2.6 high 2K, 2 c/u) | 6 | 6 | sí (id 251) |
 | 2 | 1 | Perfil, 3/4 y detrás, 2 opciones c/u (2 c/u) | 12 | — | pendiente |
 | 3 | 1 | Meshy 7.1 multi-image → GLB (PBR) | 39.25 | — | pendiente |
 | — | 1 | Reserva: un reintento de Meshy, solo con sí aparte | (39.25) | — | — |
-| | | **Total fase 1** | **57.25** (máx. 96.5) | 0 | |
-| | | **Acumulado del encargo** | | **0 / 1,000** | |
+| | | **Total fase 1** | **57.25** (máx. 96.5) | 6 | |
+| | | **Acumulado del encargo** | | **6 / 1,000** | |
 
 ## Fase 2 · Sushi de autor (rama `muestra-sushi`) y Fase 3 · Muestras existentes (rama `muestras-hf`)
 Descritas en el mensaje de Telegram 249. Se detallan aquí (pasos y créditos) cuando Jalil confirme ese mensaje y la fase 1 esté cerrada.
