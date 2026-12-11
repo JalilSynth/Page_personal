@@ -18,8 +18,10 @@ import {
   BufferGeometry,
   Color,
   DirectionalLight,
+  HemisphereLight,
   Mesh,
   MeshPhysicalMaterial,
+  MeshStandardMaterial,
   PerspectiveCamera,
   Scene,
   ShaderMaterial,
@@ -39,7 +41,7 @@ const LED_FRAG = /* glsl */ `
   uniform float uTime, uRgb; varying vec3 vP;
   vec3 hue(float h) { return clamp(abs(mod(h * 6. + vec3(0., 4., 2.), 6.) - 3.) - 1., 0., 1.); }
   void main() {
-    vec3 still = vec3(.62, .3, 1.);                               // violeta de la marca
+    vec3 still = vec3(.83, 1., .23);                              // verde ácido de la marca (#d4ff3a)
     vec3 cycle = hue(fract(vP.x * .22 + vP.y * .18 - uTime * .12)); // arcoíris que recorre la tira
     // difusor lechoso: el color sale suave y con un núcleo más claro, no como un tubo de neón
     vec3 c = mix(vec3(.85), mix(still, cycle, uRgb), .72) * mix(.55, 1.15, uRgb);
@@ -68,8 +70,11 @@ export async function mountUltraviola(story: HTMLElement, stage: HTMLElement) {
   renderer.toneMapping = AgXToneMapping; // respuesta de cámara: altas luces suaves, negros con detalle
   renderer.toneMappingExposure = 1.35;
   const scene = new Scene();
-  scene.environment = studioEnvironment(renderer);
   scene.environmentIntensity = 1;
+  // luz de relleno mientras llega el entorno: el estudio (PMREM) se genera después, en otro momento ocioso,
+  // para partir el trabajo y no bloquear el hilo principal en la carga
+  const fill = new HemisphereLight(0xd8d8e0, 0x0a0a0c, 1.2);
+  scene.add(fill);
   const key = new DirectionalLight(0xfff6ec, 1.1); // un poco de luz directa para el modelado; el resto es el entorno
   key.position.set(-3, 5, 4);
   scene.add(key);
@@ -77,12 +82,12 @@ export async function mountUltraviola(story: HTMLElement, stage: HTMLElement) {
   const time = { value: 0 };
   const rgb = { value: 0 };
   // plástico soft-touch grafito, cuero sintético con sheen, aluminio cepillado (escala anisótropa)
-  const shell = new MeshPhysicalMaterial({ color: new Color(0x2b2a30), roughness: 0.55, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.45 });
+  const shell = new MeshStandardMaterial({ color: new Color(0x2b2a30), roughness: 0.55, metalness: 0 }); // sin clearcoat: compila mucho más rápido
   addMicroRelief(shell, { scale: [420, 420, 420], strength: 0.00022 });
   const cushion = new MeshPhysicalMaterial({ color: new Color(0x141416), roughness: 0.72, sheen: 0.6, sheenRoughness: 0.55, sheenColor: new Color(0x3a3a40) });
   addMicroRelief(cushion, { scale: [160, 160, 160], strength: 0.0012, octaves: 2 });
-  const metal = new MeshPhysicalMaterial({ color: new Color(0xb4b4b8), roughness: 0.32, metalness: 1 });
-  addMicroRelief(metal, { scale: [5, 420, 5], strength: 0.00035 });
+  const metal = new MeshStandardMaterial({ color: new Color(0xb4b4b8), roughness: 0.32, metalness: 1 });
+  addMicroRelief(metal, { scale: [5, 420, 5], strength: 0.00018 });
   const mats: Record<string, Material> = {
     shell,
     cushion,
@@ -187,7 +192,23 @@ export async function mountUltraviola(story: HTMLElement, stage: HTMLElement) {
   addEventListener('scroll', kick, { passive: true });
   document.addEventListener('visibilitychange', kick);
   resize();
+  // compila los shaders sin bloquear (KHR_parallel_shader_compile) antes del primer cuadro
+  await renderer.compileAsync(scene, cam).catch(() => {});
   kick();
+  // el estudio entra con la primera interacción (o a los 8 s): la carga queda libre y el cambio de luz pasa
+  // mientras la persona ya está bajando hacia el modelo
+  const once = (fn: () => void) => {
+    let done = false;
+    const go = () => { if (done) return; done = true; ['scroll', 'pointerdown', 'keydown'].forEach((e) => removeEventListener(e, go)); clearTimeout(t); fn(); };
+    ['scroll', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, go, { passive: true, once: true }));
+    const t = setTimeout(go, 8000);
+  };
+  once(() => {
+    scene.environment = studioEnvironment(renderer);
+    scene.remove(fill);
+    // los materiales cambian de programa con entorno: compilar sin bloquear y volver a pintar
+    renderer.compileAsync(scene, cam).catch(() => {}).then(() => { dirty = true; kick(); });
+  });
 
   return () => {
     cancelAnimationFrame(raf);

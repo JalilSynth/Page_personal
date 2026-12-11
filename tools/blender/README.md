@@ -46,16 +46,32 @@ Si cambia el GLB, cambia la carpeta (`v1` → `v2`): se sirve con caché inmutab
 compartido. Solo en la escena animada, en tiempo libre después del primer cuadro; nunca con
 reduced-motion ni sin WebGL.
 
-# Ultraviola (modelo PROVISIONAL de la muestra)
+# Ultraviola v1 (modelo hecho por código a partir de la foto C)
 
 ```
-"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/ultraviola.py -- --out referencias/ultraviola/provisional --samples 32 --size 900
-node tools/gltf/pack-mesh.mjs --in referencias/ultraviola/provisional/model.glb --out public/models/ultraviola/v0/headphones.glb
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/ultraviola_c.py -- --out referencias/ultraviola/v1 --samples 32 --size 900
+node tools/gltf/pack-mesh.mjs --in referencias/ultraviola/v1/model.glb --out public/models/ultraviola/v1/headphones.glb
+node tools/blender/stills.mjs --in referencias/ultraviola/v1 --out public/samples/ultraviola/v1
 ```
 
-- Audífonos hechos por código (barridos de perfiles sobre curvas): 4 mallas con nombre de material
-  (`shell`, `cushion`, `metal`, `led`), 18.8k triángulos, sin texturas. GLB empacado: 134 KB.
-- Renderiza con Cycles el póster (3/4) y las vistas fija `front`, `profile`, `back`, `top` (PNG con
-  alfa); se convierten a AVIF y WebP de 600 y 900 px en `public/samples/ultraviola/v0/` (sharp).
-- Lo reemplaza el modelo final (fotos → Meshy → limpieza) con los mismos nombres de malla y escala: la
-  página no cambia.
+- `ultraviola_c.py`: audífonos angulares modelados a partir de la foto de referencia C (de frente):
+  copas octagonales facetadas (loft de octágonos con placa exterior en relieve), molduras de metal
+  cepillado, tornillos hexagonales, tres ranuras inclinadas por lado (booleanos), almohadillas gruesas con
+  costura (barrido sobre una superelipse), horquillas con huecos trapezoidales, bisagra con perilla de
+  pivote y diadema con almohadilla de tres segmentos y tira LED continua. Biseles + normales ponderadas:
+  aristas nítidas sin verse low-poly.
+- Medidas de la foto: 1 px (de 2048) = 0.00115 unidades (1 = 10 cm), LED arriba en z = 1.13. Misma
+  escala, orientación y origen que el provisional: alto de −0.99 a 1.13 (el provisional, −0.98 a 1.12);
+  más angosto (x ±0.95 contra ±1.30) porque así es la foto. La profundidad de las copas (que una foto de
+  frente no da) va con proporciones reales: copa ≈ 0.45 × su alto, almohadilla ≈ 0.25 ×.
+- 4 mallas con nombre de material (`shell`, `cushion`, `metal`, `led`), 29.6k triángulos, sin texturas.
+  GLB empacado: 235 KB (límite 250).
+- Renders con Cycles (GPU con OptiX si hay, si no CPU; ~25 s en total): póster (3/4) y vistas fijas
+  `front`, `profile`, `back`, `top` (PNG con alfa), más `ref` (frente con el encuadre de la foto, para
+  compararla). Materiales de estudio: plástico grafito (rugosidad 0.55), piel con sheen y perforación
+  procedural, metal cepillado anisótropo y LED verde ácido `#D4FF3A`. `stills.mjs` (sharp) los pasa a AVIF
+  y WebP de 600 y 900 px: 6–15 KB por AVIF, 10–22 KB por WebP (352 KB las 20 imágenes).
+- Opciones: `--only front,ref` (solo esas vistas), `--no-render` (solo el GLB).
+
+El provisional (`tools/blender/ultraviola.py`, barridos simples, 18.8k triángulos, 134 KB) se queda como
+referencia; sus archivos `v0` ya no los usa la página.

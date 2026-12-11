@@ -57,3 +57,4 @@
 - 2026-12-11 · hero · Superficie del Sol con textura dinámica: convección de Voronoi con domain warping, vetas de plasma y limbo con filo amarillo; póster con `feTurbulence`.
 - 2026-12-11 · muestras · Ultraviola: respaldo fijo también sin JS (`@media (scripting: none)`); Lighthouse móvil 93–98.
 - 2026-12-11 · ultraviola · Look de estudio para el modelo 3D: entorno de softbox, AgX, materiales físicos con microrrelieve, sombra de contacto y LED difuso (`src/scene/studio-look.ts`).
+- 2026-12-11 · ultraviola · Modelo v1 por código a partir de la foto C (`tools/blender/ultraviola_c.py`): copas facetadas, molduras, horquillas y tira LED; 29.6k triángulos, GLB de 235 KB; imágenes fijas y puntos anclados actualizados.

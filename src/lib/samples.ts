@@ -122,7 +122,7 @@ export const credits: Credit[] = [
     use: { es: 'Texto de Ultraviola, vía @fontsource/lexend', en: 'Ultraviola body text, via @fontsource/lexend' },
   },
   {
-    resource: { es: 'Modelo 3D provisional y renders de Ultraviola', en: 'Ultraviola provisional 3D model and renders' },
+    resource: { es: 'Modelo 3D (Blender por código) y renders de Ultraviola', en: 'Ultraviola 3D model (scripted Blender) and renders' },
     type: { es: 'Modelo 3D e imágenes (Blender, por código)', en: '3D model and images (Blender, procedural)' },
     author: 'J. Muñoz Robles (generados por código)',
     license: 'Propios, sin restricciones (CC0)',

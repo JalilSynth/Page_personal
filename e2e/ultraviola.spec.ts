@@ -27,7 +27,7 @@ test.describe('Ultraviola', () => {
     await expect(page.locator('.uv-hero .note')).toContainText('Sitio de muestra · marca ficticia');
     await expect(page.locator('.uv-foot')).toContainText('marca ficticia');
     await expect(page.locator('[data-uv-stage].is-3d')).toHaveCount(1, { timeout: 60_000 });
-    expect(paths).toContain('/models/ultraviola/v0/headphones.glb');
+    expect(paths).toContain('/models/ultraviola/v1/headphones.glb');
     // ningún chunk del hero del inicio en esta página
     expect(paths.some((p) => /\/_astro\/hero\./.test(p))).toBe(false);
     await page.locator('#drivers').scrollIntoViewIfNeeded();

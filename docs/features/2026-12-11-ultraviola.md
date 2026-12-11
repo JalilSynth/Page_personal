@@ -35,9 +35,18 @@ estado: experimental
   horneada en lienzo y LED como difusor lechoso en vez de neón. Se quitaron la luz de contra violeta y la
   verde. Chunk: 135.1 → 137.1 KB gz. El realismo de forma llega con el modelo basado en la foto C.
 
+- **Modelo v1 (2026-12-11, a partir de la foto C):** `tools/blender/ultraviola_c.py`, procedural y sin
+  servicios de pago: copas octagonales facetadas con molduras de metal, tornillos y ranuras, almohadillas
+  gruesas con costura, horquillas con huecos trapezoidales y perilla, diadema segmentada y tira LED. 29.6k
+  triángulos, GLB de 235 KB (`public/models/ultraviola/v1/`), imágenes fijas en `public/samples/ultraviola/v1/`.
+  Misma escala y origen que el provisional (más angosto, como la foto); los puntos anclados se movieron a
+  las piezas nuevas. Comparación con la foto: `referencias/capturas/ultraviola-realismo/comparacion-c.png`.
+
 ## Pruebas
 - `e2e/ultraviola.spec.ts`: etiqueta, escena 3D y punto anclado del capítulo de drivers, sin chunk del hero,
   sin desborde; reduced-motion sin modelo ni chunk 3D y con imágenes fijas; sin WebGL; sin JS (imágenes fijas, sin huecos); axe en los dos modos.
 
 ## Pendiente
 Modelo final (pasos 2–4 del plan, con créditos aprobados por Jalil).
+
+- **Carga ligera del look de estudio:** plástico y metal con MeshStandardMaterial (sin clearcoat), shaders con `compileAsync` y el entorno PMREM generado en la primera interacción (o a los 8 s), con luz de relleno mientras. Lighthouse móvil 95/100/100/100 (TBT 250 ms; con todo al cargar era 73). LED en verde ácido de la marca. Textos actualizados al modelo nuevo (copas facetadas, sin anillos de luz).

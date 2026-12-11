@@ -2,7 +2,7 @@
  * Empaca un GLB de solo mallas (sin texturas) para la web: cuantización (KHR_mesh_quantization) y meshopt
  * (EXT_meshopt_compression). Lo lee src/lib/glb.ts. Para modelos con texturas, ver pack.mjs.
  *
- *   node tools/gltf/pack-mesh.mjs --in referencias/ultraviola/provisional/model.glb --out public/models/ultraviola/v0/headphones.glb
+ *   node tools/gltf/pack-mesh.mjs --in referencias/ultraviola/v1/model.glb --out public/models/ultraviola/v1/headphones.glb
  */
 import { mkdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
