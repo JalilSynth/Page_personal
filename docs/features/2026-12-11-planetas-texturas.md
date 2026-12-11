@@ -44,6 +44,19 @@ estado: experimental
 - Póster: tokens `--scene-sun*` y `--scene-corona` en naranja. Reduced-motion: póster (y Sol quieto si la
   preferencia cambia con la escena abierta).
 
+## Tormentas solares (Jalil, 2026-12-11: «que haya tormentas solares, lo veo muy aburrido»)
+- Programador puro en `src/lib/storms.ts` (sin three, con pruebas en `storms.test.ts`): 4 arcos
+  magnéticos vivos a la vez (nacen, crecen, brillan y colapsan; siempre queda al menos uno), una
+  fulguración cada 6–15 s y una CME cada 20–40 s (la primera a los 7–11 s). Nunca todo a la vez: una
+  fulguración no empieza a menos de 2.5 s del arranque de una CME. hero.ts copia el estado a uniforms.
+- Disco: plages que laten alrededor de las manchas, manchas que derivan (rotación diferencial) y
+  fulguraciones de dos cintas con núcleo cegador en la mancha que mejor se ve; la corona pulsa con ellas.
+- Corona: llamaradas más altas (≤ 0.56 R) y frecuentes, intensidad que varía por zonas, arcos de 3 hebras
+  con plasma que corre por ellas, y CME de tres partes (frente difuso con filamentos, cavidad, núcleo).
+- La CME es lo único que pasa de `HALO_REACH`: hasta `uCmeMax` = min(2.0 R, 1.8 en móvil, espacio libre
+  hasta la placa − 16 px) que calcula `fitHalo`; se desvanece del todo antes de ese borde.
+- Reduced-motion: reloj del Sol quieto ⇒ eventos congelados (el cuadro fijo ya trae arcos).
+
 ## Pruebas
 - `src/lib/exposure.test.ts`, `src/lib/ktx2-format.test.ts` (alfa).
 - `e2e/planets.spec.ts`: llegan después del LCP sin errores; móvil solo 1K y < 2 MB; reduced-motion no baja nada.

@@ -109,6 +109,7 @@ Las rarezas reales son órdenes de magnitud tomados de memoria; `arquitecto` deb
   - No baja el AA de la placa: medido con el halo encendido sobre su píxel más claro (`#ffe9a3`) bajo el vidrio al 86 %: texto 10.4:1, acento 5.2:1, primary 6.2:1, text-2 4.8:1.
   - `prefers-reduced-motion`: la escena no carga (se queda el póster); si la preferencia cambia con la escena abierta, el halo deja de pulsar y el Sol se congela.
   - Pantallas < 640 px: alcance 1.4 radios (uScale 1.5) para que no compita con el nombre.
+  - Excepción (2026-12-11, tormentas solares): durante una eyección de masa coronal la burbuja puede salir del halo, hasta 2.0 radios (1.8 en móvil) y nunca a menos de 16 px de la placa (`uCmeMax` en `fitHalo`); se desvanece antes de ese borde.
 - Con `prefers-reduced-motion` el cielo es una imagen fija sin sucesos. En modo `?still=1` los sucesos están apagados para que las capturas sean deterministas.
 - Para pruebas: `fire(id)` dispara un suceso a mano.
 

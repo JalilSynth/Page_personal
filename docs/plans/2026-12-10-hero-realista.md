@@ -37,4 +37,5 @@
 | Materiales realistas | hecho: `src/scene/planets.ts` (Tierra 2 texturas empacadas, anillo con sombra, exposición 1/√a) |
 | Sol realista (Jalil, msg 257–258, confirmado en 260) | hecho: fotosfera con limbo, granulación y manchas; corona suave |
 | Sol naranja estilizado (Jalil, 2026-12-11, en claude.ai) | hecho: reemplaza al realista; llamaradas procedurales, corona que respira, /credits ×5 |
+| Tormentas solares (Jalil, 2026-12-11) | hecho: arcos, fulguraciones y CME (`src/lib/storms.ts`) |
 | Pruebas, vista previa y capturas | pendiente |
