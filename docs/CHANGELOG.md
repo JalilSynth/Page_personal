@@ -55,3 +55,4 @@
 - 2026-12-11 · hero · Tormentas solares: arcos magnéticos, fulguraciones y eyecciones de masa coronal con un programador probado (`src/lib/storms.ts`), regiones activas que se mueven y llamaradas más altas.
 - 2026-12-11 · hero · Superficie del Sol con textura dinámica: convección de Voronoi con domain warping, vetas de plasma y limbo con filo amarillo; póster con `feTurbulence`.
 - 2026-12-11 · hero · Clic o toque en el Sol: fulguración en el punto tocado y, cerca del borde, una CME y un arco en esa dirección; cooldown de 1.5 s integrado al programador de tormentas.
+- 2026-12-11 · fondo · El cielo del hero sigue detrás de las secciones: cielo real atenuado, 3 capas de estrellas con parallax (solo transform), titileo y estrellas fugaces raras; estático con reduced-motion o equipos modestos. Rama `fondo-secciones`. Ficha `docs/features/2026-12-11-fondo-secciones.md`.
