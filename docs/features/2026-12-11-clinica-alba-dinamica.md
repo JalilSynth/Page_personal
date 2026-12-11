@@ -34,3 +34,6 @@ Chunk nuevo `clinica-alba-motion`: 2.4 KB (1.2 KB gz). El script de la agenda pa
 ## Decisiones y pendientes
 - Las pruebas e2e quedan escritas pero sin correr en esta tanda.
 - Cuando haya fotos propias, llenar `photo` y `photoAlt` en `spaces` y quitar la nota «Ilustraciones de ejemplo» de la sección.
+
+## Pulido de diseño (2026-12-11)
+Sin etiquetas sobre los títulos (el detector las marca como genéricas): la insignia «Ejemplo» pasa al título. `text-wrap: pretty` en párrafos. Detector 0 en 1280 y 390; Lighthouse móvil 100/100/100/100, LCP 0.8 s, CLS 0.

@@ -13,7 +13,6 @@ const site = Astro.site!.origin;
   <div class="wrap">
     <section class="hero" aria-labelledby="c-hero">
       <div>
-        <p class="eyebrow">Medicina general y especialidades</p>
         <h1 id="c-hero">Tu consulta, con calma y a tu horario.</h1>
         <p class="lead">Seis especialidades y un equipo que te explica cada paso. Elige médico, día y hora en unos clics.</p>
         <div class="hero__cta">
@@ -29,7 +28,6 @@ const site = Astro.site!.origin;
       <div class="content">
         <section class="sect" id="especialidades" aria-labelledby="c-esp">
           <header>
-            <p class="eyebrow">Especialidades</p>
             <h2 id="c-esp">Con quién puedes consultar</h2>
             <p class="muted">Descripciones informativas. Precios de ejemplo, con IVA incluido.</p>
           </header>
@@ -47,7 +45,6 @@ const site = Astro.site!.origin;
 
         <section class="sect" id="espacios" aria-labelledby="c-esc">
           <header>
-            <p class="eyebrow">Recorrido</p>
             <h2 id="c-esc">Así son nuestros espacios</h2>
             <p class="muted">Ilustraciones de ejemplo: la clínica es ficticia. Con fotos propias, cada imagen se reemplaza por la real.</p>
           </header>
@@ -69,7 +66,6 @@ const site = Astro.site!.origin;
 
         <section class="sect" id="medicos" aria-labelledby="c-med">
           <header>
-            <p class="eyebrow">Equipo médico</p>
             <h2 id="c-med">Nuestros médicos</h2>
             <p class="muted">Perfiles y cédulas inventados para esta muestra. Los avatares son ilustraciones, no fotos de personas.</p>
           </header>
@@ -91,7 +87,6 @@ const site = Astro.site!.origin;
         <section class="sect" id="horarios" aria-labelledby="c-hor">
           <div class="two">
             <div>
-              <p class="eyebrow">Horarios</p>
               <h2 id="c-hor">Cuándo atendemos</h2>
               <dl class="hours mt">
                 {hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
@@ -99,7 +94,6 @@ const site = Astro.site!.origin;
               <p class="muted notice">Horarios de ejemplo. En una emergencia llama al 911.</p>
             </div>
             <div>
-              <p class="eyebrow">Ubicación</p>
               <h2 id="c-ubi">Dónde estamos</h2>
               <address class="mt">
                 <span>{ADDRESS.street}</span>
@@ -116,8 +110,8 @@ const site = Astro.site!.origin;
 
         <section class="sect" aria-labelledby="c-test">
           <header>
-            <p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p>
-            <h2 id="c-test">Lo que dirían quienes nos visitan</h2>
+            
+            <h2 id="c-test">Lo que dirían quienes nos visitan <span class="ejemplo">Ejemplo</span></h2>
           </header>
           <div class="quotes">
             {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
@@ -126,7 +120,6 @@ const site = Astro.site!.origin;
 
         <section class="sect faq" id="preguntas" aria-labelledby="c-faq">
           <header>
-            <p class="eyebrow">Preguntas frecuentes</p>
             <h2 id="c-faq">Antes de tu cita</h2>
           </header>
           {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
