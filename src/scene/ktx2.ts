@@ -32,6 +32,20 @@ class CompressedCube extends Texture {
   }
 }
 
+/** Textura 2D comprimida mínima: lo que WebGLTextures lee de una CompressedTexture (r187). */
+class Compressed2D extends Texture {
+  readonly isCompressedTexture = true;
+  constructor(width: number, height: number, mipmaps: { data: Uint8Array; width: number; height: number }[], format: number) {
+    super();
+    this.image = { width, height } as unknown as HTMLImageElement;
+    this.mipmaps = mipmaps as unknown as Texture['mipmaps'];
+    this.format = format as Texture['format'];
+    this.generateMipmaps = false;
+    this.flipY = false;
+    this.needsUpdate = true;
+  }
+}
+
 let worker: Worker | null = null;
 let users = 0;
 let seq = 0;
@@ -54,6 +68,8 @@ export interface Ktx2Reader {
    * (+X, −X, +Y, −Y, +Z, −Z; el encoder WASM no pasa de 12.6 Mpix por archivo).
    */
   loadCube(urls: string[]): Promise<Texture>;
+  /** Textura 2D desde una URL o desde los bytes de un KTX2 (los de un GLB, por ejemplo). */
+  load2D(src: string | ArrayBuffer): Promise<Texture>;
   /** Suelta el lector; con el último usuario se cierra el worker. */
   release(): void;
 }
@@ -69,23 +85,29 @@ export function useKtx2(renderer: WebGLRenderer): Ktx2Reader {
   users++;
   const caps = capsOf(renderer);
   let released = false;
+  const one = (src: { url: string } | { data: ArrayBuffer }) =>
+    new Promise<Extract<Ktx2Reply, { ok: true }>>((resolve, reject) => {
+      const w = worker;
+      if (!w) return reject(new Error('ktx2: lector cerrado'));
+      const id = ++seq;
+      pending.set(id, (r) => (r.ok ? resolve(r) : reject(new Error(r.error))));
+      const base = new URL(TRANSCODER_PATH, location.href).href;
+      const req: Ktx2Request = 'url' in src ? { id, url: new URL(src.url, location.href).href, base, caps } : { id, data: src.data, base, caps };
+      w.postMessage(req, 'data' in src ? [src.data] : []);
+    });
   return {
     loadCube(urls) {
-      const w = worker;
-      if (!w) return Promise.reject(new Error('ktx2: lector cerrado'));
-      const base = new URL(TRANSCODER_PATH, location.href).href;
-      const one = (url: string) =>
-        new Promise<Extract<Ktx2Reply, { ok: true }>>((resolve, reject) => {
-          const id = ++seq;
-          pending.set(id, (r) => (r.ok ? resolve(r) : reject(new Error(r.error))));
-          const req: Ktx2Request = { id, url: new URL(url, location.href).href, base, caps };
-          w.postMessage(req);
-        });
-      return Promise.all(urls.map(one)).then((rs) => {
+      return Promise.all(urls.map((url) => one({ url }))).then((rs) => {
         const faces = rs.flatMap((r) => r.faces);
         const r0 = rs[0]!;
         if (faces.length !== 6 || rs.some((r) => r.engine !== r0.engine || r.width !== r0.width)) throw new Error('ktx2: no es un cubemap');
         return new CompressedCube(faces.map((mipmaps) => ({ width: r0.width, height: r0.height, mipmaps })), r0.engine);
+      });
+    },
+    load2D(src) {
+      return one(typeof src === 'string' ? { url: src } : { data: src }).then((r) => {
+        if (r.faces.length !== 1) throw new Error('ktx2: no es una textura 2D');
+        return new Compressed2D(r.width, r.height, r.faces[0]!, r.engine);
       });
     },
     release() {

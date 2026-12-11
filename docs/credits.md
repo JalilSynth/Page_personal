@@ -18,6 +18,15 @@ Los créditos de los sitios de muestra van aparte, en `/samples/credits` (`src/l
 ## Gaia DR2 — ESA/Gaia/DPAC
 - Crédito: «ESA/Gaia/DPAC», según https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/ (enlazado desde la 4851).
 
+## Texturas de los planetas — Solar System Scope (CC BY 4.0)
+- Fuente: https://www.solarsystemscope.com/textures/ · Licencia: https://creativecommons.org/licenses/by/4.0/
+- Crédito en `/credits` (5 idiomas): «Solar System Scope (CC BY 4.0), basado en datos de la NASA», con enlace a la licencia y la aclaración de su propia página: algunas zonas son terreno ficticio y los colores están ajustados. Se indica que se modificaron (KTX2, empaque en pares, anillo promediado), como pide CC BY.
+- Archivos (en `referencias/planetas/`, fuera de git): 8k_earth_daymap, 8k_earth_nightmap, 8k_earth_clouds, 8k_earth_specular_map.tif, 8k_mercury, 4k_venus_atmosphere, 8k_mars, 8k_jupiter (4096 px real), 8k_saturn (4096 px real), 8k_saturn_ring_alpha.png, 2k_uranus, 2k_neptune. Al repo solo van los KTX2 de `public/planets/v1/` (`tools/planets/`).
+- Licencia verificada por Jalil (con Claude, app) el 2026-12-11: CC BY 4.0 sin excepción para la Tierra.
+
+## Asteroides
+- Hechos para este sitio con `tools/blender/asteroids.py` (procedurales). Decodificador meshoptimizer (MIT, Arseny Kapoulkine) servido en el chunk de rocas.
+
 ## Código y fuentes
 | Recurso | Autor | Licencia | Dónde |
 |---|---|---|---|
@@ -33,4 +42,4 @@ Los créditos de los sitios de muestra van aparte, en `/samples/credits` (`src/l
 - KTX2: encoder WASM de Basis Universal (Apache-2.0) — pendiente de decidir cómo se instala (ver la ficha `docs/features/2026-12-10-cielo-real.md`).
 
 ## Pendiente
-- Texturas de los planetas (plan hero-realista): se agregan aquí y en `/credits` cuando entren.
+- (nada)

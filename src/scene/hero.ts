@@ -14,6 +14,7 @@
  * Colores: todos salen de tokens.css (--scene-*, --color-*).
  */
 import {
+  AdditiveBlending,
   BackSide,
   BufferGeometry,
   CircleGeometry,
@@ -40,16 +41,22 @@ import {
   ShaderMaterial,
   SphereGeometry,
   Vector3,
+  Vector4,
   WebGLRenderer,
   type Material,
 } from 'three';
 import { rng } from '../lib/sky';
+import { createStorms, STORM } from '../lib/storms';
 import { BRIGHT_STARS, starDirection } from '../lib/celestial';
 import { BELT_W0, CAM_AU, PLANETS, frameElongation, SUN_R, SUN_ROT_DAYS, dayAt, dist, longitude, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
 import { DEFAULTS, Stepper, createBodies, type Body, type Lane, type Vec2 } from '../lib/sim';
 import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
 import type { ZoomHandle } from './zoom';
 import type { SkyMap } from './skymap';
+import type { RockKit } from './rocks';
+import type { PlanetKit } from './planets';
+
+const HERO_DEBUG = import.meta.env.PUBLIC_HERO_DEBUG === '1';
 
 export interface HeroOptions {
   canvas: HTMLCanvasElement;
@@ -104,6 +111,11 @@ const HALO_REACH = 1.6;
 const HALO_SCALE_SMALL = 1.5;
 /** Margen mínimo (px) entre el borde del halo y la placa del texto. */
 const HALO_GAP = 16;
+/** Eje de giro de las manchas (deriva de las regiones activas). */
+const Y_AXIS = new Vector3(0, 1, 0);
+/** Alcance máximo de una CME (radios): el plano de la corona mide 2.1 de radio; en móvil, menos. */
+const CME_REACH = 2.0;
+const CME_REACH_SMALL = 1.8;
 const NEAR0 = 4.4;
 const NEAR1 = 6;
 
@@ -237,31 +249,94 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
                  mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
     float fbm(vec3 p) { float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * n3(p); p *= 2.03; a *= .5; } return s; }`;
   const spots = Array.from({ length: 5 }, () => new Vector3(rr(-1, 1), rr(-0.35, 0.35), rr(-1, 1)).normalize());
+  // Regiones activas que se mueven: cada mancha deriva en longitud con su propio ritmo (además del
+  // giro del Sol), como la rotación diferencial vista de cerca.
+  const spotDrift = spots.map(() => rr(-0.03, 0.03));
+  // Tormentas (src/lib/storms.ts): arcos, fulguraciones y CME programados en CPU; aquí solo uniforms.
+  const storms = createStorms(rng(20261211));
+  const uLoops = { value: Array.from({ length: STORM.loops }, () => new Vector4(0, -1, 0, 0)) };
+  const uCme = { value: new Vector4() };
+  const uFlare = { value: new Vector4(0, 0, 1, 0) };
+  const uGlow = { value: 1 };
+  const uCmeMax = { value: 2 };
   const sunMat = new ShaderMaterial({
     uniforms: {
       uTime: sunTime,
-      uCore: { value: col('--scene-sun-core') },
-      uSun: { value: col('--scene-sun') },
-      uEdge: { value: col('--scene-sun-rim') },
-      uSpot: { value: col('--scene-sun-spot') },
       uSpots: { value: spots },
+      uFlare,
     },
     vertexShader: /* glsl */ `varying vec3 vO, vV;
       void main() { vO = normalize(position); vV = normalize(normalMatrix * normal);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uCore, uSun, uEdge, uSpot, uSpots[5]; varying vec3 vO, vV;
+    // Sol naranja estilizado (licencia artística, ver /credits: desde el espacio el Sol es blanco), con
+    // la física del realista: núcleo amarillo-naranja que baja a un naranja profundo en el borde,
+    // oscurecimiento del limbo de Eddington-Barbier (u = 0.6), granulación que hierve, fáculas y
+    // manchas con umbra y penumbra. Regiones activas (plages) que laten alrededor de las manchas y
+    // fulguraciones: destello breve de dos cintas junto a una mancha (uFlare = dirección, intensidad).
+    fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uSpots[5]; uniform vec4 uFlare; varying vec3 vO, vV;
       ${NOISE}
+      vec3 h33(vec3 p) {
+        p = vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6)));
+        return fract(sin(p) * 43758.5453);
+      }
+      // distancias F1 y F2 a puntos de celda que orbitan (la convección cambia sin saltos)
+      vec2 vor(vec3 x, float t) {
+        vec3 i = floor(x), f = fract(x);
+        float d1 = 8., d2 = 8.;
+        for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int k = -1; k <= 1; k++) {
+          vec3 g = vec3(float(k), float(y), float(z));
+          vec3 o = h33(i + g);
+          vec3 r = g + .5 + .45 * sin(t + 6.2831 * o) - f;
+          float d = dot(r, r);
+          if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+        }
+        return vec2(sqrt(d1), sqrt(d2));
+      }
       void main() {
         float mu = clamp(vV.z, 0., 1.);                       // 1 al centro del disco, 0 en el limbo
-        float g = fbm(vO * 13. + vec3(0., uTime * .12, uTime * .07)); // granulación que hierve
-        float b = fbm(vO * 3.2 - vec3(uTime * .03));                  // supergránulos
-        // disco: limbo más oscuro y granulación en punteado fino que hierve
-        vec3 c = mu > .32 ? uSun : uEdge;
-        if (mu > .5 && g + .25 * b > .78) c = uCore;
-        if (mu > .2 && mu <= .32 && g > .7) c = uSun;
-        float sp = 0.;
-        for (int i = 0; i < 5; i++) sp = max(sp, dot(vO, uSpots[i]));
-        if (sp > .988) c = uSpot * .7; else if (sp > .978) c = uSpot;
+        // convección que hierve: celdas de Voronoi animadas sobre coordenadas deformadas con fbm (domain
+        // warping), carriles oscuros naranja-rojizo entre celdas brillantes, vetas de plasma que serpentean
+        // (fbm crestado) y grano fino. Contraste alto, como los diagramas clásicos del sistema solar.
+        vec3 w = vec3(fbm(vO * 2.6 + uTime * .035), fbm(vO * 2.6 + 5.2 - uTime * .03), fbm(vO * 2.6 + 9.1 + uTime * .04));
+        float fine0 = fbm(vO * 34. + w * 3. + uTime * .08), fine = fine0;
+        float big = fbm(vO * 1.7 + w * 1.5 - uTime * .02);   // manchas grandes más oscuras y más calientes
+        vec2 v = vor(vO * 6.5 + (w - .5) * 3.4, uTime * .3);
+        float cell = smoothstep(.0, .65, v.y - v.x + .12 * (fine0 - .5));  // 0 en los carriles, 1 dentro de la celda
+        float rv = 1. - abs(2. * fbm(vO * 4.2 + w * 2.8 + vec3(uTime * .05, 0., -uTime * .03)) - 1.);
+        float vein = pow(rv, 7.);
+        float heat = (cell * (.55 + .45 * (1. - v.x)) * (.7 + .6 * fine) + vein * .5) * (.68 + .75 * big);
+        vec3 c = mix(vec3(.45, .05, .003), vec3(1., .34, .04), smoothstep(.05, .6, heat));
+        c = mix(c, vec3(1., .66, .2), smoothstep(.62, 1.15, heat));
+        // limbo: más oscuro y rojizo hacia el borde (Eddington-Barbier, u = 0.6)…
+        float I = (1. - .6 * (1. - sqrt(mu)));
+        c *= mix(vec3(.62, .4, .3), vec3(1.), I);
+        // …con un filo amarillo brillante y un poco de bruma justo en el borde
+        c += vec3(1., .62, .16) * pow(1. - mu, 5.) * .75;
+        // distancia de cuerda al centro de cada mancha: dot() tan cerca de 1 pierde precisión en mediump
+        // y las manchas salen poligonales
+        float sp = 9., act = 0.;
+        vec3 o = normalize(vO);
+        float sn = fbm(vO * 22.) - .5;
+        for (int i = 0; i < 5; i++) {
+          float d = length(o - uSpots[i]);
+          sp = min(sp, d + .02 * sn * (1. + .5 * float(i - 2)));     // manchas irregulares, no círculos
+          // plage: brillo irregular alrededor de cada mancha, que late a su ritmo
+          act += (1. - smoothstep(.08, .24, d)) * (.6 + .4 * sin(uTime * (.5 + .13 * float(i)) + float(i) * 2.1));
+        }
+        c += vec3(.22, .1, .02) * act * smoothstep(.45, .75, fbm(vO * 18. + uTime * .05));
+        float pen = 1. - smoothstep(.075, .095, sp), umb = 1. - smoothstep(.048, .06, sp);
+        c *= mix(1., mix(.45, .12, umb), pen);
+        // fulguración: núcleo cegador y dos cintas que se separan mientras dura
+        if (uFlare.w > 0.) {
+          float fd = length(o - uFlare.xyz);
+          float sep = .02 + .05 * (1. - uFlare.w);
+          vec3 ax = normalize(cross(uFlare.xyz, vec3(0., 1., 0.)));
+          float across = dot(o - uFlare.xyz, ax);
+          float rib = exp(-pow((abs(across) - sep) / .012, 2.)) * (1. - smoothstep(.03, .09, fd));
+          float core = exp(-fd * fd / .002);
+          float fil = .6 + .8 * fbm(vO * 60. + uTime);
+          c += vec3(1., .86, .55) * (core * 2.2 + rib * 1.6 * fil + exp(-fd * fd / .03) * .7) * uFlare.w;
+        }
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }`,
@@ -276,36 +351,146 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const haloPulse = { value: reduceMotion.matches ? 0 : 1 };
   const onReduce = () => { haloPulse.value = reduceMotion.matches ? 0 : 1; };
   reduceMotion.addEventListener('change', onReduce);
+  // Corona naranja (aditiva) que respira y pulsa con cada fulguración, espículas, llamaradas que suben y
+  // se disuelven, arcos magnéticos (loops) que crecen, brillan y colapsan, y CME: una burbuja de plasma
+  // de tres partes (frente brillante, cavidad oscura, núcleo) que sale del borde y se desvanece.
+  // Todo procedural en el plano que mira a la cámara, sin partículas. Halo, llamaradas y arcos terminan
+  // en HALO_REACH (con uScale); solo la CME pasa de ahí, hasta uCmeMax (fitHalo: nunca a la placa).
   const coronaMat = new ShaderMaterial({
-    uniforms: { uTime: sunTime, uScale: haloScale, uPulse: haloPulse, uIn: { value: col('--scene-sun-light') }, uOut: { value: col('--scene-corona') }, uFlame: { value: col('--scene-sun') }, uFlame2: { value: col('--scene-sun-rim') } },
+    uniforms: { uTime: sunTime, uScale: haloScale, uPulse: haloPulse, uLoops, uCme, uCmeMax, uGlow },
     vertexShader: /* glsl */ `varying vec2 vU; void main() { vU = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: /* glsl */ `uniform float uTime, uScale, uPulse; uniform vec3 uIn, uOut, uFlame, uFlame2; varying vec2 vU;
+    fragmentShader: /* glsl */ `uniform float uTime, uScale, uPulse, uCmeMax, uGlow; uniform vec4 uLoops[${STORM.loops}], uCme; varying vec2 vU;
       ${NOISE}
       void main() {
-        float r = length(vU) * 2.1;                           // en radios solares
-        // fuera del disco el halo se encoge con uScale (en el disco, r queda igual)
-        if (r > 1.) r = 1. + (r - 1.) * uScale;
+        float r0 = length(vU) * 2.1;                          // en radios solares, sin encoger
+        // bajo el disco: la esfera opaca lo tapa, pero con perspectiva su silueta no cae justo en r = 1;
+        // pintar un poco hacia dentro evita una media luna sin corona en el limbo
+        if (r0 < .9) discard;
+        float r = 1. + (r0 - 1.) * uScale;                    // uScale > 1 lo encoge
+        float t = max(r - 1., 0.) / ${(HALO_REACH - 1).toFixed(2)};
         float a = atan(vU.y, vU.x);
-        vec3 ring = vec3(cos(a), sin(a), 0.) * 2.2;
-        // llamaradas: lenguas que crecen y se apagan en el limbo
-        float f = fbm(ring + vec3(0., 0., uTime * .35));
-        float flame = 1. + .55 * pow(f, 3.);
-        vec3 c;
-        if (r < flame) c = r < 1. + .5 * (flame - 1.) ? uFlame : uFlame2;
-        else {
-          // corona: rayos lentos y una caída por bandas (sin difuminado)
-          float rays = .7 + .6 * fbm(ring * .7 + vec3(0., 0., uTime * .05));
-          float k = rays / (r * r) * (.92 + .08 * uPulse * sin(uTime * .8));
-          if (k < .5) discard;
-          c = k > .78 ? uIn * .7 + uOut * .2 : uOut * .55;
+        vec3 c = vec3(0.);
+        if (t < 1.) {
+          vec3 ring = vec3(cos(a), sin(a), 0.) * 2.2;
+          // corona: respira con un periodo de ~9 s y pulsa con las fulguraciones; el limbo siempre brilla más
+          float breath = 1. + .12 * uPulse * sin(uTime * .7);
+          float rays = .75 + .5 * fbm(ring * .7 + vec3(0., 0., uTime * .05));          // serpentinas
+          float k = exp(-t * 5.5 / breath) * (1. - t) * rays * breath * (1. + .5 * (uGlow - 1.));
+          c = vec3(1., .4, .07) * k * .36;
+          // espículas: un borde fino que hierve
+          float sp = fbm(ring * 3. + vec3(0., 0., uTime * .3));
+          c += vec3(1., .36, .05) * smoothstep(.45, .75, sp) * (1. - smoothstep(0., .07, t)) * .35 * uGlow;
+          // llamaradas: 11 sectores, cada uno con su ciclo de 9–17 s; en cada ciclo ~7 de cada 10
+          // encienden (altura, inclinación y forma nuevas): la lengua sube, se deshilacha y se disuelve.
+          // Se evalúan el sector propio y los vecinos para que una lengua inclinada no se corte
+          float h = max(r - 1., 0.);                          // altura sobre el limbo, en radios
+          float s = a / 6.2831853 * 11.;
+          float fl = 0., base = 0.;
+          for (int j = -1; j <= 1; j++) {
+            float id = floor(s) + float(j);
+            float m = mod(id, 11.);                           // ±π caen en el mismo sector
+            float sd = h3(vec3(m, 4.1, 9.7)), sd2 = h3(vec3(m, 1.3, 2.9));
+            float cyc = uTime * (.06 + .05 * sd) + sd2;
+            float life = fract(cyc), k3 = h3(vec3(m, floor(cyc), 5.5)), k4 = h3(vec3(floor(cyc), m, 8.3));
+            float on = step(.3, k3);                          // ~7 de cada 10 ciclos encienden
+            float H = (.18 + .38 * k4) * smoothstep(0., .5, life);
+            float fade = on * smoothstep(0., .1, life) * (1. - smoothstep(.5, 1., life));
+            float u = h / max(H, .001);                       // 0 en la base, 1 en la punta
+            float x = s - (id + .5 + (k4 - .5) * .5);
+            x -= (k3 - .65) * 2.5 * h + .03 * sin(h * 11. - uTime * .8 + sd * 6.);
+            float w = (.1 + .12 * sd2) * (1. - .6 * clamp(u, 0., 1.));
+            float body = (1. - smoothstep(.25, 1., abs(x) / w)) * (1. - smoothstep(.55, 1., u));
+            float n = fbm(vec3(x * 4., h * 7. - uTime * .5, floor(cyc) * 3.1 + sd * 17.));
+            float q = body * max(smoothstep(.35, .75, n + .2 * (1. - u)), .7 * (1. - u) * (1. - u)) * fade * (1. - .6 * clamp(u, 0., 1.));
+            fl += q * (.55 + .7 * n);                         // filamentos: brillo desigual por dentro
+            base += q * (1. - clamp(u, 0., 1.));
+          }
+          fl = min(fl, 1.) * (.8 + .4 * n3(vec3(a * 2., uTime * .25, 3.)));  // intensidad que varía
+          c += mix(vec3(.7, .12, .02), vec3(1., .45, .08), clamp(base, 0., 1.)) * fl * 1.05;
+          // arcos magnéticos: elipse (en ángulo × altura) apoyada en el limbo; el plasma corre por el tubo
+          float lp = 0., hot = 0.;
+          for (int i = 0; i < ${STORM.loops}; i++) {
+            vec4 L = uLoops[i];
+            if (L.y < 0.) continue;
+            float da = mod(a - L.x + 3.14159, 6.28318) - 3.14159;
+            if (abs(da) > L.w * 1.3) continue;
+            float lf = L.y;
+            float HL = L.z * smoothstep(0., .35, lf) * (1. - .6 * smoothstep(.72, 1., lf));   // crece y colapsa
+            float br = smoothstep(0., .12, lf) * (1. - smoothstep(.78, 1., lf));
+            float peak = smoothstep(.3, .5, lf) * (1. - smoothstep(.5, .72, lf));
+            vec2 e = vec2(da / L.w, h / max(HL, .01));
+            float er = length(e), ph = atan(e.y, abs(e.x) + .0001);
+            // dos o tres hebras finas y deshilachadas, no un tubo macizo
+            float n = n3(vec3(ph * 4. - uTime * 1.6 * sign(e.x), er * 3., L.x * 13.));
+            float tube = 0.;
+            for (int k = 0; k < 3; k++) {
+              float off = (float(k) - 1.) * .09 + .03 * sin(ph * 6. + float(k) * 2. + uTime * .7);
+              float th = .045 + .02 * h3(vec3(L.x, float(k), 2.));
+              tube += (1. - smoothstep(th * .3, th, abs(er - 1. - off))) * (.5 + .5 * h3(vec3(L.x * 3., float(k), 7.)));
+            }
+            tube = tube * (.35 + .65 * smoothstep(.15, .75, n)) + .3 * exp(-abs(er - 1.) / .18);  // hebras + resplandor
+            tube *= smoothstep(0., .015, h) * (1. - .45 * e.y);  // nace del borde; la cima, más tenue
+            float v = tube * br * (1. + .8 * peak);
+            lp += v;
+            hot += v * peak;
+          }
+          c += mix(vec3(.9, .24, .03), vec3(1., .62, .22), clamp(hot, 0., 1.)) * min(lp, 1.4) * .8;
         }
-        // sin return temprano: las llamaradas también pasan por la conversión de color
+        // CME: frente brillante que se expande, cavidad oscura y núcleo, con filamentos; avanza en radios
+        // sin encoger y se desvanece del todo antes de uCmeMax
+        if (uCme.w > 0. && r0 < uCmeMax) {
+          float p = uCme.y;
+          vec2 dir = vec2(cos(uCme.x), sin(uCme.x));
+          vec2 q = vU * 2.1;
+          float front = 1. + (uCmeMax - .95) * pow(p, .75);
+          float Rb = ((front - 1.) * .55 + .08) * uCme.z;
+          vec2 cc = dir * (front - Rb);
+          float d = length(q - cc) / Rb;
+          float side = dot(normalize(q - cc + 1e-4), dir);
+          float n = fbm(vec3(q * 5. - dir * p * 4., uTime * .4));
+          // frente difuso y ancho con filamentos radiales; núcleo tenue detrás de la cavidad
+          float rad = fbm(vec3(atan(q.y - cc.y, q.x - cc.x) * 5., p * 2., 7.));
+          float shell = (1. - smoothstep(0., .3 + .2 * n, abs(d - .95 - .1 * rad))) * smoothstep(-.5, .5, side);
+          shell += .25 * (1. - smoothstep(.0, .95, d)) * smoothstep(0., .8, side);   // velo dentro del frente
+          float core = .6 * exp(-pow(length(q - dir * (front - Rb * 1.3)) / (Rb * .3), 2.));
+          float fade = smoothstep(0., .06, p) * (1. - smoothstep(.45, 1., p)) * (1. - smoothstep(uCmeMax - .15, uCmeMax, r0));
+          float cme = (shell * (.35 + 1.1 * n * rad) + core * (.3 + .8 * n)) * fade;
+          c += mix(vec3(1., .32, .05), vec3(1., .6, .2), clamp(shell * fade, 0., 1.)) * cme * 1.6;
+        }
+        if (c.r + c.g + c.b < .003) discard;
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }`,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
   });
   const corona = new Mesh(new PlaneGeometry(SUN_R * 4.2, SUN_R * 4.2), coronaMat);
   corona.renderOrder = -1;
+  // Tormentas: copia el estado del programador a los uniforms (cada cuadro; con reduced-motion el
+  // reloj del Sol no avanza y todo queda quieto). La fulguración cae en la mancha que mejor se ve.
+  let flareId = -1;
+  const toCam = new Vector3(), sDir = new Vector3();
+  const stormStep = (dt: number) => {
+    const st = storms.update(sunTime.value);
+    if (haloPulse.value) spots.forEach((s, i) => s.applyAxisAngle(Y_AXIS, spotDrift[i]! * dt));
+    for (let i = 0; i < STORM.loops; i++) uLoops.value[i]!.fromArray(st.loops, i * 4);
+    uCme.value.fromArray(st.cme);
+    uGlow.value = st.glow;
+    if (st.flareId !== flareId) {
+      flareId = st.flareId;
+      toCam.copy(pcam.position).normalize();
+      let best = -2;
+      for (const s of spots) {
+        const f = sDir.copy(s).applyQuaternion(sunMesh.quaternion).dot(toCam);
+        if (f > best) { best = f; uFlare.value.set(s.x, s.y, s.z, 0); }
+      }
+      // junto a la mancha, no encima
+      sDir.set(uFlare.value.x + rr(-0.06, 0.06), uFlare.value.y + rr(-0.06, 0.06), uFlare.value.z + rr(-0.06, 0.06)).normalize();
+      uFlare.value.set(sDir.x, sDir.y, sDir.z, 0);
+    }
+    uFlare.value.w = st.flare;
+  };
   solar.add(corona, sunMesh);
   await pause();
 
@@ -318,7 +503,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     mars: (n, P) => (Math.abs(n.y) > 0.92 ? P[2]! : Math.sin(n.x * 3.3 + 2) * Math.cos(n.z * 4.4) + 0.4 * Math.sin(n.y * 5) > 0.5 ? P[1]! : P[0]!),
   };
 
-  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; orbit: Line }
+  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; orbit: Line; ring: Mesh | null }
   const placed: Placed[] = [];
   const orbitMat = new LineBasicMaterial({ color: col('--scene-orbit'), transparent: true, opacity: 0.9 });
   for (const p of PLANETS) {
@@ -331,6 +516,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     axis.add(spin);
     axis.rotation.z = MathUtils.degToRad(p.tilt);
     axis.scale.setScalar(r);
+    let ringMesh: Mesh | null = null;
     if (p.ring) {
       const [a, b] = pal(`--scene-ring-${p.id}`);
       const rg = new RingGeometry(1.3, 2.25, 56, 3);
@@ -345,6 +531,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       const ring = new Mesh(rg, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }));
       ring.rotation.x = Math.PI / 2;
       axis.add(ring);
+      ringMesh = ring;
     }
     const R = dist(p.a);
     const pts: number[] = [];
@@ -356,7 +543,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     og.setAttribute('position', new Float32BufferAttribute(pts, 3));
     const orbit = new Line(og, orbitMat);
     solar.add(axis, orbit);
-    placed.push({ p, r: R, axis, spin, orbit });
+    placed.push({ p, r: R, axis, spin, orbit, ring: ringMesh });
     await pause();
   }
 
@@ -458,7 +645,11 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const beltMesh = new InstancedMesh(beltGeo, celSolar, BELT);
   const beltInk = new InstancedMesh(beltGeo, ink, BELT);
   beltMesh.frustumCulled = beltInk.frustumCulled = false;
-  solar.add(beltInk, beltMesh);
+  // En un grupo: el alejamiento lo oculta entero, y las rocas de Blender reemplazan a estas dentro.
+  const beltGroup = new Group();
+  beltGroup.add(beltInk, beltMesh);
+  solar.add(beltGroup);
+  let realBelt: ReturnType<RockKit['belt']> | null = null;
   const belt = Array.from({ length: BELT }, () => {
     const r = dist(rr(2.15, 3.3));
     return {
@@ -481,11 +672,13 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       const k = b.size * MathUtils.smoothstep(V.distanceTo(pcam.position), NEAR0, NEAR1);
       Q.setFromAxisAngle(b.ax, b.spin * seconds);
       M.compose(V, Q, SC.copy(b.sq).multiplyScalar(k));
+      if (realBelt) { realBelt.set(i, M); continue; }
       beltMesh.setMatrixAt(i, M);
       M.compose(V, Q, SC.multiplyScalar(1 + (0.012 / Math.max(k, 0.012)) * 0.9));
       beltInk.setMatrixAt(i, M);
     }
-    beltMesh.instanceMatrix.needsUpdate = beltInk.instanceMatrix.needsUpdate = true;
+    if (realBelt) realBelt.commit();
+    else beltMesh.instanceMatrix.needsUpdate = beltInk.instanceMatrix.needsUpdate = true;
   };
 
   await pause();
@@ -633,6 +826,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       m.scale.set(b.axes[0] * s, b.axes[1] * s, b.axes[2] * s);
       fg.add(m);
       rockMeshes.push(m);
+      if (rockKit) useRealRock(m, i);
     });
   };
 
@@ -663,14 +857,99 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     else requestIdleCallback(go, { timeout: 2000 });
   };
 
+  /** Luz del Sol para los materiales realistas: el tinte del estilo toon, 70 % hacia el blanco (≈ 5800 K). */
+  const realSun = () => col('--scene-sun-light').lerp(new Color(1, 1, 1), 0.7);
+
+  // ---------- asteroides de Blender (chunk aparte) ----------
+  // Solo en la escena animada, en tiempo libre después del primer cuadro: primero se ven las
+  // rocas procedurales de color plano y luego se cambian por las del GLB (meshopt + KTX2).
+  let rockKit: RockKit | null = null;
+  let rockMat: ShaderMaterial | null = null;
+  const useRealRock = (m: Mesh, i: number) => {
+    m.geometry = rockKit!.geos[i % rockKit!.geos.length]!;
+    m.material = rockMat!;
+    for (const c of m.children) c.visible = false; // sin el contorno de tinta del estilo toon
+  };
+  const loadRocks = () => {
+    const go = () =>
+      import('./rocks')
+        .then(({ loadRocks: load }) => load(renderer))
+        .then((kit) => {
+          if (dead()) return kit.dispose();
+          rockKit = kit;
+          const tint = realSun();
+          realBelt = kit.belt(BELT, kit.material(sunWorld, tint));
+          beltGroup.remove(beltMesh, beltInk);
+          beltGroup.add(...realBelt.meshes);
+          rockMat = kit.material(sunOrtho, tint);
+          rockMeshes.forEach(useRealRock);
+          canvas.dataset.rocks = 'ready'; // señal para las pruebas
+          if (!running) draw();
+        })
+        .catch(() => {}); // sin GLB: se quedan las procedurales
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 0);
+  };
+
+  // ---------- planetas con texturas reales (chunk aparte) ----------
+  // Igual que las rocas: color plano primero y la textura KTX2 cuando llega; solo en la escena animada.
+  let planetKit: PlanetKit | null = null;
+  const loadPlanetTex = () => {
+    const go = () =>
+      import('./planets')
+        .then(({ loadPlanets }) =>
+          loadPlanets(renderer, {
+            small, sun: sunWorld, tint: realSun(),
+            targets: placed.map((q) => ({ id: q.p.id, a: q.p.a, spin: q.spin, ring: q.ring, radius: () => q.axis.scale.x })),
+          }),
+        )
+        .then((kit) => {
+          if (dead()) return kit.dispose();
+          planetKit = kit;
+          canvas.dataset.planets = 'ready'; // señal para las pruebas
+          if (!running) draw();
+        })
+        .catch(() => {}); // sin texturas: se quedan los colores planos
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 0);
+  };
+
+  // Solo para revisar materiales y sacar capturas: en un build con PUBLIC_HERO_DEBUG=1 (el de producción
+  // lo elimina). window.__heroDebug.focus('earth', 4) → a 4 radios, con el lado de día a la vista.
+  // En `astro dev` no sirve: el worker del lector KTX2 solo funciona empaquetado.
+  let debugCam: (() => void) | null = null;
+  if (HERO_DEBUG) {
+    const at = new Vector3(), dir = new Vector3();
+    (window as unknown as { __heroDebug: unknown }).__heroDebug = {
+      focus(id: string, radii = 4, side = 0.6) {
+        const q = placed.find((x) => x.p.id === id);
+        if (!q) return;
+        debugCam = () => {
+          q.axis.getWorldPosition(at);
+          const r = q.axis.scale.x;
+          // entre el Sol y un costado: se ve el día, el terminador y algo de noche
+          dir.copy(at).negate().normalize().applyAxisAngle(new Vector3(0, 1, 0), side).add(new Vector3(0, 0.25, 0)).normalize();
+          pcam.position.copy(at).addScaledVector(dir, r * radii);
+          pcam.near = r * 0.2;
+          pcam.lookAt(at);
+          pcam.updateProjectionMatrix();
+        };
+        draw();
+      },
+      off() { debugCam = null; },
+    };
+  }
+
   let cursor: Vec2 | null = null;
   /** Rocas con física: 1 en el cinturón, 0 cuando la cámara ya salió (y su simulación se detiene). */
   const rockFade = () => 1 - MathUtils.smoothstep(prog, 0.04, 0.22);
   const draw = () => {
     placePlanets();
-    if (beltMesh.visible) placeBelt();
+    planetKit?.update(seconds);
+    if (beltGroup.visible) placeBelt();
     const fade = rockFade();
     celRock.uniforms.uA!.value = rockInk.opacity = fade;
+    if (rockMat) rockMat.uniforms.uA!.value = fade;
     bodies.forEach((b, i) => {
       const m = rockMeshes[i]!;
       m.visible = fade > 0;
@@ -680,6 +959,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     well.visible = !!cursor && fade > 0;
     if (cursor) well.position.set(cursor.x, cursor.y, 5);
     zoom?.update(prog);
+    if (HERO_DEBUG) debugCam?.();
     renderer.setScissorTest(false);
     renderer.clear();
     if (frameH < ch) {
@@ -719,7 +999,8 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     const base = small ? HALO_SCALE_SMALL : 1;
     const c = canvas.getBoundingClientRect();
     const b = plateEl?.getBoundingClientRect();
-    if (!b || !b.width) { haloScale.value = base; return; }
+    const cmeCap = small ? CME_REACH_SMALL : CME_REACH;
+    if (!b || !b.width) { haloScale.value = base; uCmeMax.value = cmeCap; return; }
     const sx = ((V.x + 1) / 2) * w, sy = ((1 - V.y) / 2) * hc;
     const px = (fh / 2 / Math.tan(MathUtils.degToRad(FOV / 2))) * (SUN_R / pcam.position.length());
     const x0 = b.left - c.left, y0 = b.top - c.top;
@@ -727,6 +1008,8 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     const room = d - HALO_GAP - px; // px libres más allá del disco
     const need = (HALO_REACH - 1) * px; // alcance del halo fuera del disco con uScale = 1
     haloScale.value = room <= 0 ? 8 : Math.max(base, need / room);
+    // la CME puede pasar del halo, pero nunca entra a la placa (ni a HALO_GAP de ella)
+    uCmeMax.value = room <= 0 ? 1 : Math.min(cmeCap, 1 + room / px);
   };
 
   /**
@@ -796,7 +1079,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
           pcam, solar, corona, canvas, target0, RC, CAM_H, small,
           names: o.names ?? {},
           planets: placed.map((q) => ({ id: q.p.id, size: size(q.p.R), obj: q.axis })),
-          belt: [beltMesh, beltInk],
+          belt: [beltGroup],
           rock: col('--scene-rock'),
           frame: () => ({ w: cw, h: ch, f0: frame0 }),
           setFrame,
@@ -823,6 +1106,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     prev = t;
     seconds += dt;
     if (haloPulse.value) sunTime.value = t; // con reduced-motion el Sol queda quieto
+    stormStep(dt);
     if (o.frozen) {
       // Congelada: un cuadro y el bucle se detiene (resize y visibilidad lo vuelven a pintar).
       sky(0);
@@ -834,7 +1118,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     if (rockFade() > 0) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
     sky(dt);
     draw();
-    if (!ready) { ready = true; o.onReady?.(); loadSky(); }
+    if (!ready) { ready = true; o.onReady?.(); loadSky(); loadPlanetTex(); loadRocks(); }
     if (++tick % 15 === 0) readout();
     raf = requestAnimationFrame(loop);
   };
@@ -893,6 +1177,8 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     destroy() {
       zoom?.destroy();
       skyMap?.dispose();
+      rockKit?.dispose();
+      planetKit?.dispose();
       cancelAnimationFrame(raf);
       running = false;
       io.disconnect();
