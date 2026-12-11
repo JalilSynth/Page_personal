@@ -275,23 +275,51 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     // fulguraciones: destello breve de dos cintas junto a una mancha (uFlare = dirección, intensidad).
     fragmentShader: /* glsl */ `uniform float uTime; uniform vec3 uSpots[5]; uniform vec4 uFlare; varying vec3 vO, vV;
       ${NOISE}
+      vec3 h33(vec3 p) {
+        p = vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6)));
+        return fract(sin(p) * 43758.5453);
+      }
+      // distancias F1 y F2 a puntos de celda que orbitan (la convección cambia sin saltos)
+      vec2 vor(vec3 x, float t) {
+        vec3 i = floor(x), f = fract(x);
+        float d1 = 8., d2 = 8.;
+        for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int k = -1; k <= 1; k++) {
+          vec3 g = vec3(float(k), float(y), float(z));
+          vec3 o = h33(i + g);
+          vec3 r = g + .5 + .45 * sin(t + 6.2831 * o) - f;
+          float d = dot(r, r);
+          if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+        }
+        return vec2(sqrt(d1), sqrt(d2));
+      }
       void main() {
         float mu = clamp(vV.z, 0., 1.);                       // 1 al centro del disco, 0 en el limbo
-        float g = fbm(vO * 26. + vec3(0., uTime * .12, uTime * .07)); // granulación que hierve
-        float b = fbm(vO * 4. - vec3(uTime * .03));                   // supergránulos
-        // núcleo amarillo-naranja → borde naranja profundo (ni rojo ni amarillo plano)
-        vec3 hue = mix(vec3(.66, .09, .01), vec3(1., .48, .09), smoothstep(0., 1., mu));
-        float I = (1. - .6 * (1. - sqrt(mu)));                           // Eddington-Barbier en μ
-        vec3 c = hue * (.3 + .7 * I);
-        c *= .92 + .16 * g + .05 * b;
-        c += vec3(.14, .07, .015) * smoothstep(.62, .8, b) * (1. - mu);  // fáculas, visibles cerca del limbo
+        // convección que hierve: celdas de Voronoi animadas sobre coordenadas deformadas con fbm (domain
+        // warping), carriles oscuros naranja-rojizo entre celdas brillantes, vetas de plasma que serpentean
+        // (fbm crestado) y grano fino. Contraste alto, como los diagramas clásicos del sistema solar.
+        vec3 w = vec3(fbm(vO * 2.6 + uTime * .035), fbm(vO * 2.6 + 5.2 - uTime * .03), fbm(vO * 2.6 + 9.1 + uTime * .04));
+        float fine0 = fbm(vO * 34. + w * 3. + uTime * .08), fine = fine0;
+        float big = fbm(vO * 1.7 + w * 1.5 - uTime * .02);   // manchas grandes más oscuras y más calientes
+        vec2 v = vor(vO * 6.5 + (w - .5) * 3.4, uTime * .3);
+        float cell = smoothstep(.0, .65, v.y - v.x + .12 * (fine0 - .5));  // 0 en los carriles, 1 dentro de la celda
+        float rv = 1. - abs(2. * fbm(vO * 4.2 + w * 2.8 + vec3(uTime * .05, 0., -uTime * .03)) - 1.);
+        float vein = pow(rv, 7.);
+        float heat = (cell * (.55 + .45 * (1. - v.x)) * (.7 + .6 * fine) + vein * .5) * (.68 + .75 * big);
+        vec3 c = mix(vec3(.45, .05, .003), vec3(1., .34, .04), smoothstep(.05, .6, heat));
+        c = mix(c, vec3(1., .66, .2), smoothstep(.62, 1.15, heat));
+        // limbo: más oscuro y rojizo hacia el borde (Eddington-Barbier, u = 0.6)…
+        float I = (1. - .6 * (1. - sqrt(mu)));
+        c *= mix(vec3(.62, .4, .3), vec3(1.), I);
+        // …con un filo amarillo brillante y un poco de bruma justo en el borde
+        c += vec3(1., .62, .16) * pow(1. - mu, 5.) * .75;
         // distancia de cuerda al centro de cada mancha: dot() tan cerca de 1 pierde precisión en mediump
         // y las manchas salen poligonales
         float sp = 9., act = 0.;
         vec3 o = normalize(vO);
+        float sn = fbm(vO * 22.) - .5;
         for (int i = 0; i < 5; i++) {
           float d = length(o - uSpots[i]);
-          sp = min(sp, d);
+          sp = min(sp, d + .02 * sn * (1. + .5 * float(i - 2)));     // manchas irregulares, no círculos
           // plage: brillo irregular alrededor de cada mancha, que late a su ritmo
           act += (1. - smoothstep(.08, .24, d)) * (.6 + .4 * sin(uTime * (.5 + .13 * float(i)) + float(i) * 2.1));
         }
@@ -347,7 +375,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
           // corona: respira con un periodo de ~9 s y pulsa con las fulguraciones; el limbo siempre brilla más
           float breath = 1. + .12 * uPulse * sin(uTime * .7);
           float rays = .75 + .5 * fbm(ring * .7 + vec3(0., 0., uTime * .05));          // serpentinas
-          float k = exp(-t * 5.5 / (breath * uGlow)) * (1. - t) * rays * breath * uGlow;
+          float k = exp(-t * 5.5 / breath) * (1. - t) * rays * breath * (1. + .5 * (uGlow - 1.));
           c = vec3(1., .4, .07) * k * .36;
           // espículas: un borde fino que hierve
           float sp = fbm(ring * 3. + vec3(0., 0., uTime * .3));

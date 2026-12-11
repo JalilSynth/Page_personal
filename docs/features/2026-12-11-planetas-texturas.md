@@ -57,6 +57,14 @@ estado: experimental
   hasta la placa − 16 px) que calcula `fitHalo`; se desvanece del todo antes de ese borde.
 - Reduced-motion: reloj del Sol quieto ⇒ eventos congelados (el cuadro fijo ya trae arcos).
 
+## Textura dinámica del Sol (Jalil, 2026-12-11: «le falta una textura dinámica, se ve fuera de lugar»)
+- Referencia: el diagrama clásico del sistema solar (Sol de fuego muy texturizado). Procedural, sin
+  textura horneada: celdas de Voronoi 3D animadas (los puntos orbitan) sobre coordenadas con domain
+  warping de fbm, carriles naranja-rojizo entre celdas brillantes, vetas de plasma (fbm crestado), grano
+  fino y manchas grandes de temperatura. Limbo oscurecido con un filo amarillo y bruma en el borde;
+  manchas irregulares. Tormentas sin cambio (el pulso de la fulguración ya no ensancha el halo).
+- Póster SVG: `feTurbulence` sobre el disco para el mismo aspecto sin WebGL.
+
 ## Pruebas
 - `src/lib/exposure.test.ts`, `src/lib/ktx2-format.test.ts` (alfa).
 - `e2e/planets.spec.ts`: llegan después del LCP sin errores; móvil solo 1K y < 2 MB; reduced-motion no baja nada.

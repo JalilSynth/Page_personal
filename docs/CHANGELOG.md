@@ -53,3 +53,4 @@
 - 2026-12-11 · hero · Planetas con texturas reales de Solar System Scope (CC BY 4.0): KTX2 perezoso (1K móvil, 788 KB; 2K en pantallas grandes), Tierra con día/noche/nubes/brillo del océano, anillo de Saturno con alfa y sombra, exposición 1/√a. Ficha: `docs/features/2026-12-11-planetas-texturas.md`.
 - 2026-12-11 · hero · Sol naranja estilizado (reemplaza al realista): limbo y granulación, corona que respira y llamaradas procedurales que suben y se disuelven; póster en naranja; nota de licencia artística en `/credits` ×5.
 - 2026-12-11 · hero · Tormentas solares: arcos magnéticos, fulguraciones y eyecciones de masa coronal con un programador probado (`src/lib/storms.ts`), regiones activas que se mueven y llamaradas más altas.
+- 2026-12-11 · hero · Superficie del Sol con textura dinámica: convección de Voronoi con domain warping, vetas de plasma y limbo con filo amarillo; póster con `feTurbulence`.
