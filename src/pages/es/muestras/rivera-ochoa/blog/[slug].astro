@@ -13,8 +13,8 @@ const who = personBySlug(a.author);
   <div class="wrap page">
     <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / <a href={`${BASE}/blog`}>Blog</a> / <span aria-current="page">Artículo</span></nav>
     <article class="article">
-      <p class="eyebrow">Artículo <span class="ejemplo">Ejemplo</span></p>
-      <h1>{a.title}</h1>
+      
+      <h1>{a.title} <span class="ejemplo">Ejemplo</span></h1>
       <p class="byline">Por {who.name} · <time datetime={a.date}>{dateEs(a.date)}</time> · {a.read} min de lectura</p>
       <div class="prose">{a.body.map((p) => <p>{p}</p>)}</div>
       <p class="notice">Artículo de ejemplo de un sitio de muestra. El autor es ficticio, el texto es general y no constituye asesoría contable, fiscal ni legal.</p>

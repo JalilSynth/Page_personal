@@ -2,7 +2,7 @@
 import type { Lang } from '../i18n/ui';
 import { isExtra, locales } from '../i18n/bundle';
 
-export type SampleSlug = 'tierra-alta' | 'clinica-alba' | 'grupo-basalto' | 'rivera-ochoa' | 'academia-polar' | 'cafecito-riquito';
+export type SampleSlug = 'tierra-alta' | 'clinica-alba' | 'grupo-basalto' | 'rivera-ochoa' | 'academia-polar' | 'cafecito-riquito' | 'ultraviola' | 'umbral-nori';
 
 export interface Sample {
   slug: SampleSlug;
@@ -82,6 +82,28 @@ export const samples: Sample[] = [
     url: '/es/muestras/cafecito-riquito',
     tags: { es: ['Menú con filtro', 'Pedido para recoger simulado', 'schema.org', 'llms.txt'], en: ['Filterable menu', 'Simulated pickup order', 'schema.org', 'llms.txt'] },
   },
+  {
+    slug: 'ultraviola',
+    name: 'Ultraviola',
+    sector: { es: 'Producto · audífonos (motion site)', en: 'Product · headphones (motion site)' },
+    blurb: {
+      es: 'Audífonos ficticios: recorrido 3D por capítulos al hacer scroll, puntos anclados al modelo, luces RGB en shader y respaldo fijo.',
+      en: 'Fictional headphones: scroll-driven 3D tour in chapters, model-anchored callouts, RGB lights in a shader and a static fallback.',
+    },
+    url: '/es/muestras/ultraviola',
+    tags: { es: ['3D con scroll', 'three.js', 'Blender', 'Respaldo sin 3D'], en: ['Scroll 3D', 'three.js', 'Blender', 'No-3D fallback'] },
+  },
+  {
+    slug: 'umbral-nori',
+    name: 'Umbral Nori',
+    sector: { es: 'Restaurante · sushi de autor (motion site)', en: 'Restaurant · signature sushi (motion site)' },
+    blurb: {
+      es: 'Sushi ficticio: carta giratoria con pestañas y filtro, vista explosionada de cada platillo por capas, precios en MXN y alérgenos.',
+      en: 'Fictional sushi bar: rotating menu with tabs and filter, layer-by-layer exploded view of each dish, MXN prices and allergens.',
+    },
+    url: '/es/muestras/umbral-nori',
+    tags: { es: ['Carrusel 3D en CSS', 'Vista explosionada', 'Alérgenos', 'schema.org'], en: ['CSS 3D carousel', 'Exploded view', 'Allergens', 'schema.org'] },
+  },
 ];
 
 export interface Credit {
@@ -94,6 +116,38 @@ export interface Credit {
 }
 
 export const credits: Credit[] = [
+  {
+    resource: { es: 'Barlow Condensed (600, subconjunto latino)', en: 'Barlow Condensed (600, Latin subset)' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Jeremy Tribby',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/jpt/barlow',
+    use: { es: 'Títulos de Ultraviola, vía @fontsource/barlow-condensed', en: 'Ultraviola headings, via @fontsource/barlow-condensed' },
+  },
+  {
+    resource: { es: 'Lexend (400, subconjunto latino)', en: 'Lexend (400, Latin subset)' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'Bonnie Shaver-Troup, Thomas Jockin y colaboradores',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/googlefonts/lexend',
+    use: { es: 'Texto de Ultraviola, vía @fontsource/lexend', en: 'Ultraviola body text, via @fontsource/lexend' },
+  },
+  {
+    resource: { es: 'Modelo 3D (Blender por código) y renders de Ultraviola', en: 'Ultraviola 3D model (scripted Blender) and renders' },
+    type: { es: 'Modelo 3D e imágenes (Blender, por código)', en: '3D model and images (Blender, procedural)' },
+    author: 'J. Muñoz Robles (generados por código)',
+    license: 'Propios, sin restricciones (CC0)',
+    url: 'https://www.blender.org/',
+    use: { es: 'Escena 3D, póster e imágenes fijas de Ultraviola', en: 'Ultraviola 3D scene, poster and still images' },
+  },
+  {
+    resource: { es: 'Ilustraciones provisionales de Umbral Nori (13 platillos por capas, logo)', en: 'Umbral Nori provisional illustrations (13 layered dishes, logo)' },
+    type: { es: 'Ilustración (SVG)', en: 'Illustration (SVG)' },
+    author: 'J. Muñoz Robles (generadas por código)',
+    license: 'Propias, sin restricciones (CC0)',
+    url: 'https://github.com/JalilSynth/Page_personal/blob/main/src/lib/umbral-nori-art.ts',
+    use: { es: 'Carta, vista explosionada y portada de Umbral Nori', en: 'Umbral Nori menu, exploded view and hero' },
+  },
   {
     resource: { es: 'Young Serif (400, subconjunto latino)', en: 'Young Serif (400, Latin subset)' },
     type: { es: 'Fuente tipográfica', en: 'Typeface' },

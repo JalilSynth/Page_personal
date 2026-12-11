@@ -2,7 +2,7 @@
  * Ilustraciones de «Clínica Alba»: SVG hechos por código (propios, sin fotos de personas ni bancos
  * de imágenes). Colores en atributos fill/stroke, no en style, para respetar la CSP.
  */
-import type { Doctor, Icon } from './clinica-alba';
+import type { Doctor, Icon, Space } from './clinica-alba';
 
 export function heroSvg(): string {
   return `<svg viewBox="0 0 520 440" role="img" aria-label="Ilustración: la fachada de una clínica con puerta de vidrio, una cruz azul y plantas en la entrada">
@@ -26,13 +26,14 @@ export function heroSvg(): string {
 }
 
 const glyph: Record<Icon, string> = {
-  general: '<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#14727a"/>',
-  pediatria: '<circle cx="12" cy="12" r="8" fill="none" stroke="#14727a" stroke-width="2.4"/><circle cx="9" cy="10.5" r="1.4" fill="#14727a"/><circle cx="15" cy="10.5" r="1.4" fill="#14727a"/><path d="M8.6 14.2c1.8 2 4.9 2 6.8 0" fill="none" stroke="#14727a" stroke-width="2.2" stroke-linecap="round"/>',
-  gineco: '<circle cx="12" cy="9" r="5" fill="none" stroke="#14727a" stroke-width="2.4"/><path d="M12 14v7M9 18h6" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linecap="round"/>',
-  derma: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linejoin="round"/><path d="M9.5 15a2.6 2.6 0 0 0 2.5 2.4" fill="none" stroke="#14727a" stroke-width="2" stroke-linecap="round"/>',
-  cardio: '<path d="M12 20S4 15 4 9.5A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 8 1.5C20 15 12 20 12 20z" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linejoin="round"/>',
-  nutricion: '<path d="M12 8c-3-2-8-1-8 5 0 4 3 8 5 8 1.5 0 2-.8 3-.8s1.5.8 3 .8c2 0 5-4 5-8 0-6-5-7-8-5z" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 8c0-2 1-3.5 3-4.5" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linecap="round"/>',
+  general: '<path pathLength="1" data-draw d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linejoin="round"/>',
+  pediatria: '<circle pathLength="1" data-draw cx="12" cy="12" r="8" fill="none" stroke="#14727a" stroke-width="2.4"/><circle cx="9" cy="10.5" r="1.4" fill="#14727a"/><circle cx="15" cy="10.5" r="1.4" fill="#14727a"/><path pathLength="1" data-draw d="M8.6 14.2c1.8 2 4.9 2 6.8 0" fill="none" stroke="#14727a" stroke-width="2.2" stroke-linecap="round"/>',
+  gineco: '<circle pathLength="1" data-draw cx="12" cy="9" r="5" fill="none" stroke="#14727a" stroke-width="2.4"/><path pathLength="1" data-draw d="M12 14v7M9 18h6" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linecap="round"/>',
+  derma: '<path pathLength="1" data-draw d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linejoin="round"/><path pathLength="1" data-draw d="M9.5 15a2.6 2.6 0 0 0 2.5 2.4" fill="none" stroke="#14727a" stroke-width="2" stroke-linecap="round"/>',
+  cardio: '<path pathLength="1" data-draw d="M12 20S4 15 4 9.5A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 8 1.5C20 15 12 20 12 20z" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linejoin="round"/>',
+  nutricion: '<path pathLength="1" data-draw d="M12 8c-3-2-8-1-8 5 0 4 3 8 5 8 1.5 0 2-.8 3-.8s1.5.8 3 .8c2 0 5-4 5-8 0-6-5-7-8-5z" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linejoin="round"/><path pathLength="1" data-draw d="M12 8c0-2 1-3.5 3-4.5" fill="none" stroke="#14727a" stroke-width="2.4" stroke-linecap="round"/>',
 };
+/** Los trazos llevan pathLength="1" y data-draw: el script los dibuja (stroke-dashoffset) al entrar en vista; sin JS se ven completos. */
 export const iconSvg = (i: Icon) => `<svg viewBox="0 0 24 24" aria-hidden="true">${glyph[i]}</svg>`;
 
 /** Avatar ilustrado (no es la foto de nadie): cabeza, cabello y bata, con colores del perfil. */
@@ -50,4 +51,40 @@ export function avatarSvg(d: Doctor): string {
   ${d.hairStyle !== 2 ? hair : `<path d="M32 42c2-12 8-16 16-16s14 4 16 16c-6-6-10-8-16-8s-10 2-16 8z" fill="${d.hair}"/>`}
   <circle cx="42" cy="46" r="1.8" fill="#2b2118"/><circle cx="54" cy="46" r="1.8" fill="#2b2118"/>
   <path d="M43 53c3 2.5 7 2.5 10 0" fill="none" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+}
+
+/**
+ * Ilustración de un espacio (recepción, consultorio, sala de espera). Decorativa (aria-hidden): el texto
+ * va en el pie de la figura. Sin personas. Colores en atributos, no en style. El script del recorrido
+ * le aplica un acercamiento muy lento ligado al scroll; para usar una foto se reemplaza por un <img>.
+ */
+export function spaceSvg(slug: Space['slug']): string {
+  const open = '<svg viewBox="0 0 520 340" aria-hidden="true" focusable="false">';
+  const wall = '<rect width="520" height="340" fill="#e4f2f0"/><rect y="262" width="520" height="78" fill="#cfe6e3"/><rect y="258" width="520" height="6" fill="#bfe0db"/>';
+  const win = (x: number) => `<g><rect x="${x}" y="52" width="104" height="112" rx="10" fill="#fbf4e2" stroke="#14727a" stroke-width="4"/><path d="M${x + 52} 52v112M${x} 108h104" stroke="#14727a" stroke-width="3"/><circle cx="${x + 78}" cy="82" r="10" fill="#fbe9c6"/></g>`;
+  const plant = (x: number) => `<g><rect x="${x}" y="238" width="30" height="36" rx="6" fill="#e8b48c"/><path d="M${x + 15} 242c-22-18-26-46-12-68 16 18 20 42 12 68zM${x + 15} 242c20-14 28-40 20-62-16 16-22 38-20 62z" fill="#4c9a8a"/></g>`;
+  if (slug === 'recepcion') {
+    return `${open}${wall}${win(48)}
+  <g><rect x="200" y="62" width="120" height="72" rx="10" fill="#ffffff"/><g fill="#14727a"><rect x="252" y="76" width="16" height="44" rx="4"/><rect x="238" y="90" width="44" height="16" rx="4"/></g></g>
+  <rect x="150" y="204" width="260" height="64" rx="12" fill="#ffffff"/><rect x="150" y="204" width="260" height="14" rx="7" fill="#14727a"/>
+  <rect x="318" y="170" width="70" height="42" rx="6" fill="#0f4a4f"/><rect x="326" y="178" width="54" height="26" rx="3" fill="#d3ebe8"/>
+  <rect x="174" y="188" width="46" height="18" rx="4" fill="#fbe9c6"/><rect x="168" y="182" width="58" height="8" rx="4" fill="#e8b48c"/>
+  ${plant(440)}${plant(24)}
+  </svg>`;
+  }
+  if (slug === 'consultorio') {
+    return `${open}${wall}${win(380)}
+  <rect x="40" y="70" width="110" height="150" rx="10" fill="#ffffff" stroke="#14727a" stroke-width="4"/><path d="M40 120h110M40 170h110" stroke="#14727a" stroke-width="3"/><circle cx="96" cy="96" r="4" fill="#14727a"/><circle cx="96" cy="146" r="4" fill="#14727a"/><circle cx="96" cy="196" r="4" fill="#14727a"/>
+  <g><rect x="190" y="206" width="180" height="40" rx="14" fill="#14727a"/><rect x="190" y="190" width="70" height="26" rx="12" fill="#ffffff" stroke="#14727a" stroke-width="4"/><rect x="214" y="246" width="12" height="30" fill="#0f4a4f"/><rect x="334" y="246" width="12" height="30" fill="#0f4a4f"/></g>
+  <g><rect x="396" y="204" width="90" height="12" rx="6" fill="#ffffff"/><rect x="404" y="216" width="10" height="56" fill="#0f4a4f"/><rect x="468" y="216" width="10" height="56" fill="#0f4a4f"/><circle cx="440" cy="190" r="10" fill="#fbe9c6"/><path d="M440 164v14" stroke="#14727a" stroke-width="4" stroke-linecap="round"/></g>
+  ${plant(30)}
+  </svg>`;
+  }
+  return `${open}${wall}${win(208)}
+  <g><rect x="40" y="188" width="170" height="64" rx="16" fill="#14727a"/><rect x="52" y="168" width="146" height="40" rx="14" fill="#3f8a7c"/><rect x="48" y="252" width="10" height="20" fill="#0f4a4f"/><rect x="192" y="252" width="10" height="20" fill="#0f4a4f"/></g>
+  <g><rect x="318" y="188" width="170" height="64" rx="16" fill="#14727a"/><rect x="330" y="168" width="146" height="40" rx="14" fill="#3f8a7c"/><rect x="326" y="252" width="10" height="20" fill="#0f4a4f"/><rect x="470" y="252" width="10" height="20" fill="#0f4a4f"/></g>
+  <g><rect x="236" y="226" width="48" height="8" rx="4" fill="#ffffff"/><rect x="256" y="234" width="8" height="38" fill="#0f4a4f"/><rect x="238" y="206" width="44" height="20" rx="6" fill="#fbe9c6"/></g>
+  <circle cx="130" cy="96" r="30" fill="#ffffff" stroke="#14727a" stroke-width="4"/><path d="M130 96V78M130 96l12 8" stroke="#14727a" stroke-width="4" stroke-linecap="round"/>
+  ${plant(488)}
+  </svg>`;
 }

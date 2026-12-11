@@ -450,6 +450,26 @@ export const de: LocaleBundle = {
         "schema.org",
         "llms.txt"
       ]
+    },
+    "ultraviola": {
+      "sector": "Produkt · Kopfhörer (Motion-Site)",
+      "blurb": "Fiktive Kopfhörer: 3D-Rundgang in Kapiteln beim Scrollen, am Modell verankerte Hinweise, RGB-Licht im Shader und statische Ersatzansicht.",
+      "tags": [
+        "Scroll-3D",
+        "three.js",
+        "Blender",
+        "Ersatz ohne 3D"
+      ]
+    },
+    "umbral-nori": {
+      "sector": "Restaurant · Autoren-Sushi (Motion-Site)",
+      "blurb": "Fiktive Sushi-Bar: drehbare Karte mit Tabs und Filter, Explosionsansicht jedes Gerichts nach Schichten, Preise in MXN und Allergene.",
+      "tags": [
+        "CSS-3D-Karussell",
+        "Explosionsansicht",
+        "Allergene",
+        "schema.org"
+      ]
     }
   }
 };

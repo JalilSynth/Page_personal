@@ -1,0 +1,71 @@
+---
+/**
+ * Armazón de «Ultraviola» (sitio de muestra, marca ficticia, en español). Identidad propia: noche violeta, tinta
+ * lila, acentos cian y magenta; Barlow Condensed para títulos y Lexend para texto (sin Fraunces). Trae la
+ * SampleBar fija, cabecera, pie con el aviso de marca ficticia y el script de la escena (chunk propio).
+ */
+import '../styles/demo-shell.css';
+import '../styles/ultraviola.css';
+import SampleBar from '../components/SampleBar.astro';
+import fDisplay from '@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url';
+import fText from '@fontsource/lexend/files/lexend-latin-400-normal.woff2?url';
+import { logoSvg } from '../lib/ultraviola-art';
+import { BASE, SITE_NAME } from '../lib/ultraviola';
+
+interface Props { title: string; description: string; preload?: string }
+const { title, description, preload } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site!).href;
+const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0c0c0e" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_MX" />
+    <link rel="preload" href={fDisplay} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fText} as="font" type="font/woff2" crossorigin />
+    {preload && <link rel="preload" href={preload} as="image" type="image/avif" fetchpriority="high" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="uv">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <SampleBar lang="es" back="/muestras" altHref="/samples" />
+    <header class="uv-head">
+      <div class="uv-wrap uv-head__in">
+        <a class="uv-brand" href={BASE}><Fragment set:html={logoSvg('uvh')} /><span>{SITE_NAME}</span></a>
+        <p class="uv-tag">Sitio de muestra · marca ficticia</p>
+        <nav aria-label={SITE_NAME}>
+          <ul>
+            <li><a href="#historia">Producto</a></li>
+            <li><a href="#especificaciones">Especificaciones</a></li>
+            <li><a class="uv-cta" href="#precio">Precio</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="uv-foot">
+      <div class="uv-wrap">
+        <p><strong>Ultraviola es un sitio de muestra · marca ficticia.</strong> El producto, las especificaciones, el precio y la marca son inventados; no se vende nada. El modelo 3D está hecho por código en Blender, a partir de una foto de referencia generada. Hecho por J. Muñoz Robles.</p>
+        <ul>
+          <li><a href="/es/muestras/creditos">Créditos y licencias</a></li>
+          <li><a href="/es/muestras">Más sitios de muestra</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/ultraviola';
+    </script>
+  </body>
+</html>

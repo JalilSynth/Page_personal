@@ -4,7 +4,7 @@
  * se activa si la página trae su formulario. Va inline en el HTML (con hash en la CSP) y no toca el chunk del hero.
  */
 import { freeSlots, isoDate, nextDays } from '../lib/clinica-alba-slots';
-import { isrResico, ivaEjemplo, money, parseMonto, pct, tablaResico } from '../lib/rivera-ochoa-logic';
+import { barRatios, isrResico, ivaEjemplo, money, parseMonto, pct, tablaResico } from '../lib/rivera-ochoa-logic';
 
 const live = document.querySelector<HTMLElement>('[data-live]');
 const say = (m: string) => { if (live) live.textContent = m; };
@@ -16,6 +16,29 @@ function setErr(form: HTMLFormElement, input: HTMLInputElement, key: string, msg
   input.setAttribute('aria-invalid', msg ? 'true' : 'false');
 }
 const out = (root: ParentNode, key: string, text: string) => { root.querySelector<HTMLElement>(`[data-out="${key}"]`)!.textContent = text; };
+
+/* ---- Gráfica de barras de los resultados (ilustrativa) ----
+   Las barras llenan su pista y crecen con transform: scaleY (origen abajo) mediante la variable --h; el CSS
+   pone la transición corta y la quita con prefers-reduced-motion. La primera vez que aparece el resultado
+   arranca en 0 y crece; después, cada cambio de valor anima de la altura anterior a la nueva. Los textos de
+   la gráfica (valores y pie) son su equivalente accesible; las barras van aria-hidden. */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+function drawBars(result: HTMLElement, items: { key: string; value: number; text: string }[], caption: string, firstTime: boolean) {
+  const fig = result.querySelector<HTMLElement>('[data-bars]');
+  if (!fig) return;
+  const ratios = barRatios(items.map((i) => i.value));
+  const fills = items.map((i) => fig.querySelector<HTMLElement>(`[data-bar="${i.key}"]`)!);
+  if (firstTime && !reduce.matches) {
+    for (const f of fills) f.style.setProperty('--h', '0');
+    void fig.offsetWidth; // fuerza el estilo inicial para que la transición arranque en 0
+  }
+  items.forEach((it, n) => {
+    fills[n]!.style.setProperty('--h', String(ratios[n]));
+    fills[n]!.dataset.h = ratios[n]!.toFixed(3);
+    fig.querySelector<HTMLElement>(`[data-bval="${it.key}"]`)!.textContent = it.text;
+  });
+  out(fig, 'chart', caption);
+}
 
 /* ---- ISR de ejemplo con las tasas reales del RESICO (tabla vigente hoy) ---- */
 const isr = document.querySelector<HTMLFormElement>('form[data-isr]');
@@ -37,7 +60,13 @@ if (isr) {
     out(result, 'tabla', `Art. 113-E LISR, DOF ${tabla.dof}${tabla.hasta ? ` (vigente hasta el ${tabla.hasta.split('-').reverse().join('-')})` : ''}`);
     out(result, 'impuesto', money(r.impuesto));
     out(result, 'neto', money(r.neto));
+    const first = Boolean(result.hidden);
     result.hidden = false;
+    drawBars(result, [
+      { key: 'ingreso', value: n!, text: money(n!) },
+      { key: 'isr', value: r.impuesto, text: money(r.impuesto) },
+      { key: 'neto', value: r.neto, text: money(r.neto) },
+    ], `Gráfica de ejemplo: de ${money(n!)} de ingreso, ${money(r.impuesto)} son ISR (${pct(r.rate)}) y quedan ${money(r.neto)}.`, first);
     say(`Cálculo de ejemplo: ISR ${money(r.impuesto)}.`);
   });
   isr.addEventListener('reset', () => { setErr(isr, ingreso, 'ingreso', ''); result.hidden = true; });
@@ -67,7 +96,13 @@ if (iva) {
     const label = r.estado === 'a-pagar' ? 'Saldo a pagar (ejemplo)' : r.estado === 'a-favor' ? 'Saldo a favor (ejemplo)' : 'Saldo (ejemplo)';
     out(result, 'saldo-label', label);
     out(result, 'saldo', money(r.saldo));
+    const first = Boolean(result.hidden);
     result.hidden = false;
+    drawBars(result, [
+      { key: 'trasladado', value: r.trasladado, text: money(r.trasladado) },
+      { key: 'acreditable', value: r.acreditable, text: money(r.acreditable) },
+      { key: 'saldo', value: r.saldo, text: money(r.saldo) },
+    ], `Gráfica de ejemplo: IVA trasladado ${money(r.trasladado)}, acreditable ${money(r.acreditable)} y ${label.toLowerCase()} ${money(r.saldo)}.`, first);
     say(`Cálculo de ejemplo: ${label.toLowerCase()} ${money(r.saldo)}.`);
   });
   iva.addEventListener('reset', () => { setErr(iva, ventas, 'ventas', ''); setErr(iva, compras, 'compras', ''); result.hidden = true; });

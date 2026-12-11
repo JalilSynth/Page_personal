@@ -3,10 +3,18 @@
  * no hace ninguna petición y no envía datos a ningún lado. Solo se activa si la página trae
  * el formulario [data-agenda]. Chunk propio, no toca el del hero.
  */
-import { freeSlots, isoDate, nextDays } from '../lib/clinica-alba-slots';
+import { availabilityRatio, freeSlots, isoDate, nextDays } from '../lib/clinica-alba-slots';
 
 const form = document.querySelector<HTMLFormElement>('form[data-agenda]');
 if (form) init(form);
+
+/** El movimiento (trazos de íconos, recorrido, bandas) va en otro chunk y solo se pide después de `load`. */
+const motion = () => import('./clinica-alba-motion');
+if (document.querySelector('[data-draw], [data-ken]')) {
+  const start = () => { void motion().then((m) => m.initMotion()); };
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', () => (typeof requestIdleCallback === 'function' ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200)), { once: true });
+}
 
 function init(f: HTMLFormElement) {
   const q = <T extends HTMLElement>(s: string) => f.querySelector<T>(s)!;
@@ -26,7 +34,7 @@ function init(f: HTMLFormElement) {
     const [y, m, d] = iso.split('-').map(Number);
     return new Date(y!, m! - 1, d).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
   };
-  const radio = (name: string, value: string, label: string, sub?: string) => {
+  const radio = (name: string, value: string, label: string, sub?: string, ratio?: number, free?: number) => {
     const l = document.createElement('label');
     l.className = 'chip';
     const i = document.createElement('input');
@@ -34,6 +42,19 @@ function init(f: HTMLFormElement) {
     const s = document.createElement('span');
     s.textContent = label;
     if (sub) { const b = document.createElement('small'); b.textContent = sub; s.append(b); }
+    if (ratio !== undefined) {
+      // Banda de disponibilidad: decorativa; el dato va en texto para lectores de pantalla.
+      const band = document.createElement('span');
+      band.className = 'band';
+      band.setAttribute('aria-hidden', 'true');
+      const fill = document.createElement('i');
+      fill.style.setProperty('--r', ratio.toFixed(3));
+      band.append(fill);
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = `, ${free} horarios libres de ejemplo`;
+      s.append(band, sr);
+    }
     l.append(i, s);
     return l;
   };
@@ -62,9 +83,11 @@ function init(f: HTMLFormElement) {
     times.hidden = true;
     if (!doc.value) { days.hidden = true; refresh(); return; }
     for (const d of nextDays(new Date())) {
-      days.append(radio('day', isoDate(d), d.toLocaleDateString('es-MX', { weekday: 'short' }).replace('.', ''), d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace('.', '')));
+      const iso = isoDate(d);
+      days.append(radio('day', iso, d.toLocaleDateString('es-MX', { weekday: 'short' }).replace('.', ''), d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace('.', ''), availabilityRatio(doc.value, iso), freeSlots(doc.value, iso).length));
     }
     days.hidden = false;
+    void motion().then((m) => m.bands(days));
     refresh();
   };
 

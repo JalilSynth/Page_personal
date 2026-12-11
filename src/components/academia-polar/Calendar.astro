@@ -1,19 +1,23 @@
 ---
 import { courseBySlug, dayMonth, groupLabel, groups, monthName } from '../../lib/academia-polar';
+import { cupoDe } from '../../lib/academia-polar-cupo';
 const sorted = [...groups].sort((a, b) => a.start.localeCompare(b.start));
 const months = [...new Set(sorted.map((g) => g.start.slice(0, 7)))];
 ---
-<div class="cal">
+<div class="cal" data-cupo>
   {months.map((m) => (
     <section aria-labelledby={`cal-${m}`}>
       <h3 id={`cal-${m}`}>{monthName(`${m}-01`)}</h3>
       <ul>
         {sorted.filter((g) => g.start.startsWith(m)).map((g) => {
           const dm = dayMonth(g.start);
+          const cupo = cupoDe(g);
           return (
             <li>
               <time class="cal__date" datetime={g.start}><b>{dm.d}</b><span>{dm.m}</span></time>
-              <div><p>{courseBySlug(g.course).name}</p><p>Inicia el grupo · {groupLabel(g)}</p></div>
+              <div><p>{courseBySlug(g.course).name}</p><p>Inicia el grupo · {groupLabel(g)}</p>
+                <p class="cal__cupo" data-low={cupo.pocos ? '' : undefined}><span class="cal__barra" aria-hidden="true"><i class="cal__relleno" data-relleno data-f={cupo.libres}></i></span><span class="cal__cupo-t">{cupo.texto}</span></p>
+              </div>
             </li>
           );
         })}

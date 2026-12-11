@@ -1,0 +1,74 @@
+---
+import Ultraviola from '../../../../layouts/Ultraviola.astro';
+import { IMG, MODEL, PRICE, chapters } from '../../../../lib/ultraviola';
+
+const src = (n: string, ext: string) => `${IMG}/${n}-600.${ext} 600w, ${IMG}/${n}-900.${ext} 900w`;
+const sizes = '(max-width: 48rem) 100vw, 60vw';
+const specs = chapters.flatMap((c) => c.specs);
+// los puntos anclados viajan como datos; el script los proyecta desde el modelo
+const scene = { model: MODEL, chapters: chapters.map((c) => ({ id: c.id, cam: c.cam, hotspots: c.hotspots })) };
+---
+<Ultraviola
+  title="Audífonos over-ear con luces RGB"
+  description="Ultraviola UV-1, audífonos ficticios: sitio de muestra con recorrido 3D por capítulos al hacer scroll, puntos anclados al modelo y luces RGB en shader."
+  preload={`${IMG}/poster-900.avif`}
+>
+  <section class="uv-hero" aria-labelledby="uv-h1">
+    <div class="uv-wrap">
+      <h1 id="uv-h1">El sonido de la noche.</h1>
+      <p class="lead">Ultraviola UV-1, over-ear inalámbricos: graves profundos, 60 horas de batería y una tira de luz que sigue tu música. Baja para recorrerlos pieza por pieza.</p>
+      <p class="note">Sitio de muestra · marca ficticia: no se vende nada. Modelo 3D hecho por código en Blender.</p>
+    </div>
+  </section>
+
+  <div class="uv-story" id="historia" data-uv-story>
+    <div class="uv-stage" data-uv-stage aria-hidden="true">
+      <picture class="uv-poster">
+        <source type="image/avif" srcset={src('poster', 'avif')} sizes={sizes} />
+        <img src={`${IMG}/poster-900.webp`} srcset={src('poster', 'webp')} sizes={sizes} width="900" height="900" alt="" fetchpriority="high" decoding="async" />
+      </picture>
+      <ul class="uv-hot" data-uv-hot>
+        {chapters.flatMap((c, i) => c.hotspots.map((h) => <li data-ch={i}><span>{h.label}</span></li>))}
+      </ul>
+    </div>
+    <div class="uv-chapters">
+      {chapters.map((c) => (
+        <article class="uv-ch" id={c.id} aria-labelledby={`h-${c.id}`} data-uv-ch>
+          <div class="uv-card">
+            <p class="kicker">{c.kicker}</p>
+            <h2 id={`h-${c.id}`}>{c.title}</h2>
+            <p>{c.body}</p>
+            <dl>{c.specs.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+          </div>
+          <picture class="uv-still">
+            <source type="image/avif" srcset={src(c.still, 'avif')} sizes="(max-width: 48rem) 100vw, 50vw" />
+            <img src={`${IMG}/${c.still}-900.webp`} srcset={src(c.still, 'webp')} sizes="(max-width: 48rem) 100vw, 50vw" width="900" height="900" alt={c.stillAlt} loading="lazy" decoding="async" />
+          </picture>
+        </article>
+      ))}
+    </div>
+    <script type="application/json" data-uv-scene set:html={JSON.stringify(scene)} />
+  </div>
+
+  <section class="uv-sect" id="especificaciones" aria-labelledby="uv-specs">
+    <div class="uv-wrap">
+      <h2 id="uv-specs">Especificaciones</h2>
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="uv-specs">
+        <table class="uv-specs">
+          <tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="uv-sect" id="precio" aria-labelledby="uv-price">
+    <div class="uv-wrap">
+      <h2 id="uv-price">Precio</h2>
+      <div class="uv-price">
+        <strong>{PRICE}</strong>
+        <p>Precio de ejemplo. Incluye estuche rígido y cable USB-C.</p>
+      </div>
+      <p><a class="uv-btn" href="/es/muestras">Ver más sitios de muestra</a></p>
+    </div>
+  </section>
+</Ultraviola>

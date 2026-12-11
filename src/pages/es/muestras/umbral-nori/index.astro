@@ -1,0 +1,121 @@
+---
+import UmbralNori from '../../../../layouts/UmbralNori.astro';
+import { ALLERGENS, CATS, RAW_NOTICE, SITE_NAME, dishes, mxn } from '../../../../lib/umbral-nori';
+import { dishSvg, place, type AssetManifest } from '../../../../lib/umbral-nori-art';
+// Recortes reales cuando existan (scripts/umbral-nori-assets.mjs); vacío = ilustraciones por código.
+import assetsJson from '../../../../data/umbral-nori-assets.json';
+const assets = assetsJson as AssetManifest;
+
+const site = Astro.site!.origin;
+const hero = dishes.find((d) => d.id === 'umbral')!;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: `${SITE_NAME} (sitio de muestra, marca ficticia)`,
+  servesCuisine: 'Sushi de autor',
+  url: `${site}/es/muestras/umbral-nori`,
+  hasMenu: {
+    '@type': 'Menu',
+    hasMenuSection: CATS.map((c) => ({
+      '@type': 'MenuSection',
+      name: c.label,
+      hasMenuItem: dishes.filter((d) => d.cat === c.id).map((d) => ({
+        '@type': 'MenuItem', name: d.name, description: d.desc,
+        offers: { '@type': 'Offer', price: d.price, priceCurrency: 'MXN' },
+      })),
+    })),
+  },
+};
+---
+<UmbralNori
+  title="Sushi de autor"
+  description="Umbral Nori, sushi de autor ficticio: sitio de muestra con carta giratoria, vista explosionada de cada platillo por capas, precios de ejemplo en MXN y alérgenos."
+  jsonld={[jsonld]}
+>
+  <section class="un-hero" aria-labelledby="un-h1">
+    <div class="un-wrap un-hero__in">
+      <div>
+        <h1 id="un-h1">Donde el mar cruza la brasa.</h1>
+        <p class="lead">Sushi de autor en barra nocturna: rollos en tempura y rollos crudos, entradas para compartir y mochis de la casa. Gira la carta y abre cada platillo capa por capa.</p>
+        <p class="note">Sitio de muestra · marca ficticia: no se vende nada. Ilustraciones provisionales; el video del recorrido llega después.</p>
+        <p><a class="un-btn" href="#carta">Ver la carta</a></p>
+      </div>
+      <div class="un-hero__art" set:html={dishSvg(hero, { assets, title: `Rollo ${hero.name}: hamachi, ponzu y chile serrano sobre arroz y nori` })} />
+    </div>
+  </section>
+
+  <section class="un-menu" id="carta" aria-labelledby="un-carta" data-un-menu>
+    <div class="un-wrap">
+      <h2 id="un-carta">La carta</h2>
+      <div class="un-tabs" role="tablist" aria-label="Secciones de la carta">
+        {CATS.map((c, i) => (
+          <button type="button" role="tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-un-tab={c.id}>{c.label}</button>
+        ))}
+      </div>
+      {CATS.map((c, i) => {
+        const list = dishes.filter((d) => d.cat === c.id);
+        return (
+          <div class="un-panel" role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} hidden={i !== 0} data-un-panel={c.id}>
+            {c.id === 'rollos' && (
+              <fieldset class="un-filter">
+                <legend>Mostrar</legend>
+                {[['todos', 'Todos'], ['tempura', 'Tempura'], ['crudo', 'Crudos']].map(([v, l], k) => (
+                  <label><input type="radio" name="estilo" value={v} checked={k === 0} data-un-filter /> {l}</label>
+                ))}
+              </fieldset>
+            )}
+            <div class="un-carousel">
+              <button type="button" class="un-nav" data-un-prev aria-label={`${c.label}: anterior`}>‹</button>
+              <ul class="un-ring" data-un-ring aria-label={`${c.label}: elige un platillo`}>
+                {list.map((d, k) => (
+                  <li data-un-item data-style={d.style ?? ''}>
+                    <button type="button" aria-pressed={k === 0 ? 'true' : 'false'} aria-controls={`dish-${d.id}`} data-un-pick={d.id}>
+                      <span class="un-thumb" set:html={dishSvg(d, { assets })} />
+                      <span class="un-name">{d.name}</span>
+                      <span class="un-price">{mxn(d.price)}{d.unit && ` / ${d.unit}`}</span>
+                      {d.style && <span class="un-badge">{d.style === 'crudo' ? 'Crudo' : 'Tempura'}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" class="un-nav" data-un-next aria-label={`${c.label}: siguiente`}>›</button>
+            </div>
+          </div>
+        );
+      })}
+
+      <div class="un-details">
+        {dishes.map((d, i) => (
+          <article class="un-dish" id={`dish-${d.id}`} aria-labelledby={`dn-${d.id}`} hidden={i !== 0} data-un-dish={d.id} tabindex="-1">
+            <figure class="un-explode" data-un-explode>
+              <div class="un-explode__art" set:html={dishSvg(d, { layers: true, assets })} />
+              <figcaption class="sr-only">Capas de {d.name}, de arriba abajo:</figcaption>
+              <ol class="un-layers">
+                {place(d).map((p) => (
+                  <li data-y={p.labelY.toFixed(1)}><strong>{p.layer.label}</strong> <span>{p.layer.detail}</span></li>
+                ))}
+              </ol>
+            </figure>
+            <div class="un-dish__info">
+              <p class="kicker">{d.cat === 'rollos' ? `Rollo ${d.style === 'crudo' ? 'crudo' : 'en tempura'}` : d.cat === 'entradas' ? 'Entrada' : 'Postre'}</p>
+              <h3 id={`dn-${d.id}`}>{d.name}</h3>
+              <p>{d.desc}</p>
+              <p class="un-dish__price">{mxn(d.price)}{d.unit && <small> por {d.unit}</small>}</p>
+              <p class="un-allergens"><span>Alérgenos:</span> {d.allergens.map((a) => <span class="chip">{ALLERGENS[a]}</span>)}</p>
+              {d.raw && <p class="un-raw"><strong>Pescado crudo.</strong> {RAW_NOTICE}</p>}
+              <button type="button" class="un-btn" data-un-order={d.name}>Pedir</button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="un-visit" id="visita" aria-labelledby="un-visita">
+    <div class="un-wrap">
+      <h2 id="un-visita">Visítanos</h2>
+      <p>Barra de 14 lugares, de martes a domingo de 18:00 a 23:30 (ejemplo). Calle Ficticia 108, Col. Ejemplo, Monterrey, N. L.</p>
+      <p class="note">Dirección, horario y precios de ejemplo: el restaurante no existe.</p>
+    </div>
+  </section>
+</UmbralNori>

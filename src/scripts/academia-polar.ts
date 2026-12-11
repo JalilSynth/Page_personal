@@ -42,6 +42,13 @@ if (filters) {
   apply(false);
 }
 
+/* ---- Movimiento de la portada (ruta del temario, lugares libres y quiz): módulo aparte, tras `load` y en reposo ---- */
+if (document.querySelector('[data-ruta], [data-cupo], [data-quiz]')) {
+  const cargar = () => { void import('./academia-polar-motion'); };
+  const reposo = () => { if ('requestIdleCallback' in window) window.requestIdleCallback(cargar, { timeout: 2500 }); else setTimeout(cargar, 300); };
+  if (document.readyState === 'complete') reposo(); else addEventListener('load', reposo, { once: true });
+}
+
 /* ---- Inscripción simulada ---- */
 const form = document.querySelector<HTMLFormElement>('form[data-enroll]');
 if (form) {

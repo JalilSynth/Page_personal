@@ -450,6 +450,26 @@ export const pt: LocaleBundle = {
         "schema.org",
         "llms.txt"
       ]
+    },
+    "ultraviola": {
+      "sector": "Produto · fones de ouvido (motion site)",
+      "blurb": "Fones fictícios: tour 3D em capítulos com a rolagem, destaques ancorados ao modelo, luzes RGB em shader e versão estática de reserva.",
+      "tags": [
+        "3D com rolagem",
+        "three.js",
+        "Blender",
+        "Reserva sem 3D"
+      ]
+    },
+    "umbral-nori": {
+      "sector": "Restaurante · sushi autoral (motion site)",
+      "blurb": "Sushi fictício: cardápio giratório com abas e filtro, vista explodida de cada prato por camadas, preços em MXN e alérgenos.",
+      "tags": [
+        "Carrossel 3D em CSS",
+        "Vista explodida",
+        "Alérgenos",
+        "schema.org"
+      ]
     }
   }
 };
