@@ -1,0 +1,98 @@
+/* «Academia Polar»: movimiento de la ruta del temario, los lugares libres del calendario y el mini quiz.
+   Regla de oro: el estado por defecto de CADA regla es el estado FINAL y visible (trazo completo, estrellas encendidas,
+   barras llenas, respuestas del quiz escritas). Sin JS no falta nada. El JS solo pone el estado «previo a animar» justo
+   antes de animar lo que está debajo del pliegue, y solo se anima transform y opacity (más stroke-dashoffset del trazo).
+   Contrastes sobre blanco o crema: teal #0a7a76 5.4:1, naranja #b8470a 5.5:1, violeta #5b2ee0 6.9:1, error #a3122f 7.5:1. */
+
+/* ---------- Ruta del temario ---------- */
+.ruta { position: relative; max-width: 52rem; }
+.ruta__svg { position: absolute; left: 0; top: 1.375rem; width: 4rem; height: calc(100% - 1.375rem - 5rem); overflow: visible; pointer-events: none; }
+.ruta__pista, .ruta__trazo { stroke-width: 6; stroke-linecap: round; }
+.ruta__pista { stroke: var(--violet-soft); }
+.ruta__trazo { stroke: var(--violet); }
+.ruta__lista { position: relative; display: grid; gap: 1.5rem; }
+.ruta__parada { position: relative; display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+
+/* Estrella: disco con contorno; encendida = disco amarillo con estrella rellena (capa aparte: solo opacity y transform). */
+.ruta__estrella { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: 0.625rem; background: var(--paper); border: var(--line); border-radius: 50%; }
+.ruta__estrella svg { width: 1.5rem; height: 1.5rem; display: block; }
+.ruta__apagada path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.ruta__encendida { position: absolute; inset: 0; display: grid; place-items: center; background: var(--yellow); border-radius: 50%; transition: opacity 320ms var(--ease), transform 380ms var(--ease); }
+.ruta__encendida path { fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+/* Estado «previo» (solo lo pone el JS): estrella apagada. */
+.ruta__estrella[data-lit='no'] .ruta__encendida { opacity: 0; transform: scale(0.4); }
+
+.ruta__tarjeta { padding: 1rem 1.25rem 1.1rem; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.ruta__parada--rosa .ruta__tarjeta { background: var(--pink-soft); }
+.ruta__parada--violeta .ruta__tarjeta { background: var(--violet-soft); }
+.ruta__parada--verde .ruta__tarjeta { background: var(--teal-soft); }
+.ruta__parada--naranja .ruta__tarjeta { background: var(--orange-soft); }
+.ruta__sobre { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.ruta__tarjeta h3 { font-size: 1.5rem; margin-block: 0.15rem 0.6rem; }
+.ruta__tarjeta ul { display: grid; gap: 0.35rem; font-size: 0.95rem; }
+.ruta__tarjeta li { padding-left: 0; }
+
+/* ---------- Lugares libres del calendario ---------- */
+.cal__cupo { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.45rem; font-size: 0.85rem; }
+.cal__barra { flex: none; width: 5.5rem; height: 0.9rem; overflow: hidden; background: var(--paper); border: 2px solid var(--ink); border-radius: 99px; }
+.cal__relleno { display: block; width: 100%; height: 100%; background: var(--teal); transform-origin: left center; transform: scaleX(var(--f, 1)); }
+.cal__cupo[data-low] .cal__relleno { background: var(--orange); }
+.cal__relleno[data-f='0'] { --f: 0; } .cal__relleno[data-f='1'] { --f: 0.1; } .cal__relleno[data-f='2'] { --f: 0.2; } .cal__relleno[data-f='3'] { --f: 0.3; }
+.cal__relleno[data-f='4'] { --f: 0.4; } .cal__relleno[data-f='5'] { --f: 0.5; } .cal__relleno[data-f='6'] { --f: 0.6; } .cal__relleno[data-f='7'] { --f: 0.7; }
+.cal__relleno[data-f='8'] { --f: 0.8; } .cal__relleno[data-f='9'] { --f: 0.9; } .cal__relleno[data-f='10'] { --f: 1; }
+
+/* ---------- Mini quiz ---------- */
+.quiz { display: grid; gap: 1.25rem; max-width: 46rem; }
+.quiz__lista { display: grid; gap: 1.25rem; }
+.quiz__q { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.5rem); }
+.quiz__q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.quiz__q legend { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0; margin-bottom: 0.9rem; font: 700 1.2rem/1.3 var(--display); }
+.quiz__n { flex: none; display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--violet); color: #fff; font: 700 1rem var(--display); }
+.quiz__materia { display: inline-block; margin-right: 0.35rem; padding: 0.05rem 0.6rem; border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); font: 600 0.75rem var(--font); letter-spacing: 0.05em; text-transform: uppercase; vertical-align: middle; }
+.quiz__opts { display: grid; gap: 0.5rem; }
+.quiz__opt label { position: relative; display: block; }
+.quiz__opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.quiz__opt label > span { display: flex; align-items: center; min-height: 44px; padding: 0.4rem 1rem; border: 2px solid var(--ink); border-radius: 1rem; background: var(--bg); font-weight: 600; transition: transform 140ms var(--ease); }
+.quiz__opt input:checked + span { background: var(--violet); color: #fff; }
+.quiz__opt input:focus-visible + span { outline: 4px solid var(--focus); outline-offset: 3px; }
+.quiz__opt input:active + span { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .quiz__opt input:not(:checked):hover + span { background: var(--violet-soft); } }
+/* Estado de la pregunta (lo pone el JS tras «Comprobar»): el color nunca va solo, siempre hay ícono y texto. */
+.quiz__q[data-state='correcta'] { border-color: var(--teal); }
+.quiz__q[data-state='correcta'] .quiz__opt input:checked + span { background: var(--teal); color: #fff; }
+.quiz__q[data-state='incorrecta'] { border-color: var(--err); }
+.quiz__q[data-state='incorrecta'] .quiz__opt input:checked + span { background: var(--err); color: #fff; }
+
+.quiz__fila { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem 1.25rem; margin-top: 1rem; }
+.quiz__fila .btn { min-height: 44px; }
+.quiz__fbcaja { flex: 1 1 14rem; display: flex; gap: 0.6rem; align-items: flex-start; min-height: 3.2rem; opacity: 0; transform: translateY(6px); transition: opacity 220ms var(--ease), transform 260ms var(--ease); }
+.quiz__q[data-state] .quiz__fbcaja { opacity: 1; transform: none; }
+.quiz__marca { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: #fff; transform: scale(0.4); transition: transform 320ms var(--ease); }
+.quiz__marca svg { grid-area: 1 / 1; width: 1.2rem; height: 1.2rem; display: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.quiz__q[data-state] .quiz__marca { transform: none; }
+.quiz__q[data-state='correcta'] .quiz__marca { background: var(--teal); }
+.quiz__q[data-state='correcta'] .quiz__si { display: block; }
+.quiz__q[data-state='incorrecta'] .quiz__marca { background: var(--err); }
+.quiz__q[data-state='incorrecta'] .quiz__no { display: block; }
+.quiz__q[data-state='vacia'] .quiz__marca { display: none; }
+.quiz__fb { font-size: 0.95rem; font-weight: 600; padding-top: 0.2rem; }
+.quiz__fija { display: none; margin-top: 1rem; padding: 0.7rem 1rem; background: var(--teal-soft); border-radius: 1rem; font-size: 0.95rem; }
+.quiz__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; min-height: 3.2rem; }
+.quiz__sum { flex: 1 1 16rem; font-weight: 600; }
+.quiz__pie .btn { min-height: 44px; }
+.quiz__pie [hidden] { display: none; }
+
+/* Sin JS: las preguntas con sus opciones y la respuesta de ejemplo escrita; nada interactivo que no funcione. */
+@media (scripting: none) {
+  .quiz__opt input, .quiz__fila, .quiz__pie { display: none; }
+  .quiz__opt label > span { border-style: dashed; background: transparent; }
+  .quiz__fija { display: block; }
+}
+
+/* Sin movimiento: todo en su estado final, sin transiciones (los estados de color del quiz se siguen mostrando). */
+@media (prefers-reduced-motion: reduce) {
+  .ruta__trazo { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+  .ruta__estrella[data-lit='no'] .ruta__encendida { opacity: 1; transform: none; }
+  .cal__relleno { transform: scaleX(var(--f, 1)) !important; }
+  .quiz__fbcaja, .quiz__marca { transform: none; }
+}

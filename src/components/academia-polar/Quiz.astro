@@ -1,0 +1,41 @@
+---
+/**
+ * Mini quiz de 3 preguntas. Sin JS (`scripting: none`) se ven las preguntas con sus respuestas de ejemplo ya escritas;
+ * con JS se elige una opción, se pulsa «Comprobar» y la respuesta aparece en una región viva. No guarda nada.
+ */
+import { preguntas } from '../../lib/academia-polar-quiz';
+---
+<div class="quiz" data-quiz>
+  <ol class="quiz__lista">
+    {preguntas.map((p, i) => {
+      const ok = p.opciones.find((o) => o.id === p.correcta)!;
+      return (
+        <li class="quiz__q" data-q={p.id}>
+          <fieldset>
+            <legend><span class="quiz__n" aria-hidden="true">{i + 1}</span><span><span class="quiz__materia">{p.materia}</span> {p.texto}</span></legend>
+            <ul class="quiz__opts">
+              {p.opciones.map((o) => (
+                <li class="quiz__opt"><label><input type="radio" name={`quiz-${p.id}`} value={o.id} /><span>{o.texto}</span></label></li>
+              ))}
+            </ul>
+            <div class="quiz__fila">
+              <button class="btn btn--yellow" type="button" data-comprobar>Comprobar</button>
+              <div class="quiz__fbcaja">
+                <span class="quiz__marca" aria-hidden="true">
+                  <svg class="quiz__si" viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  <svg class="quiz__no" viewBox="0 0 24 24" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </span>
+                <p class="quiz__fb" role="status" data-fb></p>
+              </div>
+            </div>
+            <p class="quiz__fija"><strong>Respuesta de ejemplo: {ok.texto}.</strong> {p.explicacion}</p>
+          </fieldset>
+        </li>
+      );
+    })}
+  </ol>
+  <div class="quiz__pie">
+    <p class="quiz__sum" role="status" data-sum></p>
+    <button class="btn btn--ghost" type="button" data-reiniciar hidden>Reiniciar</button>
+  </div>
+</div>

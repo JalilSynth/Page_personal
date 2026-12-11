@@ -2,6 +2,8 @@
 import AcademiaPolar from '../../../../layouts/AcademiaPolar.astro';
 import Includes from '../../../../components/academia-polar/Includes.astro';
 import Calendar from '../../../../components/academia-polar/Calendar.astro';
+import Ruta from '../../../../components/academia-polar/Ruta.astro';
+import Quiz from '../../../../components/academia-polar/Quiz.astro';
 import { BASE, courses, faq, faqJsonLd, levels, orgJsonLd, stats, subjectName, teachers, testimonials } from '../../../../lib/academia-polar';
 import { avatarSvg, heroSvg } from '../../../../lib/academia-polar-art';
 const site = Astro.site!.origin;
@@ -57,6 +59,17 @@ const site = Astro.site!.origin;
     </div>
   </section>
 
+  <section class="sect" id="ruta" aria-labelledby="p-ruta">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Temario <span class="ejemplo">Ejemplo</span></p>
+        <h2 id="p-ruta">La ruta, de estrella en estrella</h2>
+        <p class="muted">Un camino por los niveles hasta el examen de ingreso. Al bajar, el trazo se dibuja y cada estrella se enciende cuando lo alcanza. Temas de ejemplo.</p>
+      </header>
+      <Ruta />
+    </div>
+  </section>
+
   <section class="sect" id="profesores" aria-labelledby="p-prof">
     <div class="wrap">
       <header>
@@ -82,9 +95,20 @@ const site = Astro.site!.origin;
       <header>
         <p class="eyebrow">Calendario <span class="ejemplo">Ejemplo</span></p>
         <h2 id="p-cal">Cuándo empiezan los grupos</h2>
-        <p class="muted">Fechas y horarios de ejemplo. Al elegir uno en la inscripción simulada no se aparta ningún lugar.</p>
+        <p class="muted">Fechas, horarios y lugares libres de ejemplo. Al elegir uno en la inscripción simulada no se aparta ningún lugar.</p>
       </header>
       <Calendar />
+    </div>
+  </section>
+
+  <section class="sect" id="quiz" aria-labelledby="p-quiz">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Mini quiz <span class="ejemplo">Ejemplo</span></p>
+        <h2 id="p-quiz">¿Calentamos con 3 preguntas?</h2>
+        <p class="muted">Elige una respuesta y pulsa «Comprobar». Es un juego de ejemplo: no se guarda nada, no mide tu nivel y no promete resultados.</p>
+      </header>
+      <Quiz />
     </div>
   </section>
 
