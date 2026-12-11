@@ -17,11 +17,12 @@ const watchSky = (page: Page) => {
   const ctx = page.context();
   ctx.on('request', (r) => {
     const path = new URL(r.url()).pathname;
-    if (path !== POSTER && /^\/sky\/|^\/vendor\/basis|ktx2/.test(path)) reqs.push({ path, t: Date.now() });
+    // solo el cielo y el lector (las texturas de los planetas se prueban en planets.spec.ts)
+    if (path !== POSTER && !path.startsWith('/planets/') && /^\/sky\/|^\/vendor\/basis|ktx2/.test(path)) reqs.push({ path, t: Date.now() });
   });
   ctx.on('response', async (r) => {
     const path = new URL(r.url()).pathname;
-    if (path.endsWith('.ktx2')) sizes.set(path, (await r.body().catch(() => Buffer.alloc(0))).length);
+    if (path.startsWith('/sky/') && path.endsWith('.ktx2')) sizes.set(path, (await r.body().catch(() => Buffer.alloc(0))).length);
   });
   return { reqs, sizes, paths: () => reqs.map((r) => r.path) };
 };
@@ -249,6 +250,7 @@ for (const path of ['/credits', '/es/credits', '/pt/credits', '/fr/credits', '/d
     await expect(page.locator('blockquote[lang="en"]').first()).toContainText('NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC.');
     await expect(page.locator('a[href="https://svs.gsfc.nasa.gov/4851"]')).toHaveCount(1);
     await expect(page.locator('img')).toHaveCount(0); // ningún logo
+    await expect(page.locator('[data-sun-note]')).toHaveCount(1); // color del Sol: licencia artística
     await expect(page.locator(`footer a[href="${path}"]`)).toHaveCount(1);
   });
 }

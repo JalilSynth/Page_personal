@@ -91,6 +91,12 @@ const rocks = lanes.map((ly, i) => {
     {planets.map((p) => <clipPath id={`cp-${p.id}`}><circle cx={p.x} cy={p.y} r={p.r} /></clipPath>)}
     {rocks.map((k) => <clipPath id={`cr-${k.id}`}><polygon points={k.pts} /></clipPath>)}
     <clipPath id="cp-sun"><circle cx={SUN.x} cy={SUN.y} r={SUN.r} /></clipPath>
+    <!-- convección del Sol (igual de turbulenta que el shader): ruido fractal → carriles naranja-rojizo semitransparentes -->
+    <filter id="f-sun-gran" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="11" />
+      <feColorMatrix values="0 0 0 0 0.6  0 0 0 0 0.13  0 0 0 0 0.02  -2.2 0 0 0 1.25" />
+      <feComposite in2="SourceGraphic" operator="in" />
+    </filter>
   </defs>
 
   <rect class="sky" width={W} height={H} />
@@ -116,6 +122,7 @@ const rocks = lanes.map((ly, i) => {
     <circle class="rim" cx={SUN.x} cy={SUN.y} r={SUN.r + 6} />
     <circle class="disc" cx={SUN.x} cy={SUN.y} r={SUN.r} />
     <g clip-path="url(#cp-sun)">
+      <circle class="gran" cx={SUN.x} cy={SUN.y} r={SUN.r} filter="url(#f-sun-gran)" />
       <circle class="spot" cx={SUN.x - 22} cy={SUN.y - 14} r="7" />
       <circle class="spot" cx={SUN.x + 18} cy={SUN.y + 20} r="4.5" />
       <circle class="spot" cx={SUN.x + 30} cy={SUN.y - 26} r="3" />
@@ -237,6 +244,7 @@ const rocks = lanes.map((ly, i) => {
   .sun .rim { fill: var(--scene-sun-rim); }
   .sun .disc { fill: var(--scene-sun); stroke: var(--scene-ink); stroke-width: 3; }
   .sun .spot { fill: var(--scene-sun-spot); }
+  .sun .gran { fill: var(--scene-sun-rim); }
   .planet .ink { fill: none; stroke: var(--scene-ink); stroke-width: 2; }
   .mercury .shade { fill: var(--scene-mercury-shade); } .mercury .lit { fill: var(--scene-mercury); }
   .venus .shade { fill: var(--scene-venus-shade); } .venus .lit { fill: var(--scene-venus); }

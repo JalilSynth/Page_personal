@@ -74,11 +74,11 @@
   --scene-orbit: #1d3044;
   --scene-rock: #8a8f98;
   --scene-rock-shade: #3e4256;
-  --scene-sun: #ffc83d;
-  --scene-sun-spot: #f08a24;
-  --scene-sun-rim: #ff9b2e;
-  --scene-sun-core: #fff3c4;     /* centro del disco, granulación caliente */
-  --scene-corona: #ff9e3d;       /* halo de la corona (se suma al fondo: debe ser saturado) */
+  --scene-sun: #ffa43a;          /* Sol naranja (licencia artística; ver /credits) */
+  --scene-sun-spot: #b4470f;
+  --scene-sun-rim: #e8631c;
+  --scene-sun-core: #ffc56b;     /* centro del disco, granulación caliente */
+  --scene-corona: #ff7a24;       /* halo de la corona (se suma al fondo: debe ser saturado) */
   --scene-sun-light: #ffe2a8;    /* tinte de la luz del Sol sobre planetas y rocas */
   --scene-mercury: #b9b2a6;
   --scene-mercury-shade: #5f586a;
