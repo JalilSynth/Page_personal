@@ -24,14 +24,15 @@
 .cr h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
 .cr h3 { font-size: 1.3rem; }
 .cr p + p { margin-top: 0.75rem; }
+.cr p { text-wrap: pretty; } /* la raíz de la muestra es .cr */
 .cr a { color: var(--link); }
 .cr :focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 .cr-head :focus-visible, .cr-foot :focus-visible, .hero :focus-visible, .includes :focus-visible { outline-color: var(--gold); }
 .cr .samplebar a { color: var(--banner-link); }
 html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón flotante */
 .muted { color: var(--muted); }
+.cr h1 .ejemplo, .cr h2 .ejemplo { font-family: var(--font); font-size: 0.7rem; margin-left: 0.4rem; }
 .ejemplo { display: inline-block; background: var(--gold); color: var(--ink); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.05rem 0.5rem; border-radius: 99px; border: 1.5px solid var(--ink); vertical-align: middle; line-height: 1.45; }
-.eyebrow { display: inline-block; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.5rem; }
 .sect { padding-block: clamp(2.75rem, 6vw, 5rem); }
 .sect--tint { background: var(--tint); border-block: var(--line); }
 .sect > .wrap > header { max-width: 44rem; margin-bottom: 2rem; }
@@ -73,26 +74,29 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .hero { background: var(--ink); color: #f7efe2; padding-block: clamp(2rem, 5vw, 4rem); overflow: hidden; }
 .hero .wrap { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 56rem) { .hero .wrap { grid-template-columns: 1.1fr 0.9fr; } }
-.hero .eyebrow { color: var(--gold); }
 .cr .hero h1 em { color: var(--gold); white-space: nowrap; }
 .hero .lead { font-size: 1.2rem; margin-top: 1.1rem; max-width: 34rem; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
 .cr .hero .btn { box-shadow: 0 4px 0 #0e0704; border-color: #f7efe2; }
 .hero__note { margin-top: 1.25rem; font-size: 0.95rem; color: #ddcfbd; }
+.cr-pool { transform-box: fill-box; transform-origin: center; }
 .hero__art svg { display: block; width: min(100%, 32rem); height: auto; margin-inline: auto; }
 .hero__copy > * { animation: cr-in 520ms var(--ease) both; }
 .hero__copy > :nth-child(2) { animation-delay: 70ms; } .hero__copy > :nth-child(3) { animation-delay: 140ms; } .hero__copy > :nth-child(4) { animation-delay: 210ms; } .hero__copy > :nth-child(5) { animation-delay: 280ms; }
 .hero__art { animation: cr-pop 600ms var(--ease) 120ms both; }
 .cr-steam { animation: cr-steam 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
 .cr-steam.cr-d2 { animation-delay: -1s; } .cr-steam.cr-d3 { animation-delay: -2s; }
-.cr-float { animation: cr-float 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.cr-float.cr-d2 { animation-delay: -1.3s; } .cr-float.cr-d3 { animation-delay: -2.6s; } .cr-float.cr-d4 { animation-delay: -3.6s; }
-.cr-blink { animation: cr-blink 5s infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes cr-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes cr-pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 @keyframes cr-steam { 0%, 100% { transform: translateY(0) scaleY(1); opacity: 0.9; } 50% { transform: translateY(-8px) scaleY(1.08); opacity: 0.45; } }
-@keyframes cr-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
-@keyframes cr-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+/* vapor suave sobre las bebidas calientes del menú: opacity + transform, muy tenue */
+.item { position: relative; }
+.steam { position: absolute; top: 0.15rem; left: calc(1.25rem + 1rem); display: flex; gap: 0.4rem; pointer-events: none; }
+.steam i { display: block; width: 3px; height: 0.9rem; border-radius: 99px; background: var(--muted); opacity: 0; transform-origin: 50% 100%; animation: cr-wisp 3.6s ease-in-out infinite; }
+.steam i:nth-child(2) { animation-delay: -1.2s; height: 1.1rem; } .steam i:nth-child(3) { animation-delay: -2.4s; }
+@keyframes cr-wisp { 0% { opacity: 0; transform: translateY(6px) scaleY(0.6); } 40% { opacity: 0.28; } 100% { opacity: 0; transform: translateY(-6px) scaleY(1.1); } }
+@media (scripting: none) { .steam i { animation: none; opacity: 0.18; } }
 
 /* propuesta y pasos */
 .points, .steps { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
@@ -158,7 +162,6 @@ blockquote footer { margin-top: 0.9rem; font: 400 0.9rem var(--font); }
 
 /* recuadro «Qué incluye» */
 .includes { padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--ink); color: #f7efe2; border-radius: 1.75rem; }
-.includes .eyebrow { color: var(--gold); }
 .cr .includes a { color: var(--gold); }
 .includes__cols { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin-block: 1.25rem; }
 .includes h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--gold); }
@@ -193,7 +196,10 @@ blockquote footer { margin-top: 0.9rem; font: 400 0.9rem var(--font); }
 .err { margin-top: 0.4rem; font-size: 0.92rem; font-weight: 700; color: var(--err); }
 .err[hidden] { display: none; }
 .hint { font-size: 0.9rem; color: var(--muted); margin-top: 0.3rem; }
-.summary { padding: 1rem 1.25rem; background: var(--tint); border: 2px solid var(--ink); border-radius: 1rem; }
+.summary { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--tint); border: 2px solid var(--ink); border-radius: 1rem; }
+.summary .cup { flex: none; width: 5rem; height: auto; }
+.summary__body { flex: 1; min-width: 0; }
+.cr-liquid { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 420ms var(--ease); }
 .summary__title { font: 400 1.1rem var(--display); }
 .summary__total, .done__total { margin-top: 0.5rem; font-size: 1.15rem; }
 .done { margin-top: 1.75rem; max-width: 44rem; padding: clamp(1.25rem, 4vw, 2rem); background: var(--sage-soft); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow); animation: cr-pop 360ms var(--ease) both; }

@@ -1,12 +1,14 @@
 ---
 import { BASE, catName, mxn } from '../../lib/cafecito-riquito';
 import type { Item } from '../../lib/cafecito-riquito';
+import { isHot } from '../../lib/cafecito-riquito-logic';
 import { catIcon } from '../../lib/cafecito-riquito-art';
 interface Props { item: Item; tag?: 'h2' | 'h3' }
 const { item: i, tag: H = 'h3' } = Astro.props;
 ---
 <li class={`item item--${i.cat}`} data-cat={i.cat}>
   <Fragment set:html={catIcon(i.cat)} />
+  {isHot(i.id) && <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>}
   <div class="item__body">
     <div class="item__head">
       <H>{i.name}</H>

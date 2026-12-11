@@ -1,9 +1,9 @@
 /**
  * JS de «Un cafecito riquito riquito» (sitio de muestra): filtro del menú y pedido para recoger SIMULADO. No guarda nada
  * (ni localStorage), no hace ninguna petición y no envía datos a ningún lado. Cada parte solo se activa si la página trae
- * su formulario. Va inline en el HTML (con hash en la CSP) y no toca el chunk del hero.
+ * su formulario o su portada animada (esa se carga aparte, tras load y con el navegador ocioso). Va inline en el HTML (con hash en la CSP) y no toca el chunk del hero.
  */
-import { clampQty, countText, matches, mxn, orderCount, orderTotal, type Cart } from '../lib/cafecito-riquito-logic';
+import { clampQty, countText, fillLevel, matches, mxn, orderCount, orderTotal, type Cart } from '../lib/cafecito-riquito-logic';
 
 const live = document.querySelector<HTMLElement>('[data-live]');
 const say = (m: string) => { if (live) live.textContent = m; };
@@ -50,6 +50,7 @@ if (form) {
   const summaryText = f.querySelector<HTMLElement>('[data-summary-text]')!;
   const total = f.querySelector<HTMLElement>('[data-total]')!;
   const done = document.querySelector<HTMLElement>('[data-done]')!;
+  const liquid = f.querySelector<SVGElement>('.cr-liquid');
 
   const cart = (): Cart => Object.fromEntries(rows.map((r) => [r.dataset.id!, clampQty(Number(input(r).value))]));
   const lines = () => Object.entries(cart()).filter(([, q]) => q > 0).map(([id, q]) => `${q} × ${names[id]}`);
@@ -62,6 +63,8 @@ if (form) {
     const c = cart(), n = orderCount(c, prices), l = lines();
     summaryText.textContent = n ? `${l.join(', ')}.` : 'Todavía no has elegido nada.';
     total.textContent = mxn(orderTotal(c, prices));
+    const level = fillLevel(n);
+    if (liquid) { liquid.style.transform = `scaleY(${level})`; liquid.closest('svg')!.dataset.fill = String(level); } // la taza del resumen se llena
     if (n) setErr('items', null, '');
   };
   for (const r of rows) {
@@ -107,4 +110,12 @@ if (form) {
   if (target) input(target).value = '1';
   f.hidden = false;
   refresh();
+}
+
+/* ---- Portada: la leche se vierte al bajar (chunk aparte, solo con movimiento permitido) ---- */
+const hero = document.querySelector<HTMLElement>('.hero:has([data-pour-scene])');
+if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const boot = () => { import('./cafecito-pour').then((m) => m.mountPour(hero)).catch(() => {}); };
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 4000 }) : setTimeout(boot, 1500));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
 }
