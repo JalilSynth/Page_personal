@@ -50,6 +50,7 @@ import { DEFAULTS, Stepper, createBodies, type Body, type Lane, type Vec2 } from
 import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
 import type { ZoomHandle } from './zoom';
 import type { SkyMap } from './skymap';
+import type { RockKit } from './rocks';
 
 export interface HeroOptions {
   canvas: HTMLCanvasElement;
@@ -458,7 +459,11 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const beltMesh = new InstancedMesh(beltGeo, celSolar, BELT);
   const beltInk = new InstancedMesh(beltGeo, ink, BELT);
   beltMesh.frustumCulled = beltInk.frustumCulled = false;
-  solar.add(beltInk, beltMesh);
+  // En un grupo: el alejamiento lo oculta entero, y las rocas de Blender reemplazan a estas dentro.
+  const beltGroup = new Group();
+  beltGroup.add(beltInk, beltMesh);
+  solar.add(beltGroup);
+  let realBelt: ReturnType<RockKit['belt']> | null = null;
   const belt = Array.from({ length: BELT }, () => {
     const r = dist(rr(2.15, 3.3));
     return {
@@ -481,11 +486,13 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       const k = b.size * MathUtils.smoothstep(V.distanceTo(pcam.position), NEAR0, NEAR1);
       Q.setFromAxisAngle(b.ax, b.spin * seconds);
       M.compose(V, Q, SC.copy(b.sq).multiplyScalar(k));
+      if (realBelt) { realBelt.set(i, M); continue; }
       beltMesh.setMatrixAt(i, M);
       M.compose(V, Q, SC.multiplyScalar(1 + (0.012 / Math.max(k, 0.012)) * 0.9));
       beltInk.setMatrixAt(i, M);
     }
-    beltMesh.instanceMatrix.needsUpdate = beltInk.instanceMatrix.needsUpdate = true;
+    if (realBelt) realBelt.commit();
+    else beltMesh.instanceMatrix.needsUpdate = beltInk.instanceMatrix.needsUpdate = true;
   };
 
   await pause();
@@ -633,6 +640,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       m.scale.set(b.axes[0] * s, b.axes[1] * s, b.axes[2] * s);
       fg.add(m);
       rockMeshes.push(m);
+      if (rockKit) useRealRock(m, i);
     });
   };
 
@@ -663,14 +671,46 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     else requestIdleCallback(go, { timeout: 2000 });
   };
 
+  // ---------- asteroides de Blender (chunk aparte) ----------
+  // Solo en la escena animada, en tiempo libre después del primer cuadro: primero se ven las
+  // rocas procedurales de color plano y luego se cambian por las del GLB (meshopt + KTX2).
+  let rockKit: RockKit | null = null;
+  let rockMat: ShaderMaterial | null = null;
+  const useRealRock = (m: Mesh, i: number) => {
+    m.geometry = rockKit!.geos[i % rockKit!.geos.length]!;
+    m.material = rockMat!;
+    for (const c of m.children) c.visible = false; // sin el contorno de tinta del estilo toon
+  };
+  const loadRocks = () => {
+    const go = () =>
+      import('./rocks')
+        .then(({ loadRocks: load }) => load(renderer))
+        .then((kit) => {
+          if (dead()) return kit.dispose();
+          rockKit = kit;
+          const tint = col('--scene-sun-light');
+          realBelt = kit.belt(BELT, kit.material(sunWorld, tint));
+          beltGroup.remove(beltMesh, beltInk);
+          beltGroup.add(...realBelt.meshes);
+          rockMat = kit.material(sunOrtho, tint);
+          rockMeshes.forEach(useRealRock);
+          canvas.dataset.rocks = 'ready'; // señal para las pruebas
+          if (!running) draw();
+        })
+        .catch(() => {}); // sin GLB: se quedan las procedurales
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 0);
+  };
+
   let cursor: Vec2 | null = null;
   /** Rocas con física: 1 en el cinturón, 0 cuando la cámara ya salió (y su simulación se detiene). */
   const rockFade = () => 1 - MathUtils.smoothstep(prog, 0.04, 0.22);
   const draw = () => {
     placePlanets();
-    if (beltMesh.visible) placeBelt();
+    if (beltGroup.visible) placeBelt();
     const fade = rockFade();
     celRock.uniforms.uA!.value = rockInk.opacity = fade;
+    if (rockMat) rockMat.uniforms.uA!.value = fade;
     bodies.forEach((b, i) => {
       const m = rockMeshes[i]!;
       m.visible = fade > 0;
@@ -796,7 +836,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
           pcam, solar, corona, canvas, target0, RC, CAM_H, small,
           names: o.names ?? {},
           planets: placed.map((q) => ({ id: q.p.id, size: size(q.p.R), obj: q.axis })),
-          belt: [beltMesh, beltInk],
+          belt: [beltGroup],
           rock: col('--scene-rock'),
           frame: () => ({ w: cw, h: ch, f0: frame0 }),
           setFrame,
@@ -834,7 +874,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     if (rockFade() > 0) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
     sky(dt);
     draw();
-    if (!ready) { ready = true; o.onReady?.(); loadSky(); }
+    if (!ready) { ready = true; o.onReady?.(); loadSky(); loadRocks(); }
     if (++tick % 15 === 0) readout();
     raf = requestAnimationFrame(loop);
   };
@@ -893,6 +933,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     destroy() {
       zoom?.destroy();
       skyMap?.dispose();
+      rockKit?.dispose();
       cancelAnimationFrame(raf);
       running = false;
       io.disconnect();

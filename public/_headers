@@ -12,10 +12,12 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Cielo real y transcodificador KTX2: carpetas con versión (si cambia el archivo, cambia la carpeta).
+# Cielo real, modelos y transcodificador KTX2: carpetas con versión (si cambia el archivo, cambia la carpeta).
 /sky/v1/*
   Cache-Control: public, max-age=31536000, immutable
 /vendor/basis-r187/*
+  Cache-Control: public, max-age=31536000, immutable
+/models/v1/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Textos para buscadores y LLMs: UTF-8 explícito (llevan acentos).
