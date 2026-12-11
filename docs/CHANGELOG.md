@@ -54,3 +54,4 @@
 - 2026-12-11 · hero · Sol naranja estilizado (reemplaza al realista): limbo y granulación, corona que respira y llamaradas procedurales que suben y se disuelven; póster en naranja; nota de licencia artística en `/credits` ×5.
 - 2026-12-11 · hero · Tormentas solares: arcos magnéticos, fulguraciones y eyecciones de masa coronal con un programador probado (`src/lib/storms.ts`), regiones activas que se mueven y llamaradas más altas.
 - 2026-12-11 · hero · Superficie del Sol con textura dinámica: convección de Voronoi con domain warping, vetas de plasma y limbo con filo amarillo; póster con `feTurbulence`.
+- 2026-12-11 · muestras · Rivera & Ochoa dinámica: gráfica de barras animada con scaleY en la calculadora (con texto equivalente), línea de tiempo del proceso que avanza con el scroll y tarjetas del blog con fade de una sola vez; estado final por omisión (sin JS y con reduced-motion), solo transform y opacity; ficha `2026-12-11-rivera-ochoa-dinamica.md`.

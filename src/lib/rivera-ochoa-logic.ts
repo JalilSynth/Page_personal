@@ -80,3 +80,29 @@ export function ivaEjemplo(ventas: number, compras: number, tasa: number): IvaRe
 
 export const money = (n: number) => `$${n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MXN`;
 export const pct = (r: number) => `${(r * 100).toLocaleString('es-MX', { maximumFractionDigits: 1 })} %`;
+
+/** Altura mínima visible (proporción) de una barra con valor mayor que cero: que una cifra pequeña no desaparezca. */
+export const BARRA_MIN = 0.03;
+
+/**
+ * Normaliza valores a proporciones 0–1 para las barras de la gráfica: el mayor llena la barra completa y los demás
+ * se escalan contra él. Un valor positivo nunca baja de `min` (se ve algo), y cero, negativo o no finito da 0.
+ * Pura y sin DOM: la usa el script del cliente (`transform: scaleY(...)`) y las pruebas.
+ */
+export function barRatios(valores: number[], min: number = BARRA_MIN): number[] {
+  const limpios = valores.map((v) => (Number.isFinite(v) && v > 0 ? v : 0));
+  const max = Math.max(0, ...limpios);
+  if (max === 0) return limpios.map(() => 0);
+  return limpios.map((v) => (v === 0 ? 0 : Math.min(1, Math.max(min, v / max))));
+}
+
+/** Avance 0–1 de una línea de tiempo según la posición de su caja en la ventana (arranca al 90 % de la altura y termina al 50 %). */
+export function avanceLinea(top: number, height: number, viewport: number): number {
+  const inicio = viewport * 0.9;
+  const recorrido = viewport * 0.4 + height;
+  if (!(recorrido > 0)) return 1;
+  return Math.min(1, Math.max(0, (inicio - top) / recorrido));
+}
+
+/** ¿El paso `i` (de `n`) ya se alcanzó con ese avance? El primero cuenta en cuanto la línea empieza a avanzar. */
+export const pasoAlcanzado = (i: number, n: number, avance: number): boolean => avance > 0 && avance >= i / n - 1e-9;

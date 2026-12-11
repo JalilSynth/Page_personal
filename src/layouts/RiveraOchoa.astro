@@ -2,7 +2,7 @@
 /**
  * Armazón de «Rivera & Ochoa» (sitio de muestra, en español). Identidad propia: sobria y clásica (serifa,
  * azul marino y marfil), sin el cromo de UNSC ni el de las otras demos. Trae la SampleBar fija, cabecera, pie,
- * botón flotante de WhatsApp (número de ejemplo) y el script de calculadoras y agenda simuladas.
+ * botón flotante de WhatsApp (número de ejemplo) y el script de calculadoras y agenda simuladas y el de movimiento sobrio (línea de tiempo y tarjetas del blog).
  */
 import '../styles/demo-shell.css';
 import '../styles/rivera-ochoa.css';
@@ -87,6 +87,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sit
     <p class="sr-only" role="status" data-live></p>
     <script>
       import '../scripts/rivera-ochoa';
+      import '../scripts/rivera-ochoa-motion';
     </script>
   </body>
 </html>

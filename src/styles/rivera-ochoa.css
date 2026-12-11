@@ -107,10 +107,29 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 /* Proceso */
 .steps { display: grid; counter-reset: s; border-top: 1px solid var(--ink); }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 0 2rem; } }
-.steps li { counter-increment: s; padding: 1.5rem 0; border-bottom: 1px solid var(--hair); }
+.steps li { counter-increment: s; padding: 1.5rem 0; border-bottom: 1px solid var(--hair); position: relative; }
 .steps li::before { content: counter(s, upper-roman); display: block; font: 400 2.25rem var(--serif); font-style: italic; line-height: 1; color: var(--bronze); margin-bottom: 0.6rem; }
 .steps h3 { margin-bottom: 0.4rem; }
 .steps p { font-size: 1rem; color: var(--muted); }
+
+/* Línea de tiempo del proceso (2026-12-11). El estado por omisión ES el final: línea completa y pasos marcados.
+   El script solo pone --p y data-reached="false" justo antes de animar cuando el bloque está bajo el pliegue.
+   Solo transform y opacity: la línea crece con scaleX (escritorio) o scaleY (móvil), los marcadores con opacity/scale. */
+.timeline { position: relative; }
+.timeline__line { position: absolute; z-index: 1; pointer-events: none; background: var(--hair); }
+.timeline__fill { display: block; width: 100%; height: 100%; background: var(--bronze); transform-origin: left top; transform: scaleX(var(--p, 1)); will-change: transform; }
+.steps li::after { content: ''; position: absolute; z-index: 2; width: 11px; height: 11px; background: var(--bronze); border: 2px solid var(--bg); transform: rotate(45deg) scale(1); opacity: 1; transition: opacity 300ms ease-out, transform 300ms ease-out; }
+.steps li[data-reached='false']::after { opacity: 0.4; transform: rotate(45deg) scale(0.7); }
+@media (min-width: 900px) {
+  .timeline__line { top: 0; left: 0; right: 0; height: 3px; }
+  .steps li::after { top: -5px; left: 0; }
+}
+@media (max-width: 899.98px) {
+  .timeline__line { top: 0; bottom: 0; left: 0; width: 3px; }
+  .timeline__fill { transform-origin: top left; transform: scaleY(var(--p, 1)); }
+  .steps { padding-left: 1.75rem; }
+  .steps li::after { top: 1.7rem; left: calc(-1.75rem - 4px); }
+}
 
 /* Calculadora (vista previa en inicio y página) */
 .calc-teaser { background: var(--navy); color: var(--bg); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.5rem; }
@@ -129,6 +148,17 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 .post h2, .post h3 { font-size: 1.625rem; }
 .post h2 a, .post h3 a { text-decoration: none; }
 .post h2 a::after, .post h3 a::after { content: ''; position: absolute; inset: 0; }
+/* Entrada de las tarjetas del blog (2026-12-11): fade (una cubierta del color de la página que baja su opacity) y
+   un desplazamiento corto con transform. Sin data-enter la tarjeta está en su estado final; el script solo lo pone
+   en las que están bajo el pliegue. La cubierta es un pseudoelemento, así el texto real nunca queda con opacity 0. */
+.post[data-enter] { transition: transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms); }
+.post[data-enter]::before { content: ''; position: absolute; inset: 0; z-index: 2; background: var(--bg); pointer-events: none; transition: opacity 380ms ease-out var(--d, 0ms); }
+.post[data-enter='pre'] { transform: translateY(14px); }
+.post[data-enter='pre']::before { opacity: 1; }
+.post[data-enter='in'] { transform: none; }
+.post[data-enter='in']::before { opacity: 0; }
+.post:nth-child(2) { --d: 70ms; }
+.post:nth-child(3) { --d: 140ms; }
 .post:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
 .post h2 a:focus-visible, .post h3 a:focus-visible { outline: 0; }
 .post h2 a:hover, .post h3 a:hover { color: var(--bronze); }
@@ -196,6 +226,16 @@ blockquote footer { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--muted
 .result dt { color: var(--muted); }
 .result dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .result .big { font: 700 clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem) var(--serif); }
+/* Gráfica de barras de los resultados (2026-12-11): las barras llenan su pista y crecen con scaleY desde abajo. */
+.bars { margin: 0.5rem 0 0; display: grid; gap: 0.5rem; }
+.bars__plot { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.75rem, 4vw, 2rem); align-items: end; padding: 0.75rem 0.5rem 0; border-bottom: 1px solid var(--ink); }
+.bars__col { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
+.bars__val { font: 600 0.8125rem var(--font); font-variant-numeric: tabular-nums; color: var(--ink); text-align: center; overflow-wrap: anywhere; }
+.bars__track { display: block; width: min(100%, 4.5rem); height: 7rem; position: relative; background: repeating-linear-gradient(0deg, var(--hair) 0 1px, transparent 1px 25%); }
+.bars__fill { position: absolute; inset: 0; background: var(--navy); transform-origin: bottom; transform: scaleY(var(--h, 1)); transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1); will-change: transform; }
+.bars__fill--b { background: var(--bronze); }
+.bars__lab { font: 600 0.8125rem var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.4rem; }
+.bars figcaption { margin-top: 0; }
 .rates { margin-top: 2.5rem; max-width: 40rem; }
 .rates h2 { font-size: 1.75rem; margin-bottom: 0.75rem; }
 .rates table { background: var(--paper); border: 1px solid var(--ink); }
@@ -264,4 +304,19 @@ html { scroll-padding-bottom: 6rem; }
   .wa small { position: absolute; top: -0.7rem; right: -0.25rem; background: inherit; line-height: 1.4; }
   .ro-foot { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
   .ro { padding-bottom: 0; } /* el espacio para el botón lo pone el pie, sin franja clara debajo */
+}
+
+/* Movimiento: con reduced-motion o sin JS todo queda en su estado final, sin transiciones. */
+@media (prefers-reduced-motion: reduce) {
+  .bars__fill, .steps li::after, .post[data-enter], .post[data-enter]::before { transition: none !important; }
+  .post[data-enter]::before { display: none; }
+  .post[data-enter] { transform: none !important; }
+  .timeline__fill { transform: scaleX(1) !important; }
+  .steps li::after { opacity: 1 !important; transform: rotate(45deg) scale(1) !important; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 899.98px) { .timeline__fill { transform: scaleY(1) !important; } }
+@media (scripting: none) {
+  .post[data-enter]::before { display: none; }
+  .post[data-enter] { transform: none; }
+  .steps li::after { opacity: 1; transform: rotate(45deg) scale(1); }
 }

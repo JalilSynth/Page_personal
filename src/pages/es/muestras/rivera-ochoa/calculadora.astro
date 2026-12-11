@@ -38,6 +38,14 @@ const m2 = (n: number) => `$${n.toLocaleString('es-MX', { minimumFractionDigits:
             <div><dt>Ingreso menos ISR</dt><dd data-out="neto"></dd></div>
             <div><dt>Tabla aplicada</dt><dd data-out="tabla"></dd></div>
           </dl>
+          <figure class="bars" data-bars>
+            <div class="bars__plot" aria-hidden="true">
+              <div class="bars__col"><span class="bars__val" data-bval="ingreso"></span><span class="bars__track"><span class="bars__fill" data-bar="ingreso"></span></span><span class="bars__lab">Ingreso</span></div>
+              <div class="bars__col"><span class="bars__val" data-bval="isr"></span><span class="bars__track"><span class="bars__fill bars__fill--b" data-bar="isr"></span></span><span class="bars__lab">ISR</span></div>
+              <div class="bars__col"><span class="bars__val" data-bval="neto"></span><span class="bars__track"><span class="bars__fill" data-bar="neto"></span></span><span class="bars__lab">Neto</span></div>
+            </div>
+            <figcaption class="hint" data-out="chart"></figcaption>
+          </figure>
           <p class="hint">De ejemplo, no es asesoría fiscal.</p>
         </div>
       </section>
@@ -74,6 +82,14 @@ const m2 = (n: number) => `$${n.toLocaleString('es-MX', { minimumFractionDigits:
             <div><dt>IVA acreditable (ejemplo)</dt><dd data-out="acreditable"></dd></div>
             <div><dt data-out="saldo-label"></dt><dd class="big" data-out="saldo"></dd></div>
           </dl>
+          <figure class="bars" data-bars>
+            <div class="bars__plot" aria-hidden="true">
+              <div class="bars__col"><span class="bars__val" data-bval="trasladado"></span><span class="bars__track"><span class="bars__fill" data-bar="trasladado"></span></span><span class="bars__lab">Trasladado</span></div>
+              <div class="bars__col"><span class="bars__val" data-bval="acreditable"></span><span class="bars__track"><span class="bars__fill" data-bar="acreditable"></span></span><span class="bars__lab">Acreditable</span></div>
+              <div class="bars__col"><span class="bars__val" data-bval="saldo"></span><span class="bars__track"><span class="bars__fill bars__fill--b" data-bar="saldo"></span></span><span class="bars__lab">Saldo</span></div>
+            </div>
+            <figcaption class="hint" data-out="chart"></figcaption>
+          </figure>
           <p class="hint">De ejemplo, no es asesoría fiscal. Tasas de la Ley del IVA: 16 % general (art. 1) y 0 % (art. 2-A).</p>
         </div>
       </section>

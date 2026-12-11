@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FUENTES_RESICO, RESICO_2022, RESICO_2027, isrResico, ivaEjemplo, money, parseMonto, pct, tablaResico } from './rivera-ochoa-logic';
+import { BARRA_MIN, FUENTES_RESICO, RESICO_2022, RESICO_2027, avanceLinea, barRatios, isrResico, ivaEjemplo, money, parseMonto, pasoAlcanzado, pct, tablaResico } from './rivera-ochoa-logic';
 import { ADDRESS, PHONE_TEXT, WHATSAPP, areas, articleBySlug, articles, blogJsonLd, faq, faqJsonLd, firmJsonLd, llmsTxt, team } from './rivera-ochoa';
 import { areaIcon, brandSvg, heroSvg, monogramSvg } from './rivera-ochoa-art';
 
@@ -120,5 +120,54 @@ describe('ilustraciones', () => {
     for (const s of all) { expect(s.startsWith('<svg')).toBe(true); expect(s).not.toMatch(/style=/); }
     const ids = [...all.join('').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('barras de la gráfica (normalización)', () => {
+  it('el mayor llena la barra y los demás se escalan contra él', () => {
+    expect(barRatios([100, 50, 25])).toEqual([1, 0.5, 0.25]);
+    expect(barRatios([45000, 495, 44505])).toEqual([1, BARRA_MIN, 44505 / 45000]);
+  });
+  it('un valor positivo diminuto no desaparece y el cero se queda en cero', () => {
+    expect(barRatios([1000, 1])[1]).toBe(BARRA_MIN);
+    expect(barRatios([1000, 0])).toEqual([1, 0]);
+    expect(barRatios([1000, 1], 0.1)[1]).toBe(0.1);
+  });
+  it('todo en cero, vacío, negativos o no finitos dan 0 sin NaN', () => {
+    expect(barRatios([0, 0, 0])).toEqual([0, 0, 0]);
+    expect(barRatios([])).toEqual([]);
+    expect(barRatios([-5, Number.NaN, Number.POSITIVE_INFINITY, 10])).toEqual([0, 0, 0, 1]);
+  });
+  it('nunca pasa de 1 aunque el mínimo sea mayor', () => {
+    expect(barRatios([1, 1], 5)).toEqual([1, 1]);
+  });
+});
+
+describe('línea de tiempo del proceso (avance por scroll)', () => {
+  it('0 antes de entrar, 1 al pasar y proporcional en medio', () => {
+    expect(avanceLinea(900, 200, 1000)).toBe(0);
+    expect(avanceLinea(2000, 200, 1000)).toBe(0);
+    expect(avanceLinea(-400, 200, 1000)).toBe(1);
+    expect(avanceLinea(500 - 200, 200, 1000)).toBe(1);
+    const mid = avanceLinea(500, 200, 1000);
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+  });
+  it('es monótono: bajar el scroll nunca reduce el avance', () => {
+    let prev = -1;
+    for (let top = 1200; top >= -600; top -= 50) {
+      const a = avanceLinea(top, 240, 800);
+      expect(a).toBeGreaterThanOrEqual(prev);
+      prev = a;
+    }
+  });
+  it('altura de ventana cero no revienta', () => {
+    expect(avanceLinea(0, 0, 0)).toBe(1);
+  });
+  it('los pasos se marcan al alcanzarse', () => {
+    expect([0, 1, 2, 3].map((i) => pasoAlcanzado(i, 4, 0))).toEqual([false, false, false, false]);
+    expect([0, 1, 2, 3].map((i) => pasoAlcanzado(i, 4, 0.01))).toEqual([true, false, false, false]);
+    expect([0, 1, 2, 3].map((i) => pasoAlcanzado(i, 4, 0.5))).toEqual([true, true, true, false]);
+    expect([0, 1, 2, 3].map((i) => pasoAlcanzado(i, 4, 1))).toEqual([true, true, true, true]);
   });
 });

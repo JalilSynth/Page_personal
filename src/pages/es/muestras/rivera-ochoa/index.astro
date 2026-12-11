@@ -79,9 +79,12 @@ const site = Astro.site!.origin;
   <section class="sect" id="proceso" aria-labelledby="r-proc">
     <div class="wrap">
       <header><p class="eyebrow">Cómo trabajamos</p><h2 id="r-proc">De la primera charla al cierre de cada mes</h2></header>
-      <ol class="steps">
-        {steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}
-      </ol>
+      <div class="timeline" data-timeline>
+        <div class="timeline__line" aria-hidden="true"><span class="timeline__fill" data-timeline-fill></span></div>
+        <ol class="steps">
+          {steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}
+        </ol>
+      </div>
     </div>
   </section>
 
