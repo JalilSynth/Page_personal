@@ -6,7 +6,7 @@ interface Props { p: Project; level?: 2 | 3 }
 const { p, level = 3 } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
 ---
-<li data-project data-type={p.type} data-status={p.status} data-year={p.year}>
+<li data-project data-type={p.type} data-status={p.status} data-year={p.year} data-m2={p.m2}>
   <article class="pcard">
     <div class="pcard__art" set:html={projectSvg(p)} />
     <div class="pcard__body">

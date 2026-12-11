@@ -703,7 +703,7 @@ test.describe('Un cafecito riquito riquito', () => {
   test('reduced-motion: sin animaciones ni transiciones', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(CR);
-    const names = await page.evaluate(() => ['.cr-steam', '.cr-float', '.cr-blink', '.hero__copy > p', '.btn', '.item'].map((s) => { const c = getComputedStyle(document.querySelector(s)!); return [c.animationName, c.transitionDuration]; }));
+    const names = await page.evaluate(() => ['.cr-steam', '.steam i', '.hero__copy > p', '.btn', '.item'].map((s) => { const c = getComputedStyle(document.querySelector(s)!); return [c.animationName, c.transitionDuration]; }));
     for (const [a, t] of names) { expect(a).toBe('none'); expect(t).toBe('0s'); }
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.reload();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ALL, MAX_QTY, clampQty, countText, matches, mxn, orderCount, orderTotal, pickupSlots } from './cafecito-riquito-logic';
-import { brandSvg, catIcon, heroSvg } from './cafecito-riquito-art';
+import { ALL, FILL_LIMIT, MAX_QTY, clamp01, clampQty, countText, fillLevel, isHot, matches, mxn, orderCount, orderTotal, pickupSlots, pourStage, scrollProgress } from './cafecito-riquito-logic';
+import { brandSvg, catIcon, heroSvg, summaryCupSvg } from './cafecito-riquito-art';
 import { cats, faq, faqJsonLd, featured, itemById, items, llmsTxt, menuJsonLd, orgJsonLd, prices } from './cafecito-riquito';
 
 describe('datos', () => {
@@ -80,7 +80,7 @@ describe('pedido', () => {
 
 describe('arte, JSON-LD y llms.txt', () => {
   it('SVG sin atributo style (CSP) y decorativos', () => {
-    for (const svg of [heroSvg(), brandSvg(), ...cats.map((c) => catIcon(c.key))]) {
+    for (const svg of [heroSvg(), summaryCupSvg(), brandSvg(), ...cats.map((c) => catIcon(c.key))]) {
       expect(svg).not.toMatch(/\sstyle=/);
       expect(svg).toContain('aria-hidden="true"');
     }
@@ -99,5 +99,51 @@ describe('arte, JSON-LD y llms.txt', () => {
   });
   it('llms.txt dice que es un ejemplo', () => {
     expect(llmsTxt('https://x.test')).toMatch(/^# Un cafecito riquito riquito\n> EJEMPLO/);
+  });
+});
+
+describe('movimiento', () => {
+  it('clamp01 acota y trata lo no finito como 0', () => {
+    expect([clamp01(-1), clamp01(0.4), clamp01(3), clamp01(NaN)]).toEqual([0, 0.4, 1, 0]);
+  });
+  it('scrollProgress: 0 arriba, crece al bajar, 1 al pasar el tramo y 0 sin altura', () => {
+    expect(scrollProgress(0, 800)).toBe(0);
+    expect(scrollProgress(120, 800)).toBe(0);
+    expect(scrollProgress(-240, 800)).toBe(0.5);
+    expect(scrollProgress(-2000, 800)).toBe(1);
+    expect(scrollProgress(-100, 0)).toBe(0);
+  });
+  it('pourStage: al inicio solo espresso; al final el latte art terminado y sin jarra ni chorro', () => {
+    const a = pourStage(0);
+    expect(a.jug).toBe(0); expect(a.stream).toBe(1); expect(a.poolOpacity).toBe(0); expect(a.heartLine).toBe(1); expect(a.heartFill).toBe(0);
+    const z = pourStage(1);
+    expect(z.jug).toBe(0); expect(z.stream).toBeLessThanOrEqual(-1); expect(z.pool).toBe(1); expect(z.heartLine).toBe(0); expect(z.heartFill).toBe(1);
+  });
+  it('pourStage: a media portada la jarra está y el chorro cae; la leche nunca decrece', () => {
+    const m = pourStage(0.4);
+    expect(m.jug).toBe(1); expect(m.stream).toBe(0); expect(m.pool).toBeGreaterThan(0.12);
+    let prev = 0;
+    for (let i = 0; i <= 100; i++) { const v = pourStage(i / 100).pool; expect(v).toBeGreaterThanOrEqual(prev); prev = v; }
+    expect(pourStage(-5)).toEqual(pourStage(0)); expect(pourStage(9)).toEqual(pourStage(1));
+  });
+  it('fillLevel: productos / tope, entre 0 y 1', () => {
+    expect(fillLevel(0)).toBe(0);
+    expect(fillLevel(FILL_LIMIT / 2)).toBe(0.5);
+    expect(fillLevel(FILL_LIMIT)).toBe(1);
+    expect(fillLevel(99)).toBe(1);
+    expect(fillLevel(3, 12)).toBe(0.25);
+    expect(fillLevel(-2)).toBe(0); expect(fillLevel(2, 0)).toBe(0); expect(fillLevel(NaN)).toBe(0);
+  });
+  it('isHot: bebidas calientes sí; frías y pan no; todos los ids existen', () => {
+    expect(isHot('espresso') && isHot('chai') && isHot('v60')).toBe(true);
+    expect(isHot('cold-brew') || isHot('limonada') || isHot('concha')).toBe(false);
+    for (const id of ['espresso', 'chai', 'cold-brew', 'limonada', 'concha']) expect(itemById(id), id).toBeTruthy();
+  });
+  it('portada: estado final por defecto (chorro apagado, corazón dibujado) y partes animables', () => {
+    const svg = heroSvg();
+    for (const k of ['pool', 'heart-fill', 'heart-line', 'stream', 'jug']) expect(svg).toContain(`data-pr="${k}"`);
+    expect(svg).toMatch(/data-pr="stream"[^>]*stroke-dashoffset="-1"/);
+    expect(svg).toMatch(/data-pr="heart-line"[^>]*stroke-dashoffset="0"/);
+    expect(summaryCupSvg()).toContain('cr-liquid');
   });
 });

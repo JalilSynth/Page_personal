@@ -2,7 +2,10 @@
  * JS de «Tierra Alta» (sitio de muestra): contador del carrito, botón «Agregar», filtros del
  * catálogo y carrito simulado con localStorage. Sin cobro, sin servidor, sin datos personales
  * guardados. Todo se activa solo si la página trae los atributos data-* correspondientes.
+ * El movimiento (jarrón 3D, visor 360°, vuelo al carrito y telar) vive en tierra-alta-motion.ts.
  */
+import { fly, initMotion } from './tierra-alta-motion';
+
 const KEY = 'ta-cart-v1';
 const FREE_SHIPPING = 1500;
 const SHIPPING_FEE = 150;
@@ -158,8 +161,12 @@ function initCart(root: HTMLElement) {
 }
 
 badge();
-document.querySelectorAll<HTMLElement>('[data-add]').forEach((b) => b.addEventListener('click', () => add(b.dataset.add!, b.dataset.name || 'El producto')));
+document.querySelectorAll<HTMLElement>('[data-add]').forEach((b) => b.addEventListener('click', () => {
+  fly(b);
+  add(b.dataset.add!, b.dataset.name || 'El producto');
+}));
 const filters = document.querySelector<HTMLFormElement>('[data-filters]');
 if (filters) initFilters(filters);
 const cart = document.querySelector<HTMLElement>('[data-cart-root]');
 if (cart) initCart(cart);
+initMotion();

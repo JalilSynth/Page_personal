@@ -14,8 +14,8 @@ const similar = projects.filter((x) => x.type === p.type && x.slug !== p.slug).s
 <GrupoBasalto current="proyectos" title={p.name} description={`${p.name}: proyecto ${types[p.type].toLowerCase()} ficticio de Grupo Basalto (${statuses[p.status].toLowerCase()}, ${p.year}). ${p.blurb} Sitio de muestra.`} jsonld={[projectJsonLd(p, site)]}>
   <div class="wrap page">
     <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / <a href={`${BASE}/proyectos`}>Proyectos</a> / <span aria-current="page">{p.name}</span></nav>
-    <p class="eyebrow">{types[p.type]} · {statuses[p.status]} · {p.year}</p>
     <h1>{p.name}</h1>
+    <p class="meta mt"><span>{types[p.type]}</span><span class={`st-${p.status}`}>{statuses[p.status]}</span><span>{p.year}</span></p>
     <p class="lead muted">{p.blurb}</p>
     <div class="fx">
       <div class="fx__art" set:html={projectSvg(p)} />

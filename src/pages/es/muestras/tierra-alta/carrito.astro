@@ -5,7 +5,6 @@ const info = Object.fromEntries(products.map((p) => [p.slug, { n: p.name, p: p.p
 ---
 <TierraAlta title="Carrito" description="Carrito simulado de Tierra Alta, sitio de muestra. No se cobra nada." current="carrito">
   <div class="wrap cart" data-cart-root data-products={JSON.stringify(info)}>
-    <p class="eyebrow">Carrito de prueba</p>
     <h1 tabindex="-1">Tu carrito</h1>
     <p class="notice"><strong>Esto es una demostración.</strong> No se cobra nada, no se envía nada y no se guardan datos personales. Tu carrito vive solo en este navegador (localStorage).</p>
 

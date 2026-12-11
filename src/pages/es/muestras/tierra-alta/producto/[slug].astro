@@ -2,7 +2,7 @@
 import TierraAlta from '../../../../../layouts/TierraAlta.astro';
 import Card from '../../../../../components/tierra-alta/Card.astro';
 import { BASE, categories, mxn, productJsonLd, products, type Product } from '../../../../../lib/tierra-alta';
-import { productSvg } from '../../../../../lib/tierra-alta-art';
+import { artBg, productSvg } from '../../../../../lib/tierra-alta-art';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -22,10 +22,10 @@ const more = related.length >= 3 ? related : [...related, ...products.filter((x)
       </ol>
     </nav>
     <article class="pdp" aria-labelledby="p-name">
-      <div class="art" set:html={productSvg(p)} />
+      <div class="art" set:html={productSvg(p)} data-spin360={p.kind === 'vase' ? '' : undefined} data-name={p.kind === 'vase' ? p.name : undefined} data-bg={p.kind === 'vase' ? artBg(p) : undefined} />
       <div class="pdp__info">
-        <p class="eyebrow">{categories[p.category]} · {p.technique}</p>
         <h1 id="p-name">{p.name}</h1>
+        <p class="pdp__meta">{categories[p.category]} · {p.technique}</p>
         <p class="pdp__price">{mxn(p.price)} <span class="ejemplo">Precio de ejemplo</span></p>
         <p class="pdp__lead">{p.blurb}</p>
         <p>{p.detail}</p>

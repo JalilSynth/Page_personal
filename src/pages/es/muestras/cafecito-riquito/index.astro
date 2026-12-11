@@ -24,8 +24,7 @@ const steps = [
   <section class="hero" aria-labelledby="c-hero">
     <div class="wrap">
       <div class="hero__copy">
-        <p class="eyebrow">Cafetería de especialidad</p>
-        <h1 id="c-hero">Un cafecito <em>riquito</em> riquito.</h1>
+                <h1 id="c-hero">Un cafecito <em>riquito</em> riquito.</h1>
         <p class="lead">Café de temporada, pan recién horneado y un lugar sin prisa. Pide desde tu celular y pasa por él.</p>
         <div class="hero__cta">
           <a class="btn" href={`${BASE}/menu`}>Ver el menú</a>
@@ -33,15 +32,14 @@ const steps = [
         </div>
         <p class="hero__note">Cafetería ficticia: no sirve nada y el pedido es una simulación.</p>
       </div>
-      <div class="hero__art" set:html={heroSvg()} />
+      <div class="hero__art" data-pour-scene set:html={heroSvg()} />
     </div>
   </section>
 
   <section class="sect" aria-labelledby="c-prop">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Nuestra propuesta</p>
-        <h2 id="c-prop">Poquito, pero bien hecho</h2>
+                <h2 id="c-prop">Poquito, pero bien hecho</h2>
       </header>
       <ul class="points">
         {points.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
@@ -52,8 +50,7 @@ const steps = [
   <section class="sect sect--tint" aria-labelledby="c-dest">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Destacados <span class="ejemplo">Ejemplo</span></p>
-        <h2 id="c-dest">Lo que más se pide</h2>
+        <h2 id="c-dest">Lo que más se pide <span class="ejemplo">Ejemplo</span></h2>
         <p class="muted">Cuatro de los {items.length} productos del menú de ejemplo. Precios inventados.</p>
       </header>
       <ul class="items items--cards">
@@ -66,8 +63,7 @@ const steps = [
   <section class="sect" aria-labelledby="c-how">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Pedido para recoger</p>
-        <h2 id="c-how">Tres pasos y listo</h2>
+                <h2 id="c-how">Tres pasos y listo</h2>
       </header>
       <ol class="steps">
         {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
@@ -78,8 +74,7 @@ const steps = [
   <section class="sect sect--tint" id="visita" aria-labelledby="c-vis">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Horario y ubicación <span class="ejemplo">Ejemplo</span></p>
-        <h2 id="c-vis">Visítanos</h2>
+        <h2 id="c-vis">Visítanos <span class="ejemplo">Ejemplo</span></h2>
         <p class="muted">Dirección, teléfono y horario inventados: no hay ninguna cafetería en este lugar.</p>
       </header>
       <div class="visit">
@@ -105,7 +100,7 @@ const steps = [
 
   <section class="sect" aria-labelledby="c-test">
     <div class="wrap">
-      <header><p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p><h2 id="c-test">Lo que dirían los clientes</h2></header>
+      <header><h2 id="c-test">Lo que dirían los clientes <span class="ejemplo">Ejemplo</span></h2></header>
       <div class="quotes">
         {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
       </div>
@@ -114,7 +109,7 @@ const steps = [
 
   <section class="sect faq" id="preguntas" aria-labelledby="c-faq">
     <div class="wrap">
-      <header><p class="eyebrow">Preguntas frecuentes</p><h2 id="c-faq">Antes de pasar por tu café</h2></header>
+      <header><h2 id="c-faq">Antes de pasar por tu café</h2></header>
       {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>

@@ -6,7 +6,6 @@ import { BASE, projects, statuses, types, yearsOf } from '../../../../../lib/gru
 <GrupoBasalto current="proyectos" title="Proyectos" description="Portafolio de proyectos ficticios de Grupo Basalto, filtrable por tipo (residencial, comercial, industrial), estado y año. Sitio de muestra.">
   <div class="wrap page">
     <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Proyectos</nav>
-    <p class="eyebrow">Portafolio</p>
     <h1>Proyectos</h1>
     <p class="lead muted">Obras, clientes y cifras ficticios. Filtra por tipo, estado o año.</p>
 
@@ -14,6 +13,7 @@ import { BASE, projects, statuses, types, yearsOf } from '../../../../../lib/gru
       <div><label for="f-type">Tipo</label><select id="f-type" name="type"><option value="">Todos</option>{Object.entries(types).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
       <div><label for="f-status">Estado</label><select id="f-status" name="status"><option value="">Todos</option>{Object.entries(statuses).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
       <div><label for="f-year">Año</label><select id="f-year" name="year"><option value="">Todos</option>{yearsOf().map((y) => <option value={String(y)}>{y}</option>)}</select></div>
+      <div><label for="f-sort">Ordenar</label><select id="f-sort" name="sort"><option value="">Predeterminado</option><option value="recientes">Más recientes</option><option value="superficie">Mayor superficie</option></select></div>
       <button class="btn btn--ghost" type="reset" data-clear>Limpiar filtros</button>
     </form>
     <p class="count" data-count>Mostrando {projects.length} de {projects.length} proyectos</p>

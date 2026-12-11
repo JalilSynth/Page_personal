@@ -3,7 +3,7 @@ import GrupoBasalto from '../../../../layouts/GrupoBasalto.astro';
 import Includes from '../../../../components/grupo-basalto/Includes.astro';
 import ProjectCard from '../../../../components/grupo-basalto/ProjectCard.astro';
 import { BASE, contractorJsonLd, faq, faqJsonLd, featured, quality, services, stats, steps, testimonials } from '../../../../lib/grupo-basalto';
-import { heroSvg } from '../../../../lib/grupo-basalto-art';
+import { buildSvg, heroSvg } from '../../../../lib/grupo-basalto-art';
 const site = Astro.site!.origin;
 ---
 <GrupoBasalto
@@ -15,7 +15,6 @@ const site = Astro.site!.origin;
     <div class="hero__art" set:html={heroSvg()} />
     <div class="hero__in">
       <div class="wrap">
-        <p class="eyebrow">Constructora y desarrolladora</p>
         <h1 id="g-hero">Obra que <em>se entrega</em> como se planeó.</h1>
         <p class="lead">Vivienda, comercio e industria, con presupuesto por partidas, programa de obra y reporte semanal.</p>
         <div class="hero__cta">
@@ -28,17 +27,32 @@ const site = Astro.site!.origin;
   </section>
   <div class="hazard" aria-hidden="true"></div>
 
+  <section class="build" id="obra" aria-labelledby="g-obra" data-build data-build-progress="1">
+    <div class="wrap build__in">
+      <div class="build__text">
+        <h2 id="g-obra">El edificio se levanta mientras bajas</h2>
+        <p>Así crece una obra nuestra: primero el terreno y los trazos, luego columnas y losas, al final la fachada y el vidrio. Alzado ilustrativo hecho por código, no es un proyecto real.</p>
+        <ol class="build__steps">
+          <li data-s="terreno">Terreno</li>
+          <li data-s="estructura">Estructura</li>
+          <li data-s="acabados">Fachada y vidrio</li>
+        </ol>
+      </div>
+      <div class="build__fig" aria-hidden="true" set:html={buildSvg()} />
+    </div>
+  </section>
+
   <section class="stats" aria-label="Cifras de ejemplo">
     <div class="wrap">
       <dl>
-        {stats.map((s) => <div><dt>{s.n}</dt><dd>{s.l} <span class="ejemplo">Ejemplo</span></dd></div>)}
+        {stats.map((s) => <div><dt><span class="num" data-count aria-hidden="true">{s.n}</span><span class="sr-only">{s.n}</span></dt><dd>{s.l} <span class="ejemplo">Ejemplo</span></dd></div>)}
       </dl>
     </div>
   </section>
 
   <section class="sect" id="servicios" aria-labelledby="g-serv">
     <div class="wrap">
-      <header><p class="eyebrow">Servicios</p><h2 id="g-serv">Qué construimos</h2></header>
+      <header><h2 id="g-serv">Qué construimos</h2></header>
       <ul class="cells cells--4">
         {services.map((s, i) => <li><span class="svc__n">0{i + 1}</span><h3>{s.name}</h3><p>{s.text}</p></li>)}
       </ul>
@@ -48,7 +62,6 @@ const site = Astro.site!.origin;
   <section class="sect" id="proyectos" aria-labelledby="g-proy">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Portafolio</p>
         <h2 id="g-proy">Obras destacadas</h2>
         <p class="muted">Proyectos, clientes y cifras inventados para esta muestra. Los dibujos están hechos por código, no son fotos.</p>
       </header>
@@ -61,7 +74,7 @@ const site = Astro.site!.origin;
 
   <section class="sect" id="proceso" aria-labelledby="g-proc">
     <div class="wrap">
-      <header><p class="eyebrow">Proceso</p><h2 id="g-proc">De la visita a la entrega</h2></header>
+      <header><h2 id="g-proc">De la visita a la entrega</h2></header>
       <ol class="steps">
         {steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}
       </ol>
@@ -71,7 +84,6 @@ const site = Astro.site!.origin;
   <section class="sect" id="calidad" aria-labelledby="g-cal">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Calidad y seguridad</p>
         <h2 id="g-cal">Normas y constancias</h2>
       </header>
       <ul class="cells cells--4">
@@ -83,7 +95,7 @@ const site = Astro.site!.origin;
 
   <section class="sect" aria-labelledby="g-test">
     <div class="wrap">
-      <header><p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p><h2 id="g-test">Lo que dirían nuestros clientes</h2></header>
+      <header><h2 id="g-test">Lo que dirían nuestros clientes <span class="ejemplo">Ejemplo</span></h2></header>
       <div class="quotes">
         {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
       </div>
@@ -92,7 +104,7 @@ const site = Astro.site!.origin;
 
   <section class="sect faq" id="preguntas" aria-labelledby="g-faq">
     <div class="wrap">
-      <header><p class="eyebrow">Preguntas frecuentes</p><h2 id="g-faq">Antes de cotizar</h2></header>
+      <header><h2 id="g-faq">Antes de cotizar</h2></header>
       {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>

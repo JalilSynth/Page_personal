@@ -1,42 +1,55 @@
 /**
- * Ilustraciones de «Un cafecito riquito riquito»: escena de portada (taza humeante, granos y una concha), marca y un
+ * Ilustraciones de «Un cafecito riquito riquito»: escena de portada (taza vista desde arriba que se llena de leche), taza del resumen del pedido, marca y un
  * ícono por categoría del menú, todo dibujado por código. Propio, sin fotos. Colores en atributos (no en style) por la CSP.
- * (Los granos llevan el transform en un <g> exterior para que la animación CSS no lo pise.) Las clases cr-steam / cr-float / cr-blink las anima el CSS solo con transform/opacity y se apagan con prefers-reduced-motion.
+ * La clase cr-steam la anima el CSS solo con transform/opacity y se apaga con prefers-reduced-motion.
  */
 import type { Cat } from './cafecito-riquito';
 
 const K = { roast: '#2a1810', brown: '#5a3522', caramel: '#c8772e', gold: '#f0b04a', terracotta: '#a63d22', cream: '#f7efe2', milk: '#fffaf2', foam: '#ead3b0', sage: '#4f6b4a', sageSoft: '#cfe0c8', blush: '#f4c9b4' };
 
-const bean = (x: number, y: number, r: number, rot: number, cls = '') =>
-  `<g transform="translate(${x} ${y}) rotate(${rot})"><g class="${cls}"><ellipse rx="${r}" ry="${r * 0.68}" fill="${K.brown}" stroke="${K.roast}" stroke-width="3"/><path d="M${-r * 0.8} 0q${r * 0.4} ${-r * 0.5} ${r * 0.8} 0t${r * 0.8} 0" fill="none" stroke="${K.gold}" stroke-width="3" stroke-linecap="round"/></g></g>`;
-
-/** Portada, 640 × 520: taza con vapor sobre un sol de caramelo, granos que flotan y una concha (decorativa). */
+/**
+ * Portada, 640 × 520: taza vista desde arriba (un poco en ángulo) con espresso. Si el JS la anima, al bajar por la portada
+ * la jarra vierte leche y termina en un corazón de latte art; SIN JS o con reduced-motion se ve el corazón terminado
+ * (jarra y chorro apagados). Los elementos con data-pr los mueve src/scripts/cafecito-pour.ts solo con transform, opacity
+ * y stroke-dashoffset. Decorativa.
+ */
 export function heroSvg(): string {
+  const heart = 'M0 36C-50 6 -48 -36 -20 -36C-8 -36 0 -28 0 -20C0 -28 8 -36 20 -36C48 -36 50 6 0 36Z';
   return `<svg viewBox="0 0 640 520" role="presentation" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">` +
-    `<circle cx="330" cy="250" r="215" fill="${K.caramel}"/><circle cx="330" cy="250" r="165" fill="${K.gold}"/>` +
-    `<g fill="none" stroke="${K.cream}" stroke-width="7" stroke-linecap="round">` +
-    `<path class="cr-steam" d="M280 170q-26 -30 0 -58t0 -56"/><path class="cr-steam cr-d2" d="M335 160q-26 -30 0 -62t0 -64"/><path class="cr-steam cr-d3" d="M390 170q-26 -30 0 -58t0 -56"/></g>` +
+    `<defs><clipPath id="cr-coffee"><ellipse cx="300" cy="300" rx="158" ry="96"/></clipPath></defs>` +
+    `<circle cx="320" cy="290" r="225" fill="${K.caramel}"/><circle cx="320" cy="290" r="175" fill="${K.gold}"/>` +
     `<g stroke="${K.roast}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">` +
-    /* plato */
-    `<ellipse cx="330" cy="418" rx="190" ry="36" fill="${K.terracotta}"/><ellipse cx="330" cy="408" rx="150" ry="24" fill="${K.blush}"/>` +
-    /* taza */
-    `<path d="M215 245h230v70c0 62 -50 105 -115 105s-115 -43 -115 -105z" fill="${K.milk}"/>` +
-    `<path d="M445 268h28c32 0 38 56 4 68c-12 4 -24 6 -36 6" fill="none"/>` +
-    `<path d="M216 300h228" fill="none" stroke="${K.terracotta}" stroke-width="22" stroke-linecap="butt"/>` +
-    `<path d="M215 245h230v70c0 62 -50 105 -115 105s-115 -43 -115 -105z" fill="none"/>` +
-    `<ellipse cx="330" cy="246" rx="115" ry="22" fill="${K.brown}"/><ellipse cx="330" cy="248" rx="82" ry="12" fill="${K.caramel}" stroke="none"/>` +
-    `<path d="M300 250q18 -9 30 0t30 0" fill="none" stroke="${K.foam}" stroke-width="4"/>` +
-    `<g class="cr-blink"><circle cx="292" cy="360" r="7" fill="${K.roast}" stroke="none"/><circle cx="368" cy="360" r="7" fill="${K.roast}" stroke="none"/></g>` +
-    `<path d="M314 372q16 14 32 0" fill="none" stroke-width="5"/>` +
-    `<ellipse cx="270" cy="378" rx="13" ry="8" fill="${K.blush}" stroke="none"/><ellipse cx="390" cy="378" rx="13" ry="8" fill="${K.blush}" stroke="none"/>` +
-    /* concha */
-    `<g transform="translate(135 392)"><path d="M-62 0a62 46 0 0 1 124 0z" fill="${K.foam}"/><path d="M-62 0h124" fill="none"/>` +
-    `<path d="M-30 -4q-4 -26 -2 -38M0 -4v-44M30 -4q4 -26 2 -38" fill="none" stroke-width="4"/></g>` +
+    /* plato y taza (vista desde arriba) */
+    `<ellipse cx="320" cy="320" rx="262" ry="150" fill="${K.terracotta}"/><ellipse cx="320" cy="316" rx="214" ry="118" fill="${K.blush}"/>` +
+    `<path d="M476 270c46 -14 70 32 34 54c-12 8 -30 12 -46 10" fill="none" stroke-width="14"/><path d="M476 270c46 -14 70 32 34 54c-12 8 -30 12 -46 10" fill="none" stroke="${K.milk}" stroke-width="5"/>` +
+    `<ellipse cx="300" cy="300" rx="190" ry="118" fill="${K.milk}"/>` +
+    `<ellipse cx="300" cy="300" rx="164" ry="102" fill="${K.caramel}" stroke-width="4"/>` +
+    `<ellipse cx="300" cy="300" rx="158" ry="96" fill="${K.brown}" stroke="none"/>` +
+    /* leche y corazón: estado final por defecto */
+    `<g clip-path="url(#cr-coffee)" stroke="none"><ellipse class="cr-pool" data-pr="pool" cx="300" cy="300" rx="148" ry="88" fill="${K.foam}"/></g>` +
+    `<g transform="translate(300 300) scale(1.45 0.95)">` +
+    `<path data-pr="heart-fill" d="${heart}" fill="${K.milk}" stroke="none"/>` +
+    `<path data-pr="heart-line" d="${heart}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" fill="none" stroke="${K.caramel}" stroke-width="3"/></g>` +
+    /* chorro y jarra: apagados en el estado final */
+    `<path data-pr="stream" d="M276 82C282 150 296 210 300 296" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="-1" fill="none" stroke="${K.milk}" stroke-width="12"/>` +
+    `<g data-pr="jug" opacity="0"><g transform="translate(336 80) rotate(-28)"><path d="M-52 -30h70c6 0 10 4 10 10v62c0 12 -8 20 -20 20h-40c-12 0 -20 -8 -20 -20z" fill="${K.sage}"/><path d="M-52 -30l-14 -8l8 18" fill="${K.sage}"/><path d="M28 -14c24 0 24 38 0 38" fill="none"/></g></g>` +
     `</g>` +
-    bean(95, 150, 24, -25, 'cr-float') + bean(545, 120, 20, 30, 'cr-float cr-d2') + bean(560, 330, 26, 15, 'cr-float cr-d3') + bean(75, 285, 18, 50, 'cr-float cr-d4') +
-    `<path class="cr-float cr-d2" fill="${K.cream}" d="M520 220l5 14l14 5l-14 5l-5 14l-5 -14l-14 -5l14 -5z"/>` +
-    `<path class="cr-float cr-d3" fill="${K.cream}" d="M130 80l4 11l11 4l-11 4l-4 11l-4 -11l-11 -4l11 -4z"/>` +
+    `<g fill="none" stroke="${K.cream}" stroke-width="6" stroke-linecap="round"><path class="cr-steam" d="M214 214q-14 -18 0 -34t0 -32" opacity="0.7"/><path class="cr-steam cr-d2" d="M388 212q-14 -18 0 -34t0 -32" opacity="0.7"/></g>` +
+    `<g transform="translate(86 440) rotate(-24)"><ellipse rx="24" ry="16" fill="${K.brown}" stroke="${K.roast}" stroke-width="3"/><path d="M-19 0q10 -12 19 0t19 0" fill="none" stroke="${K.gold}" stroke-width="3" stroke-linecap="round"/></g>` +
+    `<g transform="translate(566 120) rotate(28)"><ellipse rx="20" ry="13" fill="${K.brown}" stroke="${K.roast}" stroke-width="3"/><path d="M-15 0q8 -10 15 0t15 0" fill="none" stroke="${K.gold}" stroke-width="3" stroke-linecap="round"/></g>` +
     `</svg>`;
+}
+
+/** Taza del resumen del pedido, 120 × 110: el líquido (.cr-liquid) sube con scaleY desde abajo según el nivel. Decorativa. */
+export function summaryCupSvg(): string {
+  const body = 'M18 30h74v22c0 28 -16 46 -37 46s-37 -18 -37 -46z';
+  return `<svg class="cup" viewBox="0 0 120 110" role="presentation" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">` +
+    `<defs><clipPath id="cr-cup-in"><path d="${body}"/></clipPath></defs>` +
+    `<path d="M92 40h6c14 0 14 26 0 26h-6" fill="none" stroke="${K.roast}" stroke-width="4" stroke-linecap="round"/>` +
+    `<path d="${body}" fill="${K.milk}"/>` +
+    `<g clip-path="url(#cr-cup-in)"><g class="cr-liquid"><rect x="10" y="30" width="100" height="72" fill="${K.caramel}"/><rect x="10" y="30" width="100" height="9" fill="${K.foam}"/></g></g>` +
+    `<path d="${body}" fill="none" stroke="${K.roast}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M14 104h82" stroke="${K.roast}" stroke-width="4" stroke-linecap="round"/></svg>`;
 }
 
 /** Marca, 48 × 48: taza con vapor dentro de un círculo. */

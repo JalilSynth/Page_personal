@@ -1,13 +1,13 @@
 ---
 import CafecitoRiquito from '../../../../layouts/CafecitoRiquito.astro';
 import { BASE, cats, items, mxn } from '../../../../lib/cafecito-riquito';
+import { summaryCupSvg } from '../../../../lib/cafecito-riquito-art';
 import { MAX_QTY, pickupSlots } from '../../../../lib/cafecito-riquito-logic';
 const slots = pickupSlots();
 ---
 <CafecitoRiquito current="pedido" title="Pedido para recoger (simulado)" description="Pedido para recoger simulado de Un cafecito riquito riquito, un sitio de muestra: eliges productos y hora de recogida; no se envía, no se guarda y no se cobra nada.">
   <div class="wrap page">
     <nav class="crumbs" aria-label="Ruta"><a href={BASE}>Inicio</a> / Pedido</nav>
-    <p class="eyebrow">Pedido para recoger</p>
     <h1>Arma tu <em>pedido</em></h1>
     <p class="lead muted">Elige productos, la hora y un nombre. El total usa los precios de ejemplo.</p>
     <p class="notice"><strong>Esto es una demostración.</strong> No se envía nada, no se guarda nada, no se cobra y nadie prepara tu pedido. Escribe un nombre inventado: no uses datos reales.</p>
@@ -50,9 +50,12 @@ const slots = pickupSlots();
         <p class="err" id="od-time-e" data-err="hora" hidden></p>
       </div>
       <div class="summary" data-summary>
-        <p class="summary__title">Resumen</p>
-        <p data-summary-text>Todavía no has elegido nada.</p>
-        <p class="summary__total">Total de ejemplo: <strong data-total>{mxn(0)}</strong></p>
+        <Fragment set:html={summaryCupSvg()} />
+        <div class="summary__body">
+          <p class="summary__title">Resumen</p>
+          <p data-summary-text>Todavía no has elegido nada.</p>
+          <p class="summary__total">Total de ejemplo: <strong data-total>{mxn(0)}</strong></p>
+        </div>
       </div>
       <div><button class="btn" type="submit">Simular pedido</button></div>
     </form>

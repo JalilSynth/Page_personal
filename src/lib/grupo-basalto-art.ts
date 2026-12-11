@@ -111,3 +111,51 @@ export function heroSvg(): string {
   <g fill="${K.conc3}" font-family="Barlow Condensed, sans-serif" font-size="22"><text x="912" y="392" transform="rotate(-90 912 392)" text-anchor="middle">ALZADO NORTE · ESC. 1:200 · EJEMPLO</text><text x="1160" y="728" text-anchor="middle">32.00 m</text></g>
 </svg>`;
 }
+
+/**
+ * Alzado de «El edificio se levanta» (1200 × 600): terreno → estructura (columnas y losas, solo línea) →
+ * fachada y vidrio, con grúa. Decorativo (el HTML lo oculta a lectores de pantalla). El render por defecto
+ * es el edificio terminado: las variables CSS --b-* (0..1) que escribe el script solo lo «desconstruyen»
+ * mientras se hace scroll. Sin `style`, solo atributos y clases, por la CSP. Líneas con pathLength=100
+ * para animar stroke-dashoffset. Paleta de la muestra: carbón, piedra, amarillo seguridad y rojo.
+ */
+export function buildSvg(): string {
+  const C = { ink: '#161615', stone: '#e4e2dd', conc: '#8e8c86', line: '#55534f', yel: '#ffc800', red: '#9c1c10' };
+  const g = 500, lvl = 62, cols = [360, 490, 620, 750, 880];
+  const top = g - lvl * 6;
+  const p = (cls: string, d: string, stroke: string, w: number) => `<path class="${cls}" pathLength="100" d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}"/>`;
+
+  let hatch = '';
+  for (let x = 20; x < 1200; x += 34) hatch += `M${x} ${g + 10}l-14 18M${x + 17} ${g + 34}l-12 16`;
+  const terrain = p('bs-ter', `M0 ${g}H1200`, C.stone, 4) + p('bs-ter', hatch, C.conc, 1.5) +
+    p('bs-ter', `M110 ${g}V${g - 46}M1090 ${g}V${g - 46}M110 ${g - 40}H1090`, C.line, 2) +
+    p('bs-ter', `M110 ${g + 70}H1090M110 ${g + 62}v16M1090 ${g + 62}v16`, C.conc, 1.5) +
+    `<g class="bs-ter-f"><path d="M250 ${g}V${g - 40}" stroke="${C.stone}" stroke-width="3"/><path d="M250 ${g - 40}l26 8l-26 8z" fill="${C.red}"/><path d="M300 ${g}V${g - 34}" stroke="${C.stone}" stroke-width="3"/><path d="M300 ${g - 34}l22 7l-22 7z" fill="${C.red}"/></g>`;
+
+  let colsSvg = '', slabs = '', skin = '', glass = '';
+  for (const x of cols) colsSvg += p('bs-col', `M${x} ${g}V${top - 12}`, C.yel, 7);
+  for (let k = 0; k <= 6; k++) slabs += p(`bs-slab k${k}`, `M338 ${g - k * lvl}H902`, C.yel, 5);
+  for (let l = 0; l < 6; l++) {
+    const y = g - (l + 1) * lvl + 7;
+    let panels = '', panes = '';
+    for (let b = 0; b < 4; b++) {
+      const x = cols[b]! + 8;
+      if (b === 0 || b === 3) panels += `<rect x="${x}" y="${y}" width="114" height="${lvl - 14}" fill="${C.stone}" stroke="${C.ink}" stroke-width="2"/>`;
+      else panes += `<rect x="${x}" y="${y}" width="114" height="${lvl - 14}" fill="${C.ink}" stroke="${C.stone}" stroke-width="2"/><path d="M${x + 14} ${y + lvl - 18}L${x + 44} ${y + 4}M${x + 38} ${y + lvl - 18}L${x + 68} ${y + 4}" stroke="${C.conc}" stroke-width="2"/>${(l + b) % 4 === 0 ? `<rect x="${x + 80}" y="${y + 14}" width="22" height="${lvl - 42}" fill="${C.yel}"/>` : ''}`;
+    }
+    skin += `<g class="bs-skin k${l}">${panels}</g>`;
+    glass += `<g class="bs-glass k${l}">${panes}</g>`;
+  }
+  const parapet = `<g class="bs-skin k5"><rect x="338" y="${top - 12}" width="564" height="12" fill="${C.stone}"/></g>`;
+
+  const mx = 1010, cy = 70;
+  const crane = p('bs-crane', `M${mx} ${g}V${cy}`, C.yel, 9) + p('bs-crane', `M${mx - 14} ${g - 60}L${mx + 14} ${g - 120}M${mx + 14} ${g - 60}L${mx - 14} ${g - 120}M${mx - 14} ${g - 180}L${mx + 14} ${g - 240}M${mx + 14} ${g - 180}L${mx - 14} ${g - 240}`, C.yel, 2) +
+    `<g class="bs-jib"><path d="M790 ${cy}H1190" stroke="${C.yel}" stroke-width="7" fill="none"/><path d="M${mx} ${cy - 40}L800 ${cy}M${mx} ${cy - 40}L1180 ${cy}" stroke="${C.stone}" stroke-width="1.5" fill="none"/><path d="M${mx} ${cy - 40}V${cy}" stroke="${C.yel}" stroke-width="5"/><rect x="1150" y="${cy}" width="40" height="30" fill="${C.ink}" stroke="${C.yel}" stroke-width="3"/><rect x="${mx - 14}" y="${cy + 6}" width="28" height="22" fill="${C.ink}" stroke="${C.yel}" stroke-width="3"/><path d="M850 ${cy}V196" stroke="${C.stone}" stroke-width="2" fill="none"/><rect x="826" y="196" width="48" height="14" fill="${C.stone}" stroke="${C.ink}" stroke-width="2"/><rect x="842" y="190" width="16" height="8" fill="${C.yel}"/><circle cx="${mx}" cy="${cy - 46}" r="6" fill="${C.red}"/></g>`;
+
+  return `<svg viewBox="0 0 1200 600" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax meet">
+  <defs><pattern id="bb-grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="${C.line}" stroke-width="1" opacity="0.4"/></pattern></defs>
+  <rect width="1200" height="600" fill="${C.ink}"/>
+  <rect width="1200" height="600" fill="url(#bb-grid)"/>
+  ${terrain}${colsSvg}${slabs}${skin}${parapet}${glass}${crane}
+</svg>`;
+}

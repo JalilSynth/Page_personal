@@ -27,3 +27,36 @@ export function pickupSlots(open = '08:00', close = '19:30', step = 30): string[
   for (let m = toMin(open); m <= toMin(close); m += step) out.push(toText(m));
   return out;
 }
+
+/* ---- Movimiento: todo puro (sin DOM) para poder probarlo ---- */
+export const clamp01 = (n: number) => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
+const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
+const ease = (t: number) => 1 - (1 - t) * (1 - t);
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
+
+/** Avance 0→1 de la portada mientras pasa: `top` es la distancia del borde superior de la portada al de la ventana (negativa al bajar). */
+export const scrollProgress = (top: number, height: number, span = 0.6) => (height > 0 ? r3(clamp01(-top / (height * span))) : 0);
+
+export interface PourStage { jug: number; stream: number; pool: number; poolOpacity: number; heartLine: number; heartFill: number }
+/** Etapas de la portada para un avance `p`: jarra, chorro (stroke-dashoffset), mancha de leche (scale), corazón (trazo y relleno). Con p = 1 queda el latte art terminado. */
+export function pourStage(p: number): PourStage {
+  const q = clamp01(p);
+  const draw = seg(q, 0.06, 0.2), erase = seg(q, 0.7, 0.82);
+  return {
+    jug: r3(seg(q, 0, 0.08) * (1 - seg(q, 0.78, 0.9))),
+    stream: r3(1 - draw - erase),
+    pool: r3(0.12 + 0.88 * ease(seg(q, 0.15, 0.72))),
+    poolOpacity: r3(seg(q, 0.15, 0.22)),
+    heartLine: r3(1 - seg(q, 0.72, 0.92)),
+    heartFill: r3(seg(q, 0.9, 1)),
+  };
+}
+
+/** Tope de productos con el que la taza del resumen se ve llena. */
+export const FILL_LIMIT = 6;
+/** Nivel 0–1 de la taza del resumen: productos / tope. */
+export const fillLevel = (count: number, limit = FILL_LIMIT) => (limit > 0 && Number.isFinite(count) ? r3(clamp01(count / limit)) : 0);
+
+/** Bebidas calientes del menú (las que llevan vapor suave). */
+const HOT = new Set(['espresso', 'americano', 'cortado', 'capuchino', 'latte-vainilla', 'moka', 'cafe-olla', 'v60', 'chemex', 'prensa', 'aeropress', 'chocolate', 'chai', 'te-hierbas']);
+export const isHot = (id: string) => HOT.has(id);
