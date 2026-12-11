@@ -75,4 +75,28 @@ test.describe('Umbral Nori', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     await ctx.close();
   });
+  test('sin JS (o si el script falla): la carta completa como lista, sin carrusel ni botones muertos', async ({ browser }) => {
+    // Los scripts del sitio no llegan (como sin JS o si fallan); axe sí puede correr.
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    await page.route(/\/_astro\/.*\.js$/, (r) => r.abort());
+    await page.route((u) => u.pathname.startsWith('/es/muestras/umbral-nori'), async (r) => {
+      const res = await r.fetch();
+      const html = (await res.text()).replace(/<script type="module"[^>]*>[\s\S]*?<\/script>/g, '');
+      await r.fulfill({ response: res, body: html });
+    });
+    await page.goto(URL_UN);
+    await expect(page.locator('.un-tabs')).toBeHidden();
+    await expect(page.locator('.un-panel').first()).toBeHidden();
+    const all = page.locator('.un-dish');
+    const n = await all.count();
+    expect(n).toBeGreaterThan(10);
+    for (let k = 0; k < n; k++) await expect(all.nth(k).locator('h3')).toBeVisible();
+    expect(await page.getByRole('button', { name: 'Pedir' }).count()).toBe(0);
+    await expect(all.nth(3).locator('.un-layers li').first()).toBeVisible();
+    expect(await noOverflow(page)).toBeLessThanOrEqual(0);
+    const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    await ctx.close();
+  });
 });

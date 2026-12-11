@@ -102,6 +102,20 @@ function drawLayer(l: Layer, y: number, r: () => number): string {
 
 export interface Placed { layer: Layer; y: number; dy: number; labelY: number }
 
+/**
+ * Recortes reales (cuando existan): manifiesto que escribe scripts/umbral-nori-assets.mjs. Cada recorte es
+ * un WebP cuadrado con alfa, alineado al mismo viewBox 400×400 y en su posición ARMADA; la vista
+ * explosionada lo mueve igual que a la capa vectorial. Lo que falte sigue dibujándose por código.
+ */
+export interface DishAssets { full?: boolean; layers?: string[] }
+export interface AssetManifest { base: string; dishes: Record<string, DishAssets> }
+
+const img = (href: string) => `<image href="${href}" x="0" y="0" width="400" height="400" preserveAspectRatio="xMidYMid meet"/>`;
+const layerKey = (k: number, l: Layer) => `${k}-${l.kind}`;
+
+/** Nombres de archivo que espera cada platillo (sin extensión): «full» y una capa por recorte, de arriba abajo. */
+export const expectedAssetNames = (d: Dish): string[] => ['full', ...d.layers.map((l, k) => layerKey(k, l))];
+
 /** Posiciones armada y explosionada de cada capa (de arriba abajo, como en los datos). */
 export function place(d: Dish): Placed[] {
   const n = d.layers.length;
@@ -123,11 +137,15 @@ export function place(d: Dish): Placed[] {
 }
 
 /** SVG del platillo; con `layers`, un grupo por capa (data-dy) para la vista explosionada. */
-export function dishSvg(d: Dish, opts: { layers?: boolean; title?: string } = {}): string {
+export function dishSvg(d: Dish, opts: { layers?: boolean; title?: string; assets?: AssetManifest } = {}): string {
   const r = rng(hash(d.id));
   const placed = place(d);
+  const real = opts.assets?.dishes[d.id];
+  const href = (name: string) => `${opts.assets!.base}/${d.id}/${name}.webp`;
   let body = `<ellipse cx="${CX}" cy="${d.cat === 'rollos' ? 290 : 300}" rx="140" ry="30" fill="#000" opacity=".28"/>`;
-  if (d.cat === 'postres' && !opts.layers) {
+  if (!opts.layers && real?.full) {
+    body += img(href('full'));
+  } else if (d.cat === 'postres' && !opts.layers) {
     // mochi cerrado en el carrusel
     const dough = d.layers[0]!.color;
     body += `<ellipse cx="${CX}" cy="230" rx="96" ry="82" fill="${dough}"/><ellipse cx="${CX - 30}" cy="196" rx="30" ry="16" fill="#fff" opacity=".4"/><ellipse cx="${CX}" cy="290" rx="80" ry="12" fill="${shade(dough, 0.8)}" opacity=".6"/>`;
@@ -135,7 +153,10 @@ export function dishSvg(d: Dish, opts: { layers?: boolean; title?: string } = {}
     // se dibuja de abajo hacia arriba para que la capa superior quede encima
     for (let k = placed.length - 1; k >= 0; k--) {
       const p = placed[k]!;
-      const g = drawLayer(p.layer, p.y, r);
+      const key = layerKey(k, p.layer);
+      // el rng avanza igual con o sin recorte: las capas vectoriales que queden no cambian de forma
+      const vec = drawLayer(p.layer, p.y, r);
+      const g = real?.layers?.includes(key) ? img(href(key)) : vec;
       body += opts.layers ? `<g class="un-ly" data-dy="${p.dy.toFixed(1)}">${g}</g>` : g;
     }
   }

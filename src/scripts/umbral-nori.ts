@@ -9,6 +9,7 @@ const live = document.querySelector<HTMLElement>('[data-un-live]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 if (menu) {
+  menu.classList.add('is-js'); // sin esta clase el CSS muestra la carta completa como lista
   const tabs = [...menu.querySelectorAll<HTMLButtonElement>('[data-un-tab]')];
   const panels = [...menu.querySelectorAll<HTMLElement>('[data-un-panel]')];
   const dishes = [...menu.querySelectorAll<HTMLElement>('[data-un-dish]')];

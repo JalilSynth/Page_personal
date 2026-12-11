@@ -22,10 +22,22 @@ estado: experimental
   GPT Image 2.6 y del video del hero con Seedance, que esperan la aprobación del estilo y de los créditos.
 - **Rendimiento (Playwright, 390 px, CPU 4x, 4G simulado):** LCP 0.7 s (el título), CLS 0, cuadros a 16.7 ms.
 
+- **Sin JS (o si el script falla):** la carta completa como lista (cada platillo con capas, precio y
+  alérgenos), sin pestañas, carrusel ni «Pedir» que no harían nada. El script marca `.is-js` al arrancar.
+- **Recortes reales listos para llegar (0 créditos):** `scripts/umbral-nori-assets.mjs` toma
+  `referencias/umbral-nori/recortes/<platillo>/<nombre>.png` (cuadrados, con alfa, alineados al viewBox
+  400×400 en posición armada), valida, los pasa a WebP 800 px en `public/samples/umbral-nori/v1/` y escribe
+  `src/data/umbral-nori-assets.json`. `dishSvg` usa el recorte donde exista (`full` para hero y carrusel;
+  `<k>-<tipo>` por capa en la vista explosionada) y dibuja por código lo que falte. Nombres por platillo:
+  `expectedAssetNames()` o `node scripts/umbral-nori-assets.mjs --dry-run`. Caché inmutable en `_headers`.
+- **Lighthouse móvil (2026-12-11):** 99–100 / 100 / 100 / 100, LCP 0.9 s, CLS 0.
+
 ## Pruebas
 - `e2e/umbral-nori.spec.ts`: carta completa con precio y alérgenos, leyenda de crudo, teclado (pestañas,
-  filtro, carrusel), explosión, pedido simulado, axe; reduced-motion sin giro ni explosión.
+  filtro, carrusel), explosión, pedido simulado, axe; reduced-motion sin giro ni explosión; sin JS, lista
+  completa con axe limpio.
+- `src/lib/umbral-nori-art.test.ts`: manifiesto vacío = vectorial idéntico; `full` y capas parciales.
 
 ## Pendiente
 Rollo de estilo con GPT Image (espera el sí de Jalil al estilo y a los créditos), recortes por capa, video del
-hero (Seedance, ≤ 72 frames por capítulo), Lighthouse móvil.
+hero (Seedance, ≤ 72 frames por capítulo).

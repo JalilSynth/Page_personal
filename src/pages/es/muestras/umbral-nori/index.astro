@@ -1,7 +1,10 @@
 ---
 import UmbralNori from '../../../../layouts/UmbralNori.astro';
 import { ALLERGENS, CATS, RAW_NOTICE, SITE_NAME, dishes, mxn } from '../../../../lib/umbral-nori';
-import { dishSvg, place } from '../../../../lib/umbral-nori-art';
+import { dishSvg, place, type AssetManifest } from '../../../../lib/umbral-nori-art';
+// Recortes reales cuando existan (scripts/umbral-nori-assets.mjs); vacío = ilustraciones por código.
+import assetsJson from '../../../../data/umbral-nori-assets.json';
+const assets = assetsJson as AssetManifest;
 
 const site = Astro.site!.origin;
 const hero = dishes.find((d) => d.id === 'umbral')!;
@@ -37,7 +40,7 @@ const jsonld = {
         <p class="note">Sitio de muestra · marca ficticia: no se vende nada. Ilustraciones provisionales; el video del recorrido llega después.</p>
         <p><a class="un-btn" href="#carta">Ver la carta</a></p>
       </div>
-      <div class="un-hero__art" set:html={dishSvg(hero, { title: `Rollo ${hero.name}: hamachi, ponzu y chile serrano sobre arroz y nori` })} />
+      <div class="un-hero__art" set:html={dishSvg(hero, { assets, title: `Rollo ${hero.name}: hamachi, ponzu y chile serrano sobre arroz y nori` })} />
     </div>
   </section>
 
@@ -67,7 +70,7 @@ const jsonld = {
                 {list.map((d, k) => (
                   <li data-un-item data-style={d.style ?? ''}>
                     <button type="button" aria-pressed={k === 0 ? 'true' : 'false'} aria-controls={`dish-${d.id}`} data-un-pick={d.id}>
-                      <span class="un-thumb" set:html={dishSvg(d)} />
+                      <span class="un-thumb" set:html={dishSvg(d, { assets })} />
                       <span class="un-name">{d.name}</span>
                       <span class="un-price">{mxn(d.price)}{d.unit && ` / ${d.unit}`}</span>
                       {d.style && <span class="un-badge">{d.style === 'crudo' ? 'Crudo' : 'Tempura'}</span>}
@@ -85,7 +88,7 @@ const jsonld = {
         {dishes.map((d, i) => (
           <article class="un-dish" id={`dish-${d.id}`} aria-labelledby={`dn-${d.id}`} hidden={i !== 0} data-un-dish={d.id} tabindex="-1">
             <figure class="un-explode" data-un-explode>
-              <div class="un-explode__art" set:html={dishSvg(d, { layers: true })} />
+              <div class="un-explode__art" set:html={dishSvg(d, { layers: true, assets })} />
               <figcaption class="sr-only">Capas de {d.name}, de arriba abajo:</figcaption>
               <ol class="un-layers">
                 {place(d).map((p) => (
