@@ -28,6 +28,13 @@ estado: experimental
 - **Rama:** `muestra-audio`, que incluye `hero-realista` (reusa `src/lib/glb.ts` y el pipeline): se fusiona
   después de esa.
 
+- **Look de estudio (2026-12-11, por «se ven sacados de un videojuego»):** `src/scene/studio-look.ts`, reutilizable.
+  Entorno de softbox oscuro prefiltrado con PMREM (0 bytes, sin HDR que bajar), tone mapping AgX, materiales
+  físicos (plástico soft-touch grafito con clearcoat leve, cuero sintético con sheen, aluminio cepillado con
+  relieve anisótropo), microrrelieve por ruido 3D sin UV (sirve igual con el modelo final), sombra de contacto
+  horneada en lienzo y LED como difusor lechoso en vez de neón. Se quitaron la luz de contra violeta y la
+  verde. Chunk: 135.1 → 137.1 KB gz. El realismo de forma llega con el modelo basado en la foto C.
+
 ## Pruebas
 - `e2e/ultraviola.spec.ts`: etiqueta, escena 3D y punto anclado del capítulo de drivers, sin chunk del hero,
   sin desborde; reduced-motion sin modelo ni chunk 3D y con imágenes fijas; sin WebGL; sin JS (imágenes fijas, sin huecos); axe en los dos modos.

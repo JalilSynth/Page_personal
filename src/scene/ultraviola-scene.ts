@@ -5,17 +5,21 @@
  * - Scroll: el avance entre capítulos (0…4) mueve la cámara entre los puntos de cada uno con suavizado;
  *   solo se dibuja cuando cambia algo. En el capítulo de luces, la tira cicla colores (shader) en bucle.
  * - Puntos anclados: HTML (aria-hidden; el texto completo está en cada capítulo) proyectado desde el modelo.
- * - Rendimiento: DPR ≤ 1.5 en móvil (≤ 2 en escritorio), sin sombras ni postprocesado, pausa fuera de
- *   pantalla y con la pestaña oculta; listeners pasivos.
+ * - Look de estudio (studio-look.ts): entorno de softbox prefiltrado, materiales físicos (plástico
+ *   soft-touch, cuero sintético con sheen, aluminio cepillado), microrrelieve sin UV, tone mapping AgX y sombra
+ *   de contacto horneada. El LED emite poco: es un difusor, no neón.
+ * - Rendimiento: DPR ≤ 1.5 en móvil (≤ 2 en escritorio), sin sombras en tiempo real ni postprocesado, pausa
+ *   fuera de pantalla y con la pestaña oculta; listeners pasivos.
  */
 import {
+  AgXToneMapping,
+  Box3,
   BufferAttribute,
   BufferGeometry,
   Color,
   DirectionalLight,
-  HemisphereLight,
   Mesh,
-  MeshStandardMaterial,
+  MeshPhysicalMaterial,
   PerspectiveCamera,
   Scene,
   ShaderMaterial,
@@ -25,6 +29,7 @@ import {
 } from 'three/src/Three.js'; // copia propia: no parte el chunk 3D del inicio
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { readGlb } from '../lib/glb';
+import { studioEnvironment, addMicroRelief, contactShadow } from './studio-look';
 
 type V3 = [number, number, number];
 interface SceneData { model: string; chapters: { id: string; cam: { pos: V3; target: V3 }; hotspots: { label: string; at: V3 }[] }[] }
@@ -36,7 +41,8 @@ const LED_FRAG = /* glsl */ `
   void main() {
     vec3 still = vec3(.62, .3, 1.);                               // violeta de la marca
     vec3 cycle = hue(fract(vP.x * .22 + vP.y * .18 - uTime * .12)); // arcoíris que recorre la tira
-    vec3 c = mix(still, cycle, uRgb) * 1.6;
+    // difusor lechoso: el color sale suave y con un núcleo más claro, no como un tubo de neón
+    vec3 c = mix(vec3(.85), mix(still, cycle, uRgb), .72) * mix(.55, 1.15, uRgb);
     gl_FragColor = vec4(c, 1.);
     #include <colorspace_fragment>
   }`;
@@ -59,22 +65,28 @@ export async function mountUltraviola(story: HTMLElement, stage: HTMLElement) {
   canvas.setAttribute('aria-hidden', 'true');
   stage.insertBefore(canvas, stage.querySelector('[data-uv-hot]'));
 
+  renderer.toneMapping = AgXToneMapping; // respuesta de cámara: altas luces suaves, negros con detalle
+  renderer.toneMappingExposure = 1.35;
   const scene = new Scene();
-  scene.add(new HemisphereLight(0xb8b6c8, 0x08080a, 0.9));
-  const key = new DirectionalLight(0xffffff, 2.4);
-  key.position.set(3, 4, 5);
-  const rimV = new DirectionalLight(0x9b5cff, 3);
-  rimV.position.set(-4, 2, -3);
-  const rimC = new DirectionalLight(0xe6ffc0, 1.8);
-  rimC.position.set(4, -1, -4);
-  scene.add(key, rimV, rimC);
+  scene.environment = studioEnvironment(renderer);
+  scene.environmentIntensity = 1;
+  const key = new DirectionalLight(0xfff6ec, 1.1); // un poco de luz directa para el modelado; el resto es el entorno
+  key.position.set(-3, 5, 4);
+  scene.add(key);
 
   const time = { value: 0 };
   const rgb = { value: 0 };
+  // plástico soft-touch grafito, cuero sintético con sheen, aluminio cepillado (escala anisótropa)
+  const shell = new MeshPhysicalMaterial({ color: new Color(0x2b2a30), roughness: 0.55, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.45 });
+  addMicroRelief(shell, { scale: [420, 420, 420], strength: 0.00022 });
+  const cushion = new MeshPhysicalMaterial({ color: new Color(0x141416), roughness: 0.72, sheen: 0.6, sheenRoughness: 0.55, sheenColor: new Color(0x3a3a40) });
+  addMicroRelief(cushion, { scale: [160, 160, 160], strength: 0.0012, octaves: 2 });
+  const metal = new MeshPhysicalMaterial({ color: new Color(0xb4b4b8), roughness: 0.32, metalness: 1 });
+  addMicroRelief(metal, { scale: [5, 420, 5], strength: 0.00035 });
   const mats: Record<string, Material> = {
-    shell: new MeshStandardMaterial({ color: new Color(0x1a1428), roughness: 0.38, metalness: 0.15 }),
-    cushion: new MeshStandardMaterial({ color: new Color(0x1d1b24), roughness: 0.85 }),
-    metal: new MeshStandardMaterial({ color: new Color(0x9a96ab), roughness: 0.3, metalness: 0.7 }),
+    shell,
+    cushion,
+    metal,
     led: new ShaderMaterial({ uniforms: { uTime: time, uRgb: rgb }, vertexShader: LED_VERT, fragmentShader: LED_FRAG }),
   };
   const geos: BufferGeometry[] = [];
@@ -86,6 +98,12 @@ export async function mountUltraviola(story: HTMLElement, stage: HTMLElement) {
     geos.push(g);
     scene.add(new Mesh(g, mats[m.name] ?? mats.shell));
   }
+  // sombra de contacto bajo las almohadillas (lo más bajo del modelo)
+  const bb = new Box3();
+  for (const g of geos) { g.computeBoundingBox(); bb.union(g.boundingBox!); }
+  const shadow = contactShadow((bb.max.x - bb.min.x) * 1.15, (bb.max.z - bb.min.z) * 1.6);
+  shadow.position.set((bb.min.x + bb.max.x) / 2, bb.min.y - 0.005, (bb.min.z + bb.max.z) / 2);
+  scene.add(shadow);
 
   const cam = new PerspectiveCamera(30, 1, 0.1, 100);
   const keys = data.chapters.map((c) => ({ pos: new Vector3(...c.cam.pos), target: new Vector3(...c.cam.target) }));
@@ -179,6 +197,9 @@ export async function mountUltraviola(story: HTMLElement, stage: HTMLElement) {
     document.removeEventListener('visibilitychange', kick);
     geos.forEach((g) => g.dispose());
     Object.values(mats).forEach((m) => m.dispose());
+    scene.environment?.dispose();
+    shadow.geometry.dispose();
+    (shadow.material as Material).dispose();
     renderer.dispose();
   };
 }
