@@ -1,7 +1,7 @@
 /* «Rivera & Ochoa»: identidad propia, sobria y clásica. Azul marino + marfil + bronce apagado, filetes finos,
    serifa de transición (Libre Caslon Text, OFL) para títulos y Source Sans 3 (OFL) para texto; ambas locales,
    font-display optional + preload. Sin tokens de UNSC, Tierra Alta, Clínica Alba ni Grupo Basalto.
-   Contrastes: ink #172033 sobre marfil #f6f1e4 14:1; muted #474f63 sobre marfil 7:1; bronce #7a5a22 sobre marfil 5.4:1;
+   Contrastes: ink #172033 sobre marfil #f1f2f4 14:1; muted #474f63 sobre marfil 7:1; bronce #7a5a22 sobre marfil 5.4:1;
    marfil sobre navy #14233f 14:1; filete dorado #d6c48f sobre navy 8:1. */
 @font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 700; font-display: optional; src: url('@fontsource/libre-caslon-text/files/libre-caslon-text-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 400; font-display: optional; src: url('@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2') format('woff2'); }
@@ -10,14 +10,14 @@
 @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: optional; src: url('@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2') format('woff2'); }
 
 .ro {
-  --bg: #f6f1e4; --paper: #fbf8ef; --ink: #172033; --muted: #474f63; --navy: #14233f; --navy2: #1d3358; --bronze: #7a5a22; --gold: #d6c48f; --hair: #cdc3a8; --err: #9c1c10;
+  --bg: #f1f2f4; --paper: #fafbfc; --ink: #172033; --muted: #474f63; --navy: #14233f; --navy2: #1d3358; --bronze: #7a5a22; --gold: #d6c48f; --hair: #cdc3a8; --err: #9c1c10;
   --link: var(--navy); --focus: var(--navy); --font: 'Source Sans 3', system-ui, sans-serif; --serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
-  --banner-bg: var(--navy); --banner-fg: #f6f1e4; --banner-link: var(--gold);
+  --banner-bg: var(--navy); --banner-fg: #f1f2f4; --banner-link: var(--gold);
   font-size: 1.0625rem; padding-bottom: 5rem;
 }
 .ro h1, .ro h2, .ro h3 { font-family: var(--serif); font-weight: 700; line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; }
-.ro h1 { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem); }
-.ro h1 em, .ro h2 em { font-weight: 400; font-style: italic; }
+.ro h1 { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.4rem); }
+.ro h1 em, .ro h2 em { font-weight: 400; font-style: normal; }
 .ro h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem); }
 .ro h3 { font-size: 1.3125rem; line-height: 1.25; }
 .ro p { max-width: 64ch; text-wrap: pretty; }
@@ -320,3 +320,4 @@ html { scroll-padding-bottom: 6rem; }
   .post[data-enter] { transform: none; }
   .steps li::after { opacity: 1; transform: rotate(45deg) scale(1); }
 }
+.ro p { text-wrap: pretty; }

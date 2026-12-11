@@ -14,7 +14,6 @@ const site = Astro.site!.origin;
     <div class="hero__art" set:html={heroSvg()} />
     <div class="hero__in">
       <div class="wrap">
-        <p class="eyebrow">Despacho contable y legal</p>
         <h1 id="r-hero">Cuentas claras y papeles <em>en orden</em> para tu empresa.</h1>
         <p class="lead">Contabilidad, impuestos, nómina y asuntos legales para PyMEs, con una sola persona de contacto y un resumen mensual que se entiende.</p>
         <div class="hero__cta">
@@ -37,7 +36,6 @@ const site = Astro.site!.origin;
   <section class="sect" id="areas" aria-labelledby="r-areas">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Áreas de práctica</p>
         <h2 id="r-areas">Lo contable y lo legal, bajo un mismo techo</h2>
         <p class="muted">Seis áreas de ejemplo. Los honorarios son cifras inventadas y no constituyen una oferta.</p>
       </header>
@@ -58,7 +56,6 @@ const site = Astro.site!.origin;
   <section class="sect" id="equipo" aria-labelledby="r-eq">
     <div class="wrap">
       <header>
-        <p class="eyebrow">Socios y equipo</p>
         <h2 id="r-eq">Las personas detrás de tu cuenta</h2>
         <p class="muted">Nombres inventados. Los monogramas sustituyen a las fotos y las cédulas son de ejemplo; no se afirma pertenencia a ningún colegio o asociación.</p>
       </header>
@@ -78,7 +75,7 @@ const site = Astro.site!.origin;
 
   <section class="sect" id="proceso" aria-labelledby="r-proc">
     <div class="wrap">
-      <header><p class="eyebrow">Cómo trabajamos</p><h2 id="r-proc">De la primera charla al cierre de cada mes</h2></header>
+      <header><h2 id="r-proc">De la primera charla al cierre de cada mes</h2></header>
       <div class="timeline" data-timeline>
         <div class="timeline__line" aria-hidden="true"><span class="timeline__fill" data-timeline-fill></span></div>
         <ol class="steps">
@@ -92,7 +89,6 @@ const site = Astro.site!.origin;
     <div class="wrap">
       <div class="calc-teaser">
         <div>
-          <p class="eyebrow">Calculadora de ejemplo</p>
           <h2 id="r-calc">Haz una estimación de ejemplo</h2>
           <p>ISR mensual con las tasas reales del RESICO para una persona física e IVA trasladado contra acreditable. De ejemplo, no es asesoría fiscal.</p>
         </div>
@@ -103,7 +99,7 @@ const site = Astro.site!.origin;
 
   <section class="sect" id="blog" aria-labelledby="r-blog">
     <div class="wrap">
-      <header><p class="eyebrow">Blog <span class="ejemplo">Ejemplo</span></p><h2 id="r-blog">Para leer con calma</h2><p class="muted">Tres artículos de ejemplo, de contenido general.</p></header>
+      <header><h2 id="r-blog">Para leer con calma <span class="ejemplo">Ejemplo</span></h2><p class="muted">Tres artículos de ejemplo, de contenido general.</p></header>
       <ul class="posts">
         {articles.map((a) => (
           <li class="post">
@@ -122,7 +118,7 @@ const site = Astro.site!.origin;
 
   <section class="sect" aria-labelledby="r-test">
     <div class="wrap">
-      <header><p class="eyebrow">Opiniones <span class="ejemplo">Ejemplo</span></p><h2 id="r-test">Lo que dirían nuestros clientes</h2></header>
+      <header><h2 id="r-test">Lo que dirían nuestros clientes <span class="ejemplo">Ejemplo</span></h2></header>
       <div class="quotes">
         {testimonials.map((t) => <blockquote><p>«{t.text}»</p><footer>{t.who} · <span class="ejemplo">Ejemplo</span></footer></blockquote>)}
       </div>
@@ -131,7 +127,7 @@ const site = Astro.site!.origin;
 
   <section class="sect faq" id="preguntas" aria-labelledby="r-faq">
     <div class="wrap">
-      <header><p class="eyebrow">Preguntas frecuentes</p><h2 id="r-faq">Antes de agendar</h2></header>
+      <header><h2 id="r-faq">Antes de agendar</h2></header>
       {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>

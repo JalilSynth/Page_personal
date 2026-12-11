@@ -35,3 +35,7 @@ La crítica de diseño pedía más vida sin perder sobriedad. Solo se anima `tra
 ## Decisiones y pendientes
 - La línea de tiempo avanza y no retrocede al subir una vez completada (se desconecta al terminar).
 - Los e2e no se corrieron al escribirlos (los corre Jalil); revisar el fade del blog y la posición de los marcadores en móvil con una captura.
+
+## Pulido de diseño (2026-12-11)
+Sin etiquetas sobre los títulos (el detector las marca como genéricas): la insignia «Ejemplo» pasa al título. `text-wrap: pretty` en párrafos. Detector 0 en 1280 y 390; Lighthouse móvil 100/100/100/100, LCP 0.8 s, CLS 0.
+- Rivera & Ochoa: fondo papel frío (#f1f2f4) en vez de crema y título del hero sin itálica y más contenido.

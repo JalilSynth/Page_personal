@@ -5,7 +5,7 @@
  */
 import type { IconKey, Person } from './rivera-ochoa';
 
-const K = { navy: '#14233f', navy2: '#1d3358', ivory: '#f6f1e4', line: '#c9b98a', bronze: '#7a5a22' };
+const K = { navy: '#14233f', navy2: '#1d3358', ivory: '#f1f2f4', line: '#c9b98a', bronze: '#7a5a22' };
 
 /** Portada, 1600 × 700: pórtico clásico en línea fina sobre azul marino (decorativa). */
 export function heroSvg(): string {
