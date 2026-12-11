@@ -182,7 +182,7 @@ for ob in final:
 world = bpy.data.worlds.new("w")
 scene.world = world
 world.use_nodes = True
-world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.01, 0.008, 0.02, 1)
+world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.012, 0.012, 0.014, 1)
 world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.6
 
 
@@ -199,7 +199,7 @@ def light(name, kind, loc, energy, color, size=2.0):
 
 light("key", "AREA", (3.5, -4.0, 3.0), 900, (1.0, 0.95, 1.0), 3)
 light("rim_violet", "AREA", (-4.0, 3.5, 2.0), 700, (0.62, 0.25, 1.0), 2.5)
-light("rim_cyan", "AREA", (4.0, 3.5, -1.0), 500, (0.2, 0.85, 1.0), 2.5)
+light("rim_acid", "AREA", (4.0, 3.5, -1.0), 420, (0.85, 1.0, 0.7), 2.5)
 light("fill", "AREA", (-3.0, -4.0, -1.5), 180, (0.8, 0.8, 1.0), 4)
 
 cam_data = bpy.data.cameras.new("cam")

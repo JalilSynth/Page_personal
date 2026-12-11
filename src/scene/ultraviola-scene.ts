@@ -60,12 +60,12 @@ export async function mountUltraviola(story: HTMLElement, stage: HTMLElement) {
   stage.insertBefore(canvas, stage.querySelector('[data-uv-hot]'));
 
   const scene = new Scene();
-  scene.add(new HemisphereLight(0x8f7bff, 0x07050d, 0.9));
+  scene.add(new HemisphereLight(0xb8b6c8, 0x08080a, 0.9));
   const key = new DirectionalLight(0xffffff, 2.4);
   key.position.set(3, 4, 5);
   const rimV = new DirectionalLight(0x9b5cff, 3);
   rimV.position.set(-4, 2, -3);
-  const rimC = new DirectionalLight(0x3ee6ff, 2.2);
+  const rimC = new DirectionalLight(0xe6ffc0, 1.8);
   rimC.position.set(4, -1, -4);
   scene.add(key, rimV, rimC);
 

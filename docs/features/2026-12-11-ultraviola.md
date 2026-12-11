@@ -10,7 +10,9 @@ estado: experimental
   proyectado 3D→2D, aria-hidden: el texto completo está en cada capítulo); en el capítulo de luces la
   tira y los anillos ciclan colores en shader.
 - **Marca:** «Ultraviola», logo SVG propio (`src/lib/ultraviola-art.ts`), Barlow Condensed + Lexend (sin
-  Fraunces). Etiqueta «Sitio de muestra · marca ficticia» en cabecera, portada y pie. Sin Higgsfield todavía:
+  Fraunces). Paleta: negro de estudio y un solo acento verde ácido (lo que brilla bajo luz UV); el violeta
+  vive solo en el LED. La primera versión violeta/cian la marcó el detector de impeccable (paleta de IA,
+  degradado en el título, eyebrow sobre el h1): ahora limpio en 1280 y 390. Etiqueta «Sitio de muestra · marca ficticia» en cabecera, portada y pie. Sin Higgsfield todavía:
   0 créditos gastados en esta página.
 - **Modelo provisional** hecho por código en Blender (`tools/blender/ultraviola.py`, ver su README) y
   empacado con meshopt (`tools/gltf/pack-mesh.mjs`, 134 KB). El final (fotos → Meshy → limpieza) lo
