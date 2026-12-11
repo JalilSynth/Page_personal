@@ -20,7 +20,8 @@
   --banner-link: #ffb39d;
 }
 .un-wrap { width: min(100% - 2rem, 76rem); margin-inline: auto; }
-.un h1, .un h2, .un h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; }
+.un h1, .un h2, .un h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+.un p { text-wrap: pretty; }
 .un :focus-visible { outline: 2px solid var(--wasabi); outline-offset: 3px; }
 .un .kicker { color: var(--wasabi); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
 .un .note { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; }
@@ -41,7 +42,7 @@
 /* portada */
 .un-hero { padding: 2.5rem 0 3rem; background: radial-gradient(60% 70% at 75% 45%, #23302a, var(--bg) 70%); }
 .un-hero__in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
-.un-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-top: 0.5rem; }
+.un-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
 .un-hero .lead { margin-top: 1rem; max-width: 34rem; font-size: 1.1rem; color: var(--muted); }
 .un-hero .un-btn { margin-top: 1.25rem; }
 .un-hero__art svg { width: 100%; height: auto; max-width: 36rem; display: block; margin-inline: auto; }
