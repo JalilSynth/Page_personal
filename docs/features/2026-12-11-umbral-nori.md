@@ -23,7 +23,8 @@ estado: experimental
 - **Rendimiento (Playwright, 390 px, CPU 4x, 4G simulado):** LCP 0.7 s (el título), CLS 0, cuadros a 16.7 ms.
 
 - **Sin JS (o si el script falla):** la carta completa como lista (cada platillo con capas, precio y
-  alérgenos), sin pestañas, carrusel ni «Pedir» que no harían nada. El script marca `.is-js` al arrancar.
+  alérgenos), sin pestañas, carrusel ni «Pedir» que no harían nada. Va con `@media (scripting: none)`, no con
+  una clase del script, para que con JS no haya salto al cargar.
 - **Recortes reales listos para llegar (0 créditos):** `scripts/umbral-nori-assets.mjs` toma
   `referencias/umbral-nori/recortes/<platillo>/<nombre>.png` (cuadrados, con alfa, alineados al viewBox
   400×400 en posición armada), valida, los pasa a WebP 800 px en `public/samples/umbral-nori/v1/` y escribe

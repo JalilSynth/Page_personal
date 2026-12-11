@@ -117,19 +117,21 @@
   .un-explode__art { position: relative; aspect-ratio: 1; max-width: 22rem; }
 }
 
-/* Sin JS (o si el script falla): nada de pestañas ni carrusel; la carta completa como lista, cada
-   platillo con sus capas, precio y alérgenos. El script marca .is-js al arrancar. */
-.un-menu:not(.is-js) .un-tabs,
-.un-menu:not(.is-js) .un-panel,
-.un-menu:not(.is-js) [data-un-order] { display: none; }
-.un-menu:not(.is-js) .un-dish[hidden] { display: grid; }
-.un-menu:not(.is-js) .un-dish + .un-dish { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
-.un-menu:not(.is-js) .un-explode { aspect-ratio: auto; container-type: normal; }
-.un-menu:not(.is-js) .un-explode__art { position: relative; aspect-ratio: 1; max-width: 15rem; }
-.un-menu:not(.is-js) .un-explode { background: none; }
-.un-menu:not(.is-js) .un-layers { position: static; margin-top: 1rem; }
-.un-menu:not(.is-js) .un-layers li { position: static; transform: none; opacity: 1; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
-.un-menu:not(.is-js) .un-layers li::before { display: none; }
+/* Sin JS: nada de pestañas ni carrusel; la carta completa como lista, cada platillo con sus capas,
+   precio y alérgenos. Con media query (no con una clase que ponga el script) para no mover nada al cargar. */
+@media (scripting: none) {
+  .un-menu .un-tabs,
+  .un-menu .un-panel,
+  .un-menu [data-un-order] { display: none; }
+  .un-menu .un-dish[hidden] { display: grid; }
+  .un-menu .un-dish + .un-dish { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .un-menu .un-explode { aspect-ratio: auto; container-type: normal; }
+  .un-menu .un-explode__art { position: relative; aspect-ratio: 1; max-width: 15rem; }
+  .un-menu .un-explode { background: none; }
+  .un-menu .un-layers { position: static; margin-top: 1rem; }
+  .un-menu .un-layers li { position: static; transform: none; opacity: 1; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+  .un-menu .un-layers li::before { display: none; }
+}
 
 .un-visit { padding: 3rem 0; border-top: 1px solid var(--line); }
 .un-visit h2 { font-size: 2rem; }
