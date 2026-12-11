@@ -1,27 +1,49 @@
 /**
  * JS de «Grupo Basalto» (sitio de muestra): filtros del portafolio y cotización SIMULADA. No guarda nada
  * (ni localStorage), no hace ninguna petición y no envía datos a ningún lado. Cada parte solo se activa si
- * la página trae su formulario. Va inline en el HTML (con hash en la CSP), no toca el chunk del hero.
+ * la página trae su formulario. No toca el chunk del hero. El movimiento (obra que se levanta, contadores,
+ * FLIP del portafolio) vive en `grupo-basalto-motion`, un chunk que se pide después de `load` y de un
+ * momento ocioso, y solo sin prefers-reduced-motion; sin él todo funciona igual, sin animación.
  */
 import { estimate, matchesProject, money, validM2, type Term, type WorkType } from '../lib/grupo-basalto-logic';
+import { orderProjects, type SortKey } from '../lib/grupo-basalto-motion';
+
+type Motion = typeof import('./grupo-basalto-motion');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let motion: Motion | null = null;
+
+if (reduced.matches) {
+  document.body.dataset.motion = 'off';
+} else {
+  const load = () => import('./grupo-basalto-motion').then((m) => { motion = m; m.start(); document.body.dataset.motion = 'ready'; }).catch(() => { document.body.dataset.motion = 'off'; });
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 2500 }) : setTimeout(load, 300));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+}
 
 const live = document.querySelector<HTMLElement>('[data-live]');
 const say = (m: string) => { if (live) live.textContent = m; };
 
 const filters = document.querySelector<HTMLFormElement>('form[data-filters]');
 if (filters) {
-  const items = [...document.querySelectorAll<HTMLElement>('[data-list] > [data-project]')];
+  const list = document.querySelector<HTMLElement>('[data-list]')!;
+  const items = [...list.querySelectorAll<HTMLElement>(':scope > [data-project]')];
   const count = document.querySelector<HTMLElement>('[data-count]')!;
   const empty = document.querySelector<HTMLElement>('[data-empty]')!;
   const val = (n: string) => (filters.elements.namedItem(n) as HTMLSelectElement).value;
+  const keys = items.map((li, id) => ({ id, year: Number(li.dataset.year), m2: Number(li.dataset.m2) }));
   const apply = () => {
     const f = { type: val('type'), status: val('status'), year: val('year') };
+    // FLIP, «First»: posiciones antes de filtrar y ordenar (solo si el chunk de movimiento ya cargó).
+    const first = motion && !reduced.matches ? motion.flipMeasure(items.filter((li) => !li.hidden)) : null;
     let n = 0;
     for (const li of items) {
       const ok = matchesProject({ type: li.dataset.type!, status: li.dataset.status!, year: li.dataset.year! }, f);
       li.hidden = !ok;
       if (ok) n++;
     }
+    const order = orderProjects(keys, val('sort') as SortKey).map((i) => items[i]!);
+    if (order.some((li, i) => li !== list.children[i])) list.append(...order);
+    if (first && motion) list.dataset.flip = String(motion.flipPlay(order.filter((li) => !li.hidden), first));
     count.textContent = `Mostrando ${n} de ${items.length} proyectos`;
     empty.hidden = n > 0;
     say(count.textContent);
