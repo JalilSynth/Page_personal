@@ -40,7 +40,10 @@ Estimaciones con `higgsfield generate cost` (2026-12-11). Saldo del workspace al
 | 3 | 1 | Meshy 7.1 multi-image → GLB (PBR) | 39.25 | — | pendiente |
 | — | 1 | Reserva: un reintento de Meshy, solo con sí aparte | (39.25) | — | — |
 | | | **Total fase 1** | **57.25** (máx. 96.5) | 6 | |
+| 4 | 2 | Umbral Nori: recortes por capa, platillos armados y video del hero (detalle en `docs/plans/2026-12-11-muestras-hf.md`, rama `muestras-hf`) | 246.25 | — | pendiente |
+| 5 | 3 | Muestras existentes: 63 imágenes (mismo archivo) | 83.25 | — | pendiente |
 | | | **Acumulado del encargo** | | **6 / 1,000** | |
+| | | **Estimado total (sin reservas)** | **386.75** | | |
 
 ## Fase 2 · Sushi de autor (rama `muestra-sushi`) y Fase 3 · Muestras existentes (rama `muestras-hf`)
 Descritas en el mensaje de Telegram 249. Se detallan aquí (pasos y créditos) cuando Jalil confirme ese mensaje y la fase 1 esté cerrada.
