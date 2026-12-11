@@ -63,4 +63,56 @@ describe('tormentas solares', () => {
   it('determinista con la misma semilla', () => {
     expect(run(42, 120)).toEqual(run(42, 120));
   });
+
+  describe('clic en el Sol', () => {
+    const at = (secs: number, seed = 5) => {
+      const s = createStorms(rng(seed));
+      for (let t = 0; t <= secs; t += 1 / 60) s.update(t);
+      return s;
+    };
+    it('fulguración inmediata en el centro, sin CME', () => {
+      const s = at(3);
+      const id = s.state.flareId;
+      expect(s.trigger(3.01, 1, 0.9)).toBe(true);
+      expect(s.state.flareId).toBe(id + 1);
+      const st = s.update(3.2);
+      expect(st.flare).toBeGreaterThan(0.5);
+      expect(st.glow).toBeGreaterThan(1.4);
+    });
+    it('en el limbo sale una CME en esa dirección y brota un arco ahí', () => {
+      const s = at(3);
+      expect(s.trigger(3.01, 2.2, 0.2)).toBe(true);
+      const st = s.update(3.5);
+      expect(st.cme[3]).toBe(1);
+      expect(st.cme[0]).toBeCloseTo(2.2, 5);
+      const angles = Array.from({ length: STORM.loops }, (_, i) => st.loops[i * 4]!);
+      expect(angles.some((a) => Math.abs(a - 2.2) < 0.2)).toBe(true);
+    });
+    it('cooldown: un segundo clic antes de 1.5 s no hace nada', () => {
+      const s = at(3);
+      expect(s.trigger(3.0, 0, 0.9)).toBe(true);
+      const id = s.state.flareId;
+      expect(s.trigger(4.0, 0, 0.9)).toBe(false);
+      expect(s.state.flareId).toBe(id);
+      expect(s.trigger(4.6, 0, 0.9)).toBe(true);
+    });
+    it('los eventos aleatorios no se amontonan con la reacción', () => {
+      for (const seed of [1, 2, 3, 4, 5, 6]) {
+        const s = createStorms(rng(seed));
+        let prev = 0, prevCme = 0;
+        const starts: number[] = [], cmes: number[] = [];
+        for (let t = 0; t < 120; t += 1 / 60) {
+          if (Math.abs(t - 30) < 1 / 120) s.trigger(t, 1, 0.9);
+          const st = s.update(t);
+          if (st.flareId !== prev) starts.push(t);
+          prev = st.flareId;
+          if (st.cme[3] && !prevCme) cmes.push(t);
+          prevCme = st.cme[3]!;
+        }
+        const after = starts.filter((t) => t > 30.01 && t < 30 + STORM.flareDur + STORM.calm - 0.05);
+        expect(after, `semilla ${seed}`).toEqual([]);
+        expect(cmes.filter((t) => t > 30 && t < 30 + STORM.calm - 0.05), `semilla ${seed}`).toEqual([]);
+      }
+    });
+  });
 });

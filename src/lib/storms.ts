@@ -24,8 +24,16 @@ export const STORM = {
   cmeEvery: [20, 40] as const,
   cmeFirst: [7, 11] as const,
   cmeDur: 8,
+  /** La CME de un clic es más rápida: la reacción se nota de inmediato. */
+  cmeDurManual: 5.5,
   /** Separación mínima (s) entre el inicio de una fulguración y el de una CME. */
   minGap: 2.5,
+  /** Clic en el Sol: espera mínima (s) entre reacciones. */
+  cooldown: 1.5,
+  /** Tras una reacción manual, ningún evento aleatorio empieza antes de esto (s). */
+  calm: 4,
+  /** Bajo este μ (coseno al centro del disco) el clic cuenta como limbo: sale una CME. */
+  limbMu: 0.68, // ≈ el último cuarto del radio en pantalla
 };
 
 const TAU = Math.PI * 2;
@@ -56,7 +64,7 @@ export function createStorms(rand: () => number) {
   };
   let last = -Infinity;
   let slots: Slot[] = [];
-  let flareAt = 0, cmeAt = 0, cmeAngle = 0, cmeWidth = 1;
+  let flareAt = 0, cmeAt = 0, cmeAngle = 0, cmeWidth = 1, manualAt = -Infinity, flareGain = 1, cmeDur = STORM.cmeDur;
 
   const newLoop = (start: number): Slot => ({
     start, dur: rr(...STORM.loopDur), angle: rr(0, TAU), height: rr(...STORM.loopHeight), span: rr(...STORM.loopSpan),
@@ -98,29 +106,71 @@ export function createStorms(rand: () => number) {
       state.loops[o + 3] = s.span;
     });
 
-    if (t >= cmeAt + STORM.cmeDur) {
+    if (t >= cmeAt + cmeDur) {
       cmeAt = t + rr(...STORM.cmeEvery);
+      cmeDur = STORM.cmeDur;
       cmeAngle = rr(0, TAU);
       cmeWidth = rr(0.8, 1.2);
       flareAt = clearOfCme(flareAt);
     }
-    const p = (t - cmeAt) / STORM.cmeDur;
+    const p = (t - cmeAt) / cmeDur;
     const on = p >= 0 && p < 1;
     state.cme[0] = cmeAngle;
     state.cme[1] = on ? p : 0;
     state.cme[2] = cmeWidth;
     state.cme[3] = on ? 1 : 0;
 
-    if (t >= flareAt + STORM.flareDur) flareAt = clearOfCme(t + rr(...STORM.flareEvery));
+    if (t >= flareAt + STORM.flareDur) { flareAt = clearOfCme(t + rr(...STORM.flareEvery)); flareGain = 1; }
     const f = (t - flareAt) / STORM.flareDur;
     if (f >= 0 && f < 1) {
       if (state.flare === 0) state.flareId++;
       // subida casi instantánea y caída lenta, con un segundo latido
-      state.flare = Math.max(1e-3, Math.min(1, f / 0.08) * Math.exp(-f * 3.2) * (1 + 0.35 * Math.sin(f * 14)));
+      state.flare = Math.max(1e-3, flareGain * Math.min(1, f / 0.08) * Math.exp(-f * 3.2) * (1 + 0.35 * Math.sin(f * 14)));
     } else state.flare = 0;
     state.glow = 1 + 0.9 * state.flare + (on ? 0.25 * Math.sin(Math.PI * Math.min(p * 3, 1)) : 0);
     return state;
   };
 
-  return { state, update, /** Para pruebas. */ next: () => ({ flareAt, cmeAt }) };
+  /**
+   * Clic en el Sol: fulguración inmediata (más fuerte) en el punto tocado; si el punto está cerca del
+   * limbo (μ < limbMu), además una CME y un arco que brotan en esa dirección (ángulo en el plano de la
+   * corona). Devuelve false si está en espera (cooldown). Los eventos aleatorios se recorren para que no
+   * se amontonen con la reacción.
+   */
+  const trigger = (t: number, angle: number, mu: number): boolean => {
+    if (t - manualAt < STORM.cooldown) return false;
+    if (t < last || t - last > 30) update(t);
+    manualAt = t;
+    flareAt = t;
+    flareGain = 1.35;
+    state.flareId++;
+    state.flare = 1e-3; // la cuenta ya cambió: update no la vuelve a sumar
+    const limb = mu < STORM.limbMu;
+    if (limb) {
+      cmeAt = t;
+      cmeDur = STORM.cmeDurManual;
+      cmeAngle = angle;
+      cmeWidth = rr(0.9, 1.15);
+      // un arco nuevo en la ranura más cercana a su fin
+      let k = 0, best = -Infinity;
+      slots.forEach((s, i) => { const life = (t - s.start) / s.dur; if (life > best) { best = life; k = i; } });
+      slots[k] = { ...newLoop(t), angle: angle + rr(-0.15, 0.15) };
+    } else if (cmeAt + cmeDur > t && cmeAt < t + STORM.calm) {
+      // una CME aleatoria que iba a empezar (o empezaba) justo ahora espera
+      if (cmeAt > t) cmeAt = t + STORM.calm + rr(0, 3);
+    }
+    return true;
+  };
+  /** Después de la fulguración manual, la siguiente aleatoria espera al menos `calm` s. */
+  const origUpdate = update;
+  const guarded = (t: number): StormState => {
+    const st = origUpdate(t);
+    if (flareAt > manualAt && flareAt < manualAt + STORM.flareDur + STORM.calm && manualAt > -Infinity && flareAt !== manualAt) {
+      flareAt = manualAt + STORM.flareDur + STORM.calm + rr(0, 2);
+    }
+    if (cmeAt > manualAt && cmeAt < manualAt + STORM.calm && cmeAt !== manualAt) cmeAt = manualAt + STORM.calm + rr(0, 3);
+    return st;
+  };
+
+  return { state, update: guarded, trigger, /** Para pruebas. */ next: () => ({ flareAt, cmeAt }) };
 }

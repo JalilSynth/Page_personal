@@ -54,3 +54,4 @@
 - 2026-12-11 · hero · Sol naranja estilizado (reemplaza al realista): limbo y granulación, corona que respira y llamaradas procedurales que suben y se disuelven; póster en naranja; nota de licencia artística en `/credits` ×5.
 - 2026-12-11 · hero · Tormentas solares: arcos magnéticos, fulguraciones y eyecciones de masa coronal con un programador probado (`src/lib/storms.ts`), regiones activas que se mueven y llamaradas más altas.
 - 2026-12-11 · hero · Superficie del Sol con textura dinámica: convección de Voronoi con domain warping, vetas de plasma y limbo con filo amarillo; póster con `feTurbulence`.
+- 2026-12-11 · hero · Clic o toque en el Sol: fulguración en el punto tocado y, cerca del borde, una CME y un arco en esa dirección; cooldown de 1.5 s integrado al programador de tormentas.

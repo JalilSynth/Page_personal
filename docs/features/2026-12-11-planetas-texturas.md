@@ -65,6 +65,16 @@ estado: experimental
   manchas irregulares. Tormentas sin cambio (el pulso de la fulguración ya no ensancha el halo).
 - Póster SVG: `feTurbulence` sobre el disco para el mismo aspecto sin WebGL.
 
+## Clic en el Sol (Jalil, 2026-12-11: «que un clic en el sol provocara una reacción»)
+- Clic o toque (evento `click` en el hero, sin `preventDefault`: el scroll y la atracción de las rocas
+  siguen igual) → rayo contra la esfera del Sol. Fulguración inmediata y más fuerte en el punto tocado,
+  con pulso de la corona; si el punto está en el último cuarto del radio (μ < 0.68), además una CME
+  rápida (5.5 s) y un arco que brotan en esa dirección.
+- `storms.trigger(t, ángulo, μ)`: cooldown de 1.5 s y ningún evento aleatorio en los 4 s siguientes
+  (pruebas en `storms.test.ts`). Enlaces, botones y la placa del texto tienen prioridad.
+- Mano sobre el Sol en escritorio. Con reduced-motion no reacciona. El canvas sigue `aria-hidden` (es
+  decorativo): el clic es un extra, no hay contenido que solo se alcance con él.
+
 ## Pruebas
 - `src/lib/exposure.test.ts`, `src/lib/ktx2-format.test.ts` (alfa).
 - `e2e/planets.spec.ts`: llegan después del LCP sin errores; móvil solo 1K y < 2 MB; reduced-motion no baja nada.

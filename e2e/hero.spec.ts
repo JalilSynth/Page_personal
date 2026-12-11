@@ -56,6 +56,33 @@ test('el cursor mueve la lectura HUD', async ({ page, isMobile }) => {
   await page.screenshot({ path: 'test-results/hero-desktop.png' });
 });
 
+test('clic o toque en el Sol: una reacción, con cooldown; la placa del texto no la dispara', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/?still=1');
+  const hero = page.locator('[data-hero]');
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  await expect(hero).toHaveAttribute('data-sun', /\d/);
+  const [sx, sy, pr] = (await hero.getAttribute('data-sun'))!.split(',').map(Number) as [number, number, number];
+  const c = (await page.locator('[data-hero-canvas]').boundingBox())!;
+  // la placa y sus botones tienen prioridad
+  const plate = (await page.locator('.hero__plate').boundingBox())!;
+  await page.mouse.click(plate.x + plate.width / 2, plate.y + plate.height * 0.3);
+  await expect(hero).not.toHaveAttribute('data-sun-reaction', /./);
+  // fuera del disco no pasa nada
+  await page.mouse.click(c.x + sx + pr * 2.2, c.y + sy);
+  await expect(hero).not.toHaveAttribute('data-sun-reaction', /./);
+  // en el disco: reacción (cerca del limbo sale además una CME)
+  await page.mouse.click(c.x + sx + pr * 0.85, c.y + sy);
+  await expect(hero).toHaveAttribute('data-sun-reaction', '1');
+  await page.mouse.click(c.x + sx, c.y + sy); // dentro del cooldown
+  await page.waitForTimeout(300);
+  await expect(hero).toHaveAttribute('data-sun-reaction', '1');
+  await page.waitForTimeout(1600);
+  await page.mouse.click(c.x + sx, c.y + sy);
+  await expect(hero).toHaveAttribute('data-sun-reaction', '2');
+  expect(errors).toEqual([]);
+});
+
 test('scroll de ida y vuelta: la cámara se aleja hasta los 8 planetas, las rocas se detienen y todo se revierte', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/?still=1');
@@ -139,6 +166,14 @@ test.describe('con prefers-reduced-motion', () => {
     const hero = page.locator('[data-hero]');
     await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
     await expect(hero).toHaveClass(/is-frozen/);
+    // el Sol no reacciona al clic (sin animación)
+    const c = (await page.locator('[data-hero-canvas]').boundingBox())!;
+    const sun = await hero.getAttribute('data-sun');
+    if (sun) {
+      const [sx, sy] = sun.split(',').map(Number) as [number, number];
+      await page.mouse.click(c.x + sx, c.y + sy);
+      await expect(hero).not.toHaveAttribute('data-sun-reaction', /./);
+    }
     await expect(page.locator('.hero__hud .live').first()).toBeHidden();
     // los 8 planetas con su etiqueta, sin tapar el texto
     await expect(page.locator('.hero__labels g:visible text')).toHaveCount(8);

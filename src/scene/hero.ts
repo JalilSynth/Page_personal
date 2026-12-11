@@ -330,7 +330,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
         if (uFlare.w > 0.) {
           float fd = length(o - uFlare.xyz);
           float sep = .02 + .05 * (1. - uFlare.w);
-          vec3 ax = normalize(cross(uFlare.xyz, vec3(0., 1., 0.)));
+          vec3 ax = normalize(cross(uFlare.xyz, abs(uFlare.y) > .9 ? vec3(1., 0., 0.) : vec3(0., 1., 0.)));  // en los polos, otro eje
           float across = dot(o - uFlare.xyz, ax);
           float rib = exp(-pow((abs(across) - sep) / .012, 2.)) * (1. - smoothstep(.03, .09, fd));
           float core = exp(-fd * fd / .002);
@@ -470,6 +470,28 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   // Tormentas: copia el estado del programador a los uniforms (cada cuadro; con reduced-motion el
   // reloj del Sol no avanza y todo queda quieto). La fulguración cae en la mancha que mejor se ve.
   let flareId = -1;
+  /** Punto del clic (espacio del Sol) para la próxima fulguración. */
+  let manualDir: Vector3 | null = null;
+  /**
+   * Clic en el Sol: rayo desde la cámara contra la esfera (radio con 4 % de margen). Devuelve el
+   * punto en espacio del Sol, μ (coseno con la vista: 0 en el limbo) y el ángulo en el plano de la corona.
+   */
+  const hitRay = new Vector3(), hitP = new Vector3(), hitQ = new Quaternion();
+  const sunHit = (clientX: number, clientY: number) => {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    hitRay.set(((clientX - r.left) / r.width) * 2 - 1, 1 - ((clientY - r.top) / r.height) * 2, 0.5).unproject(pcam).sub(pcam.position).normalize();
+    const o = pcam.position, R = SUN_R * 1.04;
+    const b = o.dot(hitRay), c = o.lengthSq() - R * R, disc = b * b - c;
+    if (disc < 0) return null;
+    const tHit = -b - Math.sqrt(disc);
+    if (tHit <= 0) return null;
+    hitP.copy(hitRay).multiplyScalar(tHit).add(o).normalize();
+    const mu = Math.max(0, -hitP.dot(hitRay));
+    const cam = hitP.clone().applyQuaternion(hitQ.copy(pcam.quaternion).invert());
+    const local = hitP.clone().applyQuaternion(hitQ.copy(sunMesh.quaternion).invert());
+    return { local, mu, angle: Math.atan2(cam.y, cam.x) };
+  };
   const toCam = new Vector3(), sDir = new Vector3();
   const stormStep = (dt: number) => {
     const st = storms.update(sunTime.value);
@@ -479,6 +501,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     uGlow.value = st.glow;
     if (st.flareId !== flareId) {
       flareId = st.flareId;
+      if (manualDir) { uFlare.value.set(manualDir.x, manualDir.y, manualDir.z, st.flare); manualDir = null; return; }
       toCam.copy(pcam.position).normalize();
       let best = -2;
       for (const s of spots) {
@@ -1000,9 +1023,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     const c = canvas.getBoundingClientRect();
     const b = plateEl?.getBoundingClientRect();
     const cmeCap = small ? CME_REACH_SMALL : CME_REACH;
-    if (!b || !b.width) { haloScale.value = base; uCmeMax.value = cmeCap; return; }
     const sx = ((V.x + 1) / 2) * w, sy = ((1 - V.y) / 2) * hc;
     const px = (fh / 2 / Math.tan(MathUtils.degToRad(FOV / 2))) * (SUN_R / pcam.position.length());
+    host.dataset.sun = `${sx.toFixed(1)},${sy.toFixed(1)},${px.toFixed(1)}`; // centro y radio en px del canvas (pruebas)
+    if (!b || !b.width) { haloScale.value = base; uCmeMax.value = cmeCap; return; }
     const x0 = b.left - c.left, y0 = b.top - c.top;
     const d = Math.hypot(Math.max(x0 - sx, 0, sx - (x0 + b.width)), Math.max(y0 - sy, 0, sy - (y0 + b.height)));
     const room = d - HALO_GAP - px; // px libres más allá del disco
@@ -1129,17 +1153,36 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     raf = requestAnimationFrame(loop);
   };
 
+  // Los controles de la página (enlaces, botones, la placa del texto) tienen prioridad sobre el Sol.
+  const onUi = (e: Event) => e.target instanceof Element && !!e.target.closest('a, button, input, select, textarea, summary, label, .hero__plate');
   const onMove = (e: PointerEvent) => {
     if (e.pointerType === 'touch') return;
     const r = canvas.getBoundingClientRect();
     cursor = { x: ((e.clientX - r.left) / r.width - 0.5) * W, y: (0.5 - (e.clientY - r.top) / frameH) * H };
+    // mano sobre el Sol (solo escritorio, solo si reacciona)
+    const want = haloPulse.value && !onUi(e) && sunHit(e.clientX, e.clientY) ? 'pointer' : '';
+    if (host.style.cursor !== want) host.style.cursor = want;
   };
-  const onLeave = () => { cursor = null; };
+  const onLeave = () => { cursor = null; host.style.cursor = ''; };
+  // Clic o toque en el Sol: una tormenta desde ese punto (src/lib/storms.ts, con cooldown). Sin
+  // preventDefault: el scroll y el teclado siguen igual. Con reduced-motion no hace nada.
+  const onSunClick = (e: MouseEvent) => {
+    if (!haloPulse.value || onUi(e)) return;
+    const hit = sunHit(e.clientX, e.clientY);
+    if (!hit) return;
+    if (storms.trigger(sunTime.value, hit.angle, hit.mu)) {
+      manualDir = hit.local;
+      // para pruebas: cuántas reacciones y la última (μ, ángulo)
+      host.dataset.sunReaction = String((Number(host.dataset.sunReaction) || 0) + 1);
+      host.dataset.sunHit = `${hit.mu.toFixed(2)},${hit.angle.toFixed(2)}`;
+    }
+  };
   const onVis = () => start();
   const onLost = (e: Event) => { e.preventDefault(); cancelAnimationFrame(raf); running = false; o.onLost?.(); };
   if (!o.frozen) {
     host.addEventListener('pointermove', onMove);
     host.addEventListener('pointerleave', onLeave);
+    host.addEventListener('click', onSunClick);
   }
   document.addEventListener('visibilitychange', onVis);
   canvas.addEventListener('webglcontextlost', onLost);
@@ -1185,6 +1228,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       ro.disconnect();
       host.removeEventListener('pointermove', onMove);
       host.removeEventListener('pointerleave', onLeave);
+      host.removeEventListener('click', onSunClick);
       document.removeEventListener('visibilitychange', onVis);
       canvas.removeEventListener('webglcontextlost', onLost);
       reduceMotion.removeEventListener('change', onReduce);
