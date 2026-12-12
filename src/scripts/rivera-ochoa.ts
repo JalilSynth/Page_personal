@@ -21,7 +21,8 @@ const out = (root: ParentNode, key: string, text: string) => { root.querySelecto
    Las barras llenan su pista y crecen con transform: scaleY (origen abajo) mediante la variable --h; el CSS
    pone la transición corta y la quita con prefers-reduced-motion. La primera vez que aparece el resultado
    arranca en 0 y crece; después, cada cambio de valor anima de la altura anterior a la nueva. Los textos de
-   la gráfica (valores y pie) son su equivalente accesible; las barras van aria-hidden. */
+   la gráfica (valores y pie) son su equivalente accesible; las barras van aria-hidden. Si hay 3D, la maqueta
+   se monta encima de la pista y estas barras quedan debajo como respaldo. */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 function drawBars(result: HTMLElement, items: { key: string; value: number; text: string }[], caption: string, firstTime: boolean) {
   const fig = result.querySelector<HTMLElement>('[data-bars]');
@@ -38,6 +39,9 @@ function drawBars(result: HTMLElement, items: { key: string; value: number; text
     fig.querySelector<HTMLElement>(`[data-bval="${it.key}"]`)!.textContent = it.text;
   });
   out(fig, 'chart', caption);
+  // La maqueta 3D (rivera-ochoa-3d.ts), si se cargó, escucha este evento y anima sus barras a las mismas proporciones.
+  fig.dataset.ratios = ratios.map((r) => r.toFixed(4)).join(',');
+  fig.dispatchEvent(new CustomEvent('ro:bars', { detail: { ratios, first: firstTime } }));
 }
 
 /* ---- ISR de ejemplo con las tasas reales del RESICO (tabla vigente hoy) ---- */

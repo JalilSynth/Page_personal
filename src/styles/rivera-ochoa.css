@@ -55,10 +55,22 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 
 /* Portada */
 .hero { position: relative; background: var(--navy); color: var(--bg); overflow: hidden; isolation: isolate; }
-.hero__art { position: absolute; inset: 0; z-index: -1; }
-.hero__art svg { display: block; width: 100%; height: 100%; }
-.hero__in { padding-block: clamp(3.5rem, 9vw, 7rem); min-height: min(36rem, 80vh); display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, rgb(20 35 63 / 0.95) 0 48%, rgb(20 35 63 / 0) 85%); }
-@media (max-width: 760px) { .hero__in { background: linear-gradient(0deg, rgb(20 35 63 / 0.95) 0 75%, rgb(20 35 63 / 0.6)); } }
+/* Maqueta de barras: póster SVG del estado final (lo primero que se pinta) y, encima, el canvas 3D que se funde
+   cuando ya dibujó (clase is-3d, la pone rivera-ochoa-3d.ts). A la derecha en escritorio ancho; abajo del texto en tableta y móvil. */
+.hero__art { position: absolute; inset: 0 0 0 50%; z-index: -1; background: var(--navy2); }
+.hero__art svg, .ro-canvas { display: block; width: 100%; height: 100%; }
+.ro-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 450ms ease-out; }
+.ro-poster { transition: opacity 450ms ease-out; }
+.hero__art.is-3d .ro-canvas { opacity: 1; }
+.hero__art.is-3d .ro-poster { opacity: 0; }
+.hero__in { padding-block: clamp(3.5rem, 9vw, 7rem); min-height: min(36rem, 80vh); display: flex; flex-direction: column; justify-content: center; }
+/* Escritorio ancho: el texto termina 2 rem antes de la mitad (donde empieza la maqueta). */
+@media (min-width: 68.75rem) { .hero__in .wrap { padding-right: calc(min(100vw - 2.5rem, 72rem) / 2 + 2rem); } }
+@media (max-width: 68.74rem) {
+  .hero { display: flex; flex-direction: column; }
+  .hero__art { position: relative; inset: auto; order: 2; z-index: 0; height: clamp(15rem, 68vw, 24rem); }
+  .hero__in { min-height: 0; padding-bottom: 2.5rem; }
+}
 .hero .eyebrow { color: var(--gold); }
 .hero h1 { max-width: 12em; }
 .hero h1 em { color: var(--gold); }
@@ -228,12 +240,16 @@ blockquote footer { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--muted
 .result .big { font: 700 clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem) var(--serif); }
 /* Gráfica de barras de los resultados (2026-12-11): las barras llenan su pista y crecen con scaleY desde abajo. */
 .bars { margin: 0.5rem 0 0; display: grid; gap: 0.5rem; }
-.bars__plot { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.75rem, 4vw, 2rem); align-items: end; padding: 0.75rem 0.5rem 0; border-bottom: 1px solid var(--ink); }
+.bars__plot { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.75rem, 4vw, 2rem); align-items: end; padding: 0.75rem 0.5rem 0; border-bottom: 1px solid var(--ink); }
 .bars__col { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
 .bars__val { font: 600 0.8125rem var(--font); font-variant-numeric: tabular-nums; color: var(--ink); text-align: center; overflow-wrap: anywhere; }
 .bars__track { display: block; width: min(100%, 4.5rem); height: 7rem; position: relative; background: repeating-linear-gradient(0deg, var(--hair) 0 1px, transparent 1px 25%); }
 .bars__fill { position: absolute; inset: 0; background: var(--navy); transform-origin: bottom; transform: scaleY(var(--h, 1)); transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1); will-change: transform; }
 .bars__fill--b { background: var(--bronze); }
+/* Barras 3D (si hay): lienzo sobre las pistas, alineado con valores y etiquetas; las barras 2D quedan debajo como respaldo. */
+.bars__canvas { position: absolute; left: 0; width: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity 300ms ease-out; }
+.bars.is-3d .bars__canvas { opacity: 1; }
+.bars.is-3d .bars__fill { opacity: 0; }
 .bars__lab { font: 600 0.8125rem var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.4rem; }
 .bars figcaption { margin-top: 0; }
 .rates { margin-top: 2.5rem; max-width: 40rem; }
@@ -308,7 +324,7 @@ html { scroll-padding-bottom: 6rem; }
 
 /* Movimiento: con reduced-motion o sin JS todo queda en su estado final, sin transiciones. */
 @media (prefers-reduced-motion: reduce) {
-  .bars__fill, .steps li::after, .post[data-enter], .post[data-enter]::before { transition: none !important; }
+  .bars__fill, .steps li::after, .post[data-enter], .post[data-enter]::before, .ro-canvas, .ro-poster, .bars__canvas { transition: none !important; }
   .post[data-enter]::before { display: none; }
   .post[data-enter] { transform: none !important; }
   .timeline__fill { transform: scaleX(1) !important; }
@@ -316,6 +332,8 @@ html { scroll-padding-bottom: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 899.98px) { .timeline__fill { transform: scaleY(1) !important; } }
 @media (scripting: none) {
+  .ro-canvas, .bars__canvas { display: none; }
+  .ro-poster { opacity: 1; }
   .post[data-enter]::before { display: none; }
   .post[data-enter] { transform: none; }
   .steps li::after { opacity: 1; transform: rotate(45deg) scale(1); }

@@ -4,8 +4,12 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 /**
  * Movimiento sobrio de «Rivera & Ochoa»: barras de la calculadora, línea de tiempo del proceso y entrada de las
  * tarjetas del blog. Cubre el estado animado, reduced-motion y sin JS (donde todo debe verse en su estado final).
+ * Maqueta 3D (2026-12-12): hero y gráficas de la calculadora; ficha docs/features/2026-12-12-rivera-ochoa-3d.md.
  */
 const RO = '/es/muestras/rivera-ochoa';
+/** Chunks de la maqueta 3D (la escena y el three.js que comparte con las otras demos 3D). */
+const CHUNK3D = /\/(rivera-ochoa-chart|WebGLRenderer)\.[\w-]+\.js/;
+const hasWebGL2 = (page: Page) => page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 /** Escala vertical actual de un elemento (lee el transform calculado, así sigue la transición). */
@@ -23,6 +27,88 @@ const placeAt = (loc: Locator, frac: number) => loc.evaluate((n, f) => window.sc
 
 /** Deja el final del bloque a 30 % de la altura de la ventana (la línea de tiempo ya pasó por completo). */
 const placeEnd = (loc: Locator) => loc.evaluate((n) => { const r = n.getBoundingClientRect(); window.scrollTo(0, r.bottom + window.scrollY - window.innerHeight * 0.3); });
+
+test.describe('Rivera & Ochoa: maqueta 3D', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('hero: el canvas se funde sobre el póster y el scroll cambia data-progress', async ({ page }) => {
+    await page.goto(RO);
+    const art = page.locator('[data-ro-chart]');
+    // Lo primero que se pinta es el póster SVG del estado final.
+    await expect(art.locator('svg.ro-poster')).toBeAttached();
+    test.skip(!(await hasWebGL2(page)), 'Sin WebGL2 queda el póster (correcto).');
+    await expect(art.locator('canvas.ro-canvas')).toHaveCount(1, { timeout: 15_000 });
+    await expect(art.locator('canvas.ro-canvas')).toHaveAttribute('aria-hidden', 'true');
+    await expect(art).toHaveClass(/is-3d/);
+    await expect(art).toHaveAttribute('data-progress', '0.000');
+    await page.evaluate(() => window.scrollTo(0, 300));
+    await expect(art).not.toHaveAttribute('data-progress', '0.000');
+    const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+
+  test('calculadora: la gráfica pasa a 3D y las barras 2D siguen debajo con sus valores', async ({ page }) => {
+    await page.goto(`${RO}/calculadora`);
+    test.skip(!(await hasWebGL2(page)), 'Sin WebGL2 quedan las barras 2D (correcto).');
+    await calcIva(page, '100000', '40000');
+    const fig = page.locator('.calc').nth(1).locator('[data-bars]');
+    await expect(fig).toHaveClass(/is-3d/, { timeout: 15_000 });
+    await expect(fig.locator('canvas.bars__canvas')).toHaveCount(1);
+    await expect(fig.locator('.bars__plot')).toHaveAttribute('aria-hidden', 'true');
+    await expect(fig).toHaveAttribute('data-ratios', '1.0000,0.4000,0.6000');
+    await calcIva(page, '100000', '80000');
+    await expect(fig).toHaveAttribute('data-ratios', '1.0000,0.8000,0.2000');
+    await expect.poll(() => scaleY(fig.locator('[data-bar="acreditable"]'))).toBeCloseTo(0.8, 2);
+    await expect(fig.locator('figcaption')).toContainText('$12,800.00 MXN');
+  });
+
+  test('deviceMemory 4 y 4 núcleos: la maqueta 3D se monta igual', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, 'deviceMemory', { get: () => 4, configurable: true });
+      Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { get: () => 4, configurable: true });
+    });
+    await page.goto(RO);
+    test.skip(!(await hasWebGL2(page)), 'Sin WebGL2 queda el póster (correcto).');
+    await expect(page.locator('[data-ro-chart] canvas.ro-canvas')).toHaveCount(1, { timeout: 15_000 });
+    await expect(page.locator('[data-ro-chart]')).toHaveClass(/is-3d/);
+  });
+
+  test('deviceMemory 2: póster fijo y el chunk 3D nunca se pide', async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (r) => { if (CHUNK3D.test(r.url())) asked.push(r.url()); });
+    await page.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, 'deviceMemory', { get: () => 2, configurable: true });
+    });
+    await page.goto(RO, { waitUntil: 'load' });
+    await page.waitForTimeout(2_500); // más que el tiempo ocioso del arranque
+    await expect(page.locator('[data-ro-chart] canvas')).toHaveCount(0);
+    await expect(page.locator('[data-ro-chart]')).not.toHaveClass(/is-3d/);
+    await expect(page.locator('[data-ro-chart] svg.ro-poster')).toBeVisible();
+    expect(asked).toEqual([]);
+  });
+
+  test.describe('prefers-reduced-motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('póster fijo en el hero, barras 2D en la calculadora y el chunk 3D nunca se pide', async ({ page }) => {
+      const asked: string[] = [];
+      page.on('request', (r) => { if (CHUNK3D.test(r.url())) asked.push(r.url()); });
+      await page.goto(RO, { waitUntil: 'load' });
+      await page.waitForTimeout(2_500);
+      await expect(page.locator('[data-ro-chart] canvas')).toHaveCount(0);
+      await expect(page.locator('[data-ro-chart]')).not.toHaveClass(/is-3d/);
+      await expect(page.locator('[data-ro-chart]')).not.toHaveAttribute('data-progress', /.*/);
+      await expect(page.locator('[data-ro-chart] svg.ro-poster')).toBeVisible();
+      await page.goto(`${RO}/calculadora`, { waitUntil: 'load' });
+      await page.waitForTimeout(2_500);
+      await calcIva(page, '100000', '40000');
+      const fig = page.locator('.calc').nth(1).locator('[data-bars]');
+      await expect.poll(() => scaleY(fig.locator('[data-bar="acreditable"]'))).toBeCloseTo(0.4, 2);
+      await expect(fig.locator('canvas')).toHaveCount(0);
+      await expect(fig).not.toHaveClass(/is-3d/);
+      expect(asked).toEqual([]);
+    });
+  });
+});
 
 test.describe('Rivera & Ochoa dinámica', () => {
   test('calculadora: al cambiar un valor cambia el transform de las barras y hay texto equivalente', async ({ page }) => {
@@ -135,6 +221,13 @@ test.describe('Rivera & Ochoa dinámica', () => {
         await expect(post).toHaveCSS('transform', 'none');
         await expect(post.getByRole('heading', { level: 3 })).toBeVisible();
       }
+    });
+    test('inicio: el póster de la maqueta se ve y no hay canvas', async ({ page }) => {
+      await page.goto(RO);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('[data-ro-chart] svg.ro-poster')).toBeVisible();
+      await expect(page.locator('[data-ro-chart] canvas')).toHaveCount(0);
+      await expect(page.locator('[data-ro-chart]')).not.toHaveClass(/is-3d/);
     });
     test('blog: las tarjetas se ven completas', async ({ page }) => {
       await page.goto(`${RO}/blog`);
