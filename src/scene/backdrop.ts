@@ -11,8 +11,7 @@
  * - Se pausa con la pestaña oculta y mientras el hero tapa toda la ventana. Con
  *   reduced-motion, ahorro de datos o equipos modestos: un cuadro fijo, sin animación.
  *
- * Se carga como chunk aparte después de `load` y de un momento ocioso (Backdrop.astro); el armado
- * va por partes, un lienzo por tarea ociosa (ver `build`).
+ * Se carga como chunk aparte después de `load` y de un momento ocioso (Backdrop.astro).
  */
 import { LAYERS, layerStars, wrapCopies, tileOffset, skyOffset, createMeteors, staticMode, type Meteor } from '../lib/backdrop';
 
@@ -35,88 +34,58 @@ export function mountBackdrop(root: HTMLElement): () => void {
   let w = 0, h = 0, maxScroll = 0;
   let disposed = false;
 
-  /** Capa i del mosaico: un lienzo de 2 periodos de alto con sus estrellas, dibujado una sola vez. */
-  const makeLayer = (i: number): HTMLElement => {
-    const wrap = document.createElement('div');
-    wrap.className = `backdrop__layer backdrop__layer--${i}`;
-    // DPR 1: son puntos suaves; a más resolución solo se gasta memoria de GPU.
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h * 2;
-    const g = c.getContext('2d');
-    if (g) {
-      for (const s of layerStars(w, h, i)) {
-        g.fillStyle = s.warm ? `rgba(255,226,190,${s.a})` : `rgba(214,228,255,${s.a})`;
-        for (const y of wrapCopies(s.y, s.r, h)) {
-          for (const yy of [y, y + h]) {
-            g.beginPath(); g.arc(s.x, yy, s.r, 0, Math.PI * 2); g.fill();
-          }
-        }
-      }
-    }
-    wrap.append(c);
-    return wrap;
-  };
-  const addTwinkle = (wrap: HTMLElement) => {
-    // Titileo: dos lienzos con unas pocas estrellas brillantes cada uno, a media resolución,
-    // cuya opacity late desfasada (CSS). Nada de puntos sueltos animados.
-    for (let k = 0; k < 2; k++) {
-      const t = document.createElement('canvas');
-      t.className = `backdrop__tw backdrop__tw--${k}`;
-      t.width = Math.ceil(w / 2); t.height = h;
-      const tg = t.getContext('2d');
-      if (tg) {
-        tg.scale(0.5, 0.5);
-        for (const s of layerStars(w, h, 2, 41 + k).slice(0, TWINKLE)) {
-          for (const y of wrapCopies(s.y, 3, h)) for (const yy of [y, y + h]) {
-            const gr = tg.createRadialGradient(s.x, yy, 0, s.x, yy, 3.2);
-            gr.addColorStop(0, 'rgba(240,246,255,.95)');
-            gr.addColorStop(0.35, 'rgba(210,226,255,.4)');
-            gr.addColorStop(1, 'rgba(210,226,255,0)');
-            tg.fillStyle = gr;
-            tg.fillRect(s.x - 3.2, yy - 3.2, 6.4, 6.4);
-          }
-        }
-      }
-      wrap.append(t);
-    }
-  };
-
-  // Rendimiento (2026-12-12): el armado va por partes, un lienzo por tarea ociosa, para no dejar
-  // una sola tarea larga (crear, dibujar y subir los lienzos al compositor) en un teléfono modesto.
-  // La primera vez cada capa entra al DOM según se arma (el fondo sigue en opacity 0 hasta `is-on`);
-  // al reconstruir por resize se arma aparte y se cambia todo de golpe, sin huecos.
-  let gen = 0;
-  const later = (fn: () => void) => {
-    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 400 });
-    else setTimeout(fn, 16);
-  };
-  const build = (done?: () => void) => {
-    const my = ++gen;
+  const build = () => {
     w = Math.round(innerWidth);
     h = Math.round(innerHeight);
     maxScroll = Math.max(0, document.documentElement.scrollHeight - h);
-    const first = layers.length === 0;
-    const next: HTMLElement[] = [];
-    const steps: (() => void)[] = LAYERS.map((_, i) => () => {
-      const wrap = makeLayer(i);
-      next.push(wrap);
-      if (first) { root.append(wrap); layers.push(wrap); apply(); }
-    });
-    if (!still) steps.splice(2, 0, () => { const m = next[1]; if (m) addTwinkle(m); });
-    let k = 0;
-    const run = () => {
-      if (disposed || my !== gen) return;
-      steps[k++]!();
-      if (k < steps.length) { later(run); return; }
-      if (!first) {
-        for (const el of layers) el.remove();
-        layers.length = 0;
-        for (const el of next) { root.append(el); layers.push(el); }
-        apply();
+    for (const el of layers) el.remove();
+    layers.length = 0;
+    LAYERS.forEach((_, i) => {
+      const wrap = document.createElement('div');
+      wrap.className = `backdrop__layer backdrop__layer--${i}`;
+      // DPR 1: son puntos suaves; a más resolución solo se gasta memoria de GPU.
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h * 2;
+      const g = c.getContext('2d');
+      if (g) {
+        for (const s of layerStars(w, h, i)) {
+          g.fillStyle = s.warm ? `rgba(255,226,190,${s.a})` : `rgba(214,228,255,${s.a})`;
+          for (const y of wrapCopies(s.y, s.r, h)) {
+            for (const yy of [y, y + h]) {
+              g.beginPath(); g.arc(s.x, yy, s.r, 0, Math.PI * 2); g.fill();
+            }
+          }
+        }
       }
-      done?.();
-    };
-    run();
+      wrap.append(c);
+      if (i === 1 && !still) {
+        // Titileo: dos lienzos con unas pocas estrellas brillantes cada uno, a media resolución,
+        // cuya opacity late desfasada (CSS). Nada de puntos sueltos animados.
+        for (let k = 0; k < 2; k++) {
+          const t = document.createElement('canvas');
+          t.className = `backdrop__tw backdrop__tw--${k}`;
+          t.width = Math.ceil(w / 2); t.height = h;
+          const tg = t.getContext('2d');
+          if (tg) {
+            tg.scale(0.5, 0.5);
+            for (const s of layerStars(w, h, 2, 41 + k).slice(0, TWINKLE)) {
+              for (const y of wrapCopies(s.y, 3, h)) for (const yy of [y, y + h]) {
+                const gr = tg.createRadialGradient(s.x, yy, 0, s.x, yy, 3.2);
+                gr.addColorStop(0, 'rgba(240,246,255,.95)');
+                gr.addColorStop(0.35, 'rgba(210,226,255,.4)');
+                gr.addColorStop(1, 'rgba(210,226,255,0)');
+                tg.fillStyle = gr;
+                tg.fillRect(s.x - 3.2, yy - 3.2, 6.4, 6.4);
+              }
+            }
+          }
+          wrap.append(t);
+        }
+      }
+      root.append(wrap);
+      layers.push(wrap);
+    });
+    apply();
   };
 
   // Mientras el hero tapa la ventana entera no hay nada que mover ni titilar.
@@ -193,8 +162,9 @@ export function mountBackdrop(root: HTMLElement): () => void {
 
   const onVis = () => root.classList.toggle('is-paused', document.hidden);
 
+  build();
   checkCover();
-  build(() => requestAnimationFrame(() => root.classList.add('is-on')));
+  requestAnimationFrame(() => root.classList.add('is-on'));
   if (!still) {
     addEventListener('scroll', onScroll, { passive: true });
     startClock();

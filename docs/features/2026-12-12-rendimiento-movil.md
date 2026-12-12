@@ -69,3 +69,6 @@ se publica.
   (¿trabajo ocioso del proceso de GPU, compilación de shaders con perfil nuevo?) no está confirmada.
 - Contacto carga Turnstile (tercero, visible). Diferirlo cambiaría cuándo aparece el widget: queda
   como opción, no se hizo.
+
+## Revertido el mismo día: el fondo por partes
+En el runner de CI (4 núcleos, sin GPU) armar el fondo por `requestIdleCallback` hizo que en `/` no llegara a `is-on` dentro de los 15 s de `e2e/backdrop.spec.ts`: el hero 3D del inicio deja muy pocos huecos ociosos. La ganancia era chica (tarea de ~30 → ~17 ms), así que `src/scene/backdrop.ts` vuelve a la versión anterior y solo se queda la pausa de la figura de Servicios.
