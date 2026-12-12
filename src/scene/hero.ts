@@ -48,7 +48,11 @@ import {
 import { rng } from '../lib/sky';
 import { createStorms, STORM } from '../lib/storms';
 import { BRIGHT_STARS, starDirection } from '../lib/celestial';
-import { BELT_W0, CAM_AU, PLANETS, frameElongation, SUN_R, SUN_ROT_DAYS, dayAt, dist, longitude, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
+import { CAM_AU, PLANETS, frameElongation, SUN_R, SUN_ROT_DAYS, dayAt, dist, longitude, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
+import {
+  BODY_SEED, CAM_H, CME_REACH, CME_REACH_SMALL, FOV, H, HALO_GAP, HALO_REACH, HALO_SCALE_SMALL, NEAR0, NEAR1, SCENE_SEED, STORM_SEED,
+  beltCount, cameraTarget, isSmall, rockCount, sceneSeeds,
+} from '../lib/hero-view';
 import { DEFAULTS, Stepper, createBodies, type Body, type Lane, type Vec2 } from '../lib/sim';
 import { SkyScheduler, type SkyEventId } from '../lib/skyEvents';
 import type { ZoomHandle } from './zoom';
@@ -102,22 +106,9 @@ export interface HeroHandle {
   setProgress(p: number): void;
 }
 
-const H = 10;
-const CAM_H = 2.6;
-const FOV = 38;
-/** Halo del Sol: alcance máximo en radios solares (rayos ≤ 1.26, corte k ≥ 0.5 ⇒ r ≤ 1.6). */
-const HALO_REACH = 1.6;
-/** En pantallas < 640 px el halo se encoge: alcance 1 + 0.6 / 1.5 = 1.4 radios. */
-const HALO_SCALE_SMALL = 1.5;
-/** Margen mínimo (px) entre el borde del halo y la placa del texto. */
-const HALO_GAP = 16;
+// Constantes de cámara, halo y semillas: src/lib/hero-view.ts (las comparte el póster calculado).
 /** Eje de giro de las manchas (deriva de las regiones activas). */
 const Y_AXIS = new Vector3(0, 1, 0);
-/** Alcance máximo de una CME (radios): el plano de la corona mide 2.1 de radio; en móvil, menos. */
-const CME_REACH = 2.0;
-const CME_REACH_SMALL = 1.8;
-const NEAR0 = 4.4;
-const NEAR1 = 6;
 
 /**
  * Monta la escena sin bloquear el hilo principal: el armado va por etapas que
@@ -158,11 +149,13 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const col = (name: string) => new Color(tok(name) || '#ff00ff');
   const pal = (name: string) => tok(name).split(/\s+/).filter(Boolean).map((h) => new Color(h));
 
-  const small = canvas.clientWidth < 640;
-  const N = small ? 4 : 7;
-  const BELT = small ? 120 : 220;
-  const rand = rng(20261126);
+  const small = isSmall(canvas.clientWidth);
+  const N = rockCount(small);
+  const BELT = beltCount(small);
+  const rand = rng(SCENE_SEED);
   const rr = (a: number, b: number) => a + (b - a) * rand();
+  // Todo lo aleatorio del armado, en el mismo orden de siempre (el póster calculado usa las mismas semillas).
+  const seeds = sceneSeeds(rand, small);
 
   const renderer = new WebGLRenderer({ canvas, context: o.context, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.autoClear = false;
@@ -248,12 +241,12 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
                  mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
     float fbm(vec3 p) { float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * n3(p); p *= 2.03; a *= .5; } return s; }`;
-  const spots = Array.from({ length: 5 }, () => new Vector3(rr(-1, 1), rr(-0.35, 0.35), rr(-1, 1)).normalize());
+  const spots = seeds.spots.map(([x, y, z]) => new Vector3(x, y, z).normalize());
   // Regiones activas que se mueven: cada mancha deriva en longitud con su propio ritmo (además del
   // giro del Sol), como la rotación diferencial vista de cerca.
-  const spotDrift = spots.map(() => rr(-0.03, 0.03));
+  const spotDrift = seeds.spotDrift;
   // Tormentas (src/lib/storms.ts): arcos, fulguraciones y CME programados en CPU; aquí solo uniforms.
-  const storms = createStorms(rng(20261211));
+  const storms = createStorms(rng(STORM_SEED));
   const uLoops = { value: Array.from({ length: STORM.loops }, () => new Vector4(0, -1, 0, 0)) };
   const uCme = { value: new Vector4() };
   const uFlare = { value: new Vector4(0, 0, 1, 0) };
@@ -673,19 +666,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   beltGroup.add(beltInk, beltMesh);
   solar.add(beltGroup);
   let realBelt: ReturnType<RockKit['belt']> | null = null;
-  const belt = Array.from({ length: BELT }, () => {
-    const r = dist(rr(2.15, 3.3));
-    return {
-      r,
-      th: rr(0, 2 * Math.PI),
-      y: rr(-0.22, 0.22) * (1 + rand()),
-      size: rr(0.022, 0.06),
-      w: BELT_W0 * (r / RC) ** -1.5, // tercera ley de Kepler
-      ax: new Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(),
-      spin: rr(0.3, 1.4),
-      sq: new Vector3(rr(0.75, 1.25), rr(0.75, 1.25), rr(0.75, 1.25)),
-    };
-  });
+  const belt = seeds.belt.map((b) => ({ ...b, ax: new Vector3(...b.ax).normalize(), sq: new Vector3(...b.sq) }));
   const M = new Matrix4(), Q = new Quaternion(), V = new Vector3(), SC = new Vector3();
   const placeBelt = () => {
     for (let i = 0; i < BELT; i++) {
@@ -812,16 +793,9 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const well = new Mesh(new RingGeometry(0.1, 0.14, 32), new MeshBasicMaterial({ color: col('--color-primary') }));
   well.visible = false;
   fg.add(well);
-  const K = H / (2 * Math.tan(MathUtils.degToRad(FOV / 2))); // unidades de pantalla por unidad de escena a distancia 1
-  const PITCH = Math.atan2(CAM_H + 1.2, RC);
-  const lanes: Lane[] = [];
-  const sizes: number[] = [];
-  for (let i = 0; i < N; i++) {
-    // Más abajo en pantalla = más cerca = más grande y más rápida.
-    const depth = MathUtils.lerp(5.4, 3.5, (i + rr(0.1, 0.9)) / N);
-    sizes.push((rr(0.035, 0.06) * K) / depth);
-    lanes.push({ y: -K * Math.tan(Math.atan2(CAM_H, depth) - PITCH), vx: (-BELT_W0 * RC * K) / depth });
-  }
+  // Carriles y tamaños: sceneSeeds (más abajo en pantalla = más cerca = más grande y más rápida).
+  const lanes: Lane[] = seeds.lanes;
+  const sizes: number[] = seeds.sizes;
   const params = { ...DEFAULTS };
   let bodies: Body[] = [];
   let stepper: Stepper | null = null;
@@ -830,18 +804,14 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   // Geometría de las rocas (lo más caro del armado), de dos en dos entre pausas.
   const rockGeos: BufferGeometry[] = [];
   for (let i = 0; i < N; i++) {
-    const craters = Array.from({ length: 3 + Math.floor(rand() * 4) }, () => ({
-      c: new Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(),
-      R: rr(0.25, 0.52),
-      d: rr(0.16, 0.28),
-    }));
+    const craters = seeds.craters[i]!.map((k) => ({ c: new Vector3(...k.c).normalize(), R: k.R, d: k.d }));
     rockGeos.push(lump(i * 7.3, 4, craters));
     if (i % 2) await pause();
   }
 
   const makeRocks = () => {
     params.width = W;
-    bodies = createBodies(N, 4242, params, lanes);
+    bodies = createBodies(N, BODY_SEED, params, lanes);
     stepper = new Stepper(bodies, params);
     bodies.forEach((b, i) => {
       const s = sizes[i]!;
@@ -1073,8 +1043,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     params.width = W;
     pcam.position.set(0, CAM_H, RC);
     // El Sol queda a la derecha, lejos del texto.
-    const half = Math.atan((Math.tan(MathUtils.degToRad(FOV / 2)) * w) / frame0);
-    target0.set(-RC * Math.tan(half * (w > frame0 ? 0.52 : 0.1)), -1.2, 0);
+    target0.set(...cameraTarget(w, frame0));
     pcam.near = 0.3;
     pcam.far = 200;
     pcam.lookAt(target0);

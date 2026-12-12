@@ -14,6 +14,12 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/planets/v1/*.ktx2', () => {});
 });
 
+/**
+ * Póster calculado (2026-12-12): en móvil la escena espera al primer gesto (o ~4 s). Las pruebas que
+ * necesitan la escena mandan un gesto que no mueve nada (una tecla) en vez de esperar.
+ */
+const wake = (page: Page) => page.keyboard.press('Shift');
+
 test('chunk 3D principal ≤ 150 KB gz (tope subido por Jalil el 2026-12-10; antes 140)', () => {
   const dir = 'dist/_astro';
   const f = readdirSync(dir).find((n) => /^hero\.[\w-]+\.js$/.test(n));
@@ -40,15 +46,71 @@ const progress = (page: Page) =>
 test('la escena 3D arranca sobre el póster y no hay errores', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/?still=1');
+  await wake(page);
   await expect(page.locator('[data-hero]')).toHaveClass(/is-live/, { timeout: 15_000 });
   await expect(page.locator('[data-poster]')).toBeVisible();
   await expect(page.locator('[data-r="bodies"]')).not.toHaveText('—');
   expect(errors).toEqual([]);
 });
 
+// Póster calculado (2026-12-12): el primer cuadro de la escena en 2D, con la misma cámara y el mismo encuadre.
+test('el póster calculado pone el Sol donde lo pone la escena (centro y radio, ±0.5 px)', async ({ page }) => {
+  await page.goto('/?still=1');
+  await wake(page);
+  const poster = page.locator('[data-poster]');
+  await expect(poster).toHaveClass(/is-painted/, { timeout: 15_000 });
+  const hero = page.locator('[data-hero]');
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  await expect(hero).toHaveAttribute('data-sun', /\d/);
+  const a = (await poster.getAttribute('data-sun'))!.split(',').map(Number);
+  const b = (await hero.getAttribute('data-sun'))!.split(',').map(Number);
+  a.forEach((v, i) => expect(Math.abs(v - b[i]!), `data-sun ${a} vs ${b}`).toBeLessThanOrEqual(0.5));
+});
+
+test('si el póster calculado no puede dibujar, vuelve el SVG de siempre', async ({ page }) => {
+  // sin contexto 2D en los lienzos del póster: el SVG sale del <noscript> y baja su imagen
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (type === '2d' && this.closest('[data-poster]')) return null;
+      return (get as (...a: unknown[]) => RenderingContext | null).call(this, type, ...rest);
+    } as typeof get;
+  });
+  const img = page.waitForRequest((r) => r.url().endsWith('/sky/v1/poster-1920.webp'));
+  await page.goto('/?still=1');
+  await expect(page.locator('[data-poster]')).toHaveClass(/is-failed/);
+  await expect(page.locator('[data-poster]')).toBeHidden();
+  await expect(page.locator('svg[data-poster-svg]')).toBeVisible();
+  await img;
+});
+
+test('móvil: la escena espera al primer gesto (antes, solo el póster); escritorio: arranca sola', async ({ page, isMobile }) => {
+  const chunk: string[] = [];
+  page.on('request', (r) => { if (/\/_astro\/hero\.[\w-]+\.js$/.test(r.url())) chunk.push(r.url()); });
+  await page.goto('/?still=1');
+  const hero = page.locator('[data-hero]');
+  await expect(page.locator('[data-poster]')).toHaveClass(/is-painted/, { timeout: 15_000 });
+  if (!isMobile) {
+    await expect(hero).not.toHaveAttribute('data-deferred', /./);
+    await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+    return;
+  }
+  await expect(hero).toHaveAttribute('data-deferred', '1');
+  // sin gesto, nada de la escena antes de DEFER_MS (4 s desde el arranque; bajo carga el póster puede tardar)
+  const t = await page.evaluate(() => performance.now());
+  if (t < 3500) await page.waitForTimeout(3500 - t);
+  expect(chunk).toEqual([]);
+  await expect(hero).not.toHaveClass(/is-live/);
+  const box = (await page.locator('.hero__stage').boundingBox())!;
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + 40);
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  expect(chunk.length).toBe(1);
+});
+
 test('el cursor mueve la lectura HUD', async ({ page, isMobile }) => {
   test.skip(isMobile, 'sin cursor en táctil');
   await page.goto('/?still=1');
+  await wake(page);
   await expect(page.locator('[data-hero]')).toHaveClass(/is-live/, { timeout: 15_000 });
   const box = (await page.locator('.hero__stage').boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.8);
@@ -59,6 +121,7 @@ test('el cursor mueve la lectura HUD', async ({ page, isMobile }) => {
 test('clic o toque en el Sol: una reacción, con cooldown; la placa del texto no la dispara', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/?still=1');
+  await wake(page);
   const hero = page.locator('[data-hero]');
   await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
   await expect(hero).toHaveAttribute('data-sun', /\d/);
@@ -86,6 +149,7 @@ test('clic o toque en el Sol: una reacción, con cooldown; la placa del texto no
 test('scroll de ida y vuelta: la cámara se aleja hasta los 8 planetas, las rocas se detienen y todo se revierte', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/?still=1');
+  await wake(page);
   const hero = page.locator('[data-hero]');
   await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
   await expect(page.locator('[data-r="bodies"]')).not.toHaveText(/^(—|0)$/);
@@ -122,6 +186,7 @@ test('scroll de ida y vuelta: la cámara se aleja hasta los 8 planetas, las roca
 
 test('sin layout shift al cargar con la pista reservada', async ({ page }) => {
   await page.goto('/?still=1');
+  await wake(page);
   await expect(page.locator('[data-hero]')).toHaveClass(/is-live/, { timeout: 15_000 });
   // Suma y, si falla, qué se movió (para diagnosticar en CI).
   const { cls, shifts } = await page.evaluate(
@@ -149,6 +214,7 @@ for (const [path, neptune] of [['/', 'NEPTUNE'], ['/es/', 'NEPTUNO'], ['/pt/', '
   test(`etiquetas de los planetas en ${path}`, async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto(`${path}?still=1`);
+    await wake(page);
     await expect(page.locator('[data-hero]')).toHaveClass(/is-live/, { timeout: 15_000 });
     await page.evaluate((y) => scrollTo(0, y), await run(page));
     await expect(page.locator('.hero__labels text', { hasText: new RegExp(`^${neptune}$`) })).toBeVisible({ timeout: 15_000 }); // ver arriba

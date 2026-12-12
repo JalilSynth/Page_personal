@@ -1,6 +1,10 @@
 ---
 /**
- * Póster estático del hero (fase 0): sistema solar interior visto desde el
+ * Póster del hero. Con JS (2026-12-12) se ve el póster calculado (.poster-live, src/scripts/hero-poster.ts):
+ * el primer cuadro de la escena 3D dibujado en 2D con la misma cámara, fecha y semillas. El SVG de abajo
+ * queda en <noscript> para cuando no hay JS, y se inserta si el cálculo falla; su encuadre es el de 16:10 del build.
+ *
+ * SVG (fase 0): sistema solar interior visto desde el
  * cinturón de asteroides, calculado en el build. En la fase 1 la escena
  * three.js se monta encima de este mismo póster.
  * Fuera de escala, declarado: r = 6·UA^0.55, tamaños ∝ R^0.55, vista oblicua.
@@ -79,9 +83,18 @@ const rocks = lanes.map((ly, i) => {
   return { id: i, pts, craters, cx: f(cx), cy: f(cy), lx: f((dx / d) * size * 0.35), ly: f((dy / d) * size * 0.35), size: f(size) };
 });
 ---
+<div class="poster-live" data-poster role="img" aria-label={alt}>
+  <canvas data-layer="sky" aria-hidden="true"></canvas>
+  <canvas data-layer="static" aria-hidden="true"></canvas>
+  <canvas data-layer="moving" aria-hidden="true"></canvas>
+</div>
+
+<!-- Sin JS: el SVG de siempre (con JS ni se baja su imagen). Si el póster calculado falla,
+     hero-poster.ts (posterFailed) lo saca de aquí y lo inserta. -->
+<noscript data-poster-fallback>
 <svg
   class="poster"
-  data-poster
+  data-poster-svg
   viewBox={`0 0 ${W} ${H}`}
   preserveAspectRatio="xMidYMid slice"
   role="img"
@@ -158,6 +171,7 @@ const rocks = lanes.map((ly, i) => {
     </g>
   ))}
 </svg>
+</noscript>
 
 {views.map((v) => (
   <svg class={`poster poster--all poster--${v.cls}`} viewBox={`0 0 ${v.vw} ${v.vh}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -182,58 +196,22 @@ const rocks = lanes.map((ly, i) => {
   </svg>
 ))}
 
-<script>
-  // Reencuadre de Júpiter en el navegador: misma regla que el build, con la
-  // geometría real del SVG recortado y de la placa; al cargar y al redimensionar.
-  import { posterCam, posterPlanets, type PosterView } from '../lib/poster';
-
-  const svg = document.querySelector<SVGSVGElement>('[data-poster]');
-  const hero = svg?.closest<HTMLElement>('[data-hero]');
-  if (svg && hero) {
-    const date = new Date(hero.dataset.start ?? Date.now());
-    const plateEl = hero.querySelector<HTMLElement>('.hero__plate');
-    const layer = { back: svg.querySelector('[data-layer="back"]'), front: svg.querySelector('[data-layer="front"]') };
-    const set = (el: Element | null | undefined, a: Record<string, number>) => {
-      if (el) for (const k in a) el.setAttribute(k, String(a[k]));
-    };
-    const reframe = () => {
-      const m = svg.getScreenCTM();
-      const h = hero.getBoundingClientRect();
-      const s = svg.getBoundingClientRect();
-      if (!m || !h.width || !s.width) return;
-      const x0 = Math.max(h.left, s.left), y0 = Math.max(h.top, s.top);
-      const x1 = Math.min(h.right, s.right), y1 = Math.min(h.bottom, s.bottom);
-      const b = plateEl?.getBoundingClientRect();
-      const view: PosterView = {
-        scale: m.a,
-        ox: m.e - h.left,
-        oy: m.f - h.top,
-        box: { x: x0 - h.left, y: y0 - h.top, w: x1 - x0, h: y1 - y0 },
-        plate: b && b.width ? { x: b.left - h.left, y: b.top - h.top, w: b.width, h: b.height } : null,
-      };
-      for (const p of posterPlanets(date, posterCam(date, view))) {
-        const g = svg.querySelector(`[data-planet="${p.id}"]`);
-        if (!g) continue;
-        set(svg.querySelector(`#cp-${p.id} circle`), { cx: p.x, cy: p.y, r: p.r });
-        set(g.querySelector('.shade'), { cx: p.x, cy: p.y, r: p.r });
-        set(g.querySelector('.ink'), { cx: p.x, cy: p.y, r: p.r });
-        set(g.querySelector('.lit'), { cx: p.lx, cy: p.ly, r: p.r * 1.05 });
-        set(g.querySelector('.band'), { x: p.x - p.r, y: p.y - p.r * 0.18, width: p.r * 2, height: p.r * 0.22 });
-        set(g.querySelector('.land'), { cx: p.lx, cy: p.ly - p.r * 0.2, r: p.r * 0.45 });
-        if (p.visible) g.removeAttribute('visibility');
-        else g.setAttribute('visibility', 'hidden');
-        const target = p.front ? layer.front : layer.back;
-        if (target && g.parentNode !== target) target.append(g);
-      }
-    };
-    const ro = new ResizeObserver(reframe);
-    ro.observe(hero);
-    if (plateEl) ro.observe(plateEl);
-  }
-</script>
 
 <style>
   .poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Póster calculado: mismo marco que el canvas 3D (en móvil, la franja de 440 px de --hero-frame0). */
+  .poster-live { position: absolute; inset: 0; display: none; pointer-events: none; }
+  .poster-live canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .poster-live:not(.is-painted) [data-layer='static'], .poster-live:not(.is-painted) [data-layer='moving'] { opacity: 0; }
+  .poster-live:not(.is-sky-dark) [data-layer='sky'] { opacity: 0; }
+  @media (scripting: enabled) {
+    .poster-live { display: block; }
+    /* si el cálculo falla: el fondo liso (y la escena 3D, si hay WebGL) */
+    .poster-live.is-failed { display: none; }
+  }
+  @media (max-width: 767px) {
+    .poster-live { bottom: auto; height: 440px; }
+  }
   /* Móvil: el póster ocupa la franja superior, anclado para que el Sol quede en cuadro */
   @media (max-width: 767px) {
     .poster { inset: 0 -30% auto auto; width: auto; height: 440px; aspect-ratio: 16 / 9; }

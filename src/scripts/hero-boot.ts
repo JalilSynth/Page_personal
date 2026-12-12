@@ -11,7 +11,17 @@
  * alejamiento de la cámara, el desvanecido del texto y, sin WebGL,
  * el cambio del póster a la vista de los 8 planetas. El espacio de scroll lo
  * reserva el CSS desde el primer render; si no lo hay (reduced-motion), no hace nada.
+ *
+ * Póster calculado (2026-12-12): antes que nada dibuja en 2D el primer cuadro de la escena
+ * (src/scripts/hero-poster.ts, sin three.js). Por eso en móvil (pointer: coarse o < 768 px) la
+ * escena puede esperar al primer gesto o a un momento ocioso tras ~4 s sin que se note el cambio.
+ * En escritorio arranca igual que antes (load + visible + ocioso).
  */
+import { drawPoster, posterFailed } from './hero-poster';
+
+/** Móvil: la escena 3D espera al primer gesto o a esto (ms) más un momento ocioso. */
+export const DEFER_MS = 4000;
+export const DEFER_QUERY = '(pointer: coarse), (max-width: 767px)';
 interface Labels {
   idle: string;
   waiting: string;
@@ -88,6 +98,41 @@ export function bootHero(): void {
   if (!host || !canvas) return;
   const frozen = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (frozen) host.classList.add('is-frozen');
+  const start = new Date(host.dataset.start ?? Date.now());
+
+  // Póster calculado: primero, para que salga en el primer render o justo después.
+  const posterRoot = host.querySelector<HTMLElement>('[data-poster]');
+  if (posterRoot) {
+    try {
+      if (!drawPoster({ host, sceneCanvas: canvas, root: posterRoot, start })) posterFailed(posterRoot);
+    } catch {
+      posterFailed(posterRoot); // vuelve el SVG
+    }
+  }
+  // El cielo del póster se queda bajo el canvas hasta que la escena tiene el suyo (también en la
+  // vista fija: sin él, entre el primer cuadro y el cielo quedaría el fondo liso).
+  new MutationObserver((_, mo) => {
+    if (canvas.dataset.sky !== 'ready') return;
+    host.classList.add('is-sky');
+    mo.disconnect();
+  }).observe(canvas, { attributes: true, attributeFilter: ['data-sky'] });
+
+  // Móvil: primer gesto o ~4 s + ocioso, lo que pase antes.
+  const deferred = !frozen && matchMedia(DEFER_QUERY).matches;
+  const wake = deferred
+    ? new Promise<void>((done) => {
+        const evs = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'] as const;
+        let timer = 0;
+        const fire = () => {
+          for (const e of evs) removeEventListener(e, fire, { capture: true });
+          clearTimeout(timer);
+          done();
+        };
+        for (const e of evs) addEventListener(e, fire, { capture: true, passive: true });
+        timer = window.setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(fire, { timeout: 2000 }) : fire()), DEFER_MS);
+      })
+    : null;
+  if (deferred) host.dataset.deferred = '1'; // para las pruebas
   let progress = 0;
   let scene: { setProgress(p: number): void } | null = null;
   if (!frozen) trackScroll(host, (p) => { progress = p; scene?.setProgress(p); });
@@ -96,7 +141,6 @@ export function bootHero(): void {
   const out = Object.fromEntries([...host.querySelectorAll<HTMLElement>('[data-r]')].map((e) => [e.dataset.r!, e]));
   const lang = document.documentElement.lang || 'en';
   const nf = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const start = new Date(host.dataset.start ?? Date.now());
   const still = new URLSearchParams(location.search).has('still');
 
   const go = () => {
@@ -134,7 +178,11 @@ export function bootHero(): void {
       .catch(() => host.classList.remove('is-live')); // el póster se queda
   };
 
-  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 200));
+  const idle = () => {
+    if (wake) wake.then(go);
+    else if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2000 });
+    else setTimeout(go, 200);
+  };
   const whenVisible = () => {
     const io = new IntersectionObserver(([e]) => {
       if (e?.isIntersecting) { io.disconnect(); idle(); }

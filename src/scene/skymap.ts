@@ -28,6 +28,7 @@ import {
   type WebGLRenderer,
 } from 'three';
 import { saveData, wants2k } from '../lib/texres';
+import { stillSkyBitmap } from '../lib/still-sky';
 import { eclipticToScene, transpose } from '../lib/celestial';
 
 /** Carpeta con versión: los archivos se sirven con caché inmutable (public/_headers). */
@@ -99,9 +100,8 @@ const FRAG = /* glsl */ `
   }`;
 
 async function loadStill(small: boolean): Promise<Texture> {
-  const res = await fetch(SKY_BASE + skyFiles(true, small)[0]);
-  if (!res.ok) throw new Error(`sky: ${res.status}`);
-  const t = new Texture(await createImageBitmap(await res.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }));
+  // el mismo bitmap que ya decodificó el póster calculado (una sola decodificación por página)
+  const t = new Texture(await stillSkyBitmap(SKY_BASE + skyFiles(true, small)[0]));
   t.flipY = false;
   t.wrapS = RepeatWrapping;
   t.minFilter = LinearFilter;

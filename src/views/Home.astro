@@ -98,6 +98,19 @@ const labels = {
   .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 600ms var(--ease-out); pointer-events: none; }
   .hero.is-live .hero__canvas { opacity: 1; }
   .hero.is-live :global(.poster) { opacity: 0; transition: opacity 600ms var(--ease-out); }
+  /*
+   * Póster calculado (2026-12-12): es el primer cuadro de la escena, así que el cambio se hace por capas.
+   * El cinturón y las rocas (se mueven) se funden mientras entra el canvas; Sol, planetas y órbitas se
+   * quitan cuando el canvas ya está entero; el cielo se queda debajo del canvas (transparente) hasta que
+   * llega el de la escena (is-sky) y termina su fundido. Al alejarse con el scroll ya no coincide: fuera.
+   */
+  .hero.is-live :global(.poster-live [data-layer='moving']) { opacity: 0; transition: opacity 600ms var(--ease-out); }
+  .hero.is-live :global(.poster-live [data-layer='static']) { opacity: 0; transition: opacity 0s linear 600ms; }
+  .hero.is-live.is-sky :global(.poster-live [data-layer='sky']) { opacity: 0; transition: opacity 0s linear 650ms; }
+  .hero.is-live.is-far :global(.poster-live) { opacity: 0; transition: opacity 600ms var(--ease-out); }
+  /* Vista fija (movimiento reducido): otra cámara (los 8 planetas), así que nada de fundido. Sol,
+     planetas y rocas del póster se van en el primer cuadro; el cielo, cuando la escena tiene el suyo. */
+  .hero.is-frozen.is-live :global(.poster-live [data-layer]) { transition: none; }
   /* Etiquetas HUD de la escena (las crea src/scene/zoom.ts). */
   .hero :global(.hero__labels) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
   .hero :global(.hero__labels text) { fill: var(--color-text); paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; }
