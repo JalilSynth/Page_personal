@@ -30,26 +30,22 @@ export function pickupSlots(open = '08:00', close = '19:30', step = 30): string[
 
 /* ---- Movimiento: todo puro (sin DOM) para poder probarlo ---- */
 export const clamp01 = (n: number) => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
-const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
-const ease = (t: number) => 1 - (1 - t) * (1 - t);
 const r3 = (n: number) => Math.round(n * 1000) / 1000;
 
 /** Avance 0→1 de la portada mientras pasa: `top` es la distancia del borde superior de la portada al de la ventana (negativa al bajar). */
 export const scrollProgress = (top: number, height: number, span = 0.6) => (height > 0 ? r3(clamp01(-top / (height * span))) : 0);
 
-export interface PourStage { jug: number; stream: number; pool: number; poolOpacity: number; heartLine: number; heartFill: number }
-/** Etapas de la portada para un avance `p`: jarra, chorro (stroke-dashoffset), mancha de leche (scale), corazón (trazo y relleno). Con p = 1 queda el latte art terminado. */
-export function pourStage(p: number): PourStage {
-  const q = clamp01(p);
-  const draw = seg(q, 0.06, 0.2), erase = seg(q, 0.7, 0.82);
-  return {
-    jug: r3(seg(q, 0, 0.08) * (1 - seg(q, 0.78, 0.9))),
-    stream: r3(1 - draw - erase),
-    pool: r3(0.12 + 0.88 * ease(seg(q, 0.15, 0.72))),
-    poolOpacity: r3(seg(q, 0.15, 0.22)),
-    heartLine: r3(1 - seg(q, 0.72, 0.92)),
-    heartFill: r3(seg(q, 0.9, 1)),
-  };
+/**
+ * Avance 0→1 con la portada fija (sticky). `cellTop`: borde superior de la celda que la contiene, respecto a la ventana
+ * (la celda no es sticky, así que sube con el scroll); `scrollY`: scroll de la página; `travel`: alto de la celda menos
+ * alto del arte (lo que dura fija); `stickyTop`: su `top`. Si al cargar ya está fija (escritorio), cuenta desde ahí.
+ * Llega a 1 cuando falta `hold` del recorrido, para que el corazón terminado se quede un rato antes de soltarse.
+ */
+export function pinProgress(cellTop: number, scrollY: number, travel: number, stickyTop: number, hold = 0.15): number {
+  if (!(travel > 0)) return 0;
+  const base = Math.max(0, stickyTop - (cellTop + scrollY)); // ya fija en scroll 0
+  const span = (travel - base) * (1 - hold);
+  return span > 0 ? r3(clamp01((stickyTop - cellTop - base) / span)) : 0;
 }
 
 /** Tope de productos con el que la taza del resumen se ve llena. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL, FILL_LIMIT, MAX_QTY, clamp01, clampQty, countText, fillLevel, isHot, matches, mxn, orderCount, orderTotal, pickupSlots, pourStage, scrollProgress } from './cafecito-riquito-logic';
+import { ALL, FILL_LIMIT, MAX_QTY, clamp01, clampQty, countText, fillLevel, isHot, matches, mxn, orderCount, orderTotal, pickupSlots, pinProgress, scrollProgress } from './cafecito-riquito-logic';
 import { brandSvg, catIcon, heroSvg, summaryCupSvg } from './cafecito-riquito-art';
 import { cats, faq, faqJsonLd, featured, itemById, items, llmsTxt, menuJsonLd, orgJsonLd, prices } from './cafecito-riquito';
 
@@ -113,18 +113,18 @@ describe('movimiento', () => {
     expect(scrollProgress(-2000, 800)).toBe(1);
     expect(scrollProgress(-100, 0)).toBe(0);
   });
-  it('pourStage: al inicio solo espresso; al final el latte art terminado y sin jarra ni chorro', () => {
-    const a = pourStage(0);
-    expect(a.jug).toBe(0); expect(a.stream).toBe(1); expect(a.poolOpacity).toBe(0); expect(a.heartLine).toBe(1); expect(a.heartFill).toBe(0);
-    const z = pourStage(1);
-    expect(z.jug).toBe(0); expect(z.stream).toBeLessThanOrEqual(-1); expect(z.pool).toBe(1); expect(z.heartLine).toBe(0); expect(z.heartFill).toBe(1);
-  });
-  it('pourStage: a media portada la jarra está y el chorro cae; la leche nunca decrece', () => {
-    const m = pourStage(0.4);
-    expect(m.jug).toBe(1); expect(m.stream).toBe(0); expect(m.pool).toBeGreaterThan(0.12);
-    let prev = 0;
-    for (let i = 0; i <= 100; i++) { const v = pourStage(i / 100).pool; expect(v).toBeGreaterThanOrEqual(prev); prev = v; }
-    expect(pourStage(-5)).toEqual(pourStage(0)); expect(pourStage(9)).toEqual(pourStage(1));
+  it('pinProgress: 0 hasta que el arte se fija, 1 antes de soltarse, y arranca en 0 si ya carga fijo', () => {
+    // celular: la celda empieza abajo (600 px), se fija a 52 px; recorrido 1000 px, 15 % de espera al final
+    expect(pinProgress(600, 0, 1000, 52)).toBe(0);
+    expect(pinProgress(52, 548, 1000, 52)).toBe(0);
+    expect(pinProgress(52 - 425, 973, 1000, 52)).toBe(0.5);
+    expect(pinProgress(52 - 850, 1398, 1000, 52)).toBe(1);
+    expect(pinProgress(52 - 2000, 2548, 1000, 52)).toBe(1);
+    // escritorio: la celda está a 170 px y el sticky a 192: ya fija al cargar, pero el avance empieza en 0
+    expect(pinProgress(170, 0, 1000, 192)).toBe(0);
+    expect(pinProgress(170 - 100, 100, 1000, 192)).toBeGreaterThan(0);
+    expect(pinProgress(170 - 1000, 1000, 1000, 192)).toBe(1);
+    expect(pinProgress(0, 0, 0, 52)).toBe(0);
   });
   it('fillLevel: productos / tope, entre 0 y 1', () => {
     expect(fillLevel(0)).toBe(0);
@@ -139,11 +139,16 @@ describe('movimiento', () => {
     expect(isHot('cold-brew') || isHot('limonada') || isHot('concha')).toBe(false);
     for (const id of ['espresso', 'chai', 'cold-brew', 'limonada', 'concha']) expect(itemById(id), id).toBeTruthy();
   });
-  it('portada: estado final por defecto (chorro apagado, corazón dibujado) y partes animables', () => {
+  it('portada: el póster es el estado final del 3D (platón, cuernito, corazón con canela; sin jarra ni chorro)', () => {
     const svg = heroSvg();
-    for (const k of ['pool', 'heart-fill', 'heart-line', 'stream', 'jug']) expect(svg).toContain(`data-pr="${k}"`);
-    expect(svg).toMatch(/data-pr="stream"[^>]*stroke-dashoffset="-1"/);
-    expect(svg).toMatch(/data-pr="heart-line"[^>]*stroke-dashoffset="0"/);
+    expect(svg).toContain('data-cup=""'); // el grupo que se desvanece cuando el canvas ya dibujó
+    expect(svg).toContain('cr-steam');
+    expect(svg).not.toContain('data-pr=');
+    expect(svg).not.toContain('stroke-dashoffset');
+    expect(svg).toContain('data-dust=""'); // canela sobre el corazón
+    expect((svg.match(/<circle /g) ?? []).length).toBeGreaterThan(100); // granos de canela
+    expect(svg).not.toContain('r="225"'); // ya no hay disco naranja de fondo
+    expect(svg).toBe(heroSvg()); // misma semilla: idéntico en cada build
     expect(summaryCupSvg()).toContain('cr-liquid');
   });
 });

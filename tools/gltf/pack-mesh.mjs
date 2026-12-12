@@ -2,6 +2,7 @@
  * Empaca un GLB de solo mallas (sin texturas) para la web: cuantización (KHR_mesh_quantization) y meshopt
  * (EXT_meshopt_compression). Lo lee src/lib/glb.ts. Para modelos con texturas, ver pack.mjs.
  * Con --meshopt no solo cuantiza (lo lee src/lib/glb-mini.ts sin decodificador de meshopt, para no crecer el chunk 3D).
+ * Con --no-meshopt solo cuantiza: el GLB pesa más, pero la página se ahorra el decodificador (~7.5 KB gz de JS).
  *
  *   node tools/gltf/pack-mesh.mjs --in referencias/ultraviola/v1/model.glb --out public/models/ultraviola/v1/headphones.glb
  *   node tools/gltf/pack-mesh.mjs --in referencias/academia-polar/oso-v1/model.glb --out public/models/academia-polar/v1/oso.glb --meshopt no
@@ -26,6 +27,7 @@ const { values: a } = parseArgs({
     qnor: { type: 'string', default: '10' },
     quv: { type: 'string', default: '12' },
     meshopt: { type: 'string', default: 'si' },
+    'no-meshopt': { type: 'boolean', default: false },
   },
 });
 if (!a.in || !a.out) throw new Error('uso: --in modelo.glb --out salida.glb');
@@ -42,7 +44,7 @@ await doc.transform(
   reorder({ encoder: MeshoptEncoder }),
   quantize({ quantizePosition: Number(a.qpos), quantizeNormal: Number(a.qnor), quantizeTexcoord: Number(a.quv) }),
 );
-if (a.meshopt !== 'no') doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
+if (a.meshopt !== 'no' && !a['no-meshopt']) doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
 mkdirSync(dirname(a.out), { recursive: true });
 await io.write(a.out, doc);
 console.log(`${a.out}: ${(statSync(a.out).size / 1024).toFixed(1)} KB`);
