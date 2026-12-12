@@ -3,6 +3,7 @@ import ClinicaAlba from '../../../../layouts/ClinicaAlba.astro';
 import Includes from '../../../../components/clinica-alba/Includes.astro';
 import { ADDRESS, BASE, PHONE_TEXT, clinicJsonLd, doctors, faq, faqJsonLd, hours, mxn, spaces, specialties, specialtyOf, stats, testimonials } from '../../../../lib/clinica-alba';
 import { avatarSvg, heroSvg, iconSvg, spaceSvg } from '../../../../lib/clinica-alba-art';
+import { CAM_KEYS } from '../../../../lib/clinica-alba-maqueta';
 const site = Astro.site!.origin;
 ---
 <ClinicaAlba
@@ -46,13 +47,22 @@ const site = Astro.site!.origin;
         <section class="sect" id="espacios" aria-labelledby="c-esc">
           <header>
             <h2 id="c-esc">Así son nuestros espacios</h2>
-            <p class="muted">Ilustraciones de ejemplo: la clínica es ficticia. Con fotos propias, cada imagen se reemplaza por la real.</p>
+            <p class="muted">Maqueta e ilustraciones de ejemplo: la clínica es ficticia. Con fotos propias, cada imagen se reemplaza por la real.</p>
           </header>
+          <figure class="walk">
+            <div class="walk__stage" data-walk data-progress="1" data-room="2">
+              <img src={`${BASE}/maqueta.svg`} alt="" width="960" height="600" loading="lazy" decoding="async" />
+            </div>
+            <ol class="walk__stops" aria-hidden="true">
+              {CAM_KEYS.map((k) => <li>{k.room}</li>)}
+            </ol>
+            <figcaption>Maqueta de ejemplo de la planta: al bajar, la vista pasa de la recepción a la sala de espera y termina en el consultorio.</figcaption>
+          </figure>
           <ul class="spaces">
             {spaces.map((sp) => (
               <li>
                 <figure class="space">
-                  <div class="space__media" data-ken>
+                  <div class="space__media">
                     {sp.photo
                       ? <img src={sp.photo} alt={sp.photoAlt ?? ''} width="520" height="340" loading="lazy" decoding="async" />
                       : <Fragment set:html={spaceSvg(sp.slug)} />}

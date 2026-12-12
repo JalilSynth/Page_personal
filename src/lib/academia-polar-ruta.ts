@@ -43,17 +43,17 @@ export function paradasRuta(): ParadaRuta[] {
 }
 
 /**
- * Avance de la ruta (0 a 1) cuando la «punta» del trazo está a `punta` px del inicio de la ruta, y el primer y último hito
- * están a `primero` y `ultimo` px. Fuera de rango se recorta.
+ * Avance de la ruta (0 a 1) cuando la «punta» de lectura está a `punta` px del inicio de la lista y los hitos (las estrellas
+ * de la lista) están a `ys` px. Va por tramos: al llegar al hito k el avance vale exactamente k / (n − 1), así la estrella
+ * k del camino 3D se enciende a la vez que la de la tarjeta, aunque las tarjetas midan distinto. Fuera de rango se recorta.
  */
-export function avanceRuta(punta: number, primero: number, ultimo: number): number {
-  const tramo = ultimo - primero;
-  if (!(tramo > 0)) return punta >= primero ? 1 : 0;
-  return Math.min(1, Math.max(0, (punta - primero) / tramo));
+export function avanceTramos(punta: number, ys: readonly number[]): number {
+  const n = ys.length;
+  if (n < 2) return n === 1 && punta >= ys[0]! ? 1 : 0;
+  if (punta <= ys[0]!) return 0;
+  for (let i = 0; i < n - 1; i++) {
+    const a = ys[i]!, b = ys[i + 1]!;
+    if (punta < b) return b > a ? (i + (punta - a) / (b - a)) / (n - 1) : (i + 1) / (n - 1);
+  }
+  return 1;
 }
-
-/** ¿Ya llegó el trazo a un hito situado a `y` px? (con una tolerancia mínima por redondeos) */
-export const hitoEncendido = (punta: number, y: number) => punta + 0.5 >= y;
-
-/** Valor de `stroke-dashoffset` para un trazo con `pathLength="1"` dibujado hasta `avance`. */
-export const desfaseTrazo = (avance: number) => Number((1 - Math.min(1, Math.max(0, avance))).toFixed(3));

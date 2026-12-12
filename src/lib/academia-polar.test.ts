@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALL, countText, matches } from './academia-polar-logic';
-import { avatarSvg, brandSvg, heroSvg, subjectIcon } from './academia-polar-art';
+import { avatarSvg, brandSvg, heroFondoSvg, subjectIcon } from './academia-polar-art';
 import { courseBySlug, courseJsonLd, courses, coursesJsonLd, daysText, dateEs, faq, faqJsonLd, groupLabel, groups, groupsOf, levels, llmsTxt, orgJsonLd, subjects, teacherBySlug, teachers } from './academia-polar';
 
 describe('datos', () => {
@@ -76,8 +76,9 @@ describe('JSON-LD y llms.txt', () => {
 
 describe('ilustraciones', () => {
   it('SVG sin style, sin ids repetidos y decorativos', () => {
-    const all = [heroSvg(), brandSvg(), ...subjects.map((s) => subjectIcon(s.key)), ...teachers.map(avatarSvg)];
+    const all = [heroFondoSvg(), brandSvg(), ...subjects.map((s) => subjectIcon(s.key)), ...teachers.map(avatarSvg)];
     for (const s of all) { expect(s).not.toContain('style='); expect(s).toContain('aria-hidden="true"'); expect(s.startsWith('<svg')).toBe(true); }
-    expect(heroSvg()).toContain('pl-float');
+    expect(heroFondoSvg()).toContain('pl-float');
+    expect(heroFondoSvg()).toContain('viewBox="0 0 600 720"'); // misma proporción que el osito 3D
   });
 });

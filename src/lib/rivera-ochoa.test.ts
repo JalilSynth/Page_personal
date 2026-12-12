@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { BARRA_MIN, FUENTES_RESICO, RESICO_2022, RESICO_2027, avanceLinea, barRatios, isrResico, ivaEjemplo, money, parseMonto, pasoAlcanzado, pct, tablaResico } from './rivera-ochoa-logic';
 import { ADDRESS, PHONE_TEXT, WHATSAPP, areas, articleBySlug, articles, blogJsonLd, faq, faqJsonLd, firmJsonLd, llmsTxt, team } from './rivera-ochoa';
-import { areaIcon, brandSvg, heroSvg, monogramSvg } from './rivera-ochoa-art';
+import { areaIcon, brandSvg, monogramSvg } from './rivera-ochoa-art';
+import { posterMaqueta } from './rivera-ochoa-chart';
 
 describe('ISR RESICO (tasas reales del art. 113-E LISR, cálculo de ejemplo)', () => {
   it('aplica la tasa del renglón a todo el ingreso en valores conocidos', () => {
@@ -116,7 +117,7 @@ describe('JSON-LD y llms.txt', () => {
 
 describe('ilustraciones', () => {
   it('SVG sin style y sin ids repetidos', () => {
-    const all = [heroSvg(), brandSvg(), ...team.map((t) => monogramSvg(t)), ...areas.map((a) => areaIcon(a.icon))];
+    const all = [posterMaqueta(), brandSvg(), ...team.map((t) => monogramSvg(t)), ...areas.map((a) => areaIcon(a.icon))];
     for (const s of all) { expect(s.startsWith('<svg')).toBe(true); expect(s).not.toMatch(/style=/); }
     const ids = [...all.join('').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
     expect(new Set(ids).size).toBe(ids.length);

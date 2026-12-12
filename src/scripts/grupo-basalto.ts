@@ -1,9 +1,10 @@
 /**
  * JS de «Grupo Basalto» (sitio de muestra): filtros del portafolio y cotización SIMULADA. No guarda nada
  * (ni localStorage), no hace ninguna petición y no envía datos a ningún lado. Cada parte solo se activa si
- * la página trae su formulario. No toca el chunk del hero. El movimiento (obra que se levanta, contadores,
+ * la página trae su formulario. No toca el chunk del hero. El movimiento (obra 3D que se levanta, contadores,
  * FLIP del portafolio) vive en `grupo-basalto-motion`, un chunk que se pide después de `load` y de un
- * momento ocioso, y solo sin prefers-reduced-motion; sin él todo funciona igual, sin animación.
+ * momento ocioso, y solo sin prefers-reduced-motion; ese chunk decide si pide la escena 3D (otro chunk) o
+ * deja el póster. Sin él todo funciona igual, sin animación.
  */
 import { estimate, matchesProject, money, validM2, type Term, type WorkType } from '../lib/grupo-basalto-logic';
 import { orderProjects, type SortKey } from '../lib/grupo-basalto-motion';

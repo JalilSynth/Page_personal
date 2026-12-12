@@ -5,6 +5,8 @@ estado: experimental
 reutilizada: no   # parte de muestras-grupo-basalto (2026-12-03)
 ---
 ## Qué
+> **2026-12-12:** la obra 2D (SVG con `stroke-dashoffset`) se reemplazó por una escena 3D; el SVG quedó como póster. Ver `2026-12-12-grupo-basalto-3d.md`. Contadores y FLIP no cambiaron.
+
 Movimiento en «Grupo Basalto» (`/es/muestras/grupo-basalto`), solo con `transform`, `opacity` y `stroke-dashoffset`:
 - **El edificio se levanta mientras bajas** (sección `#obra`, debajo de la portada): alzado SVG por código (carbón, piedra, amarillo seguridad y rojo). Con el scroll pasa de terreno a estructura (columnas y losas dibujadas con `stroke-dashoffset`) y a fachada y vidrio (aparecen con `opacity`); la grúa se mece unos grados con `transform`. El estado por defecto es el edificio terminado.
 - **Contadores** (m², años, proyectos): cuentan una sola vez al entrar en vista. El valor final está en el HTML (`.num`, `aria-hidden`) y en un `sr-only`; sin `aria-live`.

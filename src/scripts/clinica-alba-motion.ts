@@ -6,22 +6,21 @@
  * El estado por defecto del CSS ya es el final (sin JS, o con movimiento reducido, todo se ve completo).
  * Aquí no se agrega ninguna clase para revelar nada: las animaciones se hacen con la Web Animations API
  * (`fill: none`), así que si algo falla, el elemento queda en su estado final y visible.
+ *
+ * El recorrido 3D de la maqueta pide además su propio chunk (three.js) al final; mientras tanto, y si no
+ * se puede, se ve el póster.
  */
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Animaciones en curso: se pausan si la pestaña se oculta y se reanudan al volver. */
 const running = new Set<Animation>();
-const onHide: Array<() => void> = [];
-const onShow: Array<() => void> = [];
 let visibilityBound = false;
-function bindVisibility(hide?: () => void, show?: () => void) {
-  if (hide) onHide.push(hide);
-  if (show) onShow.push(show);
+function bindVisibility() {
   if (visibilityBound) return;
   visibilityBound = true;
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { running.forEach((a) => a.pause()); onHide.forEach((f) => f()); }
-    else { running.forEach((a) => a.play()); onShow.forEach((f) => f()); }
+    if (document.hidden) running.forEach((a) => a.pause());
+    else running.forEach((a) => a.play());
   });
 }
 function play(el: Element, keyframes: Keyframe[], options: KeyframeAnimationOptions, done: () => void) {
@@ -76,39 +75,40 @@ function icons() {
   });
 }
 
-/** Recorrido por los espacios: acercamiento muy lento (1.00 → 1.06) ligado al scroll, solo mientras la imagen cruza la pantalla. */
-function walk() {
-  const media = [...document.querySelectorAll<HTMLElement>('[data-ken]')];
-  const target = (m: HTMLElement) => m.firstElementChild as HTMLElement | null;
-  if (!media.length) return;
-  const visible = new Set<HTMLElement>();
-  let raf = 0;
-  const frame = () => {
-    raf = 0;
-    const vh = innerHeight;
-    for (const m of visible) {
-      const r = m.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-      const t = target(m);
-      if (t) t.style.transform = `translate3d(0, ${((0.5 - p) * 2).toFixed(2)}%, 0) scale(${(1 + 0.06 * p).toFixed(4)})`;
-    }
-  };
-  const ask = () => { if (!raf && !document.hidden && visible.size) raf = requestAnimationFrame(frame); };
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) e.isIntersecting ? visible.add(e.target as HTMLElement) : visible.delete(e.target as HTMLElement);
-    ask();
-  }, { rootMargin: '10% 0px' });
-  media.forEach((m) => io.observe(m));
-  addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask, { passive: true });
-  bindVisibility(() => { if (raf) { cancelAnimationFrame(raf); raf = 0; } }, ask);
-  addEventListener('pagehide', () => { io.disconnect(); removeEventListener('scroll', ask); removeEventListener('resize', ask); }, { once: true });
+/**
+ * Recorrido 3D por la maqueta (#espacios): aquí solo se decide y se crea el contexto; three.js va en otro
+ * chunk que se pide al final. Sin WebGL2 (o si algo falla) el escenario queda con su póster: data-modo="fijo".
+ * El respaldo por movimiento reducido, poca memoria o Save-Data ya lo marcó clinica-alba.ts sin pedir nada.
+ */
+async function walk3d(stage: HTMLElement) {
+  if (stage.dataset.modo === 'fijo') return;
+  const fixed = () => { stage.dataset.modo = 'fijo'; };
+  const small = matchMedia('(max-width: 48rem)').matches;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'walk__canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  let context: WebGL2RenderingContext | null = null;
+  try {
+    context = canvas.getContext('webgl2', { alpha: true, antialias: !small, depth: true, stencil: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+  } catch { /* sin WebGL2 */ }
+  if (!context) return fixed();
+  try {
+    const { mountWalk } = await import('../scene/clinica-alba-maqueta');
+    if (reduce()) return;
+    stage.append(canvas);
+    await mountWalk(stage, { canvas, context, dpr: small ? 1.5 : 2 });
+  } catch {
+    canvas.remove();
+    stage.classList.remove('is-3d');
+    fixed();
+  }
 }
 
-/** Portada: íconos y recorrido. La agenda llama a `bands()` cuando dibuja los días. */
+/** Portada: íconos y recorrido 3D. La agenda llama a `bands()` cuando dibuja los días. */
 export function initMotion() {
   if (reduce()) return;
   icons();
-  walk();
   bands();
+  const stage = document.querySelector<HTMLElement>('[data-walk]');
+  if (stage) void walk3d(stage);
 }

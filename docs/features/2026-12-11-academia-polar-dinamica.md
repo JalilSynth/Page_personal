@@ -44,3 +44,6 @@ Plan aprobado de dar vida a la muestra sin recargarla: que el temario se sienta 
 ## Pulido de diseño (2026-12-11)
 Sin etiquetas sobre los títulos (el detector las marca como genéricas): la insignia «Ejemplo» pasa al título. `text-wrap: pretty` en párrafos. Detector 0 en 1280 y 390; Lighthouse móvil 100/100/100/100, LCP 0.8 s, CLS 0.
 - Academia Polar: fondo hielo (#eef3fb) en vez de crema, más acorde a la marca.
+
+## Iceberg 3D (2026-12-12)
+La animación del trazo SVG de la ruta se sustituyó por una escena 3D (iceberg y camino de estrellas): ver `docs/features/2026-12-12-academia-polar-3d.md`. El trazo SVG queda como respaldo fijo y `avanceRuta`/`hitoEncendido`/`desfaseTrazo` dieron paso a `avanceTramos`.

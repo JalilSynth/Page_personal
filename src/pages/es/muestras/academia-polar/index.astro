@@ -5,7 +5,8 @@ import Calendar from '../../../../components/academia-polar/Calendar.astro';
 import Ruta from '../../../../components/academia-polar/Ruta.astro';
 import Quiz from '../../../../components/academia-polar/Quiz.astro';
 import { BASE, courses, faq, faqJsonLd, levels, orgJsonLd, stats, subjectName, teachers, testimonials } from '../../../../lib/academia-polar';
-import { avatarSvg, heroSvg } from '../../../../lib/academia-polar-art';
+import { avatarSvg, heroFondoSvg } from '../../../../lib/academia-polar-art';
+import { POSTER } from '../../../../lib/academia-polar-oso';
 const site = Astro.site!.origin;
 ---
 <AcademiaPolar
@@ -24,7 +25,13 @@ const site = Astro.site!.origin;
         </div>
         <p class="hero__note">Academia ficticia: no imparte cursos y la inscripción es una simulación. No se prometen resultados.</p>
       </div>
-      <div class="hero__art" set:html={heroSvg()} />
+      <div class="hero__art hero-oso" data-oso>
+        <div class="hero-oso__fondo" set:html={heroFondoSvg()} />
+        <picture class="hero-oso__poster">
+          <source type="image/avif" srcset={`${POSTER.base}-400.avif 400w, ${POSTER.base}-600.avif 600w`} sizes="(min-width: 56rem) 28rem, 80vw" />
+          <img src={`${POSTER.base}-600.webp`} srcset={`${POSTER.base}-400.webp 400w, ${POSTER.base}-600.webp 600w`} sizes="(min-width: 56rem) 28rem, 80vw" width={POSTER.w} height={POSTER.h} alt="Osito polar de Academia Polar, sentado y sonriente, con birrete y bufanda violeta con franjas amarillas." fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
     </div>
   </section>
 
@@ -62,7 +69,7 @@ const site = Astro.site!.origin;
       <header>
         
         <h2 id="p-ruta">La ruta, de estrella en estrella <span class="ejemplo">Ejemplo</span></h2>
-        <p class="muted">Un camino por los niveles hasta el examen de ingreso. Al bajar, el trazo se dibuja y cada estrella se enciende cuando lo alcanza. Temas de ejemplo.</p>
+        <p class="muted">Un camino por los niveles hasta el examen de ingreso. Al bajar, la cámara rodea el iceberg y cada estrella del camino se enciende cuando llegas a su nivel. Temas de ejemplo.</p>
       </header>
       <Ruta />
     </div>

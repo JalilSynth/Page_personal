@@ -75,3 +75,17 @@ node tools/blender/stills.mjs --in referencias/ultraviola/v1 --out public/sample
 
 El provisional (`tools/blender/ultraviola.py`, barridos simples, 18.8k triángulos, 134 KB) se queda como
 referencia; sus archivos `v0` ya no los usa la página.
+
+# Osito de Academia Polar (modelo, pelo y póster hechos por código)
+
+## Regenerar
+```sh
+# 1) Blender 5.3 sin interfaz: modelo en piezas (cuerpo, brazo, cabeza, ojos, rasgos, bufanda, birrete), texturas de
+#    pelo (numpy), póster y vista previa del saludo con Cycles
+"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P tools/blender/academia-polar-oso.py -- --out referencias/academia-polar/oso-v1 --samples 64
+# 2) Geometría cuantizada sin meshopt (la lee src/lib/glb-mini.ts)
+node tools/gltf/pack-mesh.mjs --in referencias/academia-polar/oso-v1/model.glb --out public/models/academia-polar/v1/oso.glb --meshopt no --qpos 12 --qnor 8 --quv 12
+# 3) Texturas a WebP y póster a AVIF/WebP (400 y 600 px) con la sombra de contacto
+node tools/blender/academia-polar-oso.mjs --in referencias/academia-polar/oso-v1
+```
+Resultado (2026-12-12): ≈11 000 caras, `oso.glb` 242 KB, texturas 59 KB, póster AVIF 9.7/15.2 KB. Vista previa del saludo: `referencias/academia-polar/oso-v1/preview-saludo.png`. Ficha: `docs/features/2026-12-12-academia-polar-oso.md`.

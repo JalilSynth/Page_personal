@@ -1,65 +1,125 @@
 /**
  * Movimiento de «Grupo Basalto» (sitio de muestra). Chunk perezoso: el script principal lo importa
  * dinámicamente después de `load` y de un momento ocioso, y solo si no hay prefers-reduced-motion.
- * Tres piezas, todas con transform / opacity / stroke-dashoffset (las variables --b-* las lee el CSS):
- *  1. «El edificio se levanta»: el avance del scroll sobre la sección dibuja terreno, estructura y fachada.
+ *  1. «El edificio se levanta»: escena 3D (otro chunk, src/scene/grupo-basalto-obra.ts) que arma el edificio
+ *     nivel por nivel con el scroll, encima del póster SVG del edificio terminado. Respaldo fijo (el póster)
+ *     solo sin WebGL2, con ≤ 2 GB o con Save-Data; con movimiento reducido este chunk ni se pide.
  *  2. Contadores de cifras: cuentan una sola vez al entrar en vista; el valor final ya está en el HTML.
  *  3. FLIP del portafolio: mide, aplica la transformación inversa y anima hasta la identidad.
  * Sin JS, con reduced-motion o con scripting apagado, la página se ve en su estado final.
  */
-import { countAt, flipDelta, formatCount, parseCount, scrollProgress, stageName, stagesAt, type Box } from '../lib/grupo-basalto-motion';
+import { countAt, flipDelta, formatCount, parseCount, scrollProgress, stageName, type Box } from '../lib/grupo-basalto-motion';
+import { approach, wants3d } from '../lib/grupo-basalto-obra';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const cleanups: Array<() => void> = [];
+let ended = false;
 
-function initBuild() {
+/** Contexto WebGL2 del canvas real (three.js r187 ya no usa WebGL1); null si no hay. */
+function webgl2(canvas: HTMLCanvasElement, antialias: boolean): WebGL2RenderingContext | null {
+  try {
+    return canvas.getContext('webgl2', { alpha: false, antialias, depth: true, stencil: false, powerPreference: 'high-performance' });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Obra 3D. `data-render` dice qué se ve (3d / static); `data-build-progress` (0..1) y `data-stage`
+ * (terreno / estructura / acabados) siguen al scroll mientras la escena está montada. En el respaldo fijo
+ * quedan en 1 y sin etapa, igual que el HTML: el póster ya es el edificio terminado.
+ */
+async function initBuild() {
   const sec = document.querySelector<HTMLElement>('[data-build]');
   const fig = sec?.querySelector<HTMLElement>('.build__fig');
   if (!sec || !fig) return;
-  let visible = false;
-  let queued = false;
-  let last = -1;
-  const vars = { terrain: '--b-ter', cols: '--b-col', slabs: '--b-slabs', skin: '--b-skin', glass: '--b-glass', crane: '--b-crane', swing: '--b-swing' } as const;
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  const caps = { reduced: reduced.matches, deviceMemory: nav.deviceMemory, saveData: nav.connection?.saveData };
+  const small = matchMedia('(max-width: 48rem)').matches;
+  const canvas = document.createElement('canvas');
+  // Primero lo barato (memoria, Save-Data); el contexto WebGL2 solo se crea si hace falta.
+  const context = wants3d({ ...caps, webgl2: true }) ? webgl2(canvas, !small) : null;
+  if (!wants3d({ ...caps, webgl2: !!context }) || !context) { sec.dataset.render = 'static'; return; }
 
-  const write = (p: number) => {
-    const s = stagesAt(p);
-    for (const k of Object.keys(vars) as Array<keyof typeof vars>) fig.style.setProperty(vars[k], k === 'swing' ? `${s[k]}deg` : String(Math.round(s[k] * 1000) / 1000));
-    sec.dataset.buildProgress = p.toFixed(2);
-    sec.dataset.stage = stageName(p);
+  canvas.className = 'build__canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  fig.append(canvas);
+  let scene: import('../scene/grupo-basalto-obra').ObraScene;
+  try {
+    const { createObraScene } = await import('../scene/grupo-basalto-obra');
+    scene = createObraScene({ canvas, context, small });
+    await scene.ready;
+  } catch {
+    canvas.remove();
+    sec.dataset.render = 'static';
+    return;
+  }
+  if (ended) { scene.dispose(); canvas.remove(); return; }
+  sec.dataset.render = '3d';
+
+  let visible = false, raf = 0, target = -1, shown = -1, prev = 0, stopped = false;
+  const measure = () => { const r = sec.getBoundingClientRect(); return scrollProgress(r.top, r.height, innerHeight); };
+  const write = (p: number) => { sec.dataset.buildProgress = p.toFixed(2); sec.dataset.stage = stageName(p); };
+  // Dibuja solo si cambió el avance; mientras el valor mostrado alcanza al del scroll (suavizado de ~0.5 s)
+  // sigue pidiendo cuadros, y se detiene al llegar. Así la pluma gira y la cámara rodea sin saltos.
+  const frame = (now: number) => {
+    raf = 0;
+    if (stopped || !visible || document.hidden) return;
+    const t = measure();
+    if (t !== target) { target = t; write(t); }
+    const next = shown < 0 ? target : approach(shown, target, now - prev);
+    prev = now;
+    if (next !== shown) {
+      shown = next;
+      scene.draw(shown);
+      if (!fig.classList.contains('is-3d')) requestAnimationFrame(() => fig.classList.add('is-3d')); // un cuadro después del primer dibujo
+    }
+    if (shown !== target) raf = requestAnimationFrame(frame);
   };
-  const reset = () => {
-    for (const v of Object.values(vars)) fig.style.removeProperty(v);
+  const kick = () => { if (!raf && visible && !document.hidden && !stopped) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
+  const redraw = () => { if (shown >= 0 && visible && !document.hidden) scene.draw(shown); };
+
+  const io = new IntersectionObserver((entries) => { visible = entries[entries.length - 1]!.isIntersecting; kick(); }, { rootMargin: '200px 0px' });
+  const ro = new ResizeObserver(() => { scene.resize(); redraw(); });
+  const onVis = () => kick();
+  // El estudio (PMREM) entra con la primera interacción o a los 8 s, para no competir con la carga.
+  const firstUse = ['scroll', 'pointerdown', 'keydown'] as const;
+  let envTimer = 0;
+  const goStudio = () => {
+    firstUse.forEach((e) => removeEventListener(e, goStudio));
+    clearTimeout(envTimer);
+    if (!stopped) void scene.studio().then(() => { if (!stopped) redraw(); });
+  };
+  const teardown = () => {
+    if (stopped) return;
+    stopped = true;
+    cancelAnimationFrame(raf);
+    io.disconnect();
+    ro.disconnect();
+    removeEventListener('scroll', kick);
+    removeEventListener('resize', kick);
+    document.removeEventListener('visibilitychange', onVis);
+    firstUse.forEach((e) => removeEventListener(e, goStudio));
+    clearTimeout(envTimer);
+    scene.dispose();
+    canvas.remove();
+    fig.classList.remove('is-3d');
     sec.dataset.buildProgress = '1';
+    sec.dataset.render = 'static';
     delete sec.dataset.stage;
   };
-  const frame = () => {
-    queued = false;
-    if (document.hidden) return;
-    if (reduced.matches) { reset(); return; }
-    const r = sec.getBoundingClientRect();
-    const p = scrollProgress(r.top, r.height, innerHeight);
-    if (Math.abs(p - last) < 0.002) return;
-    last = p;
-    write(p);
-  };
-  const schedule = () => {
-    if (queued || !visible || document.hidden) return;
-    queued = true;
-    requestAnimationFrame(frame);
-  };
-  const on = () => { addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule, { passive: true }); };
-  const off = () => { removeEventListener('scroll', schedule); removeEventListener('resize', schedule); };
-  const onVis = () => { if (!document.hidden) schedule(); };
 
-  const io = new IntersectionObserver((entries) => {
-    const was = visible;
-    visible = entries[entries.length - 1]!.isIntersecting;
-    if (visible && !was) { on(); schedule(); }
-    if (!visible && was) { off(); frame(); } // deja el estado coherente al salir
-  }, { rootMargin: '200px 0px' });
+  scene.resize();
+  write((target = measure()));
   io.observe(sec);
+  ro.observe(fig);
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick, { passive: true });
   document.addEventListener('visibilitychange', onVis);
-  cleanups.push(() => { io.disconnect(); off(); document.removeEventListener('visibilitychange', onVis); reset(); });
+  firstUse.forEach((e) => addEventListener(e, goStudio, { passive: true }));
+  envTimer = window.setTimeout(goStudio, 8000);
+  canvas.addEventListener('webglcontextlost', teardown, { once: true });
+  cleanups.push(teardown);
 }
 
 function initCounters() {
@@ -120,9 +180,11 @@ export function flipPlay(items: HTMLElement[], first: Map<HTMLElement, Box>): nu
   return moved;
 }
 
+const end = () => { ended = true; cleanups.splice(0).forEach((c) => c()); };
+
 export function start() {
-  initBuild();
+  void initBuild();
   initCounters();
-  reduced.addEventListener('change', () => { if (reduced.matches) { cleanups.splice(0).forEach((c) => c()); document.body.dataset.motion = 'off'; } });
-  addEventListener('pagehide', () => cleanups.splice(0).forEach((c) => c()), { once: true });
+  reduced.addEventListener('change', () => { if (reduced.matches) { end(); document.body.dataset.motion = 'off'; } });
+  addEventListener('pagehide', end, { once: true });
 }

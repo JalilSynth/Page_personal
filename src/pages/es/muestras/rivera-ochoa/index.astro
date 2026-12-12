@@ -2,7 +2,8 @@
 import RiveraOchoa from '../../../../layouts/RiveraOchoa.astro';
 import Includes from '../../../../components/rivera-ochoa/Includes.astro';
 import { BASE, areas, articles, dateEs, faq, faqJsonLd, firmJsonLd, personBySlug, stats, steps, team, testimonials } from '../../../../lib/rivera-ochoa';
-import { areaIcon, heroSvg, monogramSvg } from '../../../../lib/rivera-ochoa-art';
+import { areaIcon, monogramSvg } from '../../../../lib/rivera-ochoa-art';
+import { posterMaqueta } from '../../../../lib/rivera-ochoa-chart';
 const site = Astro.site!.origin;
 ---
 <RiveraOchoa
@@ -11,7 +12,7 @@ const site = Astro.site!.origin;
   jsonld={[firmJsonLd(site), faqJsonLd()]}
 >
   <section class="hero" aria-labelledby="r-hero">
-    <div class="hero__art" set:html={heroSvg()} />
+    <div class="hero__art" data-ro-chart set:html={posterMaqueta()} />
     <div class="hero__in">
       <div class="wrap">
         <h1 id="r-hero">Cuentas claras y papeles <em>en orden</em> para tu empresa.</h1>

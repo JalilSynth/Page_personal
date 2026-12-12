@@ -1,33 +1,112 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-/* Academia Polar dinámica (2026-12-11): ruta del temario que se dibuja con el scroll, lugares libres del calendario y mini quiz. */
+/* Academia Polar dinámica (2026-12-11): lugares libres del calendario y mini quiz. Iceberg 3D de la ruta del temario
+   (2026-12-12): canvas sobre el póster, avance con el scroll y respaldo fijo. Osito 3D del hero (2026-12-12): saluda al
+   arrancar el 3D (primer gesto o 4 s) y queda su póster de Cycles en los respaldos. */
 const AP = '/es/muestras/academia-polar';
+const CHUNK = /polar-(iceberg|oso)-scene\.[\w-]+\.js|\/models\/academia-polar\//;
+const hasWebGL2 = (page: Page) => page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
+/** Va juntando las peticiones de los chunks 3D y del modelo del osito (debe quedar vacío en los respaldos fijos). */
+const watchChunk = (page: Page) => {
+  const asked: string[] = [];
+  page.on('request', (r) => { if (CHUNK.test(r.url())) asked.push(r.url()); });
+  return asked;
+};
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // Primer grupo del calendario (g01): 3 lugares libres de 10, es decir scaleX(0.3).
 const FINAL_G01 = 'matrix(0.3, 0, 0, 1, 0, 0)';
 
 test.describe('Academia Polar: ruta, lugares libres y quiz', () => {
-  test('ruta: el trazo existe y su desfase cambia al bajar; las estrellas se encienden', async ({ page }) => {
+  test('osito 3D del hero: el póster se ve de inmediato, el canvas se funde encima con el primer gesto y saluda', async ({ page }) => {
+    const asked = watchChunk(page);
+    await page.goto(AP);
+    const oso = page.locator('[data-oso]');
+    const poster = oso.getByRole('img', { name: /Osito polar/ });
+    await expect(poster).toBeVisible();
+    await expect(poster).toHaveAttribute('width', '600');
+    await expect(poster).toHaveAttribute('height', '720');
+    await expect(page.locator('html')).toHaveAttribute('data-pl-motion', 'listo');
+    test.skip(!(await hasWebGL2(page)), 'Este navegador no tiene WebGL2: queda el póster (correcto).');
+    // Nada 3D durante la carga: ni chunk ni modelo hasta el primer gesto (o 4 s).
+    expect(asked).toEqual([]);
+    await page.mouse.move(200, 200);
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(oso.locator('canvas')).toHaveCount(1, { timeout: 15_000 });
+    await expect(oso).toHaveClass(/is-3d/);
+    await expect(oso.locator('canvas')).toHaveAttribute('aria-hidden', 'true');
+    // El hero está a la vista al arrancar: saluda una vez y termina.
+    await expect(oso).toHaveAttribute('data-saludo', /saludando|hecho/);
+    await expect(oso).toHaveAttribute('data-saludo', 'hecho', { timeout: 8_000 });
+    expect(asked.some((u) => /polar-oso-scene/.test(u))).toBe(true);
+    expect(asked.some((u) => /oso\.glb/.test(u))).toBe(true);
+  });
+
+  test('osito 3D: sin gesto arranca solo a los ~4 s', async ({ page }) => {
+    await page.goto(AP);
+    test.skip(!(await hasWebGL2(page)), 'Sin WebGL2 queda el póster.');
+    await expect(page.locator('[data-oso] canvas')).toHaveCount(1, { timeout: 15_000 });
+    await expect(page.locator('[data-oso]')).toHaveClass(/is-3d/);
+  });
+
+  test('ruta 3D: el canvas se funde sobre el póster y el avance cambia al bajar; las estrellas se encienden', async ({ page }) => {
     await page.goto(AP);
     await expect(page.locator('html')).toHaveAttribute('data-pl-motion', 'listo');
-    const trazo = page.locator('.ruta [data-trazo]');
-    await expect(trazo).toHaveCount(1);
-    await expect(page.locator('.ruta__svg')).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('.ruta__parada')).toHaveCount(4);
-    // Estado previo (la ruta estaba debajo del pliegue): oculta y apagada.
-    await expect(trazo).toHaveAttribute('stroke-dashoffset', '1');
-    await expect(page.locator('[data-estrella][data-lit="yes"]')).toHaveCount(0);
+    const stage = page.locator('[data-ruta3d]');
+    await expect(stage.getByRole('img', { name: /iceberg/ })).toBeVisible();
+    test.skip(!(await hasWebGL2(page)), 'Este navegador no tiene WebGL2: queda el póster (correcto).');
+    await expect(stage.locator('canvas')).toHaveCount(1, { timeout: 15_000 });
+    await expect(stage).toHaveClass(/is-3d/);
+    await expect(stage.locator('canvas')).toHaveAttribute('aria-hidden', 'true');
+    // La ruta empieza debajo del pliegue: avance 0, solo la primera estrella encendida y el trazo SVG retirado.
+    await expect(stage).toHaveAttribute('data-progress', '0.000');
+    await expect(page.locator('[data-estrella][data-lit="yes"]')).toHaveCount(1);
+    await expect(page.locator('.ruta__svg')).toHaveCSS('opacity', '0');
 
     await page.locator('.ruta__parada').nth(1).scrollIntoViewIfNeeded();
-    await expect(trazo).not.toHaveAttribute('stroke-dashoffset', '1');
-    await expect.poll(() => page.locator('[data-estrella][data-lit="yes"]').count()).toBeGreaterThan(0);
+    await expect(stage).not.toHaveAttribute('data-progress', '0.000');
+    await expect.poll(() => page.locator('[data-estrella][data-lit="yes"]').count()).toBeGreaterThan(1);
 
-    // Al pasar la última estrella el trazo queda completo y todas encendidas.
+    // Al pasar la última estrella: avance 1 y las cuatro encendidas.
     await page.evaluate(() => document.querySelector('#profesores')!.scrollIntoView({ block: 'start', behavior: 'instant' }));
-    await expect(trazo).toHaveAttribute('stroke-dashoffset', '0');
+    await expect(stage).toHaveAttribute('data-progress', '1.000');
     await expect(page.locator('[data-estrella][data-lit="yes"]')).toHaveCount(4);
-    await expect(page.locator('.ruta__encendida').first()).toHaveCSS('opacity', '1');
+  });
+
+  test('ruta 3D: también monta con deviceMemory 4 y 4 núcleos (gama media)', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'deviceMemory', { get: () => 4 });
+      Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 4 });
+    });
+    const asked = watchChunk(page);
+    await page.goto(AP);
+    test.skip(!(await hasWebGL2(page)), 'Sin WebGL2 queda el póster.');
+    await expect(page.locator('[data-ruta3d] canvas')).toHaveCount(1, { timeout: 15_000 });
+    await expect(page.locator('[data-ruta3d]')).toHaveClass(/is-3d/);
+    expect(asked.length).toBeGreaterThan(0);
+  });
+
+  test('3D: con deviceMemory 2 quedan los pósters fijos (osito e iceberg) y no se pide ningún chunk', async ({ page }) => {
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'deviceMemory', { get: () => 2 }); });
+    const asked = watchChunk(page);
+    await page.goto(AP, { waitUntil: 'load' });
+    await expect(page.locator('html')).toHaveAttribute('data-pl-motion', 'listo');
+    await expect(page.locator('[data-ruta3d]')).toHaveAttribute('data-modo', 'fijo');
+    await expect(page.locator('[data-oso]')).toHaveAttribute('data-modo', 'fijo');
+    await page.mouse.click(200, 200); // aunque haya gesto, no arranca nada 3D
+    await page.waitForTimeout(5_000);
+    await expect(page.locator('[data-oso] canvas')).toHaveCount(0);
+    await expect(page.locator('[data-oso]')).not.toHaveClass(/is-3d/);
+    await expect(page.locator('[data-oso]').getByRole('img', { name: /Osito polar/ })).toBeVisible();
+    await expect(page.locator('[data-ruta3d] canvas')).toHaveCount(0);
+    await expect(page.locator('[data-ruta3d]')).not.toHaveClass(/is-3d/);
+    await expect(page.locator('[data-ruta3d]').getByRole('img', { name: /iceberg/ })).toBeVisible();
+    await expect(page.locator('[data-ruta3d]')).toHaveAttribute('data-progress', '1');
+    // El trazo SVG de la lista sigue como respaldo, completo y con las estrellas encendidas.
+    await expect(page.locator('.ruta__svg')).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-estrella][data-lit]')).toHaveCount(0);
+    expect(asked).toEqual([]);
   });
 
   test('calendario: la barra de lugares libres se llena al entrar en pantalla', async ({ page }) => {
@@ -113,8 +192,18 @@ test.describe('Academia Polar: ruta, lugares libres y quiz', () => {
 
   test('reduced-motion: todo en su estado final y sin animación', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(AP);
+    const asked = watchChunk(page);
+    await page.goto(AP, { waitUntil: 'load' });
     await expect(page.locator('html')).toHaveAttribute('data-pl-motion', 'reducido');
+    // Osito e iceberg: los pósters fijos, sin canvas y sin pedir los chunks 3D ni el modelo, aun con gesto.
+    await page.mouse.click(200, 200);
+    await page.waitForTimeout(5_000);
+    await expect(page.locator('[data-oso] canvas')).toHaveCount(0);
+    await expect(page.locator('[data-oso]').getByRole('img', { name: /Osito polar/ })).toBeVisible();
+    await expect(page.locator('[data-ruta3d] canvas')).toHaveCount(0);
+    await expect(page.locator('[data-ruta3d]').getByRole('img', { name: /iceberg/ })).toBeVisible();
+    await expect(page.locator('[data-ruta3d]')).toHaveAttribute('data-progress', '1');
+    expect(asked).toEqual([]);
     const trazo = page.locator('.ruta [data-trazo]');
     await expect(trazo).toHaveCount(1);
     await expect(trazo).not.toHaveAttribute('stroke-dasharray', /./);
@@ -152,6 +241,15 @@ test.describe('Academia Polar sin JavaScript', () => {
 
   test('la ruta se ve completa, las barras llenas y el quiz con sus respuestas escritas', async ({ page }) => {
     await page.goto(AP);
+    // Osito: su póster (render de Cycles) con tamaño explícito, sin canvas.
+    await expect(page.locator('[data-oso]').getByRole('img', { name: /Osito polar/ })).toBeVisible();
+    await expect(page.locator('[data-oso] canvas')).toHaveCount(0);
+    await expect(page.locator('[data-oso]')).not.toHaveClass(/is-3d/);
+    // Iceberg: el póster del estado final, sin canvas.
+    await expect(page.locator('[data-ruta3d]').getByRole('img', { name: /iceberg/ })).toBeVisible();
+    await expect(page.locator('[data-ruta3d] canvas')).toHaveCount(0);
+    await expect(page.locator('[data-ruta3d]')).toHaveAttribute('data-progress', '1');
+    await expect(page.locator('[data-ruta3d]')).not.toHaveClass(/is-3d/);
     // Ruta: trazo completo (sin dasharray) y estrellas encendidas.
     const trazo = page.locator('.ruta [data-trazo]');
     await expect(trazo).toHaveCount(1);

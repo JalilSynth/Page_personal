@@ -1,12 +1,21 @@
 ---
 /**
- * Ruta del temario: un camino de nivel en nivel con estrellas (guiño a la estrella polar). El HTML trae el estado FINAL (trazo
- * completo y estrellas encendidas); solo el JS lo «apaga» justo antes de dibujarlo, si la ruta aún está debajo del pliegue.
+ * Ruta del temario: un camino de nivel en nivel con estrellas (guiño a la estrella polar). Al lado (o arriba, en celular) va
+ * el escenario del iceberg: un póster SVG del estado final (todas las estrellas encendidas) sobre el que el JS funde la
+ * escena 3D. El HTML trae siempre el estado FINAL (póster, trazo SVG completo y estrellas encendidas); con 3D, el trazo SVG
+ * se oculta y las estrellas de las tarjetas se encienden a la vez que las del camino 3D.
  */
 import { paradasRuta } from '../../lib/academia-polar-ruta';
+import { posterSvg } from '../../lib/academia-polar-iceberg';
+const ETIQUETA = 'Ilustración: un iceberg bajo un cielo nocturno con aurora; un camino de estrellas encendidas sube a su alrededor, de primaria a la cima del examen de ingreso.';
 const paradas = paradasRuta();
 const ESTRELLA = 'M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.1l-6.1 3.5 1.3-6.7-5-4.7 6.8-.8z';
 ---
+<div class="ruta-escena" data-ruta-escena>
+<div class="ruta3d" data-ruta3d data-progress="1">
+  <div class="ruta3d__poster ruta3d__poster--ancho" set:html={posterSvg(1.6, ETIQUETA)} />
+  <div class="ruta3d__poster ruta3d__poster--alto" set:html={posterSvg(0.8, ETIQUETA)} />
+</div>
 <div class="ruta" data-ruta>
   <svg class="ruta__svg" viewBox="0 0 64 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path class="ruta__pista" d="M32 0C44 83 20 167 32 250S44 417 32 500S20 667 32 750S44 917 32 1000" fill="none" />
@@ -29,4 +38,5 @@ const ESTRELLA = 'M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.1l-6.1 3.5 1.3-6.7-5
       </li>
     ))}
   </ol>
+</div>
 </div>

@@ -1,10 +1,31 @@
-/* «Academia Polar»: movimiento de la ruta del temario, los lugares libres del calendario y el mini quiz.
+/* «Academia Polar»: iceberg 3D y movimiento de la ruta del temario, los lugares libres del calendario y el mini quiz.
    Regla de oro: el estado por defecto de CADA regla es el estado FINAL y visible (trazo completo, estrellas encendidas,
    barras llenas, respuestas del quiz escritas). Sin JS no falta nada. El JS solo pone el estado «previo a animar» justo
    antes de animar lo que está debajo del pliegue, y solo se anima transform y opacity (más stroke-dashoffset del trazo).
    Contrastes sobre blanco o crema: teal #0a7a76 5.4:1, naranja #b8470a 5.5:1, violeta #5b2ee0 6.9:1, error #a3122f 7.5:1. */
 
-/* ---------- Ruta del temario ---------- */
+/* ---------- Ruta del temario: escenario del iceberg ---------- */
+/* Póster SVG del estado final siempre visible (LCP, sin JS, respaldo fijo); el canvas 3D se funde encima con .is-3d.
+   La proporción es fija por tamaño (8:5 en una columna, 4:5 a dos), la misma con la que se generan los dos pósters. */
+.ruta-escena { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.ruta3d { position: relative; aspect-ratio: 8 / 5; overflow: hidden; background: var(--ink); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow), var(--depth); }
+.ruta3d__poster, .ruta3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ruta3d__poster svg { display: block; width: 100%; height: 100%; }
+.ruta3d__poster--alto { display: none; }
+.ruta3d__canvas { opacity: 0; transition: opacity 600ms var(--ease); }
+.ruta3d.is-3d .ruta3d__canvas { opacity: 1; }
+/* Con 3D el escenario acompaña la lectura (fijo arriba en celular) y el trazo SVG de la lista se retira. */
+.ruta-escena.is-3d .ruta3d { position: sticky; top: calc(var(--samplebar-h, 0px) + 0.75rem); z-index: 2; }
+.ruta__svg { transition: opacity 400ms var(--ease); }
+.ruta-escena.is-3d .ruta__svg { opacity: 0; }
+@media (min-width: 56rem) {
+  .ruta-escena { grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.82fr); column-gap: 2.5rem; }
+  .ruta3d, .ruta-escena.is-3d .ruta3d { order: 2; position: sticky; top: calc(var(--samplebar-h, 0px) + 2rem); aspect-ratio: 4 / 5; width: min(100%, calc((100svh - var(--samplebar-h, 0px) - 4rem) * 0.8)); justify-self: end; }
+  .ruta3d__poster--alto { display: block; }
+  .ruta3d__poster--ancho { display: none; }
+}
+
+/* ---------- Ruta del temario: lista ---------- */
 .ruta { position: relative; max-width: 52rem; }
 .ruta__svg { position: absolute; left: 0; top: 1.375rem; width: 4rem; height: calc(100% - 1.375rem - 5rem); overflow: visible; pointer-events: none; }
 .ruta__pista, .ruta__trazo { stroke-width: 6; stroke-linecap: round; }
@@ -22,7 +43,7 @@
 /* Estado «previo» (solo lo pone el JS): estrella apagada. */
 .ruta__estrella[data-lit='no'] .ruta__encendida { opacity: 0; transform: scale(0.4); }
 
-.ruta__tarjeta { padding: 1rem 1.25rem 1.1rem; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.ruta__tarjeta { padding: 1rem 1.25rem 1.1rem; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow), var(--depth); }
 .ruta__parada--rosa .ruta__tarjeta { background: var(--pink-soft); }
 .ruta__parada--violeta .ruta__tarjeta { background: var(--violet-soft); }
 .ruta__parada--verde .ruta__tarjeta { background: var(--teal-soft); }
@@ -82,8 +103,9 @@
 .quiz__pie .btn { min-height: 44px; }
 .quiz__pie [hidden] { display: none; }
 
-/* Sin JS: las preguntas con sus opciones y la respuesta de ejemplo escrita; nada interactivo que no funcione. */
+/* Sin JS: el póster del iceberg (estado final) y, en el quiz, las preguntas con sus opciones y la respuesta de ejemplo escrita; nada interactivo que no funcione. */
 @media (scripting: none) {
+  .ruta3d__canvas { display: none; }
   .quiz__opt input, .quiz__fila, .quiz__pie { display: none; }
   .quiz__opt label > span { border-style: dashed; background: transparent; }
   .quiz__fija { display: block; }
@@ -91,7 +113,7 @@
 
 /* Sin movimiento: todo en su estado final, sin transiciones (los estados de color del quiz se siguen mostrando). */
 @media (prefers-reduced-motion: reduce) {
-  .ruta__trazo { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+  .ruta3d__canvas, .ruta__svg { transition: none; }
   .ruta__estrella[data-lit='no'] .ruta__encendida { opacity: 1; transform: none; }
   .cal__relleno { transform: scaleX(var(--f, 1)) !important; }
   .quiz__fbcaja, .quiz__marca { transform: none; }

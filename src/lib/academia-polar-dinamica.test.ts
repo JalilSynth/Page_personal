@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { courses, groups } from './academia-polar';
-import { avanceRuta, desfaseTrazo, hitoEncendido, paradasRuta } from './academia-polar-ruta';
+import { avanceTramos, paradasRuta } from './academia-polar-ruta';
 import { CAPACIDAD, cupoDe, cupos } from './academia-polar-cupo';
 import { TOTAL, preguntas, puntaje, resumen, revisar } from './academia-polar-quiz';
 
@@ -14,25 +14,20 @@ describe('ruta del temario', () => {
     expect(total).toBe(courses.length);
     for (const p of paradasRuta()) for (const i of p.items) { expect(i.etiqueta).toBeTruthy(); expect(i.texto).toBeTruthy(); }
   });
-  it('el avance se recorta entre 0 y 1 y es proporcional entre el primer y el último hito', () => {
-    expect(avanceRuta(-50, 20, 420)).toBe(0);
-    expect(avanceRuta(20, 20, 420)).toBe(0);
-    expect(avanceRuta(220, 20, 420)).toBe(0.5);
-    expect(avanceRuta(9999, 20, 420)).toBe(1);
-    expect(avanceRuta(5, 30, 30)).toBe(0);
-    expect(avanceRuta(40, 30, 30)).toBe(1);
-  });
-  it('un hito se enciende cuando el trazo lo alcanza', () => {
-    expect(hitoEncendido(99, 200)).toBe(false);
-    expect(hitoEncendido(199.6, 200)).toBe(true);
-    expect(hitoEncendido(300, 200)).toBe(true);
-  });
-  it('el desfase del trazo va de 1 (oculto) a 0 (completo)', () => {
-    expect(desfaseTrazo(0)).toBe(1);
-    expect(desfaseTrazo(1)).toBe(0);
-    expect(desfaseTrazo(0.25)).toBe(0.75);
-    expect(desfaseTrazo(7)).toBe(0);
-    expect(desfaseTrazo(-3)).toBe(1);
+  it('el avance va por tramos entre hitos y se recorta entre 0 y 1', () => {
+    const ys = [20, 120, 420, 520];
+    expect(avanceTramos(-50, ys)).toBe(0);
+    expect(avanceTramos(20, ys)).toBe(0);
+    expect(avanceTramos(70, ys)).toBeCloseTo(1 / 6);
+    expect(avanceTramos(120, ys)).toBeCloseTo(1 / 3);
+    expect(avanceTramos(270, ys)).toBeCloseTo(0.5);
+    expect(avanceTramos(420, ys)).toBeCloseTo(2 / 3);
+    expect(avanceTramos(9999, ys)).toBe(1);
+    expect(avanceTramos(5, [30])).toBe(0);
+    expect(avanceTramos(40, [30])).toBe(1);
+    expect(avanceTramos(40, [])).toBe(0);
+    // Dos hitos en la misma altura: el tramo vacío se salta.
+    expect(avanceTramos(31, [30, 30, 90])).toBeCloseTo(0.5, 1);
   });
 });
 

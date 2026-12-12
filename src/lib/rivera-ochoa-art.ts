@@ -1,29 +1,12 @@
 /**
- * Ilustraciones de «Rivera & Ochoa»: portada de columnas en línea fina, íconos de áreas y monogramas del equipo,
+ * Ilustraciones de «Rivera & Ochoa»: íconos de áreas y monogramas del equipo (la portada es la maqueta de barras,
+ * src/lib/rivera-ochoa-chart.ts),
  * todo dibujado por código (propio, sin fotos de personas ni de terceros). Colores en atributos, no en style,
  * para respetar la CSP. Los ids llevan prefijo para no chocar entre piezas de la misma página.
  */
 import type { IconKey, Person } from './rivera-ochoa';
 
-const K = { navy: '#14233f', navy2: '#1d3358', ivory: '#f1f2f4', line: '#c9b98a', bronze: '#7a5a22' };
-
-/** Portada, 1600 × 700: pórtico clásico en línea fina sobre azul marino (decorativa). */
-export function heroSvg(): string {
-  let cols = '';
-  for (let i = 0; i < 7; i++) {
-    const x = 760 + i * 120;
-    cols += `<g><path d="M${x - 22} 250h44M${x - 18} 262h36M${x - 14} 262V560M${x + 14} 262V560M${x - 6} 262V560M${x + 6} 262V560M${x - 24} 560h48M${x - 28} 574h56"/></g>`;
-  }
-  return `<svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">` +
-    `<rect width="1600" height="700" fill="${K.navy}"/>` +
-    `<rect x="560" width="1040" height="700" fill="${K.navy2}"/>` +
-    `<g fill="none" stroke="${K.line}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">` +
-    `<path d="M700 250H1560L1130 120z"/><path d="M700 250V230H1560V250M690 586H1570M676 602H1584M662 618H1598"/>` +
-    `<path d="M1010 190h240M1010 206h240" opacity="0.6"/>${cols}` +
-    `</g>` +
-    `<g fill="none" stroke="${K.line}" stroke-width="1" opacity="0.35"><path d="M0 640H1600M0 664H1600M0 688H1600"/></g>` +
-    `</svg>`;
-}
+const K = { navy: '#14233f', ivory: '#f1f2f4', line: '#c9b98a', bronze: '#7a5a22' };
 
 const ICON: Record<IconKey, string> = {
   libro: '<path d="M10 8h24a4 4 0 0 1 4 4v28H14a4 4 0 0 1-4-4z"/><path d="M10 36a4 4 0 0 1 4-4h24M17 16h14M17 22h10"/>',
