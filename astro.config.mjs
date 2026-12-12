@@ -5,6 +5,23 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { inSitemap } from './src/lib/sitemap-filter.ts';
 
+/**
+ * El visor de Inmuebles dinámicos (src/scene/inmuebles-visor.ts) importa de 'three/src/Three.js' y usa
+ * addons (GLTFLoader, PointerLockControls, OrbitControls, RoomEnvironment) que importan 'three'. Solo para
+ * esos addons, 'three' se resuelve a la misma copia de src/ para no meter dos three.js en el chunk.
+ * Ningún otro módulo del sitio usa estos addons; KTX2Loader y el resto siguen con 'three'.
+ */
+const INMUEBLES_ADDONS = /three[\\/]examples[\\/]jsm[\\/](loaders[\\/]GLTFLoader|controls[\\/](PointerLock|Orbit)Controls|environments[\\/]RoomEnvironment|utils[\\/]BufferGeometryUtils)\.js(\?|$)/;
+/** @type {import('vite').Plugin} */
+const inmueblesThree = {
+  name: 'inmuebles-three',
+  enforce: 'pre',
+  resolveId(id, importer) {
+    if (id !== 'three' || !importer || !INMUEBLES_ADDONS.test(importer)) return null;
+    return this.resolve('three/src/Three.js', importer, { skipSelf: true });
+  },
+};
+
 export default defineConfig({
   site: 'https://mrjalil.com',
   trailingSlash: 'ignore',
@@ -31,12 +48,14 @@ export default defineConfig({
   // Las cabeceras que no caben en <meta> (frame-ancestors, etc.) van en public/_headers.
   // Cielo real (2026-12-10): el lector KTX2 (src/scene/ktx2.ts) compila el WASM de
   // Basis Universal en su worker ('wasm-unsafe-eval': solo WebAssembly, no eval de JS).
-  // El worker se sirve desde el sitio: worker-src cae en script-src 'self'. Nada más se abre.
+  // El worker se sirve desde el sitio: worker-src cae en script-src 'self'.
+  // Cloudflare Web Analytics (2026-12-12): Cloudflare inyecta su beacon en el borde; se permite solo ese origen.
+  // Sin cookies ni datos personales; manda a cloudflareinsights.com (no hay connect-src que lo limite).
   security: {
     csp: {
-      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'", 'https://static.cloudflareinsights.com'] },
     },
   },
   markdown: { syntaxHighlight: false }, // Shiki usa estilos en línea incompatibles con la CSP; se decide en la fase de posts
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss(), inmueblesThree] },
 });

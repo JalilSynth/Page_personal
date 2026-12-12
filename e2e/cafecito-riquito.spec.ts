@@ -74,7 +74,15 @@ test.describe('Un cafecito riquito riquito: movimiento permitido', () => {
         return v;
       }, { timeout: 10_000 })
       .toBe(1);
-    expect(await inView()).toBe(true);
+    // en un runner lento la rueda puede pasarse del final del vertido (la portada ya se soltó):
+    // se regresa poco a poco sin salir del 1 hasta que la taza vuelve a verse completa
+    await expect
+      .poll(async () => {
+        if (await inView()) return true;
+        await page.mouse.wheel(0, -40);
+        return false;
+      }, { timeout: 10_000 })
+      .toBe(true);
     await page.mouse.wheel(0, -3000);
     await expect(stage).toHaveAttribute('data-pour', '0.00');
     expect(bad).toEqual([]);

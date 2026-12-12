@@ -27,6 +27,11 @@ Los créditos de los sitios de muestra van aparte, en `/samples/credits` (`src/l
 ## Asteroides
 - Hechos para este sitio con `tools/blender/asteroids.py` (procedurales). Decodificador meshoptimizer (MIT, Arseny Kapoulkine) servido en el chunk de rocas.
 
+## Inmuebles dinámicos (demo `/demos/inmuebles-dinamicos`, ficha `/services/inmuebles-dinamicos`)
+- Plano: departamento faf4f871 de «Swiss Dwellings», Archilyse AG, Zenodo, DOI 10.5281/zenodo.7070952, **CC BY 4.0**. Modificado (convertido a modelo 3D con `swiss_dwellings.py` del prototipo: muros recortados en los vanos, coordenadas desplazadas; amueblado). Atribución en la ficha, en la demo (menú, pantalla de carga y pie) y en `/credits`.
+- Muebles: modelos de Poly Haven, **CC0** (side_table_01, modern_coffee_table_01, potted_plant_02, wooden_table_02, dining_chair_02, modern_ceiling_lamp_01). Se acredita aunque CC0 no lo exige.
+- Pisos y demás muebles: generados por el prototipo (sin licencias de terceros).
+
 ## Código y fuentes
 | Recurso | Autor | Licencia | Dónde |
 |---|---|---|---|
@@ -35,6 +40,7 @@ Los créditos de los sitios de muestra van aparte, en `/samples/credits` (`src/l
 | Astro | Astro | MIT | sitio |
 | Tailwind CSS | Tailwind Labs | MIT | estilos |
 | Saira, Saira Condensed (Fontsource) | Omnibus-Type | SIL OFL 1.1 | tipografía |
+| three.js addons (GLTFLoader, PointerLockControls, OrbitControls, RoomEnvironment, decodificador meshopt) | three.js authors / Arseny Kapoulkine | MIT | visor de Inmuebles dinámicos |
 | Elementos orbitales medios | E. M. Standish, NASA/JPL | NASA/JPL | posiciones de los planetas |
 
 ## Herramientas fuera de línea (no se distribuyen)

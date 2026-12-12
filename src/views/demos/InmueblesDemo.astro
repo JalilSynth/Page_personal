@@ -1,0 +1,157 @@
+---
+/**
+ * Demo de «Inmuebles dinámicos» (/demos/inmuebles-dinamicos): visor 3D a pantalla completa.
+ * Sin el cromo del sitio (Header/Footer/Backdrop): el lienzo ocupa toda la pantalla y lleva su propia barra.
+ * El marcado (menú, controles táctiles, carga y error) es estático; src/scripts/inmuebles-demo.ts lo anima.
+ * Recursos en public/inmuebles/v1/ (scripts/inmuebles-assets.mjs). Nada se carga de terceros.
+ */
+import { readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import '../../styles/inmuebles-demo.css';
+import { href, stripLang } from '../../i18n/utils';
+import { LANGS, type Lang } from '../../i18n/ui';
+import { htmlLang, intlLocale, ogLocale } from '../../i18n/bundle';
+import { inmuebles, INMUEBLES_ASSETS, INMUEBLES_PAGE, INMUEBLES_SOURCES as SRC } from '../../i18n/inmuebles';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = inmuebles[lang];
+const V = T.viewer;
+const path = stripLang(Astro.url.pathname);
+const site = Astro.site!;
+const canonical = new URL(href(lang, path), site).href;
+const fullTitle = `${V.metaTitle} · Jalil Muñoz Robles`;
+const ogImage = new URL('/og/inmuebles-dinamicos.png', site).href;
+const back = href(lang, INMUEBLES_PAGE);
+
+// Total de bytes a descargar (barra de avance), medido en el build sobre los archivos servidos.
+const dir = join(process.cwd(), 'public', INMUEBLES_ASSETS);
+const size = (p: string) => statSync(join(dir, p)).size;
+const total = size('modelo.glb') + size('recorrido.json') + readdirSync(join(dir, 'lightmaps')).reduce((s, f) => s + size(join('lightmaps', f)), 0);
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={V.metaDescription} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(href(l, path), site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+    <meta name="theme-color" content="#070b12" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={V.metaDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={T.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content="Jalil Muñoz Robles" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={`${INMUEBLES_ASSETS}recorrido.json`} as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href={`${INMUEBLES_ASSETS}modelo.glb`} as="fetch" crossorigin="anonymous" />
+  </head>
+  <body class="vz">
+    <div
+      class="vz-root"
+      data-visor
+      data-state="loading"
+      data-mode="caminar"
+      data-touch="0"
+      data-labels={JSON.stringify(V)}
+      data-assets={INMUEBLES_ASSETS}
+      data-total={total}
+      data-locale={intlLocale(lang)}
+    >
+      <div class="vz-stage" data-v="stage"></div>
+
+      <header class="vz-top">
+        <a class="vz-back" href={back} aria-label={V.backLabel}><span aria-hidden="true">←</span> {V.back}</a>
+        <h1 class="vz-title">{V.title}</h1>
+        <button class="vz-btn vz-menu" type="button" data-v="menu" aria-controls="vz-panel" aria-expanded="false">{V.menu}</button>
+      </header>
+
+      <aside id="vz-panel" class="vz-panel" data-v="panel" data-open="0" aria-label={V.menu}>
+        <div class="vz-row">
+          <button class="vz-btn" type="button" data-v="walk" aria-pressed="true"><span class="vz-only-desk">{V.walkDesktop}</span><span class="vz-only-touch">{V.walk}</span></button>
+        </div>
+        <div class="vz-row">
+          <button class="vz-btn" type="button" data-v="model" aria-pressed="false">{V.model}</button>
+        </div>
+        <p class="vz-sec" id="vz-speed">{V.speed} <span class="vz-only-desk">({V.speedKey})</span></p>
+        <div class="vz-row vz-row--3" role="group" aria-labelledby="vz-speed">
+          {[1, 2, 4].map((v) => <button class="vz-btn" type="button" data-speed={v} aria-pressed={v === 1 ? 'true' : 'false'}>x{v}</button>)}
+        </div>
+        <p class="vz-sec" id="vz-light">{V.lighting}</p>
+        <div class="vz-row vz-row--2" role="group" aria-labelledby="vz-light">
+          <button class="vz-btn" type="button" data-v="day" aria-pressed="true">{V.day}</button>
+          <button class="vz-btn" type="button" data-v="night" aria-pressed="false">{V.night}</button>
+        </div>
+        <div class="vz-row vz-row--2">
+          <button class="vz-btn" type="button" data-v="allon">{V.allOn}</button>
+          <button class="vz-btn" type="button" data-v="alloff">{V.allOff}</button>
+        </div>
+        <p class="vz-sec">{V.rooms}</p>
+        <div data-v="rooms"></div>
+        <ul class="vz-help vz-only-desk">{V.helpDesktop.map((x) => <li>{x}</li>)}</ul>
+        <ul class="vz-help vz-only-touch">{V.helpTouch.map((x) => <li>{x}</li>)}</ul>
+        <p class="vz-credit">
+          <a href={SRC.swissDoi} rel="noopener noreferrer">Swiss Dwellings</a> (Archilyse AG), <a href={SRC.ccBy} rel="license noopener noreferrer">CC BY 4.0</a> ·
+          <a href={SRC.polyHaven} rel="noopener noreferrer">Poly Haven</a>, <a href={SRC.cc0} rel="license noopener noreferrer">CC0</a>
+          <span class="sr-only"> — {V.credit}</span>
+        </p>
+      </aside>
+
+      <div class="vz-reticle" data-v="reticle" hidden></div>
+      <p class="vz-hint" data-v="hint" hidden><kbd>E</kbd> <span data-v="hinttext"></span></p>
+
+      <div class="vz-touch" data-v="touch" hidden>
+        <div class="vz-stick" data-v="stick" aria-hidden="true" title={V.joystick}><div class="vz-knob" data-v="knob"></div></div>
+      </div>
+      <div class="vz-tbar">
+        <button class="vz-tbtn" type="button" data-v="tspeed" aria-label={`${V.speed}: x1`}>x1</button>
+        <button class="vz-tbtn" type="button" data-v="tday" aria-label={`${V.lighting}: ${V.day}`}>{V.day}</button>
+      </div>
+      <button class="vz-act" type="button" data-v="act" hidden aria-label={V.action}><span class="vz-act__key" aria-hidden="true">E</span><span data-v="acttext"></span></button>
+
+      <p class="vz-foot">{V.credit}</p>
+
+      <div class="vz-loading" data-v="loading" role="status">
+        <div class="vz-card">
+          <p class="vz-card__title">{V.loading}</p>
+          <progress data-v="progress" max="100" value="0" aria-label={V.loading}>0 %</progress>
+          <p class="vz-card__bytes" data-v="bytes"></p>
+          <p class="vz-card__credit">{V.credit}</p>
+        </div>
+      </div>
+
+      <div class="vz-error" data-v="error" hidden role="alert">
+        <div class="vz-card">
+          <h2 class="vz-card__title">{V.errorTitle}</h2>
+          <p data-v="errmsg"></p>
+          <div class="vz-row vz-row--2">
+            <button class="vz-btn" type="button" data-v="retry">{V.retry}</button>
+            <a class="vz-btn" href={back}>{V.backLabel}</a>
+          </div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="vz-error vz-error--static">
+          <div class="vz-card">
+            <h2 class="vz-card__title">{V.errorTitle}</h2>
+            <p>{V.noscript}</p>
+            <a class="vz-btn" href={back}>{V.backLabel}</a>
+          </div>
+        </div>
+      </noscript>
+    </div>
+    <script>
+      import '../../scripts/inmuebles-demo';
+    </script>
+  </body>
+</html>

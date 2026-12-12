@@ -200,6 +200,9 @@ test('CSP: solo se abre WebAssembly (wasm-unsafe-eval), nunca unsafe-eval', asyn
   expect(script.split(/\s+/)).toContain("'wasm-unsafe-eval'");
   expect(script.split(/\s+/)).not.toContain("'unsafe-eval'");
   expect(script.split(/\s+/)).not.toContain("'unsafe-inline'");
+  // el único origen externo permitido es el beacon de Cloudflare Web Analytics
+  const hosts = script.split(/\s+/).filter((t) => t.startsWith('http'));
+  expect(hosts).toEqual(['https://static.cloudflareinsights.com']);
 });
 
 test('el encoder de KTX2 (ktx2-encoder, solo del bake) no entra al sitio publicado', () => {
