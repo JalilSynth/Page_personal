@@ -192,13 +192,50 @@ test.describe('demo en escritorio', () => {
     await page.getByRole('button', { name: inmuebles.es.viewer.night }).click();
     await expect(root).toHaveAttribute('data-day', '0');
   });
+
+  test('ratón: el cursor sobre la pantalla la resalta y el doble clic la enciende', async ({ page }) => {
+    gestos();
+    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos?vista=8.222,5.334,1.5708');
+    const vp = page.viewportSize()!;
+    await page.mouse.move(vp.width / 2 - 10, vp.height / 2);
+    await page.mouse.move(vp.width / 2, vp.height / 2);
+    await expect(root).toHaveAttribute('data-highlight', inmuebles.es.viewer.act.tvOn, { timeout: 30_000 });
+    expect(await page.locator('canvas').evaluate((c) => (c as HTMLElement).style.cursor)).toBe('pointer');
+    await page.mouse.dblclick(vp.width / 2, vp.height / 2);
+    await expect(root).toHaveAttribute('data-last-action', inmuebles.es.viewer.act.tvOn, { timeout: 30_000 });
+  });
+
+  test('ratón: doble clic en el piso camina hasta ahí', async ({ page }) => {
+    gestos();
+    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos');
+    const a = await cam(root);
+    const vp = page.viewportSize()!;
+    await page.mouse.dblclick(vp.width / 2, vp.height * 0.8);
+    await expect.poll(async () => { const b = await cam(root); return Math.hypot(b.x - a.x, b.z - a.z); }, { timeout: 30_000 }).toBeGreaterThan(0.4);
+  });
 });
 
 test.describe('demo táctil', () => {
   test.skip(({ isMobile }) => !isMobile, 'solo con pantalla táctil emulada');
 
-  test('controles táctiles visibles, menú plegado, caminando desde el inicio', async ({ page }) => {
+  test('doble toque por defecto: sin joystick, con indicación; el botón cambia a joystick y se recuerda', async ({ page }) => {
     const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos');
+    await expect(root).toHaveAttribute('data-touch', '1');
+    await expect(root).toHaveAttribute('data-control', 'toque');
+    await expect(page.locator('[data-v="stick"]')).toBeHidden();
+    await expect(page.locator('[data-v="tip"]')).toContainText(inmuebles.es.viewer.tapIntro);
+    const boton = page.locator('[data-v="tcontrol"]');
+    await expect(boton).toHaveText(inmuebles.es.viewer.controlTap);
+    await boton.tap();
+    await expect(root).toHaveAttribute('data-control', 'joystick');
+    await expect(page.locator('[data-v="stick"]')).toBeVisible();
+    await page.reload();
+    await expect(page.locator('[data-visor]')).toHaveAttribute('data-state', 'ready', { timeout: 60_000 });
+    await expect(page.locator('[data-visor]')).toHaveAttribute('data-control', 'joystick');
+  });
+
+  test('controles táctiles visibles, menú plegado, caminando desde el inicio', async ({ page }) => {
+    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos?control=joystick');
     await expect(root).toHaveAttribute('data-touch', '1');
     await expect(root).toHaveAttribute('data-mode', 'caminar');
     await expect(page.locator('[data-v="stick"]')).toBeVisible();
@@ -212,7 +249,7 @@ test.describe('demo táctil', () => {
 
   test('dos dedos a la vez: joystick camina y el otro dedo gira la vista; velocidad y Día/Noche no cortan el gesto', async ({ page }) => {
     gestos();
-    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos');
+    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos?control=joystick');
     const before = await cam(root);
     const stick = (await page.locator('[data-v="stick"]').boundingBox())!;
     const sx = stick.x + stick.width / 2;
@@ -254,7 +291,7 @@ test.describe('demo táctil', () => {
     gestos();
     // Frente a la TV de la sala (recorrido.json → pantallas[0].pos = 7.222, 5.334), a 1 m del lado de la sala,
     // mirando hacia −X de Blender (giro π/2).
-    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos?vista=8.222,5.334,1.5708');
+    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos?vista=8.222,5.334,1.5708&control=joystick');
     const act = page.locator('[data-v="act"]');
     await expect(act).toBeVisible();
     await expect(root).toHaveAttribute('data-target', '1');
@@ -262,5 +299,47 @@ test.describe('demo táctil', () => {
     await act.tap();
     // la etiqueta se actualiza en el siguiente cuadro, que bajo carga puede tardar
     await expect(act).toContainText(inmuebles.es.viewer.act.tvOff, { timeout: 30_000 });
+  });
+
+  /** Dos toques rápidos con el dedo en (x, y), como en un teléfono. */
+  async function dobleToque(page: Page, x: number, y: number) {
+    // Con marca de tiempo propia (s): el visor mide el toque con event.timeStamp, como en un teléfono real,
+    // aunque el WebGL por software de la prueba atienda los eventos con segundos de retraso.
+    const cdp = await page.context().newCDPSession(page);
+    const t0 = Date.now() / 1000;
+    for (const [i, dt] of [[0, 0], [1, 0.08], [2, 0.2], [3, 0.28]] as const) {
+      await cdp.send('Input.dispatchTouchEvent', { type: i % 2 ? 'touchEnd' : 'touchStart', touchPoints: i % 2 ? [] : [{ x, y, id: 1 }], timestamp: t0 + dt });
+    }
+  }
+
+  test('doble toque en el piso: la cámara camina hasta ahí', async ({ page }) => {
+    gestos();
+    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos');
+    const a = await cam(root);
+    const vp = page.viewportSize()!;
+    // Abajo al centro de la pantalla cae el piso, un par de metros adelante.
+    await dobleToque(page, vp.width / 2, vp.height * 0.8);
+    await expect.poll(async () => { const b = await cam(root); return Math.hypot(b.x - a.x, b.z - a.z); }, { timeout: 30_000 }).toBeGreaterThan(0.4);
+  });
+
+  test('un toque sobre la pantalla la resalta (sin accionarla)', async ({ page }) => {
+    gestos();
+    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos?vista=8.222,5.334,1.5708');
+    const vp = page.viewportSize()!;
+    const cdp = await page.context().newCDPSession(page);
+    const t0 = Date.now() / 1000;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: vp.width / 2, y: vp.height / 2, id: 1 }], timestamp: t0 });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [], timestamp: t0 + 0.08 });
+    await expect(root).toHaveAttribute('data-highlight', inmuebles.es.viewer.act.tvOn, { timeout: 30_000 });
+    expect(await root.getAttribute('data-last-action')).toBeNull();
+  });
+
+  test('doble toque sobre la pantalla: la enciende', async ({ page }) => {
+    gestos();
+    const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos?vista=8.222,5.334,1.5708');
+    const vp = page.viewportSize()!;
+    await dobleToque(page, vp.width / 2, vp.height / 2);
+    await expect(root).toHaveAttribute('data-last-action', inmuebles.es.viewer.act.tvOn, { timeout: 30_000 });
+    await expect(page.locator('[data-v="tip"]')).toContainText(inmuebles.es.viewer.act.tvOn);
   });
 });

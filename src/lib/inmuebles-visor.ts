@@ -81,3 +81,38 @@ export const megabytes = (bytes: number, locale: string): string =>
 
 /** Porcentaje entero de avance (0–100), tolerante a totales desconocidos. */
 export const percent = (loaded: number, total: number): number => (total > 0 ? Math.max(0, Math.min(100, Math.round((loaded / total) * 100))) : 0);
+
+// ---------- doble toque ----------
+
+export interface Tap { x: number; y: number; t: number }
+/** Un toque: el dedo casi no se movió (≤ `maxMove` px) y se levantó pronto (≤ `maxMs`). */
+export const isTap = (moved: number, ms: number, maxMove = 12, maxMs = 350): boolean => moved <= maxMove && ms <= maxMs;
+/** Dos toques seguidos, cerca uno del otro, cuentan como doble toque. */
+export const isDoubleTap = (prev: Tap | null, cur: Tap, maxGap = 380, maxDist = 48): boolean =>
+  !!prev && cur.t - prev.t <= maxGap && cur.t >= prev.t && Math.hypot(cur.x - prev.x, cur.y - prev.y) <= maxDist;
+
+/**
+ * Qué accionar con un doble toque: el objeto interactivo con menor puntaje, donde el puntaje es el menor entre
+ * la distancia en pantalla al toque (en unidades de `maxPx`) y la distancia en metros del punto tocado al objeto
+ * (en unidades de `maxHit`). Solo cuenta si está a menos de `maxDist` m de la cámara y no queda tapado
+ * (`occluded`). Devuelve el índice o -1.
+ */
+export function pickTapTarget(
+  items: readonly { screen: [number, number] | null; dist: number; hitDist: number; occluded: boolean }[],
+  tap: [number, number],
+  maxPx = 64, maxHit = 1, maxDist = 7,
+): number {
+  let best = 1;
+  let idx = -1;
+  items.forEach((it, i) => {
+    if (it.dist > maxDist || it.occluded) return;
+    const sd = it.screen ? Math.hypot(it.screen[0] - tap[0], it.screen[1] - tap[1]) / maxPx : Infinity;
+    const score = Math.min(sd, it.hitDist / maxHit);
+    if (score < best) { best = score; idx = i; }
+  });
+  return idx;
+}
+
+/** Avance suave hacia un destino en el plano: rápido lejos, frena al llegar. Devuelve el paso en metros. */
+export const approachStep = (dist: number, dt: number, speed: number): number =>
+  Math.min(dist, Math.max(0.7, Math.min(dist * 2.4, 3.2)) * speed * dt);

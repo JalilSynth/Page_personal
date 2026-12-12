@@ -14,6 +14,7 @@
  */
 import {
   ACESFilmicToneMapping,
+  AdditiveBlending,
   Box3,
   BoxGeometry,
   Color,
@@ -22,15 +23,18 @@ import {
   Group,
   HemisphereLight,
   Mesh,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   PerspectiveCamera,
   PMREMGenerator,
   PointLight,
   PropertyBinding,
   Raycaster,
+  RingGeometry,
   Scene,
   SRGBColorSpace,
   Texture,
+  Vector2,
   Vector3,
   WebGLRenderer,
   type Object3D,
@@ -41,7 +45,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { InmueblesCopy } from '../i18n/inmuebles';
-import { fill, knobOffset, look, nextSpeed, pickTarget, roomName, stickVector, type Speed, type V3 } from '../lib/inmuebles-visor';
+import { approachStep, fill, isDoubleTap, isTap, knobOffset, look, nextSpeed, pickTapTarget, pickTarget, roomName, stickVector, type Speed, type Tap, type V3 } from '../lib/inmuebles-visor';
 
 type P3 = [number, number, number];
 export interface Recorrido {
@@ -80,7 +84,7 @@ const aThree = (p: readonly number[]) => new Vector3(p[0], p[2], -p[1]!);
 
 interface Fuente { nombre: string; luz: PointLight; mallas: Mesh[]; encendida: boolean; chk?: HTMLInputElement }
 interface Cuarto { nombre: string; intensidad: number; fuentes: Fuente[]; placas: Group[]; techo: Fuente }
-interface Interactivo { pos: Vector3; texto: () => string; accion: () => void }
+interface Interactivo { pos: Vector3; texto: () => string; accion: () => void; mallas: Object3D[] }
 interface Puerta { nodo: Object3D; abierta: number; cierre: number; t: number; meta: number; mallas: Mesh[] }
 
 export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void }> {
@@ -174,6 +178,7 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
   // ---------- luces por habitación ----------
   const cuartos: Cuarto[] = [];
   const interactivos: Interactivo[] = [];
+  const placasTodas: Object3D[] = [];
   const nombreCuarto = (n: string) => roomName(n, L.rooms_);
 
   function luzPuntual(p: readonly number[], intensidad: number, alcance: number) {
@@ -194,6 +199,7 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     g.lookAt(g.position.clone().add(new Vector3(it.normal[0], 0, -it.normal[1])));
     g.userData.tecla = tecla;
     escena.add(g);
+    placasTodas.push(g);
     return g;
   }
   function aplicar(c: Cuarto, f: Fuente) {
@@ -232,12 +238,12 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
       c.fuentes.push(f);
       const pos = f.luz.position.clone();
       if (colgante) pos.y -= 0.9;
-      interactivos.push({ pos, texto: () => fill(f.encendida ? L.act.lampOff : L.act.lampOn, { lamp: f.nombre.toLowerCase(), room: c.nombre }), accion: () => ponerFuente(c, f, !f.encendida) });
+      interactivos.push({ pos, texto: () => fill(f.encendida ? L.act.lampOff : L.act.lampOn, { lamp: f.nombre.toLowerCase(), room: c.nombre }), accion: () => ponerFuente(c, f, !f.encendida), mallas: f.mallas });
     });
     for (const it of datos.interruptores) {
       const g = placaInterruptor(it);
       c.placas.push(g);
-      interactivos.push({ pos: g.position, texto: () => fill(techoF.encendida ? L.act.lightOff : L.act.lightOn, { room: c.nombre }), accion: () => ponerFuente(c, techoF, !techoF.encendida) });
+      interactivos.push({ pos: g.position, texto: () => fill(techoF.encendida ? L.act.lightOff : L.act.lightOn, { room: c.nombre }), accion: () => ponerFuente(c, techoF, !techoF.encendida), mallas: [g] });
     }
     // Menú lateral: un desplegable por habitación.
     const d = document.createElement('details');
@@ -282,7 +288,7 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     const pz: Puerta = { nodo, abierta: nodo.rotation.y, cierre: p.cierre, t: 1, meta: 1, mallas: [] };
     nodo.traverse((obj) => { if ((obj as Mesh).isMesh) pz.mallas.push(obj as Mesh); });
     puertas.push(pz);
-    interactivos.push({ pos: aThree([p.pos[0], p.pos[1], 1.1]), texto: () => (pz.meta ? L.act.doorClose : L.act.doorOpen), accion: () => { pz.meta = pz.meta ? 0 : 1; } });
+    interactivos.push({ pos: aThree([p.pos[0], p.pos[1], 1.1]), texto: () => (pz.meta ? L.act.doorClose : L.act.doorOpen), accion: () => { pz.meta = pz.meta ? 0 : 1; }, mallas: pz.mallas });
   }
   function moverPuertas(dt: number) {
     for (const p of puertas) {
@@ -310,6 +316,7 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     escena.add(brillo);
     interactivos.push({
       pos: aThree(p.pos),
+      mallas,
       texto: () => (tv.on ? L.act.tvOff : L.act.tvOn),
       accion: () => {
         tv.on = !tv.on;
@@ -387,12 +394,14 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
   const capaTactil = $<HTMLElement>('touch');
   function ponerModo(m: Modo) {
     modo = m;
+    cancelarDestino();
     if (techo) (techo as Object3D).visible = m === 'caminar';
     orbita.enabled = m === 'maqueta';
     if (capaTactil) capaTactil.hidden = !touch || m !== 'caminar';
     root.dataset.mode = m;
     $('walk')?.setAttribute('aria-pressed', String(m === 'caminar'));
     $('model')?.setAttribute('aria-pressed', String(m === 'maqueta'));
+    if (m !== 'caminar') resaltar(null);
     if (m === 'maqueta') {
       if (primera.isLocked) primera.unlock();
       soltarPunteros();
@@ -408,21 +417,14 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     const h = recorrido.habitaciones[i];
     if (!h) return;
     ponerModo('caminar');
+    cancelarDestino();
     camara.position.copy(aThree(h.posicion));
     camara.lookAt(camara.position.clone().add(new Vector3(h.mira[0], 0, -h.mira[1])));
     if (touch) cerrarMenu();
   }
 
-  const bloquear = () => {
-    // requestPointerLock devuelve una promesa en Chromium; si el navegador lo niega, no es un error del visor.
-    try {
-      const r = canvas.requestPointerLock() as unknown as Promise<void> | undefined;
-      r?.catch?.(() => {});
-    } catch { /* sin pointer lock: se sigue caminando con el teclado */ }
-  };
-  onTap($('walk'), () => { ponerModo('caminar'); if (!touch) bloquear(); });
+  onTap($('walk'), () => ponerModo('caminar'));
   onTap($('model'), () => ponerModo('maqueta'));
-  canvas.addEventListener('click', () => { if (!touch && modo === 'caminar' && !primera.isLocked) bloquear(); });
   const mira = $('reticle');
   primera.addEventListener('lock', () => { if (mira) mira.hidden = false; });
   primera.addEventListener('unlock', () => { if (mira) mira.hidden = true; });
@@ -459,7 +461,7 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
   // ---------- táctil: joystick + mirar, cada dedo por su pointerId ----------
   const base = $<HTMLElement>('stick');
   const pomo = $<HTMLElement>('knob');
-  type Puntero = { tipo: 'stick'; cx: number; cy: number; r: number } | { tipo: 'mirar'; x: number; y: number };
+  type Puntero = { tipo: 'stick'; cx: number; cy: number; r: number } | { tipo: 'mirar'; x: number; y: number; x0: number; y0: number; t0: number; mov: number };
   const punteros = new Map<number, Puntero>();
   let palanca = { x: 0, y: 0, mag: 0 };
   const euler = new Euler(0, 0, 0, 'YXZ');
@@ -469,19 +471,51 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     if (pomo) pomo.style.transform = '';
     base?.classList.remove('is-active');
   }
+  let ultimoToque: Tap | null = null;
+
+  // ---------- control táctil: doble toque (por defecto) o joystick ----------
+  type Control = 'toque' | 'joystick';
+  const CLAVE_CONTROL = 'inmuebles-control';
+  const pedido = new URLSearchParams(location.search).get('control');
+  let control: Control = 'toque';
+  try { if (localStorage.getItem(CLAVE_CONTROL) === 'joystick') control = 'joystick'; } catch { /* sin almacenamiento */ }
+  if (pedido === 'joystick' || pedido === 'toque') control = pedido;
+  const botonControl = $<HTMLButtonElement>('tcontrol');
+  const tip = $<HTMLElement>('tip');
+  let tipTimer = 0;
+  function mostrarTip(texto: string, ms: number) {
+    if (!tip) return;
+    tip.textContent = texto;
+    tip.hidden = false;
+    clearTimeout(tipTimer);
+    tipTimer = window.setTimeout(() => { tip.hidden = true; }, ms);
+  }
+  function ponerControl(c: Control, guardar: boolean) {
+    control = c;
+    root.dataset.control = c;
+    soltarPunteros();
+    if (botonControl) {
+      botonControl.textContent = c === 'toque' ? L.controlTap : L.controlStick;
+      botonControl.setAttribute('aria-label', `${L.control}: ${c === 'toque' ? L.controlTap : L.controlStick}`);
+    }
+    if (guardar) { try { localStorage.setItem(CLAVE_CONTROL, c); } catch { /* sin almacenamiento */ } }
+    if (touch) mostrarTip(c === 'toque' ? L.tapIntro : L.stickIntro, 6000);
+  }
+  onTap(botonControl, () => ponerControl(control === 'toque' ? 'joystick' : 'toque', true));
+
   if (capaTactil && base && pomo) {
     capaTactil.addEventListener('pointerdown', (e) => {
       if (modo !== 'caminar') return;
       const enBase = !!(e.target as Element).closest('[data-v="stick"]');
       const hayStick = [...punteros.values()].some((p) => p.tipo === 'stick');
       try { capaTactil.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ }
-      if (enBase && !hayStick) {
+      if (enBase && !hayStick && control === 'joystick') {
         const r = base.getBoundingClientRect();
         punteros.set(e.pointerId, { tipo: 'stick', cx: r.left + r.width / 2, cy: r.top + r.height / 2, r: r.width / 2 });
         base.classList.add('is-active');
         moverStick(e.pointerId, e.clientX, e.clientY);
       } else {
-        punteros.set(e.pointerId, { tipo: 'mirar', x: e.clientX, y: e.clientY });
+        punteros.set(e.pointerId, { tipo: 'mirar', x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, mov: 0 });
       }
       e.preventDefault();
     });
@@ -495,6 +529,7 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
         euler.y = n.yaw;
         euler.x = n.pitch;
         camara.quaternion.setFromEuler(euler);
+        p.mov = Math.max(p.mov, Math.hypot(e.clientX - p.x0, e.clientY - p.y0));
         p.x = e.clientX;
         p.y = e.clientY;
       }
@@ -504,6 +539,18 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
       const p = punteros.get(e.pointerId);
       if (!p) return;
       punteros.delete(e.pointerId);
+      // Tiempos de la entrada misma (timeStamp), no de cuando el hilo la atiende: en un teléfono lento o con un
+      // cuadro pesado el evento puede llegar tarde y el doble toque se perdería.
+      if (p.tipo === 'mirar' && e.type === 'pointerup' && isTap(p.mov, e.timeStamp - p.t0)) {
+        const t: Tap = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+        if (isDoubleTap(ultimoToque, t)) { ultimoToque = null; dobleToque(t.x, t.y); }
+        else {
+          ultimoToque = t;
+          // Un toque: resalta lo que se puede accionar ahí (el doble toque lo acciona).
+          const { i } = elegir(t.x, t.y);
+          if (i >= 0) resaltar(interactivos[i]!, 1800);
+        }
+      }
       if (p.tipo === 'stick') {
         palanca = { x: 0, y: 0, mag: 0 };
         pomo.style.transform = '';
@@ -555,6 +602,154 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     }
   }
 
+  // ---------- brillo sobre lo accionable (cursor encima en PC, un toque en celular) ----------
+  // Una copia de cada malla con material aditivo azul claro, colgada de la malla misma: no toca los materiales
+  // originales (compartidos entre objetos) ni necesita posprocesado.
+  const matBrillo = new MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.35, blending: AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const capasBrillo = new Map<Interactivo, Mesh[]>();
+  let resaltado: Interactivo | null = null;
+  let resaltadoHasta = 0;
+  function capas(it: Interactivo) {
+    let c = capasBrillo.get(it);
+    if (c) return c;
+    const nuevas: Mesh[] = [];
+    for (const raiz of it.mallas) raiz.traverse((obj) => {
+      const m = obj as Mesh;
+      if (!m.isMesh || m.userData.brillo) return;
+      const b = new Mesh(m.geometry, matBrillo);
+      b.userData.brillo = true;
+      b.visible = false;
+      b.renderOrder = 5;
+      b.raycast = () => {};
+      nuevas.push(b);
+    });
+    // Se cuelgan después de recorrer, para no visitar las copias recién agregadas.
+    let k = 0;
+    for (const raiz of it.mallas) raiz.traverse((obj) => { const m = obj as Mesh; if (m.isMesh && !m.userData.brillo && k < nuevas.length) m.add(nuevas[k++]!); });
+    c = nuevas;
+    capasBrillo.set(it, c);
+    return c;
+  }
+  function resaltar(it: Interactivo | null, ms = 0) {
+    resaltadoHasta = ms ? performance.now() + ms : 0;
+    if (it === resaltado) return;
+    if (resaltado) for (const b of capas(resaltado)) b.visible = false;
+    resaltado = it;
+    if (it) for (const b of capas(it)) b.visible = true;
+    root.dataset.highlight = it ? it.texto() : '';
+  }
+  function animarBrillo() {
+    if (!resaltado) return;
+    if (resaltadoHasta && performance.now() > resaltadoHasta) { resaltar(null); return; }
+    matBrillo.opacity = 0.26 + 0.14 * Math.sin(performance.now() / 180);
+  }
+
+  // ---------- doble toque / doble clic: caminar a ese punto o accionar lo tocado ----------
+  const rayoToque = new Raycaster();
+  const ndc = new Vector2();
+  const tmp = new Vector3();
+  let destino: Vector3 | null = null;
+  const marca = new Mesh(new RingGeometry(0.16, 0.24, 40), new MeshBasicMaterial({ color: 0x5fc8ff, transparent: true, opacity: 0.9, depthTest: false }));
+  marca.rotation.x = -Math.PI / 2;
+  marca.renderOrder = 10;
+  marca.visible = false;
+  escena.add(marca);
+  function cancelarDestino() {
+    destino = null;
+    marca.visible = false;
+    root.dataset.walking = '0';
+  }
+  /** Qué hay bajo el punto de pantalla (x, y): el objeto accionable (índice o -1), el golpe del rayo y si es piso. */
+  function elegir(x: number, y: number) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+    rayoToque.setFromCamera(ndc, camara);
+    rayoToque.far = 40;
+    const golpe = rayoToque.intersectObjects([gltf.scene, ...placasTodas], true).find((h) => (h.object as Mesh).isMesh && h.object.visible && h.object !== marca);
+    // Si el dedo cayó en el piso, se quiere caminar: solo se acciona algo si el toque cae casi encima de él.
+    const piso = !!golpe?.face && tmp.copy(golpe.face.normal).transformDirection(golpe.object.matrixWorld).y > 0.6;
+    // ¿Algo que accionar? (luz, lámpara, interruptor, pantalla o puerta)
+    const datos = interactivos.map((it) => {
+      const dist = camara.position.distanceTo(it.pos);
+      tmp.copy(it.pos).project(camara);
+      const enPantalla = tmp.z < 1 && Math.abs(tmp.x) <= 1.2 && Math.abs(tmp.y) <= 1.2;
+      const screen: [number, number] | null = enPantalla ? [r.left + ((tmp.x + 1) / 2) * r.width, r.top + ((1 - tmp.y) / 2) * r.height] : null;
+      const hitDist = golpe && !piso ? golpe.point.distanceTo(it.pos) : Infinity;
+      const occluded = !!golpe && golpe.distance < dist - 0.7 && hitDist > 1;
+      return { screen, dist, hitDist, occluded };
+    });
+    const i = pickTapTarget(datos, [x, y], piso ? 28 : 64, 0.75);
+    return { i, golpe, piso };
+  }
+  function dobleToque(x: number, y: number) {
+    if (modo !== 'caminar') return;
+    const { i, golpe, piso } = elegir(x, y);
+    if (i >= 0) {
+      resaltar(interactivos[i]!, 1400);
+      const it = interactivos[i]!;
+      const texto = it.texto();
+      it.accion();
+      root.dataset.lastAction = texto;
+      mostrarTip(texto, 1600);
+      return;
+    }
+    if (!golpe) return;
+    // Caminar: al punto del piso tocado, o hasta medio metro antes de un muro o mueble.
+    const meta = golpe.point.clone();
+    if (!piso) meta.addScaledVector(new Vector3(rayoToque.ray.direction.x, 0, rayoToque.ray.direction.z).normalize(), -0.5);
+    marca.position.set(meta.x, (piso ? golpe.point.y : 0) + 0.02, meta.z);
+    marca.visible = true;
+    (marca.material as MeshBasicMaterial).opacity = 0.9;
+    meta.y = camara.position.y;
+    destino = meta;
+    root.dataset.walking = '1';
+  }
+  canvas.addEventListener('dblclick', (e) => {
+    if (touch) return;
+    dobleToque(e.clientX, e.clientY);
+  });
+  // PC: arrastrar con el ratón para mirar; el cursor encima de algo accionable lo resalta (y cambia a mano).
+  let arrastre: { x: number; y: number } | null = null;
+  let hover: { x: number; y: number } | null = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (touch || e.pointerType === 'touch' || modo !== 'caminar' || e.button !== 0) return;
+    arrastre = { x: e.clientX, y: e.clientY };
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ }
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (touch || e.pointerType === 'touch' || modo !== 'caminar') return;
+    if (arrastre) {
+      euler.setFromQuaternion(camara.quaternion);
+      const n = look(euler.y, euler.x, e.clientX - arrastre.x, e.clientY - arrastre.y, 0.0042);
+      euler.y = n.yaw;
+      euler.x = n.pitch;
+      camara.quaternion.setFromEuler(euler);
+      arrastre = { x: e.clientX, y: e.clientY };
+      canvas.style.cursor = 'grabbing';
+    } else hover = { x: e.clientX, y: e.clientY };
+  });
+  const finArrastre = () => { arrastre = null; canvas.style.cursor = ''; };
+  canvas.addEventListener('pointerup', finArrastre);
+  canvas.addEventListener('pointercancel', finArrastre);
+  canvas.addEventListener('pointerleave', () => { hover = null; if (!resaltadoHasta) resaltar(null); });
+  function revisarHover() {
+    if (!hover || arrastre) return;
+    const { i } = elegir(hover.x, hover.y);
+    hover = null;
+    resaltar(i >= 0 ? interactivos[i]! : null);
+    canvas.style.cursor = i >= 0 ? 'pointer' : '';
+  }
+  function irADestino(dt: number) {
+    if (!destino) return;
+    mov.set(destino.x - camara.position.x, 0, destino.z - camara.position.z);
+    const d = mov.length();
+    if (d < 0.06) { cancelarDestino(); return; }
+    mov.normalize();
+    if (!libre(mov)) { cancelarDestino(); return; }
+    camara.position.addScaledVector(mov, approachStep(d, dt, Math.sqrt(velocidad)));
+    (marca.material as MeshBasicMaterial).opacity = Math.min(0.9, 0.3 + d * 0.4);
+  }
+
   // ---------- movimiento con colisiones ----------
   const rayo = new Raycaster();
   const origen = new Vector3();
@@ -592,7 +787,8 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
       mov.addScaledVector(adelante, palanca.y).addScaledVector(derecha, palanca.x);
       fuerza = palanca.mag;
     }
-    if (mov.lengthSq() === 0) return;
+    if (mov.lengthSq() === 0) { irADestino(dt); return; }
+    cancelarDestino();
     mov.normalize();
     const paso = PASO * velocidad * dt * fuerza;
     if (libre(mov)) { camara.position.addScaledVector(mov, paso); return; }
@@ -624,6 +820,8 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     if (modo === 'caminar') caminar(dt);
     moverPuertas(dt);
     buscarObjetivo();
+    if (!touch) revisarHover();
+    animarBrillo();
     if (orbita.enabled) orbita.update();
     renderer.render(escena, camara);
     if (++cuadro % 6 === 0) publicarEstado();
@@ -644,6 +842,8 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
   ponerDia(true);
   ponerVelocidad(1);
   irA(0);
+  ponerControl(control, false);
+  if (!touch) mostrarTip(L.clickIntro, 7000);
   // ?vista=x,y,giro: arranca en ese punto del plano (metros de Blender) mirando con ese giro (radianes).
   // Sirve para enlazar a un cuarto concreto y para las pruebas e2e.
   const vista0 = new URLSearchParams(location.search).get('vista')?.split(',').map(Number);

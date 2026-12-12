@@ -1,0 +1,38 @@
+order: 1
+featured: true
+status: active
+kind: ml
+title: Sentinel
+tagline:
+  en: "Agentic fraud detection: machine learning flags suspicious transactions, AI agents investigate and a human approves."
+  es: "Detección de fraude agéntica: el machine learning marca las transacciones sospechosas, unos agentes de IA investigan y un humano aprueba."
+  pt: "Detecção de fraude agêntica: o machine learning marca as transações suspeitas, agentes de IA investigam e um humano aprova."
+  fr: "Détection de fraude agentique : le machine learning signale les transactions suspectes, des agents IA enquêtent et un humain valide."
+  de: "Agentische Betrugserkennung: Machine Learning markiert verdächtige Transaktionen, KI-Agenten ermitteln und ein Mensch gibt frei."
+problem:
+  en: Flagging a suspicious transaction is only the start; someone has to investigate each doubtful case and decide before blocking it.
+  es: Marcar una transacción sospechosa es solo el principio; alguien tiene que investigar cada caso dudoso y decidir antes de bloquearla.
+  pt: "Marcar uma transação suspeita é só o começo; alguém precisa investigar cada caso duvidoso e decidir antes de bloqueá-la."
+  fr: "Signaler une transaction suspecte n’est que le début ; il faut enquêter sur chaque cas douteux et décider avant de la bloquer."
+  de: "Eine verdächtige Transaktion zu markieren ist nur der Anfang; jeder zweifelhafte Fall muss untersucht und vor dem Sperren entschieden werden."
+approach:
+  en: A tabular model and a graph neural network (GNN) flag suspicious transactions. LangGraph agents then investigate the doubtful cases with 12 tools exposed by an MCP server and write a report. A human analyst approves before anything is blocked. It ships with a Streamlit console, monitoring with Prometheus and Grafana, and a fairness evaluation.
+  es: Un modelo tabular y una red neuronal de grafos (GNN) marcan las transacciones sospechosas. Luego unos agentes en LangGraph investigan los casos dudosos con 12 herramientas expuestas por un servidor MCP y redactan un reporte. Un analista humano aprueba antes de bloquear. Trae una consola en Streamlit, monitoreo con Prometheus y Grafana, y evaluación de fairness.
+  pt: "Um modelo tabular e uma rede neural de grafos (GNN) marcam as transações suspeitas. Depois, agentes em LangGraph investigam os casos duvidosos com 12 ferramentas expostas por um servidor MCP e redigem um relatório. Um analista humano aprova antes de bloquear. Inclui um console em Streamlit, monitoramento com Prometheus e Grafana e avaliação de fairness."
+  fr: "Un modèle tabulaire et un réseau de neurones sur graphes (GNN) signalent les transactions suspectes. Des agents LangGraph enquêtent ensuite sur les cas douteux avec 12 outils exposés par un serveur MCP et rédigent un rapport. Un analyste humain valide avant tout blocage. Le tout inclut une console Streamlit, un suivi avec Prometheus et Grafana et une évaluation de l’équité (fairness)."
+  de: "Ein tabellarisches Modell und ein Graph Neural Network (GNN) markieren verdächtige Transaktionen. Danach untersuchen LangGraph-Agenten die zweifelhaften Fälle mit 12 Werkzeugen eines MCP-Servers und schreiben einen Bericht. Ein menschlicher Analyst gibt frei, bevor gesperrt wird. Dazu gehören eine Streamlit-Konsole, Monitoring mit Prometheus und Grafana sowie eine Fairness-Bewertung."
+results:
+  en: PR-AUC of 0.56 on IEEE-CIS, and 0.726 with the GNN on AMLworld (money laundering).
+  es: PR-AUC de 0.56 en IEEE-CIS y de 0.726 con la GNN en AMLworld (lavado de dinero).
+  pt: "PR-AUC de 0,56 no IEEE-CIS e de 0,726 com a GNN no AMLworld (lavagem de dinheiro)."
+  fr: "PR-AUC de 0,56 sur IEEE-CIS, et de 0,726 avec le GNN sur AMLworld (blanchiment d’argent)."
+  de: "PR-AUC von 0,56 auf IEEE-CIS und 0,726 mit dem GNN auf AMLworld (Geldwäsche)."
+state:
+  en: All four phases are finished. The online demo and the video are still to come.
+  es: Las cuatro fases están terminadas. Faltan el demo en línea y el video.
+  pt: "As quatro fases estão concluídas. Faltam a demo online e o vídeo."
+  fr: "Les quatre phases sont terminées. La démo en ligne et la vidéo restent à faire."
+  de: "Alle vier Phasen sind abgeschlossen. Online-Demo und Video folgen noch."
+stack: [Python, LangGraph, MCP, PyTorch Geometric, Streamlit, Prometheus, Grafana, Ollama, Groq, Gemini]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/sentinel-fraud-detection' }

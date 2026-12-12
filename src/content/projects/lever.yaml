@@ -1,0 +1,38 @@
+order: 2
+featured: true
+status: active
+kind: ml
+title: Lever
+tagline:
+  en: "Agentic causal analyst: an AI agent that runs A/B tests and uplift modeling to decide, for example, who should get a coupon."
+  es: "Analista causal agéntico: un agente de IA que hace pruebas A/B y uplift modeling para decidir, por ejemplo, a quién mandarle un cupón."
+  pt: "Analista causal agêntico: um agente de IA que faz testes A/B e uplift modeling para decidir, por exemplo, para quem enviar um cupom."
+  fr: "Analyste causal agentique : un agent IA qui mène des tests A/B et de l’uplift modeling pour décider, par exemple, à qui envoyer un coupon."
+  de: "Agentischer Kausalanalyst: ein KI-Agent, der A/B-Tests und Uplift-Modeling durchführt, um etwa zu entscheiden, wer einen Gutschein bekommt."
+problem:
+  en: Deciding who to target needs the causal effect of an action, not just a correlation, and the answer depends on which variables you control for.
+  es: Decidir a quién dirigirse requiere el efecto causal de una acción, no solo una correlación, y la respuesta depende de con qué variables controlas.
+  pt: "Decidir a quem se dirigir exige o efeito causal de uma ação, não só uma correlação, e a resposta depende das variáveis que você controla."
+  fr: "Choisir qui cibler demande l’effet causal d’une action, pas une simple corrélation, et la réponse dépend des variables que l’on contrôle."
+  de: "Wen man ansprechen soll, hängt vom kausalen Effekt einer Maßnahme ab, nicht von einer bloßen Korrelation, und die Antwort hängt davon ab, für welche Variablen man kontrolliert."
+approach:
+  en: The agent chooses which variables to control for, estimates the effect, tests itself and recommends who to target. It is evaluated on synthetic data where the true effect is known.
+  es: El agente elige con qué variables controlar, estima el efecto, se pone a prueba a sí mismo y recomienda a quién dirigirse. Se evalúa con datos sintéticos donde se conoce el efecto real.
+  pt: "O agente escolhe com quais variáveis controlar, estima o efeito, testa a si mesmo e recomenda a quem se dirigir. É avaliado com dados sintéticos em que o efeito real é conhecido."
+  fr: "L’agent choisit les variables à contrôler, estime l’effet, se met lui-même à l’épreuve et recommande qui cibler. Il est évalué sur des données synthétiques dont l’effet réel est connu."
+  de: "Der Agent wählt die Kontrollvariablen, schätzt den Effekt, prüft sich selbst und empfiehlt, wen man ansprechen sollte. Bewertet wird er mit synthetischen Daten, deren wahrer Effekt bekannt ist."
+results:
+  en: The agent's error when estimating the effect is 0.10, versus 0.86 when adjusting for every column.
+  es: El agente se equivoca 0.10 al estimar el efecto, contra 0.86 de ajustar por todas las columnas.
+  pt: "O erro do agente ao estimar o efeito é de 0,10, contra 0,86 ao ajustar por todas as colunas."
+  fr: "L’erreur de l’agent sur l’effet estimé est de 0,10, contre 0,86 en ajustant sur toutes les colonnes."
+  de: "Der Fehler des Agenten bei der Effektschätzung liegt bei 0,10, gegenüber 0,86 bei Adjustierung für alle Spalten."
+state:
+  en: "v0.1 is published. Round 2 of the benchmark is on its way: ambiguous scenarios, a replay mode and sensitivity analysis."
+  es: "La v0.1 está publicada. La ronda 2 del benchmark va en camino, con escenarios ambiguos, modo replay y análisis de sensibilidad."
+  pt: "A v0.1 está publicada. A rodada 2 do benchmark está a caminho, com cenários ambíguos, modo replay e análise de sensibilidade."
+  fr: "La v0.1 est publiée. La deuxième manche du benchmark est en route : scénarios ambigus, mode replay et analyse de sensibilité."
+  de: "v0.1 ist veröffentlicht. Runde 2 des Benchmarks ist unterwegs: mehrdeutige Szenarien, ein Replay-Modus und Sensitivitätsanalyse."
+stack: [Python, LangGraph, Causal inference, Uplift modeling]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/lever-causal-agent' }

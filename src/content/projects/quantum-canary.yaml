@@ -1,0 +1,31 @@
+order: 5
+featured: false
+status: building
+kind: ml
+title: Quantum Canary
+tagline:
+  en: "Quantum risk on blockchain: how much Bitcoin is exposed to a future attack with quantum computing."
+  es: "Riesgo cuántico en blockchain: cuánto Bitcoin está expuesto a un futuro ataque con computación cuántica."
+  pt: "Risco quântico em blockchain: quanto Bitcoin está exposto a um futuro ataque com computação quântica."
+  fr: "Risque quantique sur la blockchain : quelle part du Bitcoin est exposée à une future attaque par ordinateur quantique."
+  de: "Quantenrisiko in der Blockchain: wie viel Bitcoin einem künftigen Angriff mit Quantencomputern ausgesetzt ist."
+problem:
+  en: Some funds, such as those whose public key is already visible on the chain, would be exposed to a future quantum attack; that is about 6.5M BTC. The real risk is Shor's algorithm, not P being equal to NP.
+  es: Algunos fondos, como los que ya tienen su llave pública visible en la cadena, quedarían expuestos a un futuro ataque cuántico; son unos 6.5M de BTC. El riesgo real es el algoritmo de Shor, no que P sea igual a NP.
+  pt: "Alguns fundos, como os que já têm a chave pública visível na cadeia, ficariam expostos a um futuro ataque quântico; são cerca de 6,5M de BTC. O risco real é o algoritmo de Shor, não P ser igual a NP."
+  fr: "Certains fonds, comme ceux dont la clé publique est déjà visible sur la chaîne, seraient exposés à une future attaque quantique ; cela représente environ 6,5 M de BTC. Le vrai risque est l’algorithme de Shor, pas l’égalité P = NP."
+  de: "Manche Guthaben, etwa solche, deren öffentlicher Schlüssel schon auf der Chain sichtbar ist, wären einem künftigen Quantenangriff ausgesetzt; das sind rund 6,5 Mio. BTC. Das echte Risiko ist der Shor-Algorithmus, nicht P = NP."
+approach:
+  en: A reproducible pipeline on public chain data, a live anomaly detector, a simulator for migrating to post-quantum signatures and an agent that explains the risk, including myth versus reality.
+  es: Un pipeline reproducible con datos públicos de la cadena, un detector de anomalías en vivo, un simulador de migración a firmas post-cuánticas y un agente que explica el riesgo, incluido el mito contra la realidad.
+  pt: "Um pipeline reprodutível com dados públicos da cadeia, um detector de anomalias ao vivo, um simulador de migração para assinaturas pós-quânticas e um agente que explica o risco, incluindo mito versus realidade."
+  fr: "Un pipeline reproductible sur les données publiques de la chaîne, un détecteur d’anomalies en direct, un simulateur de migration vers des signatures post-quantiques et un agent qui explique le risque, mythe contre réalité compris."
+  de: "Eine reproduzierbare Pipeline mit öffentlichen Chain-Daten, ein Live-Anomaliedetektor, ein Simulator für die Migration zu Post-Quanten-Signaturen und ein Agent, der das Risiko erklärt, inklusive Mythos und Wirklichkeit."
+state:
+  en: The first version is in development.
+  es: La primera versión está en desarrollo.
+  pt: "A primeira versão está em desenvolvimento."
+  fr: "La première version est en cours de développement."
+  de: "Die erste Version ist in Entwicklung."
+stack: [Python, BigQuery, AI agents, Anomaly detection]
+links: []

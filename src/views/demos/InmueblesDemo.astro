@@ -62,6 +62,7 @@ const total = size('modelo.glb') + size('recorrido.json') + readdirSync(join(dir
       data-state="loading"
       data-mode="caminar"
       data-touch="0"
+      data-control="toque"
       data-labels={JSON.stringify(V)}
       data-assets={INMUEBLES_ASSETS}
       data-total={total}
@@ -98,7 +99,8 @@ const total = size('modelo.glb') + size('recorrido.json') + readdirSync(join(dir
         <p class="vz-sec">{V.rooms}</p>
         <div data-v="rooms"></div>
         <ul class="vz-help vz-only-desk">{V.helpDesktop.map((x) => <li>{x}</li>)}</ul>
-        <ul class="vz-help vz-only-touch">{V.helpTouch.map((x) => <li>{x}</li>)}</ul>
+        <ul class="vz-help vz-only-touch vz-only-tap">{V.helpTap.map((x) => <li>{x}</li>)}</ul>
+        <ul class="vz-help vz-only-touch vz-only-stick">{V.helpTouch.map((x) => <li>{x}</li>)}</ul>
         <p class="vz-credit">
           <a href={SRC.swissDoi} rel="noopener noreferrer">Swiss Dwellings</a> (Archilyse AG), <a href={SRC.ccBy} rel="license noopener noreferrer">CC BY 4.0</a> ·
           <a href={SRC.polyHaven} rel="noopener noreferrer">Poly Haven</a>, <a href={SRC.cc0} rel="license noopener noreferrer">CC0</a>
@@ -113,11 +115,13 @@ const total = size('modelo.glb') + size('recorrido.json') + readdirSync(join(dir
         <div class="vz-stick" data-v="stick" aria-hidden="true" title={V.joystick}><div class="vz-knob" data-v="knob"></div></div>
       </div>
       <div class="vz-tbar">
+        <button class="vz-tbtn" type="button" data-v="tcontrol" aria-label={`${V.control}: ${V.controlTap}`}>{V.controlTap}</button>
         <button class="vz-tbtn" type="button" data-v="tspeed" aria-label={`${V.speed}: x1`}>x1</button>
         <button class="vz-tbtn" type="button" data-v="tday" aria-label={`${V.lighting}: ${V.day}`}>{V.day}</button>
       </div>
       <button class="vz-act" type="button" data-v="act" hidden aria-label={V.action}><span class="vz-act__key" aria-hidden="true">E</span><span data-v="acttext"></span></button>
 
+      <p class="vz-tip" data-v="tip" role="status" hidden></p>
       <p class="vz-foot">{V.credit}</p>
 
       <div class="vz-loading" data-v="loading" role="status">

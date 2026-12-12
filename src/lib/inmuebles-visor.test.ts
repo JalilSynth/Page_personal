@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fill, knobOffset, look, megabytes, nextSpeed, percent, pickTarget, roomName, stickVector } from './inmuebles-visor';
+import { approachStep, fill, isDoubleTap, isTap, knobOffset, look, megabytes, nextSpeed, percent, pickTapTarget, pickTarget, roomName, stickVector } from './inmuebles-visor';
 import { service } from './jsonld';
 import { inmuebles } from '../i18n/inmuebles';
 
@@ -120,5 +120,40 @@ describe('textos en 5 idiomas', () => {
   it('francés: espacio fino antes de ; : ! ?', () => {
     const bad = leaves(inmuebles.fr).filter(([, v]) => /[^\s  \d][;:!?](\s|$)/.test(v) && !/https?:/.test(v)).map(([p, v]) => `${p}: ${v.slice(0, 50)}`);
     expect(bad).toEqual([]);
+  });
+});
+
+describe('doble toque', () => {
+  it('un toque es corto y casi sin movimiento', () => {
+    expect(isTap(4, 120)).toBe(true);
+    expect(isTap(30, 120)).toBe(false);
+    expect(isTap(2, 800)).toBe(false);
+  });
+  it('dos toques cercanos y seguidos son doble toque', () => {
+    const a = { x: 100, y: 200, t: 1000 };
+    expect(isDoubleTap(null, a)).toBe(false);
+    expect(isDoubleTap(a, { x: 110, y: 205, t: 1250 })).toBe(true);
+    expect(isDoubleTap(a, { x: 110, y: 205, t: 1500 })).toBe(false);
+    expect(isDoubleTap(a, { x: 220, y: 200, t: 1200 })).toBe(false);
+  });
+  it('acciona lo más cercano al dedo o al punto tocado, nunca algo tapado o lejano', () => {
+    const tap: [number, number] = [200, 300];
+    expect(pickTapTarget([
+      { screen: [210, 300], dist: 3, hitDist: 2, occluded: false },
+      { screen: [400, 300], dist: 3, hitDist: 0.3, occluded: false },
+    ], tap)).toBe(0);
+    // Una puerta grande: el dedo cae lejos de su centro en pantalla, pero sobre la hoja misma.
+    expect(pickTapTarget([
+      { screen: [210, 300], dist: 3, hitDist: 2, occluded: false },
+      { screen: [400, 300], dist: 3, hitDist: 0.05, occluded: false },
+    ], tap)).toBe(1);
+    expect(pickTapTarget([{ screen: [205, 300], dist: 3, hitDist: 5, occluded: true }], tap)).toBe(-1);
+    expect(pickTapTarget([{ screen: [205, 300], dist: 9, hitDist: 5, occluded: false }], tap)).toBe(-1);
+    expect(pickTapTarget([{ screen: null, dist: 3, hitDist: 5, occluded: false }], tap)).toBe(-1);
+  });
+  it('el avance frena al llegar y no se pasa del destino', () => {
+    expect(approachStep(0.05, 0.016, 1)).toBeLessThanOrEqual(0.05);
+    expect(approachStep(5, 0.016, 1)).toBeCloseTo(3.2 * 0.016);
+    expect(approachStep(5, 0.016, 2)).toBeGreaterThan(approachStep(5, 0.016, 1));
   });
 });

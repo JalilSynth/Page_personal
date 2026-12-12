@@ -124,6 +124,15 @@ a { color: var(--color-primary); }
 .vz-act[hidden] { display: none; }
 .vz-act__key { display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--color-primary-ink); color: var(--color-primary); font-family: var(--font-mono); font-size: 1.125rem; }
 
+/* Control táctil: doble toque (por defecto) o joystick */
+.vz-root[data-control='toque'] .vz-stick, .vz-root[data-control='toque'] .vz-act, .vz-root[data-control='toque'] .vz-only-stick, .vz-root[data-control='joystick'] .vz-only-tap { display: none; }
+.vz-tip {
+  position: absolute; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 28px); transform: translateX(-50%);
+  max-width: min(88vw, 30rem); margin: 0; padding: var(--space-2) var(--space-4); text-align: center;
+  font: 500 0.9375rem/1.4 var(--font-sans); color: var(--color-text); background: var(--surface-glass); border: 1px solid var(--color-line-strong); border-radius: 20px; pointer-events: none;
+}
+.vz-tip[hidden] { display: none; }
+
 /* Escritorio vs táctil */
 .vz-root[data-touch='1'] .vz-only-desk, .vz-root:not([data-touch='1']) .vz-only-touch { display: none; }
 .vz-root:not([data-touch='1']) .vz-tbar, .vz-root[data-touch='1'] .vz-foot { display: none; }
