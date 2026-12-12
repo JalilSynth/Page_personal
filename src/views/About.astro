@@ -16,7 +16,13 @@ const stack = [
 <Base lang={lang} title={t('about.title')} description={pageDescription(lang, 'about')} kind="about">
   <div class="wrap page">
     <header class="intro">
-      {portrait && <img class="portrait" src={portrait.src} width={portrait.width} height={portrait.height} alt="Jalil Muñoz Robles" fetchpriority="high" />}
+      {portrait && (
+        <picture class="portrait">
+          <source type="image/avif" srcset="/retrato/v1/jalil-facultad-480.avif 480w, /retrato/v1/jalil-facultad-960.avif 960w" sizes="13rem" />
+          <source type="image/webp" srcset="/retrato/v1/jalil-facultad-480.webp 480w, /retrato/v1/jalil-facultad-960.webp 960w" sizes="13rem" />
+          <img src="/retrato/v1/jalil-facultad-480.jpg" srcset="/retrato/v1/jalil-facultad-480.jpg 480w, /retrato/v1/jalil-facultad-960.jpg 960w" sizes="13rem" width="480" height="640" alt={t('about.photo')} fetchpriority="high" />
+        </picture>
+      )}
       <div>
         <h1>Jalil Muñoz Robles</h1>
         <p class="roles">{t('about.roles')}</p>
@@ -54,7 +60,8 @@ const stack = [
 <style>
   .page { padding-top: var(--space-16); }
   .intro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
-  .portrait { width: 9rem; height: 9rem; object-fit: cover; border: 1px solid var(--color-line); }
+  .portrait { flex: none; width: 13rem; aspect-ratio: 3 / 4; padding: 0.375rem; border: 1px solid var(--color-line); background: var(--color-surface, #0e1520); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.03), 0 12px 32px rgb(0 0 0 / 0.45); }
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .facts { margin-top: var(--space-6); font-size: var(--text-lead); color: var(--color-text); }
   .roles { margin-top: var(--space-2); font-size: var(--text-lead); color: var(--color-text-2); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }

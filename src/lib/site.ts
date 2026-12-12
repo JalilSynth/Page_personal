@@ -11,7 +11,7 @@ export const links = {
  * Retrato de Jalil, servido desde public/ (p. ej. '/jalil.jpg'). En null no se muestra
  * en Sobre mí ni va en el JSON-LD. Medidas en px para el <img> (sin CLS).
  */
-export const portrait = null as { src: string; width: number; height: number } | null;
+export const portrait = { src: '/retrato/v1/jalil-facultad-960.jpg', width: 960, height: 1280 } as { src: string; width: number; height: number } | null;
 
 /** Fecha de la última revisión de la página /now (AAAA-MM-DD). */
 export const nowUpdated = '2026-12-04';

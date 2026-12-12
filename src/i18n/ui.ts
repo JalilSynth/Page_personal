@@ -68,6 +68,7 @@ const en = {
       'Illustration: the inner solar system seen from the asteroid belt, with the planets placed at their real mean longitudes for the date shown.',
 
     'about.title': 'About',
+    'about.photo': 'Jalil Muñoz Robles holding his physics internship letter (carta de pasante) by the fountain of the Faculty of Sciences',
     'about.roles': 'Physicist · Data scientist · ML/AI engineer',
     'about.intro':
       'I’m Jalil Muñoz Robles (mrjalil), a physicist, data scientist and ML/AI engineer based in Toluca, State of Mexico, Mexico. I work as an agentic data scientist: classical ML, graphs, causal inference and LLM agents, with rigorous evaluation and a human in the loop, in projects such as Sentinel (fraud detection), Lever (causal analysis) and GridForecast (probabilistic forecasting). I hold a B.Sc. in Physics from the Universidad Autónoma del Estado de México (UAEMex, class of 2025), completed the UAEMex Machine Learning diploma in 2026 and am studying a Master’s in Applied AI and Optimization of Productive Processes (Visual Business School; degree issued by UTAMED).',
@@ -253,6 +254,7 @@ const es: UIDict = {
       'Ilustración: el sistema solar interior visto desde el cinturón de asteroides, con los planetas en sus longitudes medias reales para la fecha indicada.',
 
     'about.title': 'Sobre mí',
+    'about.photo': 'Jalil Muñoz Robles con su carta de pasante de Física frente a la fuente de la Facultad de Ciencias',
     'about.roles': 'Físico · Científico de datos · Ingeniero de ML/IA',
     'about.intro':
       'Soy Jalil Muñoz Robles (mrjalil), físico, científico de datos e ingeniero de ML/IA en Toluca, Estado de México, México. Trabajo como data scientist agéntico: ML clásico, grafos, inferencia causal y agentes de LLM, con evaluación rigurosa y humano en el ciclo, en proyectos como Sentinel (detección de fraude), Lever (análisis causal) y GridForecast (pronóstico probabilístico). Soy licenciado en Física por la Universidad Autónoma del Estado de México (UAEMex, generación 2025), concluí el Diplomado en Machine Learning de la UAEMex en 2026 y estudio el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School; título de UTAMED).',

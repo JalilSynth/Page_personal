@@ -57,6 +57,7 @@ export const de: LocaleBundle = {
     "planet.neptune": "Neptun",
     "hero.alt": "Illustration: das innere Sonnensystem, vom Asteroidengürtel aus gesehen. Die Planeten stehen an ihren tatsächlichen mittleren Längen für das angezeigte Datum.",
     "about.title": "Über mich",
+    "about.photo": "Jalil Muñoz Robles mit seiner Carta de pasante in Physik vor dem Brunnen der Naturwissenschaftlichen Fakultät",
     "about.roles": "Physiker · Data Scientist · ML/KI-Ingenieur",
     "about.intro": "Ich bin Jalil Muñoz Robles (mrjalil), Physiker, Data Scientist und ML/KI-Ingenieur in Toluca, Bundesstaat México, Mexiko. Ich arbeite als agentischer Data Scientist: klassisches ML, Graphen, kausale Inferenz und LLM-Agenten, mit strenger Evaluation und einem Menschen in der Schleife, in Projekten wie Sentinel (Betrugserkennung), Lever (Kausalanalyse) und GridForecast (probabilistische Prognosen). Ich habe einen Bachelor in Physik der Universidad Autónoma del Estado de México (UAEMex, Jahrgang 2025), 2026 das Machine-Learning-Zertifikat (Diplomado) der UAEMex abgeschlossen und studiere den Master „Máster en IA Aplicada y Optimización de Procesos Productivos“ (Visual Business School; Abschluss der UTAMED).",
     "about.lead": "Physiker von der Ausbildung, agentischer Data Scientist vom Beruf: klassisches ML, Graphen, kausale Inferenz und LLM-Agenten, streng evaluiert, mit Mensch in der Schleife.",
