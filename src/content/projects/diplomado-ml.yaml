@@ -1,12 +1,7 @@
 order: 5
 status: completed
 kind: ml
-title:
-  en: Machine Learning diploma · UAEMex
-  es: Diplomado en Machine Learning · UAEMex
-  pt: "Diplomado en Machine Learning · UAEMex"
-  fr: "Diplomado en Machine Learning · UAEMex"
-  de: "Diplomado en Machine Learning · UAEMex"
+title: Machine Learning diploma · UAEMex
 tagline:
   en: Coursework and labs from the Machine Learning diploma at UAEMex (completed 2026).
   es: Trabajos y prácticas del Diplomado en Machine Learning de la UAEMex (concluido en 2026).

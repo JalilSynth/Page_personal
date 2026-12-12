@@ -20,9 +20,6 @@ export type Multi<T> = { en: T; es: T; pt?: T | undefined; fr?: T | undefined; d
 /** Campo en el idioma pedido; si faltara (solo en borradores), cae al inglés. */
 export const tx = <T>(field: Multi<T>, lang: Lang): T => field[lang] ?? field.en;
 
-/** Texto que puede ser un nombre propio (igual en todos los idiomas) o un objeto por idioma (p. ej. títulos de proyectos). */
-export const txs = (field: string | Multi<string>, lang: Lang): string => (typeof field === 'string' ? field : tx(field, lang));
-
 export const DIVISIONS = ['data-ai', 'web', 'content', 'growth'] as const;
 export type Division = (typeof DIVISIONS)[number];
 

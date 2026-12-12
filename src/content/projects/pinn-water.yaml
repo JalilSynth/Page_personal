@@ -2,12 +2,7 @@ order: 2
 featured: true
 status: research
 kind: physics
-title:
-  en: Atmospheric water harvesting with PINNs
-  es: Captación de agua atmosférica con PINN
-  pt: "Captação de água atmosférica com PINNs"
-  fr: "Captage de l’eau atmosphérique avec des PINN"
-  de: "Atmosphärische Wassergewinnung mit PINNs"
+title: Atmospheric water harvesting with PINNs
 tagline:
   en: Physics-informed neural networks for capturing water from the air. UAEMex research seedbed grant, 2026.
   es: Redes neuronales informadas por física para captar agua del aire. Beca Semillero de Investigación UAEMex, 2026.

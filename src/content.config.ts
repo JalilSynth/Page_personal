@@ -10,8 +10,7 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     status: z.enum(['active', 'research', 'production', 'completed', 'archived']),
     kind: z.enum(['ml', 'physics', 'outreach', 'content']),
-    /** Nombre propio (string) o traducido (objeto por idioma). */
-    title: z.union([z.string(), t]),
+    title: z.string(),
     tagline: t,
     problem: t,
     approach: t,
