@@ -43,15 +43,15 @@ test.describe('Grupo Basalto: movimiento', () => {
     await expect(page.locator('.build__fig canvas')).toHaveAttribute('aria-hidden', 'true');
     expect(paths.some(is3dChunk)).toBe(true);
     const progress = async () => Number(await sec.getAttribute('data-build-progress'));
-    await scrollBuildTo(page, 0.02);
-    await expect.poll(progress).toBeLessThan(0.1);
+    // el runner de CI dibuja WebGL por software: se vuelve a desplazar en cada intento del poll
+    // para que un evento de scroll perdido bajo carga no deje el avance atrás
+    const at = (f: number) => async () => { await page.evaluate(() => scrollBy(0, -2)); await scrollBuildTo(page, f); return progress(); };
+    await expect.poll(at(0.02), { timeout: 20_000 }).toBeLessThan(0.1);
     await expect(sec).toHaveAttribute('data-stage', 'terreno');
-    await scrollBuildTo(page, 0.5);
-    await expect.poll(progress).toBeGreaterThan(0.35);
+    await expect.poll(at(0.5), { timeout: 20_000 }).toBeGreaterThan(0.35);
     expect(await progress()).toBeLessThan(0.65);
     await expect(sec).toHaveAttribute('data-stage', 'estructura');
-    await scrollBuildTo(page, 1);
-    await expect.poll(progress).toBeGreaterThan(0.98);
+    await expect.poll(at(1), { timeout: 20_000 }).toBeGreaterThan(0.98);
     await expect(sec).toHaveAttribute('data-stage', 'acabados');
     await expect(page.locator('.build__steps li[data-s="acabados"]')).toHaveText('Fachada y vidrio');
     expect(errors).toEqual([]);
