@@ -14,7 +14,7 @@ const en = {
     'meta.title': 'Jalil Muñoz Robles (mrjalil) · Physicist, data scientist & ML/AI engineer',
     'meta.role': 'Physicist, data scientist & ML/AI engineer',
     'meta.description':
-      'Physicist, data scientist and ML/AI engineer in Toluca, Mexico. Probabilistic forecasting, machine learning in production and data engineering.',
+      'Agentic data scientist in Toluca, Mexico: classical ML, graphs, causal inference and LLM agents, with rigorous evaluation and a human in the loop. Fraud detection, causal analysis and forecasting.',
     'nav.label': 'Main',
     'nav.home': 'Home',
     'nav.about': 'About',
@@ -26,10 +26,10 @@ const en = {
     'nav.skip': 'Skip to content',
     'lang.label': 'Language',
 
-    'home.subtitle': 'I make AI and data work in the real world.',
+    'home.subtitle': 'Agentic data scientist with a human in the loop.',
     'home.title': 'Jalil Muñoz Robles',
     'home.lead':
-      'I design and ship AI systems that work outside the notebook: LLM apps and agents, machine-learning models and the data pipelines underneath them, built with a physicist’s habit of checking what is actually true.',
+      'Classical ML, graphs, causal inference and LLM agents. Sentinel: fraud detection with a GNN and agents, PR-AUC 0.726 on AMLworld. Lever: causal effects with 0.10 error, versus 0.86 adjusting for every column.',
     'home.cta.projects': 'See projects',
     'home.cta.contact': 'Get in touch',
     'home.open': 'Open to data science, ML and AI engineering roles · Remote, Toluca or Mexico City · EN / ES / DE',
@@ -70,9 +70,9 @@ const en = {
     'about.title': 'About',
     'about.roles': 'Physicist · Data scientist · ML/AI engineer',
     'about.intro':
-      'I’m Jalil Muñoz Robles (mrjalil), a physicist, data scientist and ML/AI engineer based in Toluca, State of Mexico, Mexico. I build machine-learning models, LLM applications and the data pipelines behind them, with a focus on probabilistic forecasting. I hold a B.Sc. in Physics from the Universidad Autónoma del Estado de México (UAEMex, class of 2025), completed the UAEMex Machine Learning diploma in 2026 and am studying a Master’s in Applied AI and Optimization of Productive Processes (Visual Business School; degree issued by UTAMED).',
+      'I’m Jalil Muñoz Robles (mrjalil), a physicist, data scientist and ML/AI engineer based in Toluca, State of Mexico, Mexico. I work as an agentic data scientist: classical ML, graphs, causal inference and LLM agents, with rigorous evaluation and a human in the loop, in projects such as Sentinel (fraud detection), Lever (causal analysis) and GridForecast (probabilistic forecasting). I hold a B.Sc. in Physics from the Universidad Autónoma del Estado de México (UAEMex, class of 2025), completed the UAEMex Machine Learning diploma in 2026 and am studying a Master’s in Applied AI and Optimization of Productive Processes (Visual Business School; degree issued by UTAMED).',
     'about.lead':
-      'Physicist by training, data scientist by trade. I like problems where uncertainty matters and models have to survive contact with real data.',
+      'Physicist by training, agentic data scientist by trade: I combine classical ML, graphs, causal inference and LLM agents, with rigorous evaluation and a human in the loop.',
     'about.education': 'Education',
     'about.education.body':
       'Master’s in Applied AI and Optimization of Productive Processes (Máster en IA Aplicada y Optimización de Procesos Productivos), Visual Business School (VBS), 2nd edition, university degree issued by UTAMED, in progress. Machine Learning diploma, UAEMex, completed 2026. B.Sc. in Physics, Faculty of Sciences, Universidad Autónoma del Estado de México (UAEMex), class of 2025.',
@@ -104,6 +104,7 @@ const en = {
     'link.repo': 'Code',
     'link.demo': 'Demo',
     'link.site': 'Website',
+    'link.service': 'Service',
     'link.video': 'Video',
     'link.channel': 'Channel',
 
@@ -198,7 +199,7 @@ const es: UIDict = {
     'meta.title': 'Jalil Muñoz Robles (mrjalil) · Físico, científico de datos e ingeniero de ML/IA',
     'meta.role': 'Físico, científico de datos e ingeniero de ML/IA',
     'meta.description':
-      'Físico, científico de datos e ingeniero de ML/IA en Toluca, México. Pronóstico probabilístico, machine learning en producción e ingeniería de datos.',
+      'Data scientist agéntico en Toluca, México: ML clásico, grafos, inferencia causal y agentes de LLM, con evaluación rigurosa y humano en el ciclo. Detección de fraude, análisis causal y pronóstico.',
     'nav.label': 'Principal',
     'nav.home': 'Inicio',
     'nav.about': 'Sobre mí',
@@ -210,10 +211,10 @@ const es: UIDict = {
     'nav.skip': 'Saltar al contenido',
     'lang.label': 'Idioma',
 
-    'home.subtitle': 'Hago que la IA y los datos funcionen en el mundo real.',
+    'home.subtitle': 'Data scientist agéntico, con un humano en el ciclo.',
     'home.title': 'Jalil Muñoz Robles',
     'home.lead':
-      'Diseño y llevo a producción sistemas de IA que funcionan fuera del notebook: aplicaciones con LLMs y agentes, modelos de machine learning y los pipelines de datos que los sostienen, con el hábito de físico de comprobar qué es cierto.',
+      'ML clásico, grafos, inferencia causal y agentes de LLM. Sentinel: detección de fraude con una GNN y agentes, PR-AUC de 0.726 en AMLworld. Lever: efectos causales con un error de 0.10, contra 0.86 de ajustar por todas las columnas.',
     'home.cta.projects': 'Ver proyectos',
     'home.cta.contact': 'Contacto',
     'home.open': 'Busco roles de ciencia de datos, ML e ingeniería de IA · Remoto, Toluca o CDMX · ES / EN / DE',
@@ -254,9 +255,9 @@ const es: UIDict = {
     'about.title': 'Sobre mí',
     'about.roles': 'Físico · Científico de datos · Ingeniero de ML/IA',
     'about.intro':
-      'Soy Jalil Muñoz Robles (mrjalil), físico, científico de datos e ingeniero de ML/IA en Toluca, Estado de México, México. Construyo modelos de machine learning, aplicaciones con LLMs y los pipelines de datos que los sostienen, con enfoque en pronóstico probabilístico. Soy licenciado en Física por la Universidad Autónoma del Estado de México (UAEMex, generación 2025), concluí el Diplomado en Machine Learning de la UAEMex en 2026 y estudio el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School; título de UTAMED).',
+      'Soy Jalil Muñoz Robles (mrjalil), físico, científico de datos e ingeniero de ML/IA en Toluca, Estado de México, México. Trabajo como data scientist agéntico: ML clásico, grafos, inferencia causal y agentes de LLM, con evaluación rigurosa y humano en el ciclo, en proyectos como Sentinel (detección de fraude), Lever (análisis causal) y GridForecast (pronóstico probabilístico). Soy licenciado en Física por la Universidad Autónoma del Estado de México (UAEMex, generación 2025), concluí el Diplomado en Machine Learning de la UAEMex en 2026 y estudio el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School; título de UTAMED).',
     'about.lead':
-      'Físico de formación y científico de datos de oficio. Me gustan los problemas donde la incertidumbre importa y los modelos tienen que aguantar datos reales.',
+      'Físico de formación y data scientist agéntico de oficio: combino ML clásico, grafos, inferencia causal y agentes de LLM, con evaluación rigurosa y un humano en el ciclo.',
     'about.education': 'Formación',
     'about.education.body':
       'Máster en IA Aplicada y Optimización de Procesos Productivos, Visual Business School (VBS), 2ª edición, título universitario emitido por UTAMED, en curso. Diplomado en Machine Learning, UAEMex, concluido en 2026. Licenciatura en Física, Facultad de Ciencias, Universidad Autónoma del Estado de México (UAEMex), generación 2025.',
@@ -288,6 +289,7 @@ const es: UIDict = {
     'link.repo': 'Código',
     'link.demo': 'Demo',
     'link.site': 'Sitio',
+    'link.service': 'Servicio',
     'link.video': 'Video',
     'link.channel': 'Canal',
 

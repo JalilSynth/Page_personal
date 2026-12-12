@@ -28,8 +28,8 @@ for (const lang of LANGS) {
       await expect(page.locator('html')).toHaveAttribute('lang', htmlLang[lang]);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(T.page.title);
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(LANGS.length + 1);
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://mrjalil.com${path}`);
-      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', 'https://mrjalil.com/services/inmuebles-dinamicos');
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://mrjalil.com${path}/`);
+      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', 'https://mrjalil.com/services/inmuebles-dinamicos/');
 
       // Un solo grafo: Person, WebSite, WebPage y el Service (sin precios).
       const scripts = page.locator('script[type="application/ld+json"]');

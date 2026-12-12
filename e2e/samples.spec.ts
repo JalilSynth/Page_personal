@@ -30,7 +30,7 @@ test.describe('indice de muestras', () => {
     const sel = page.locator('header details[data-langsel]');
     await expect(sel.locator('a[hreflang="es"]')).toHaveAttribute('href', '/es/muestras');
     await expect(sel.locator('a[hreflang="pt-BR"]')).toHaveAttribute('href', '/pt/samples');
-    await expect(page.locator('link[rel="alternate"][hreflang="de-DE"]')).toHaveAttribute('href', /\/de\/samples$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="de-DE"]')).toHaveAttribute('href', /\/de\/samples\/$/);
     // Créditos solo existen en en/es: hreflang solo de esos dos y el selector lleva a la otra ruta.
     await page.goto('/es/muestras/creditos');
     await expect(page.locator('header details[data-langsel] a[hreflang="en"]')).toHaveAttribute('href', '/samples/credits');

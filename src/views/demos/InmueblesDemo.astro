@@ -8,7 +8,7 @@
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import '../../styles/inmuebles-demo.css';
-import { href, stripLang } from '../../i18n/utils';
+import { href, stripLang, pageUrl } from '../../i18n/utils';
 import { LANGS, type Lang } from '../../i18n/ui';
 import { htmlLang, intlLocale, ogLocale } from '../../i18n/bundle';
 import { inmuebles, INMUEBLES_ASSETS, INMUEBLES_PAGE, INMUEBLES_SOURCES as SRC } from '../../i18n/inmuebles';
@@ -19,7 +19,7 @@ const T = inmuebles[lang];
 const V = T.viewer;
 const path = stripLang(Astro.url.pathname);
 const site = Astro.site!;
-const canonical = new URL(href(lang, path), site).href;
+const canonical = pageUrl(href(lang, path), site);
 const fullTitle = `${V.metaTitle} · Jalil Muñoz Robles`;
 const ogImage = new URL('/og/inmuebles-dinamicos.png', site).href;
 const back = href(lang, INMUEBLES_PAGE);
@@ -37,8 +37,8 @@ const total = size('modelo.glb') + size('recorrido.json') + readdirSync(join(dir
     <title>{fullTitle}</title>
     <meta name="description" content={V.metaDescription} />
     <link rel="canonical" href={canonical} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(href(l, path), site).href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={pageUrl(href(l, path), site)} />)}
+    <link rel="alternate" hreflang="x-default" href={pageUrl(href('en', path), site)} />
     <meta name="theme-color" content="#070b12" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={V.metaDescription} />

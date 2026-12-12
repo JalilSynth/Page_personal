@@ -106,7 +106,7 @@ test('las demás páginas tienen su WebPage sin apuntar a la persona', async ({ 
   await page.goto('/es/services');
   const web = (await graphOf(page))[2]!;
   expect(web['@type']).toBe('WebPage');
-  expect(web['@id']).toBe('https://mrjalil.com/es/services#webpage');
+  expect(web['@id']).toBe('https://mrjalil.com/es/services/#webpage');
   expect(web.about).toBeUndefined();
 });
 

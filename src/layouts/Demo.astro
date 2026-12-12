@@ -6,7 +6,7 @@
  */
 import '../styles/demo-shell.css';
 import SampleBar from '../components/SampleBar.astro';
-import { href, stripLang } from '../i18n/utils';
+import { href, stripLang, pageUrl } from '../i18n/utils';
 import { shellT } from '../i18n/demos';
 import { LANGS, type Lang } from '../i18n/ui';
 import { htmlLang, ogLocale } from '../i18n/bundle';
@@ -22,7 +22,7 @@ const { lang, title, description, demo, service } = Astro.props;
 const T = shellT(lang);
 const path = stripLang(Astro.url.pathname);
 const site = Astro.site!;
-const canonical = new URL(href(lang, path), site).href;
+const canonical = pageUrl(href(lang, path), site);
 const fullTitle = `${title} · Jalil Muñoz Robles`;
 const bg = demo === 'kpi' ? '#eef2ef' : '#e9eef6';
 ---
@@ -34,8 +34,8 @@ const bg = demo === 'kpi' ? '#eef2ef' : '#e9eef6';
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(href(l, path), site).href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={pageUrl(href(l, path), site)} />)}
+    <link rel="alternate" hreflang="x-default" href={pageUrl(href('en', path), site)} />
     <meta name="theme-color" content={bg} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

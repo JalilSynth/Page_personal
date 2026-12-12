@@ -1,7 +1,7 @@
 ---
 import { tx, txs } from '../lib/services-schema';
 import type { CollectionEntry } from 'astro:content';
-import { useT } from '../i18n/utils';
+import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
 interface Props { p: CollectionEntry<'projects'>; lang: Lang; full?: boolean; level?: 2 | 3 }
@@ -9,6 +9,10 @@ const { p, lang, full = false, level = 3 } = Astro.props;
 const d = p.data;
 const t = useT(lang);
 const H = `h${level}` as 'h2' | 'h3';
+// Enlaces a este mismo sitio: a la versión en el idioma de la página (y sin flecha de «sale del sitio»).
+const SITE = 'https://mrjalil.com/';
+const own = (u: string) => u.startsWith(SITE);
+const local = (u: string) => (own(u) ? href(lang, '/' + u.slice(SITE.length).replace(/\/$/, '')) : u);
 ---
 <article class="card plate">
   <header>
@@ -31,7 +35,9 @@ const H = `h${level}` as 'h2' | 'h3';
   </ul>
   {d.links.length > 0 && (
     <p class="links">
-      {d.links.map((l) => <a href={l.url} rel="noopener">{t(`link.${l.kind}`)} <span aria-hidden="true">↗</span></a>)}
+      {d.links.map((l) => own(l.url)
+        ? <a href={local(l.url)}>{t(`link.${l.kind}`)} <span aria-hidden="true">→</span></a>
+        : <a href={l.url} rel="noopener">{t(`link.${l.kind}`)} <span aria-hidden="true">↗</span></a>)}
     </p>
   )}
 </article>

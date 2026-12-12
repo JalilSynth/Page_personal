@@ -19,7 +19,7 @@ for (const lang of LANGS) {
       await page.goto(path);
       await expect(page.locator('html')).toHaveAttribute('lang', htmlLang[lang]);
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(LANGS.length + 1);
-      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', new RegExp(`mrjalil\\.com${p === '/' ? '/' : p}$`));
+      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', new RegExp(`mrjalil\\.com${p === '/' ? '/' : `${p.replace(/\/$/, '')}/`}$`));
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`mrjalil\\.com${path.replace(/\/$/, '') || '/'}/?$`));
       const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? '{}');
       expect(ld['@graph'].find((n: { '@id': string }) => n['@id'].endsWith('#webpage')).inLanguage).toBe(htmlLang[lang]);

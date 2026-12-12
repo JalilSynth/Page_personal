@@ -1,0 +1,27 @@
+order: 5
+featured: false
+status: production
+kind: ml
+title: Inmuebles dinámicos
+tagline:
+  en: AutoCAD floor plans (DXF) turned into 3D tours you can walk through in the browser, on a computer or a phone, with nothing to install.
+  es: Planos de AutoCAD (DXF) convertidos en recorridos 3D que se caminan en el navegador, en computadora o celular, sin instalar nada.
+  pt: "Plantas do AutoCAD (DXF) transformadas em tours 3D para percorrer no navegador, no computador ou no celular, sem instalar nada."
+  fr: "Des plans AutoCAD (DXF) transformés en visites 3D que l’on parcourt dans le navigateur, sur ordinateur ou sur mobile, sans rien installer."
+  de: "AutoCAD-Grundrisse (DXF) als 3D-Rundgänge, die man im Browser begehen kann, am Computer oder auf dem Smartphone, ohne etwas zu installieren."
+problem:
+  en: A floor plan is hard to imagine for someone who is not an architect; a 3D tour lets them walk the space before it exists.
+  es: Un plano es difícil de imaginar para quien no es arquitecto; un recorrido 3D deja caminar el espacio antes de que exista.
+  pt: "Uma planta é difícil de imaginar para quem não é arquiteto; um tour 3D permite percorrer o espaço antes de ele existir."
+  fr: "Un plan est difficile à imaginer quand on n’est pas architecte ; une visite 3D permet de parcourir l’espace avant qu’il n’existe."
+  de: "Ein Grundriss ist für Nicht-Architekten schwer vorstellbar; ein 3D-Rundgang lässt den Raum begehen, bevor es ihn gibt."
+approach:
+  en: "The plan becomes a Blender model with furniture and baked lighting, exported compressed and drawn with three.js. The public demo is a 75 m² apartment from the Swiss Dwellings dataset (CC BY 4.0): day and night, lights per room, doors and a TV. Double tap on a phone or double-click on a computer to walk and to switch things on; whatever can be used glows."
+  es: "El plano se vuelve un modelo de Blender con muebles e iluminación horneada, que se exporta comprimido y se dibuja con three.js. La demo pública es un departamento de 75 m² del conjunto Swiss Dwellings (CC BY 4.0): día y noche, luces por habitación, puertas y TV. Con doble toque en el celular o doble clic en la computadora se camina y se enciende; lo que se puede usar brilla."
+  pt: "A planta vira um modelo do Blender com móveis e iluminação pré-calculada, exportado comprimido e desenhado com three.js. A demo pública é um apartamento de 75 m² do conjunto Swiss Dwellings (CC BY 4.0): dia e noite, luzes por cômodo, portas e TV. Com toque duplo no celular ou clique duplo no computador, você caminha e acende; o que pode ser usado brilha."
+  fr: "Le plan devient un modèle Blender avec mobilier et éclairage précalculé, exporté compressé et affiché avec three.js. La démo publique est un appartement de 75 m² du jeu de données Swiss Dwellings (CC BY 4.0) : jour et nuit, lumières par pièce, portes et télévision. Un double appui sur mobile ou un double-clic sur ordinateur permet de marcher et d’allumer ; ce qui peut être utilisé s’illumine."
+  de: "Der Grundriss wird zu einem Blender-Modell mit Möbeln und vorberechnetem Licht, komprimiert exportiert und mit three.js gezeichnet. Die öffentliche Demo ist eine 75-m²-Wohnung aus dem Datensatz Swiss Dwellings (CC BY 4.0): Tag und Nacht, Licht pro Raum, Türen und Fernseher. Mit Doppeltippen am Smartphone oder Doppelklick am Computer geht man und schaltet ein; was sich bedienen lässt, leuchtet auf."
+stack: [Python, Blender, three.js, glTF, WebGL]
+links:
+  - { kind: demo, url: 'https://mrjalil.com/demos/inmuebles-dinamicos/' }
+  - { kind: service, url: 'https://mrjalil.com/services/inmuebles-dinamicos/' }

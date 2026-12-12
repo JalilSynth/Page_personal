@@ -22,7 +22,7 @@ const projects = defineCollection({
     state: t.optional(),
     stack: z.array(z.string()),
     links: z
-      .array(z.object({ kind: z.enum(['repo', 'demo', 'site', 'video', 'channel']), url: z.url() }))
+      .array(z.object({ kind: z.enum(['repo', 'demo', 'site', 'service', 'video', 'channel']), url: z.url() }))
       .default([]),
   }),
 });
