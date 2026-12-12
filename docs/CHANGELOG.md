@@ -71,3 +71,7 @@
 - 2026-12-11 · muestras · Tierra Alta dinámica: jarrón 3D en el torno que sube y gira con el scroll (chunk aparte, 135.8 KB gz), visor 360° del Jarrón Ceniza, vuelo de la miniatura al carrito, telar que se dibuja con stroke-dashoffset y sin kickers sobre encabezados. Ficha `docs/features/2026-12-11-tierra-alta-dinamica.md`.
 - 2026-12-11 · Umbral Nori: capas reales del rollo Umbral (chile serrano, ponzu, hamachi, arroz y nori) en la vista por capas; hamachi y ponzu generados en modo ilimitado (0 créditos).
 - 2026-12-11 · Ultraviola: el modelo 3D también gira en celulares de gama media (respaldo fijo solo con ≤ 2 GB, Save-Data, sin WebGL o movimiento reducido).
+- 2026-12-12 · mejoras-venta · Hero: la disponibilidad («Busco roles…») y GitHub/LinkedIn pasan a la placa; en móvil los botones de proyectos y contacto quedan en la primera pantalla (709 px de 839 en Pixel 7; antes 896). Plan `docs/plans/2026-12-12-mejoras-venta.md`.
+- 2026-12-12 · mejoras-venta · Meta description propia en Sobre mí, Proyectos, Ahora y Contacto (nombre + rol + párrafo de la página) en los 5 idiomas (`src/lib/meta.ts`).
+- 2026-12-12 · mejoras-venta · Sitemap sin las páginas noindex de contacto enviado/error y 404 (157 → 147 URLs; `src/lib/sitemap-filter.ts`).
+- 2026-12-12 · mejoras-venta · Sobre mí: nombres de los grupos del stack traducidos en los 5 idiomas (antes fijos en inglés). Ficha `docs/features/2026-12-12-mejoras-venta.md`.

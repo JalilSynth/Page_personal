@@ -1,5 +1,5 @@
 ---
-import { tx } from '../lib/services-schema';
+import { tx, txs } from '../lib/services-schema';
 import type { CollectionEntry } from 'astro:content';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -13,7 +13,7 @@ const H = `h${level}` as 'h2' | 'h3';
 <article class="card plate">
   <header>
     <span class={`chip chip--${d.status}`}>{t(`status.${d.status}`)}</span>
-    <H class="name">{d.title}</H>
+    <H class="name">{txs(d.title, lang)}</H>
     <p class="tag">{tx(d.tagline, lang)}</p>
   </header>
   {full && (

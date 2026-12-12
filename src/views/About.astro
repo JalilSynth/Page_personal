@@ -1,4 +1,5 @@
 ---
+import { pageDescription } from '../lib/meta';
 import Base from '../layouts/Base.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -7,12 +8,12 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const stack = [
-  ['Data & ML', ['Python', 'pandas', 'scikit-learn', 'Prophet', 'PySpark', 'SQL']],
-  ['Platforms', ['Snowflake', 'Azure Machine Learning', 'Azure AI Foundry', 'Azure OpenAI', 'AWS']],
-  ['Engineering', ['Git / GitHub', 'C++', 'LaTeX', 'Astro / TypeScript']],
+  [t('about.stack.data'), ['Python', 'pandas', 'scikit-learn', 'Prophet', 'PySpark', 'SQL']],
+  [t('about.stack.platforms'), ['Snowflake', 'Azure Machine Learning', 'Azure AI Foundry', 'Azure OpenAI', 'AWS']],
+  [t('about.stack.engineering'), ['Git / GitHub', 'C++', 'LaTeX', 'Astro / TypeScript']],
 ] as const;
 ---
-<Base lang={lang} title={t('about.title')} kind="about">
+<Base lang={lang} title={t('about.title')} description={pageDescription(lang, 'about')} kind="about">
   <div class="wrap page">
     <header class="intro">
       {portrait && <img class="portrait" src={portrait.src} width={portrait.width} height={portrait.height} alt="Jalil Muñoz Robles" fetchpriority="high" />}

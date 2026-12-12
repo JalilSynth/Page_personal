@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { inSitemap } from './src/lib/sitemap-filter.ts';
 
 export default defineConfig({
   site: 'https://mrjalil.com',
@@ -13,6 +14,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      // Sin las páginas noindex (contacto enviado/error, 404): src/lib/sitemap-filter.ts.
+      filter: inSitemap,
       // lastmod: fecha del build (cada deploy reconstruye todo el sitio).
       lastmod: new Date(),
       // hreflang del sitemap: las mismas etiquetas que <html lang> (src/i18n/bundle.ts).

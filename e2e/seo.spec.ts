@@ -83,4 +83,8 @@ test('el sitemap trae lastmod', async ({ request }) => {
   const xml = await (await request.get('/sitemap-0.xml')).text();
   const urls = xml.match(/<url>/g)!.length;
   expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}T/g)?.length).toBe(urls);
+  // las páginas noindex no se listan (plan 2026-12-12-mejoras-venta)
+  expect(xml).not.toMatch(/\/contact\/(sent|error)\/?</);
+  expect(xml).not.toMatch(/\/404\/?</);
+  expect(xml).toContain('<loc>https://mrjalil.com/es/contact/</loc>');
 });
