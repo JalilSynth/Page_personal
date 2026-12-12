@@ -56,3 +56,15 @@ test('escritorio: la disponibilidad también se ve sin scroll (inglés)', async 
   const b = (await page.locator('.hero__plate [data-open]').boundingBox())!;
   expect(b.y + b.height).toBeLessThanOrEqual(page.viewportSize()!.height);
 });
+
+test.describe('línea hacia Servicios en el inicio', () => {
+  for (const lang of ['en', 'es', 'pt', 'fr', 'de'] as const) {
+    test(`${lang}: texto traducido y enlace a /services`, async ({ page }) => {
+      await page.goto(lang === 'en' ? '/' : `/${lang}/`);
+      const line = page.locator('[data-services-line]');
+      await expect(line).toContainText(ui[lang]['home.servicesLine']);
+      const a = line.getByRole('link', { name: new RegExp(ui[lang]['home.servicesLink']) });
+      await expect(a).toHaveAttribute('href', lang === 'en' ? '/services' : `/${lang}/services`);
+    });
+  }
+});

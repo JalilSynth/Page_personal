@@ -83,6 +83,8 @@ const es = {
   card: {
     badge: 'Nuevo · con demo',
     body: 'Planos DXF convertidos en recorridos 3D que se caminan en el navegador.',
+    try: 'Probar la demo',
+    more: 'Ver el servicio',
   },
   schema: {
     serviceType: 'Recorridos virtuales 3D a partir de planos',
@@ -227,6 +229,8 @@ const en: InmueblesCopy = {
   card: {
     badge: 'New · with demo',
     body: 'DXF floor plans turned into 3D tours you can walk through in the browser.',
+    try: 'Try the demo',
+    more: 'See the service',
   },
   schema: {
     serviceType: '3D virtual tours from floor plans',
@@ -369,6 +373,8 @@ const pt: InmueblesCopy = {
   card: {
     badge: 'Novo · com demo',
     body: 'Plantas DXF transformadas em tours 3D para percorrer no navegador.',
+    try: 'Experimentar a demo',
+    more: 'Ver o serviço',
   },
   schema: {
     serviceType: 'Tours virtuais 3D a partir de plantas',
@@ -511,6 +517,8 @@ const fr: InmueblesCopy = {
   card: {
     badge: 'Nouveau · avec démo',
     body: 'Des plans DXF transformés en visites 3D que l’on parcourt dans le navigateur.',
+    try: 'Essayer la démo',
+    more: 'Voir le service',
   },
   schema: {
     serviceType: 'Visites virtuelles 3D à partir de plans',
@@ -653,6 +661,8 @@ const de: InmueblesCopy = {
   card: {
     badge: 'Neu · mit Demo',
     body: 'DXF-Grundrisse als 3D-Rundgänge, die man im Browser begehen kann.',
+    try: 'Demo ausprobieren',
+    more: 'Zur Leistung',
   },
   schema: {
     serviceType: 'Virtuelle 3D-Rundgänge aus Grundrissen',

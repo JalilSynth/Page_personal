@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Button3D from '../../components/Button3D.astro';
+import InmueblesFeature from '../../components/InmueblesFeature.astro';
 import { samples, sampleText } from '../../lib/samples';
 import { samplesPath } from '../../i18n/utils';
 import { samplesIndexT } from '../../i18n/components';
@@ -19,6 +20,7 @@ const creditsUrl = lang === 'es' ? '/es/muestras/creditos' : '/samples/credits';
     <h1>{T.title}</h1>
     <p class="lead prose-ui">{T.lead}</p>
     {lang !== 'es' && <p class="esnote hud hud--text">{T.esNote}</p>}
+    <div class="ifeat-wrap"><InmueblesFeature lang={lang} where="samples" /></div>
     <ul class="grid" data-light>
       {samples.map((s) => {
         const shot = shots[`../../assets/samples/${s.slug}.png`]?.default;
@@ -45,6 +47,7 @@ const creditsUrl = lang === 'es' ? '/es/muestras/creditos' : '/samples/credits';
 </Base>
 <style>
   .page { padding-top: var(--space-16); padding-bottom: var(--space-16); }
+  .ifeat-wrap { margin-top: var(--space-12); }
   .esnote { margin-top: var(--space-4); color: var(--color-text-2); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
   .grid { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }

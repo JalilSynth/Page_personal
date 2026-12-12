@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import HeroPoster from '../components/HeroPoster.astro';
 import Button3D from '../components/Button3D.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import InmueblesFeature from '../components/InmueblesFeature.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { meanLongitude } from '../lib/sky';
@@ -70,6 +71,14 @@ const labels = {
       {projects.map((p) => <li><ProjectCard p={p} lang={lang} /></li>)}
     </ul>
   </section>
+
+  <section class="wrap block">
+    <InmueblesFeature lang={lang} where="home" />
+  </section>
+
+  <p class="wrap svc-line" data-services-line>
+    {t('home.servicesLine')} <a href={href(lang, '/services')}>{t('home.servicesLink')} →</a>
+  </p>
 
   <section class="wrap block">
     <div class="head">
@@ -159,6 +168,9 @@ const labels = {
   .profiles { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-1); }
   .profiles a { display: inline-flex; align-items: center; min-height: 24px; text-transform: uppercase; letter-spacing: 0.08em; }
   .block { margin-top: var(--space-16); }
+  /* línea discreta hacia Servicios: el inicio vende el perfil de datos/ML/IA; los servicios quedan a un clic */
+  .svc-line { margin-top: var(--space-12); }
+  .svc-line a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; min-height: 44px; display: inline-flex; align-items: center; margin-left: var(--space-2); }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
   .head a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; min-height: 44px; display: inline-flex; align-items: center; }
   .grid { display: grid; gap: var(--space-6); list-style: none; padding: 0; margin: 0; }

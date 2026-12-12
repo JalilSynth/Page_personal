@@ -1,0 +1,46 @@
+---
+/**
+ * Tarjeta destacada de Inmuebles dinámicos: render de la demo, etiqueta «Nuevo · con demo», nombre, frase y dos
+ * botones (probar la demo / ver el servicio). La misma tarjeta va en el inicio, en /services y en el índice de
+ * muestras, para que el servicio nuevo se encuentre desde cualquiera de las tres.
+ */
+import { Picture } from 'astro:assets';
+import Button3D from './Button3D.astro';
+import { href } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { inmuebles, INMUEBLES_PAGE, INMUEBLES_DEMO } from '../i18n/inmuebles';
+import poster from '../assets/inmuebles/sala-comedor.png';
+interface Props { lang: Lang; where: 'home' | 'services' | 'samples' }
+const { lang, where } = Astro.props;
+const T = inmuebles[lang];
+---
+<div class="ifeat plate" data-feature="inmuebles-dinamicos" data-where={where}>
+  <a class="ifeat__shot" href={href(lang, INMUEBLES_DEMO)} tabindex="-1" aria-hidden="true">
+    <Picture src={poster} formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960]} sizes="(min-width: 900px) 420px, 92vw" alt="" loading="lazy" />
+  </a>
+  <div class="ifeat__body">
+    <p class="hud ifeat__badge">{T.card.badge}</p>
+    <p class="ifeat__title"><a href={href(lang, INMUEBLES_PAGE)}>{T.page.title}</a></p>
+    <p class="ifeat__text">{T.card.body}</p>
+    <div class="ifeat__ctas">
+      <Button3D href={href(lang, INMUEBLES_DEMO)} variant="accent">{T.card.try}</Button3D>
+      <Button3D href={href(lang, INMUEBLES_PAGE)} variant="outline">{T.card.more}</Button3D>
+    </div>
+  </div>
+</div>
+<style>
+  .ifeat { display: grid; gap: var(--space-6); padding: var(--space-6); border-left: 3px solid var(--color-accent); }
+  @media (min-width: 900px) { .ifeat { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; } }
+  .ifeat p { margin: 0; }
+  .ifeat__shot { display: block; overflow: hidden; border: 1px solid var(--color-line); }
+  .ifeat__shot :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.4s ease; }
+  .ifeat__shot:hover :global(img) { transform: scale(1.03); }
+  .ifeat__body { display: grid; gap: var(--space-3); }
+  .ifeat__badge { color: var(--color-accent); }
+  .ifeat__title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; }
+  .ifeat__title a { color: var(--color-text); text-decoration: none; }
+  .ifeat__title a:hover { color: var(--color-primary); }
+  .ifeat__text { color: var(--color-text-2); }
+  .ifeat__ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-2); }
+  @media (prefers-reduced-motion: reduce) { .ifeat__shot :global(img) { transition: none; } }
+</style>

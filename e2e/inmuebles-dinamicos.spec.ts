@@ -94,6 +94,23 @@ test('/services y /es/services enlazan la ficha desde la tarjeta destacada', asy
   }
 });
 
+// La tarjeta con render y botones a la demo y al servicio: inicio, /services y muestras, en los 5 idiomas.
+const samplesUrl = (l: Lang) => (l === 'es' ? '/es/muestras' : l === 'en' ? '/samples' : `/${l}/samples`);
+for (const lang of LANGS) {
+  const pre = lang === 'en' ? '' : `/${lang}`;
+  for (const url of [`${pre}/?still=1`, `${pre}/services?still=1`, samplesUrl(lang)]) {
+    test(`tarjeta destacada en ${url}`, async ({ page }) => {
+      await page.goto(url);
+      const card = page.locator('[data-feature="inmuebles-dinamicos"]');
+      await expect(card).toHaveCount(1);
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.locator('img')).toBeVisible();
+      await expect(card.getByRole('link', { name: inmuebles[lang].card.try })).toHaveAttribute('href', `${pre}/demos/inmuebles-dinamicos`);
+      await expect(card.getByRole('link', { name: inmuebles[lang].card.more })).toHaveAttribute('href', `${pre}/services/inmuebles-dinamicos`);
+    });
+  }
+}
+
 // ---------- demo ----------
 
 /** Abre la demo y junta errores de consola y peticiones fuera del sitio. */
