@@ -5,6 +5,8 @@ estado: experimental   # e2e escrito, pendiente de correrlo
 reutilizada: parcial   # patrón de «estado final por defecto + chunk lazy» de la portada del Sol; lógica pura probada con vitest
 ---
 ## Qué
+> **2026-12-12:** la portada SVG (vertido con `stroke-dashoffset`, `src/scripts/cafecito-pour.ts`, `pourStage`) se reemplazó por una escena 3D: ver `2026-12-12-cafecito-riquito-3d.md`. La taza del pedido y el vapor del menú siguen igual.
+
 Movimiento para «Un cafecito riquito riquito» (`/es/muestras/cafecito-riquito`), todo dibujado por código (SVG + CSS), sin imágenes, video ni red:
 - **Portada:** taza vista desde arriba con espresso. Al bajar por la portada, una jarra vierte leche (chorro con `stroke-dashoffset`, mancha de leche con `scale`, jarra con `opacity`) y termina en un corazón de latte art (trazo con `stroke-dashoffset` y relleno con `opacity`). Progreso 0→1 ligado al scroll.
 - **Pedido:** la taza del resumen se llena (`transform: scaleY` con origen abajo) conforme se agregan productos; nivel = productos / 6.

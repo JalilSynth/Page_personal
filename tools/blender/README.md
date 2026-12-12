@@ -75,3 +75,24 @@ node tools/blender/stills.mjs --in referencias/ultraviola/v1 --out public/sample
 
 El provisional (`tools/blender/ultraviola.py`, barridos simples, 18.8k triángulos, 134 KB) se queda como
 referencia; sus archivos `v0` ya no los usa la página.
+
+# Cafecito riquito v1 (taza, platón y cuernito)
+
+```
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/cafecito.py -- --out referencias/cafecito/v1
+node tools/gltf/pack-mesh.mjs --in referencias/cafecito/v1/model.glb --out public/models/cafecito/v1/cafecito.glb --no-meshopt --qnor 8
+node tools/blender/cafecito-textures.mjs --in referencias/cafecito/v1 --out public/models/cafecito/v1
+```
+
+- `cafecito.py`: taza por torno (pie, labio redondeado, pared interior) con asa barrida; platón de servir ovalado por
+  torno estirado (pie anular, ala con grosor y orilla levantada, pozo bajo; 21 puntos × 128 segmentos) bajo la taza y
+  el cuernito; cuernito de siete lóbulos laminados (rejilla t × θ, puntas largas, capas en V) y siete migajas.
+  Medidas, fórmula y pose del cuernito y del platón = `src/lib/cafecito-cup.ts`. 4 mallas con UV y sin materiales.
+- Texturas con numpy en el espacio UV (semilla fija): taza terracota/crema con escurrido, gotas, motas de hierro y
+  anillos del torno; platón en esmalte avena (#efe4d0) que se junta más oscuro en el pozo, línea caramelo en el ala y
+  barro a la vista en el pie y el filo; corteza horneada (crestas tostadas, surcos pálidos, laminado roto, base
+  clara) con su mapa de normales (convención glTF, +Y = +V).
+- Renders de revisión (Cycles CPU; no los usa el sitio): `preview-p0.png` y `preview.png` con la cámara del inicio y
+  del final, y `preview-cro.png` (primer plano del cuernito).
+- Empaque sin meshopt (`--no-meshopt`): el GLB pesa más pero la página no carga el decodificador (~7.5 KB gz de JS).
+  Resultado: GLB 281.7 KB + WebP 72.9 KB (`cup` 17.0, `plate` 22.0, `croissant` 6.4, `croissant-n` 27.5) = 354.6 KB.

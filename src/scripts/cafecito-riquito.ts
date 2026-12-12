@@ -1,9 +1,10 @@
 /**
  * JS de «Un cafecito riquito riquito» (sitio de muestra): filtro del menú y pedido para recoger SIMULADO. No guarda nada
- * (ni localStorage), no hace ninguna petición y no envía datos a ningún lado. Cada parte solo se activa si la página trae
- * su formulario o su portada animada (esa se carga aparte, tras load y con el navegador ocioso). Va inline en el HTML (con hash en la CSP) y no toca el chunk del hero.
+ * (ni localStorage) y no envía datos a ningún lado (la portada 3D solo baja sus modelos, del mismo sitio). Cada parte solo se activa si la página trae
+ * su formulario o su portada 3D (three.js va en un chunk aparte, tras load y con el navegador ocioso; ver cafecito-3d.ts).
  */
 import { clampQty, countText, fillLevel, matches, mxn, orderCount, orderTotal, type Cart } from '../lib/cafecito-riquito-logic';
+import { initCafecito3d } from './cafecito-3d';
 
 const live = document.querySelector<HTMLElement>('[data-live]');
 const say = (m: string) => { if (live) live.textContent = m; };
@@ -112,10 +113,14 @@ if (form) {
   refresh();
 }
 
-/* ---- Portada: la leche se vierte al bajar (chunk aparte, solo con movimiento permitido) ---- */
-const hero = document.querySelector<HTMLElement>('.hero:has([data-pour-scene])');
-if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const boot = () => { import('./cafecito-pour').then((m) => m.mountPour(hero)).catch(() => {}); };
-  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 4000 }) : setTimeout(boot, 1500));
-  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+/* ---- Portada 3D: la leche se vierte al bajar (chunk aparte, solo con movimiento permitido y WebGL2) ---- */
+const stage = document.querySelector<HTMLElement>('[data-pour-scene]');
+if (stage) initCafecito3d(stage);
+
+/* ---- Vapor del menú: solo se anima a la vista. Fuera de pantalla el navegador lo seguiría ticando en el hilo
+   principal (un cuadro tras otro, aunque no se vea); con 'paused' conserva su animación y su lugar. ---- */
+const wisps = document.querySelectorAll<HTMLElement>('.steam');
+if (wisps.length && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle('is-on', e.isIntersecting); });
+  wisps.forEach((w) => { w.classList.add('is-io'); io.observe(w); });
 }

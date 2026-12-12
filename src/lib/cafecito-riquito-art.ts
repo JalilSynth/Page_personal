@@ -1,5 +1,5 @@
 /**
- * Ilustraciones de «Un cafecito riquito riquito»: escena de portada (taza vista desde arriba que se llena de leche), taza del resumen del pedido, marca y un
+ * Ilustraciones de «Un cafecito riquito riquito»: póster de la portada (estado final de la escena 3D), taza del resumen del pedido, marca y un
  * ícono por categoría del menú, todo dibujado por código. Propio, sin fotos. Colores en atributos (no en style) por la CSP.
  * La clase cr-steam la anima el CSS solo con transform/opacity y se apaga con prefers-reduced-motion.
  */
@@ -7,36 +7,80 @@ import type { Cat } from './cafecito-riquito';
 
 const K = { roast: '#2a1810', brown: '#5a3522', caramel: '#c8772e', gold: '#f0b04a', terracotta: '#a63d22', cream: '#f7efe2', milk: '#fffaf2', foam: '#ead3b0', sage: '#4f6b4a', sageSoft: '#cfe0c8', blush: '#f4c9b4' };
 
+/** Pseudoaleatorio con semilla (el póster sale idéntico en cada build). */
+function seeded(seed: number): () => number {
+  let x = seed;
+  return () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; };
+}
+const f1 = (n: number) => Math.round(n * 10) / 10;
+
 /**
- * Portada, 640 × 520: taza vista desde arriba (un poco en ángulo) con espresso. Si el JS la anima, al bajar por la portada
- * la jarra vierte leche y termina en un corazón de latte art; SIN JS o con reduced-motion se ve el corazón terminado
- * (jarra y chorro apagados). Los elementos con data-pr los mueve src/scripts/cafecito-pour.ts solo con transform, opacity
- * y stroke-dashoffset. Decorativa.
+ * Cuernito de póster, centrado en (0, 0): media luna con los cuernos hacia abajo, siete lóbulos que se adelgazan
+ * hacia las puntas, cresta tostada y surco dorado claro. Se dibuja de las puntas al centro (el del centro encima).
+ */
+function croissantSvg(): string {
+  const n = 7, R = 66, out: string[] = [];
+  const order = [0, 6, 1, 5, 2, 4, 3];
+  for (const i of order) {
+    const t = i / (n - 1), th = (t - 0.5) * 2 * 1.95;               // ángulo sobre el arco
+    const x = R * Math.sin(th), y = -R * Math.cos(th) * 0.62;
+    const k = Math.sin(Math.PI * (0.08 + 0.84 * t)) ** 1.15;        // grosor: cuernos delgados
+    const rot = (Math.atan2(-Math.cos(th) * 0.62, Math.sin(th)) * 180) / Math.PI;
+    const rx = 9 + 25 * k, ry = 10 + 19 * k; // rx: a lo ancho del cuerpo; ry: a lo largo del arco (se enciman)
+    out.push(`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})">` +
+      `<ellipse rx="${f1(rx)}" ry="${f1(ry)}" fill="${K.caramel}"/>` +
+      `<ellipse cx="${f1(-rx * 0.15)}" cy="${f1(ry * 0.1)}" rx="${f1(rx * 0.7)}" ry="${f1(ry * 0.6)}" fill="#9a4a17" stroke="none" opacity="0.6"/>` +
+      `<path d="M${f1(-rx * 0.6)} ${f1(-ry * 0.55)}q${f1(rx * 0.6)} ${f1(-ry * 0.3)} ${f1(rx * 1.1)} ${f1(ry * 0.1)}" fill="none" stroke="${K.gold}" stroke-width="2.5" opacity="0.85"/></g>`);
+  }
+  return out.join('');
+}
+
+/**
+ * Portada, 640 × 520: póster del estado final de la portada 3D (src/scene/cafecito-scene.ts): platón ovalado de
+ * esmalte avena con hilo caramelo, la taza encima con el corazón de latte art espolvoreado de canela y un cuernito
+ * recién horneado a un lado, con vapor. Es lo primero que se pinta (LCP) y el respaldo sin JS, con reduced-motion,
+ * sin WebGL2 o en equipos muy modestos. Cuando el canvas 3D dibuja su primer cuadro, todo el grupo `data-cup` se
+ * desvanece. Decorativa.
  */
 export function heroSvg(): string {
   const heart = 'M0 36C-50 6 -48 -36 -20 -36C-8 -36 0 -28 0 -20C0 -28 8 -36 20 -36C48 -36 50 6 0 36Z';
+  // granos de canela dentro del corazón (prueba de corazón implícito, sin clipPath: rasteriza más barato)
+  const rnd = seeded(2610);
+  let dust = '', n = 0;
+  while (n < 120) {
+    const x = (rnd() - 0.5) * 92, y = rnd() * 70 - 34;
+    const u = x / 46, v = -(y - 6) / 38, q = u * u + v * v - 1;
+    if (q * q * q - u * u * v * v * v > -0.02) continue;
+    dust += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(0.7 + rnd() * 1.1)}"/>`;
+    n++;
+  }
   return `<svg viewBox="0 0 640 520" role="presentation" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">` +
-    `<defs><clipPath id="cr-coffee"><ellipse cx="300" cy="300" rx="158" ry="96"/></clipPath></defs>` +
-    `<circle cx="320" cy="290" r="225" fill="${K.caramel}"/><circle cx="320" cy="290" r="175" fill="${K.gold}"/>` +
+    `<g data-cup="">` +
     `<g stroke="${K.roast}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">` +
-    /* plato y taza (vista desde arriba) */
-    `<ellipse cx="320" cy="320" rx="262" ry="150" fill="${K.terracotta}"/><ellipse cx="320" cy="316" rx="214" ry="118" fill="${K.blush}"/>` +
-    `<path d="M476 270c46 -14 70 32 34 54c-12 8 -30 12 -46 10" fill="none" stroke-width="14"/><path d="M476 270c46 -14 70 32 34 54c-12 8 -30 12 -46 10" fill="none" stroke="${K.milk}" stroke-width="5"/>` +
-    `<ellipse cx="300" cy="300" rx="190" ry="118" fill="${K.milk}"/>` +
-    `<ellipse cx="300" cy="300" rx="164" ry="102" fill="${K.caramel}" stroke-width="4"/>` +
-    `<ellipse cx="300" cy="300" rx="158" ry="96" fill="${K.brown}" stroke="none"/>` +
-    /* leche y corazón: estado final por defecto */
-    `<g clip-path="url(#cr-coffee)" stroke="none"><ellipse class="cr-pool" data-pr="pool" cx="300" cy="300" rx="148" ry="88" fill="${K.foam}"/></g>` +
-    `<g transform="translate(300 300) scale(1.45 0.95)">` +
-    `<path data-pr="heart-fill" d="${heart}" fill="${K.milk}" stroke="none"/>` +
-    `<path data-pr="heart-line" d="${heart}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" fill="none" stroke="${K.caramel}" stroke-width="3"/></g>` +
-    /* chorro y jarra: apagados en el estado final */
-    `<path data-pr="stream" d="M276 82C282 150 296 210 300 296" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="-1" fill="none" stroke="${K.milk}" stroke-width="12"/>` +
-    `<g data-pr="jug" opacity="0"><g transform="translate(336 80) rotate(-28)"><path d="M-52 -30h70c6 0 10 4 10 10v62c0 12 -8 20 -20 20h-40c-12 0 -20 -8 -20 -20z" fill="${K.sage}"/><path d="M-52 -30l-14 -8l8 18" fill="${K.sage}"/><path d="M28 -14c24 0 24 38 0 38" fill="none"/></g></g>` +
+    /* platón ovalado: canto, ala con hilo caramelo y fondo */
+    `<ellipse cx="320" cy="312" rx="300" ry="168" fill="#d9c6a6"/>` +
+    `<ellipse cx="320" cy="304" rx="296" ry="162" fill="#efe4d0"/>` +
+    `<ellipse cx="320" cy="306" rx="270" ry="144" fill="none" stroke="${K.caramel}" stroke-width="3"/>` +
+    `<ellipse cx="320" cy="310" rx="236" ry="122" fill="#e7d9c0" stroke="#d2bd99" stroke-width="3"/>` +
+    /* taza directo en el platón: cuerpo terracota, asa, labio crema y café */
+    `<g transform="translate(420 262) scale(0.62)">` +
+    `<ellipse cx="0" cy="40" rx="184" ry="128" fill="${K.terracotta}"/>` +
+    `<path d="M176 -30c46 -14 70 32 34 54c-12 8 -30 12 -46 10" fill="none" stroke-width="14"/><path d="M176 -30c46 -14 70 32 34 54c-12 8 -30 12 -46 10" fill="none" stroke="${K.terracotta}" stroke-width="5"/>` +
+    `<ellipse cx="0" cy="0" rx="190" ry="118" fill="${K.milk}"/>` +
+    `<ellipse cx="0" cy="0" rx="164" ry="102" fill="${K.caramel}" stroke-width="4"/>` +
+    `<ellipse cx="0" cy="0" rx="158" ry="96" fill="${K.brown}" stroke="none"/>` +
+    `<ellipse cx="0" cy="0" rx="148" ry="88" fill="${K.foam}" stroke="none" opacity="0.35"/>` +
+    /* corazón terminado, espolvoreado de canela */
+    `<g transform="scale(2.05 1.3)">` +
+    `<path d="${heart}" fill="${K.milk}" stroke="none"/>` +
+    `<g data-dust="" fill="#8b4a2b" stroke="none"><path d="${heart}" opacity="0.14"/><g opacity="0.75">${dust}</g></g>` +
+    `<path d="${heart}" fill="none" stroke="${K.caramel}" stroke-width="3"/></g></g>` +
+    /* cuernito recién horneado */
+    `<g transform="translate(176 326) scale(1.2)" stroke-width="3">${croissantSvg()}</g>` +
     `</g>` +
-    `<g fill="none" stroke="${K.cream}" stroke-width="6" stroke-linecap="round"><path class="cr-steam" d="M214 214q-14 -18 0 -34t0 -32" opacity="0.7"/><path class="cr-steam cr-d2" d="M388 212q-14 -18 0 -34t0 -32" opacity="0.7"/></g>` +
-    `<g transform="translate(86 440) rotate(-24)"><ellipse rx="24" ry="16" fill="${K.brown}" stroke="${K.roast}" stroke-width="3"/><path d="M-19 0q10 -12 19 0t19 0" fill="none" stroke="${K.gold}" stroke-width="3" stroke-linecap="round"/></g>` +
-    `<g transform="translate(566 120) rotate(28)"><ellipse rx="20" ry="13" fill="${K.brown}" stroke="${K.roast}" stroke-width="3"/><path d="M-15 0q8 -10 15 0t15 0" fill="none" stroke="${K.gold}" stroke-width="3" stroke-linecap="round"/></g>` +
+    `<g fill="none" stroke="${K.cream}" stroke-width="6" stroke-linecap="round"><path class="cr-steam" d="M384 186q-14 -18 0 -34t0 -32" opacity="0.7"/><path class="cr-steam cr-d2" d="M456 184q-14 -18 0 -34t0 -32" opacity="0.7"/>` +
+    `<path class="cr-steam cr-d2" d="M176 250q-10 -13 0 -25t0 -24" stroke-width="5" opacity="0.45"/></g>` +
+    `</g>` +
     `</svg>`;
 }
 

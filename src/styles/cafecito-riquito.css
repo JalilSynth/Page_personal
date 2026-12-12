@@ -71,7 +71,7 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .cr-foot .fine { font-size: 0.9rem; }
 
 /* portada: pizarra oscura */
-.hero { background: var(--ink); color: #f7efe2; padding-block: clamp(2rem, 5vw, 4rem); overflow: hidden; }
+.hero { background: var(--ink); color: #f7efe2; padding-block: clamp(2rem, 5vw, 4rem); overflow: clip; } /* clip y no hidden: hidden rompería el sticky de la portada */
 .hero .wrap { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 56rem) { .hero .wrap { grid-template-columns: 1.1fr 0.9fr; } }
 .cr .hero h1 em { color: var(--gold); white-space: nowrap; }
@@ -79,7 +79,6 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
 .cr .hero .btn { box-shadow: 0 4px 0 #0e0704; border-color: #f7efe2; }
 .hero__note { margin-top: 1.25rem; font-size: 0.95rem; color: #ddcfbd; }
-.cr-pool { transform-box: fill-box; transform-origin: center; }
 .hero__art svg { display: block; width: min(100%, 32rem); height: auto; margin-inline: auto; }
 .hero__copy > * { animation: cr-in 520ms var(--ease) both; }
 .hero__copy > :nth-child(2) { animation-delay: 70ms; } .hero__copy > :nth-child(3) { animation-delay: 140ms; } .hero__copy > :nth-child(4) { animation-delay: 210ms; } .hero__copy > :nth-child(5) { animation-delay: 280ms; }
@@ -95,8 +94,36 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .steam { position: absolute; top: 0.15rem; left: calc(1.25rem + 1rem); display: flex; gap: 0.4rem; pointer-events: none; }
 .steam i { display: block; width: 3px; height: 0.9rem; border-radius: 99px; background: var(--muted); opacity: 0; transform-origin: 50% 100%; animation: cr-wisp 3.6s ease-in-out infinite; }
 .steam i:nth-child(2) { animation-delay: -1.2s; height: 1.1rem; } .steam i:nth-child(3) { animation-delay: -2.4s; }
+.steam.is-io:not(.is-on) i { animation-play-state: paused; } /* el script lo pausa fuera de pantalla */
 @keyframes cr-wisp { 0% { opacity: 0; transform: translateY(6px) scaleY(0.6); } 40% { opacity: 0.28; } 100% { opacity: 0; transform: translateY(-6px) scaleY(1.1); } }
 @media (scripting: none) { .steam i { animation: none; opacity: 0.18; } }
+
+/* Portada 3D (2026-12-12): el canvas cubre exactamente al póster SVG y se funde encima cuando ya dibujó su primer
+   cuadro (.is-3d); entonces se desvanece el póster entero. Sin JS, con
+   reduced-motion o sin WebGL2 no hay canvas y el póster muestra el corazón terminado. */
+.hero__art { position: relative; }
+.cr-canvas { position: absolute; top: 0; left: 50%; display: block; width: min(100%, 32rem); height: auto; aspect-ratio: 640 / 520; transform: translateX(-50%); opacity: 0; transition: opacity 450ms ease-out; pointer-events: none; }
+/* El póster se desvanece entero (el <svg>, capa propia: solo compositor) y luego se oculta: así no se vuelve a
+   rasterizar a cada cuadro de la transición ni al terminar. */
+.hero__art > svg { transition: opacity 450ms ease-out, visibility 0s linear 0s; }
+.hero__art.is-3d .cr-canvas { opacity: 1; }
+.hero__art.is-3d > svg { opacity: 0; visibility: hidden; transition: opacity 450ms ease-out, visibility 0s linear 450ms; will-change: opacity; }
+/* Con el 3D a la vista el vapor del póster se detiene: sus trazos SVG no van en el compositor y, animados, harían
+   que la página pintara un cuadro tras otro aunque el póster ya no se vea. El 3D tiene su propio vapor. */
+.hero__art.is-3d .cr-steam { animation: none; }
+@media (scripting: none) { .hero__art > svg { opacity: 1; visibility: visible; } .cr-canvas { display: none; } }
+
+/* Portada fija mientras se vierte la leche: la celda (.hero__pin) es alta y el arte se queda pegado arriba (celular:
+   debajo del texto; escritorio: centrado, junto con el texto). Solo con JS y movimiento permitido, desde el primer
+   pintado (sin saltos); el script pone .cr-flat si no habrá 3D (poca memoria, Save-Data, sin WebGL2). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero:not(.cr-flat) .hero__pin { align-self: stretch; min-height: 175svh; }
+  .hero:not(.cr-flat) .hero__art { position: sticky; top: calc(var(--samplebar-h, 2.25rem) + 1rem); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 56rem) {
+  .hero:not(.cr-flat) .hero__copy { position: sticky; align-self: start; }
+  .hero:not(.cr-flat) .hero__copy, .hero:not(.cr-flat) .hero__art { top: max(calc(var(--samplebar-h, 2.25rem) + 1rem), calc(50svh - 13rem)); }
+}
 
 /* propuesta y pasos */
 .points, .steps { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
