@@ -1,0 +1,58 @@
+/**
+ * Lo que un reclutador ve sin hacer scroll (plan docs/plans/2026-12-12-mejoras-venta.md):
+ * los dos botones (proyectos y contacto) caben en la primera pantalla en móvil y escritorio,
+ * la disponibilidad y los perfiles viven dentro de la placa del hero, y cada página fija
+ * tiene su propia meta description.
+ */
+import { expect, test } from '@playwright/test';
+import { LANGS, ui, type Lang } from '../src/i18n/ui';
+import { pageDescription, type FixedPage } from '../src/lib/meta';
+
+const pre = (l: Lang) => (l === 'en' ? '' : `/${l}`);
+
+for (const lang of LANGS) {
+  test(`${lang}: los botones de proyectos y contacto quedan en la primera pantalla`, async ({ page }) => {
+    await page.goto(`${pre(lang)}/`);
+    const vh = page.viewportSize()!.height;
+    const ctas = page.locator('.hero__plate .ctas a');
+    await expect(ctas).toHaveCount(2);
+    await expect(ctas.nth(0)).toHaveAttribute('href', lang === 'en' ? '/projects' : `/${lang}/projects`);
+    await expect(ctas.nth(1)).toHaveAttribute('href', lang === 'en' ? '/contact' : `/${lang}/contact`);
+    for (const a of await ctas.all()) {
+      const b = (await a.boundingBox())!;
+      expect(b.y + b.height, `${lang}: botón bajo el pliegue`).toBeLessThanOrEqual(vh);
+    }
+  });
+
+  test(`${lang}: disponibilidad y perfiles dentro de la placa del hero`, async ({ page }) => {
+    await page.goto(`${pre(lang)}/`);
+    const status = page.locator('.hero__plate [data-open]');
+    await expect(status).toBeVisible();
+    await expect(status).toContainText(ui[lang]['home.open']);
+    await expect(status.locator(`a[href^="https://github.com/"][rel~="me"]`)).toBeVisible();
+    await expect(status.locator('a[href*="linkedin.com/in/"][rel~="me"]')).toBeVisible(); // site.ts usa import.meta.env: no se importa en e2e
+    // ya no hay una franja aparte con el mismo texto debajo del hero
+    await expect(page.getByText(ui[lang]['home.open'], { exact: false })).toHaveCount(1);
+  });
+
+  test(`${lang}: cada página fija tiene su propia meta description`, async ({ page }) => {
+    const seen = new Set<string>();
+    await page.goto(`${pre(lang)}/`);
+    seen.add((await page.locator('meta[name="description"]').getAttribute('content'))!);
+    for (const p of ['about', 'projects', 'now', 'contact'] as FixedPage[]) {
+      await page.goto(`${pre(lang)}/${p}`);
+      const d = await page.locator('meta[name="description"]').getAttribute('content');
+      expect(d).toBe(pageDescription(lang, p));
+      expect(await page.locator('meta[property="og:description"]').getAttribute('content')).toBe(d);
+      seen.add(d!);
+    }
+    expect(seen.size).toBe(5);
+  });
+}
+
+test('escritorio: la disponibilidad también se ve sin scroll (inglés)', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en móvil van primero los botones');
+  await page.goto('/');
+  const b = (await page.locator('.hero__plate [data-open]').boundingBox())!;
+  expect(b.y + b.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+});

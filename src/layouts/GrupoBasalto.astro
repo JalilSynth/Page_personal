@@ -4,6 +4,8 @@
  * sin el cromo de UNSC ni el de Tierra Alta o Clínica Alba. Trae la SampleBar fija, cabecera, pie,
  * botón flotante de WhatsApp (número de ejemplo) y el script de filtros y cotización simulada.
  */
+import { ogSampleKey, ogUrl } from '../lib/og';
+import { allOgCards } from '../lib/og-data';
 import '../styles/demo-shell.css';
 import '../styles/grupo-basalto.css';
 import SampleBar from '../components/SampleBar.astro';
@@ -14,6 +16,9 @@ import { ADDRESS, BASE, PHONE_TEXT, SITE_NAME, WHATSAPP } from '../lib/grupo-bas
 interface Props { title: string; description: string; jsonld?: object[]; current?: 'inicio' | 'proyectos' | 'cotizacion' }
 const { title, description, jsonld = [], current = 'inicio' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site!).href;
+// Tarjeta para redes de esta muestra (src/lib/og.ts), generada en el build.
+const ogImage = new URL(ogUrl(ogSampleKey('grupo-basalto')), Astro.site!).href;
+const ogAlt = (await allOgCards())[ogSampleKey('grupo-basalto')]!.alt;
 const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
 const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sitio de ejemplo de Grupo Basalto.')}`;
 ---
@@ -31,6 +36,14 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sit
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_MX" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="preload" href={b800} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={b400} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

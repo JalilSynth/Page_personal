@@ -4,6 +4,8 @@
  * lila, acentos cian y magenta; Barlow Condensed para títulos y Lexend para texto (sin Fraunces). Trae la
  * SampleBar fija, cabecera, pie con el aviso de marca ficticia y el script de la escena (chunk propio).
  */
+import { ogSampleKey, ogUrl } from '../lib/og';
+import { allOgCards } from '../lib/og-data';
 import '../styles/demo-shell.css';
 import '../styles/ultraviola.css';
 import SampleBar from '../components/SampleBar.astro';
@@ -15,6 +17,9 @@ import { BASE, SITE_NAME } from '../lib/ultraviola';
 interface Props { title: string; description: string; preload?: string }
 const { title, description, preload } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site!).href;
+// Tarjeta para redes de esta muestra (src/lib/og.ts), generada en el build.
+const ogImage = new URL(ogUrl(ogSampleKey('ultraviola')), Astro.site!).href;
+const ogAlt = (await allOgCards())[ogSampleKey('ultraviola')]!.alt;
 const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
 ---
 <!doctype html>
@@ -31,6 +36,14 @@ const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_MX" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="preload" href={fDisplay} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fText} as="font" type="font/woff2" crossorigin />
     {preload && <link rel="preload" href={preload} as="image" type="image/avif" fetchpriority="high" />}

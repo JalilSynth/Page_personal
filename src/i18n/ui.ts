@@ -78,6 +78,9 @@ const en = {
     'about.experience.body':
       'Anti-money-laundering and financial-risk modeling; data platforms on Snowflake (medallion architecture, dynamic data masking, role-based access); distributed processing with PySpark; Azure Machine Learning, AI Foundry and OpenAI Service.',
     'about.stack': 'Stack',
+    'about.stack.data': 'Data & ML',
+    'about.stack.platforms': 'Platforms',
+    'about.stack.engineering': 'Engineering',
     'about.languages': 'Languages',
     'about.languages.body': 'Spanish (native) · English (C1) · German (B1)',
     'about.cv': 'CV (PDF) coming soon',
@@ -254,6 +257,9 @@ const es: UIDict = {
     'about.experience.body':
       'Modelado de prevención de lavado de dinero (AML) y riesgo financiero; plataformas de datos en Snowflake (arquitectura medallion, enmascaramiento dinámico, acceso por roles); procesamiento distribuido con PySpark; Azure Machine Learning, AI Foundry y OpenAI Service.',
     'about.stack': 'Stack',
+    'about.stack.data': 'Datos y ML',
+    'about.stack.platforms': 'Plataformas',
+    'about.stack.engineering': 'Ingeniería',
     'about.languages': 'Idiomas',
     'about.languages.body': 'Español (nativo) · Inglés (C1) · Alemán (B1)',
     'about.cv': 'CV (PDF) muy pronto',

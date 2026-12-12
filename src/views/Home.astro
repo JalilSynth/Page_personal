@@ -7,6 +7,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { meanLongitude } from '../lib/sky';
+import { links } from '../lib/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -39,6 +40,14 @@ const labels = {
           <Button3D href={href(lang, '/projects')}>{t('home.cta.projects')}</Button3D>
           <Button3D href={href(lang, '/contact')} variant="outline">{t('home.cta.contact')}</Button3D>
         </div>
+        <!-- Disponibilidad y perfiles dentro de la placa: lo primero que ve un reclutador (plan 2026-12-12-mejoras-venta). -->
+        <p class="status hud hud--text" data-open>
+          <span class="dot" aria-hidden="true"></span>{t('home.open')}
+          <span class="profiles">
+            <a href={links.github} rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>
+            {links.linkedin && <a href={links.linkedin} rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>}
+          </span>
+        </p>
       </div>
       <dl class="hero__hud hud">
         <div><dt>{t('hero.hud.date')}</dt><dd><b data-r="date">{iso}</b></dd></div>
@@ -50,10 +59,6 @@ const labels = {
         <div class="live"><dt>{t('hero.hud.event')}</dt><dd><b data-r="event">—</b></dd></div>
       </dl>
     </div>
-  </section>
-
-  <section class="wrap open" aria-label={t('home.open')}>
-    <p class="hud hud--text"><span class="dot" aria-hidden="true"></span> {t('home.open')}</p>
   </section>
 
   <section class="wrap block">
@@ -136,15 +141,24 @@ const labels = {
   .hero__hud { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); background: var(--color-bg); padding: var(--space-2) var(--space-3); justify-self: start; border: 1px solid var(--color-line); }
   .hero__hud div { display: flex; gap: var(--space-2); }
   .hero__hud dd { margin: 0; }
-  .open { margin-top: var(--space-6); }
+  .status { margin-top: var(--space-6); color: var(--color-text-2); text-wrap: pretty; }
   .dot { display: inline-block; width: 8px; height: 8px; background: var(--color-success); margin-right: var(--space-2); }
+  .profiles { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-1); }
+  .profiles a { display: inline-flex; align-items: center; min-height: 24px; text-transform: uppercase; letter-spacing: 0.08em; }
   .block { margin-top: var(--space-16); }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
   .head a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; min-height: 44px; display: inline-flex; align-items: center; }
   .grid { display: grid; gap: var(--space-6); list-style: none; padding: 0; margin: 0; }
   @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } .grid li:first-child { grid-column: 1 / -1; } }
   @media (min-width: 1024px) { .hero__plate { padding: var(--space-12); } }
-  @media (max-width: 767px) { .hero__inner { padding-top: 330px; } }
+  @media (max-width: 767px) {
+    .hero__inner { padding-top: 330px; }
+    /* Móvil: los botones suben antes del párrafo para quedar en la primera pantalla (390 × 844). */
+    .hero__plate { display: flex; flex-direction: column; }
+    .hero__plate .ctas { order: 1; margin-top: var(--space-6); }
+    .hero__plate .lead { order: 2; margin-top: var(--space-6); }
+    .hero__plate .status { order: 3; }
+  }
   .now { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); max-width: var(--measure); }
   .now li { padding-left: var(--space-6); position: relative; }
   .now li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 10px; height: 2px; background: var(--color-accent); }
