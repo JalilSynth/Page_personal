@@ -2,7 +2,8 @@
 /**
  * Figura «máquina de pronóstico» de la división Datos e IA (estilo Anatomy: una idea técnica
  * dibujada como máquina con piezas rotuladas). SVG propio, tema oscuro, solo tokens UNSC.
- * El flujo se anima con CSS (stroke-dashoffset) y se queda quieto con prefers-reduced-motion.
+ * El flujo se anima con CSS (stroke-dashoffset) solo mientras la figura se ve, y se queda quieto con
+ * prefers-reduced-motion.
  */
 import { href } from '../i18n/utils';
 import { anatomyT } from '../i18n/components';
@@ -86,6 +87,17 @@ const rows = Array.from({ length: 5 }, (_, k) => ({ y: 252 + k * 12, trainW: 120
     </p>
   </figcaption>
 </figure>
+<script>
+  // Rendimiento móvil (2026-12-12): stroke-dashoffset no se anima en el compositor, así que el
+  // flujo pedía estilo, pintura y raster en el hilo principal en cada cuadro aunque la figura
+  // estuviera fuera de la pantalla (en móvil queda abajo del pliegue). Solo corre mientras se ve;
+  // a la vista es la misma animación de siempre. Sin JS corre siempre, como antes.
+  for (const fig of document.querySelectorAll<HTMLElement>('figure.anat')) {
+    fig.dataset.flow = 'off';
+    if (!('IntersectionObserver' in window)) { fig.dataset.flow = 'on'; continue; }
+    new IntersectionObserver(([e]) => { if (e) fig.dataset.flow = e.isIntersecting ? 'on' : 'off'; }, { rootMargin: '64px 0px' }).observe(fig);
+  }
+</script>
 <style>
   .anat { margin: 0; display: grid; gap: var(--space-4); max-width: 26rem; }
   svg { display: block; width: 100%; height: auto; }
@@ -112,6 +124,7 @@ const rows = Array.from({ length: 5 }, (_, k) => ({ y: 252 + k * 12, trainW: 120
   .links a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (prefers-reduced-motion: no-preference) {
     .flow { animation: flow 1.6s linear infinite; }
+    .anat[data-flow='off'] .flow { animation-play-state: paused; }
   }
   @keyframes flow { to { stroke-dashoffset: -24; } }
 </style>
