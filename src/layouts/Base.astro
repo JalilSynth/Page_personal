@@ -7,6 +7,8 @@ import { useT, stripLang, href } from '../i18n/utils';
 import { LANGS, type Lang } from '../i18n/ui';
 import { htmlLang, ogLocale } from '../i18n/bundle';
 import { graph, type PageKind } from '../lib/jsonld';
+import { ogKey, ogUrl } from '../lib/og';
+import { allOgCards } from '../lib/og-data';
 // Fuentes de arriba del pliegue: precargadas para que el texto no se recorra al cambiar
 // de la fuente de respaldo (CLS). Son los mismos archivos que importa global.css.
 import fontDisplay from '@fontsource/saira-condensed/files/saira-condensed-latin-700-normal.woff2?url';
@@ -25,9 +27,11 @@ const desc = description ?? t('meta.description');
 const path = stripLang(Astro.url.pathname);
 const site = Astro.site!;
 const canonical = new URL(paths?.[lang] ?? href(lang, path), site).href;
-// Tarjeta para redes (1200×630, nombre y rol), una por idioma: scripts/og-images.mjs.
-const ogImage = new URL(`/og/${lang}.png`, site).href;
-const ogAlt = `Jalil Muñoz Robles · ${t('meta.role')}`;
+// Tarjeta para redes (1200×630), una por página y por idioma, generada en el build
+// (src/lib/og.ts y src/pages/og/[...card].png.ts). Sin tarjeta propia, la del inicio del idioma.
+const og = ogKey(lang, Astro.url.pathname);
+const ogImage = new URL(ogUrl(og), site).href;
+const ogAlt = (await allOgCards())[og]!.alt;
 // JSON-LD: Person, WebSite y esta página en un solo grafo con @id estables (src/lib/jsonld.ts).
 const jsonld = graph({
   kind,

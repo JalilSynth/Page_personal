@@ -12,7 +12,7 @@ type L = 'en' | 'es';
 const LS: L[] = ['en', 'es'];
 const url = (lang: L, path: string) => `${ORIGIN}${href(lang, path)}`;
 
-export interface LlmsProject { title: string; tagline: Record<L, string>; stack: string[]; links: { kind: string; url: string }[] }
+export interface LlmsProject { title: string | Record<L, string>; tagline: Record<L, string>; stack: string[]; links: { kind: string; url: string }[] }
 export interface LlmsService { slug: string; title: Record<L, string>; tagline: Record<L, string> }
 
 const profiles = () =>
@@ -87,7 +87,7 @@ export function llmsFullTxt(projects: LlmsProject[], services: LlmsService[]): s
       `### ${t['projects.title']} (${url(lang, '/projects')})`,
       ...projects.map((p) => {
         const more = p.links.map((l) => l.url).join(', ');
-        return `- ${p.title}: ${p.tagline[lang]} Stack: ${p.stack.join(', ')}.${more ? ` Links: ${more}` : ''}`;
+        return `- ${typeof p.title === 'string' ? p.title : p.title[lang]}: ${p.tagline[lang]} Stack: ${p.stack.join(', ')}.${more ? ` Links: ${more}` : ''}`;
       }),
       '',
       `### ${t['services.title']} (${url(lang, '/services')})`,

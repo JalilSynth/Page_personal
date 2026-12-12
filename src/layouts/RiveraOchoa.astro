@@ -5,6 +5,8 @@
  * botón flotante de WhatsApp (número de ejemplo) y el script de calculadoras y agenda simuladas y el de movimiento sobrio (línea de tiempo y tarjetas del blog). La maqueta 3D (hero y gráficas de la
  * calculadora) es un chunk aparte que rivera-ochoa-3d.ts pide después de `load`.
  */
+import { ogSampleKey, ogUrl } from '../lib/og';
+import { allOgCards } from '../lib/og-data';
 import '../styles/demo-shell.css';
 import '../styles/rivera-ochoa.css';
 import SampleBar from '../components/SampleBar.astro';
@@ -16,6 +18,9 @@ import { ADDRESS, BASE, PHONE_TEXT, SITE_NAME, WHATSAPP } from '../lib/rivera-oc
 interface Props { title: string; description: string; jsonld?: object[]; current?: 'inicio' | 'calculadora' | 'blog' | 'asesoria'; type?: 'website' | 'article' }
 const { title, description, jsonld = [], current = 'inicio', type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site!).href;
+// Tarjeta para redes de esta muestra (src/lib/og.ts), generada en el build.
+const ogImage = new URL(ogUrl(ogSampleKey('rivera-ochoa')), Astro.site!).href;
+const ogAlt = (await allOgCards())[ogSampleKey('rivera-ochoa')]!.alt;
 const fullTitle = `${title} · ${SITE_NAME} (sitio de muestra)`;
 const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sitio de ejemplo de Rivera & Ochoa.')}`;
 ---
@@ -33,6 +38,14 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sit
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_MX" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="preload" href={c700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={s400} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

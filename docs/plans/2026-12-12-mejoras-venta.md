@@ -2,7 +2,11 @@
 
 - Fecha: 2026-12-12 · Rama propuesta: `mejoras-venta`
 - Origen: encargo de auditoría (reclutador técnico, SEO de nombre propio, rendimiento, accesibilidad, i18n y embudo de servicios).
+<<<<<<< main
 - Estado: auditoría hecha; 4 puntos construidos en la copia de trabajo (sin git ni deploy). El resto espera a Jalil.
+=======
+- Estado: auditoría hecha; puntos 1–4 (ronda 1) y 13 y 15 (ronda 2) construidos en la copia de trabajo (sin git ni deploy). El 12 se prototipó y **no se entrega** (ver §9). El resto espera a Jalil.
+>>>>>>> mejoras-venta
 - Capturas: `referencias/capturas/mejoras-venta/` (sitio en vivo `home-*` y build local `despues-home-*`, a 390 y 1280 px, en/es).
 - Regla de todo el plan: no se inventan datos, métricas, logros ni testimonios. Lo que no está en el repo se pregunta.
 
@@ -101,10 +105,17 @@ Impacto y esfuerzo: A = alto, M = medio, B = bajo. «Jalil» = necesita informac
 | 9 | Retrato en Sobre mí y en `Person.image` | M | B | **Sí**: ¿me mandas una foto que te guste para el sitio? | Pendiente (desde 2026-12-04) |
 | 10 | Enlace para agendar llamada (Cal.com gratis) en Contacto y Servicios | M | B | **Sí**: ¿quieres agenda pública? ¿Con qué cuenta? | Pendiente |
 | 11 | Experiencia con contexto (empresa o sector, fechas, alcance) en Sobre mí | A | B | **Sí**: ¿puedo nombrar la empresa del trabajo de AML/riesgo y las fechas? | Pendiente |
+<<<<<<< main
 | 12 | TBT del inicio en móvil (≥ 3.6 s en laboratorio) | A | M | **Sí**: ¿aceptas que en móvil la escena 3D arranque al primer toque o scroll y que antes se vea el póster? | Pendiente |
 | 13 | OG image por página (Proyectos, Servicios, cada servicio) | M | M | No | Siguiente |
 | 14 | Línea discreta «¿Buscas un sitio o un modelo para tu negocio? → Servicios» en el inicio | M | B | No (copy nuevo en 5 idiomas: conviene que Jalil lo revise) | Siguiente |
 | 15 | Títulos de proyectos bilingües (PINN y Diplomado) | B | B | No | Siguiente |
+=======
+| 12 | TBT del inicio en móvil (≥ 3.6 s en laboratorio) | A | M→A | **Sí**: el póster actual no coincide con la escena 3D (§9); ¿aceptas un cambio visible póster→3D o prefieres invertir en un póster nuevo? | Prototipado, no entregado |
+| 13 | OG image por página (inicio, Sobre mí, Proyectos, Servicios, Contacto, muestras) en los 5 idiomas, más una por muestra | M | M | No | **Hecho** (ronda 2) |
+| 14 | Línea discreta «¿Buscas un sitio o un modelo para tu negocio? → Servicios» en el inicio | M | B | No (copy nuevo en 5 idiomas: conviene que Jalil lo revise) | Siguiente |
+| 15 | Títulos de proyectos traducidos (PINN y Diplomado) | B | B | No | **Hecho** (ronda 2) |
+>>>>>>> mejoras-venta
 
 Y una pregunta de copy: la línea de disponibilidad dice «ciencia de datos y ML», pero la página Ahora y CONTEXTO.md también mencionan AI Engineer. ¿La cambio a «ciencia de datos, ML e ingeniería de IA»?
 
@@ -114,3 +125,28 @@ Y una pregunta de copy: la línea de disponibilidad dice «ciencia de datos y ML
 - **Sitemap** (`src/lib/sitemap-filter.ts` en `astro.config.mjs`): de 157 a 147 URLs.
 - **Stack de Sobre mí**: claves `about.stack.data|platforms|engineering` en los 5 idiomas.
 - Pruebas: `src/lib/meta.test.ts`, `src/lib/sitemap-filter.test.ts`, `e2e/home-venta.spec.ts` (nuevo) y una aserción más en `e2e/seo.spec.ts`.
+<<<<<<< main
+=======
+
+## 9. Ronda 2 (2026-12-12)
+
+### 13 · Tarjeta OG por página — hecho
+38 PNG de 1200×630 generados en el build (`src/pages/og/[...card].png.ts`): inicio, Sobre mí, Proyectos, Servicios (también la usan las páginas de cada servicio), Contacto e índice de muestras en los 5 idiomas, y una por cada uno de los 8 sitios de muestra (español, usada en todas sus subpáginas). Mismo diseño que el script anterior; el texto se dibuja como trazos con las fuentes Saira (fontkitten) y se rasteriza con sharp, así que no necesita navegador en CI ni en el deploy. Solo textos ya publicados en el sitio. Detalle en `docs/features/2026-12-12-og-por-pagina.md`.
+
+### 15 · Títulos traducidos — hecho
+`title` de `projects` acepta texto (nombre propio) u objeto por idioma. PINN: «Captación de agua atmosférica con PINN» (es, el nombre del repo), «Captação de água atmosférica com PINNs», «Captage de l’eau atmosphérique avec des PINN», «Atmosphärische Wassergewinnung mit PINNs». Diplomado: «Diplomado en Machine Learning · UAEMex» en es, pt, fr y de (nombre propio, como ya lo usan sus taglines).
+
+### 12 · Arranque diferido del hero 3D — prototipado, no entregado
+- **Póster vs. primer cuadro 3D** (`referencias/capturas/mejoras-venta/hero-{m,d}-{poster,3d}.png`): no coinciden. El póster SVG usa otra proyección (oblicua, fuera de escala) que la cámara en perspectiva de three.js: en móvil el Sol está a la derecha en el póster y centrado en 3D, con otro tamaño; los planetas caen en otros lugares, el póster no tiene las órbitas grandes ni la textura de granulación, y las rocas son otras. `?still=1` es la escena 3D sin animación, no una imagen; en `public/` no hay ningún still. Un still prerenderizado tampoco serviría: el encuadre se recalcula según la proporción de la ventana y los planetas cambian con la fecha.
+- Hoy ese cambio ya ocurre (fundido de 600 ms entre ~1 y 2 s tras `load`). Diferirlo a 4 s o al primer gesto haría que el visitante mire el póster más tiempo y vea el salto con más claridad. Por la regla del encargo, no se entrega.
+- **Lo que daría**, medido con un prototipo temporal (primer gesto o 4 s; revertido, no queda en el código). Lighthouse móvil, 3 corridas, mismo build:
+
+| | Perf | LCP | TBT | TTI |
+|---|---|---|---|---|
+| Antes 1 / 2 / 3 | 67 / 68 / 69 | 1 439 / 1 436 / 1 435 ms | 14 790 / 11 144 / 8 818 ms | — |
+| Prototipo 1 / 2 / 3 | 70 / 75 / 70 | 1 435 / 1 445 / 1 290 ms | 2 989 / 1 342 / 3 931 ms | 3 989 / 2 308 / 4 893 ms |
+
+  El TBT baja porque el montaje de three.js sale de la ventana que mide Lighthouse; el usuario lo sigue pagando después (a los 4 s o durante su primer scroll). Lo que queda es una tarea «Unattributable» de 1.6 a 4 s cerca de los 700 ms que no es del hero: aparece también en Sobre mí (~1 s) y probablemente es estilo, layout y pintura (póster SVG con cientos de nodos y `backdrop-filter` en la placa). Aun así el inicio no llega a 90.
+- **Opciones para Jalil:** (a) aceptar un cambio visible póster→3D a cambio de ~10 s menos de TBT en laboratorio; (b) rehacer el póster con la misma proyección y encuadre que la escena (calculado en el navegador antes del primer cuadro: trabajo mediano-grande); (c) diferir solo en móvil con `Save-Data` o `deviceMemory ≤ 4`, donde el póster se queda; (d) atacar primero la tarea temprana de ~1–4 s (pintura del póster y desenfoque), que también pesa en las demás páginas.
+- ¿Móvil o también escritorio? Solo móvil (`max-width: 767px` o `pointer: coarse`): en escritorio la escena es parte de la identidad, Lighthouse de escritorio no estrangula la CPU y el salto se notaría más en pantalla grande; la ganancia está en móvil.
+>>>>>>> mejoras-venta

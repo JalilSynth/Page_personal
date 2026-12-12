@@ -80,3 +80,5 @@
 - 2026-12-12 · mejoras-venta · Meta description propia en Sobre mí, Proyectos, Ahora y Contacto (nombre + rol + párrafo de la página) en los 5 idiomas (`src/lib/meta.ts`).
 - 2026-12-12 · mejoras-venta · Sitemap sin las páginas noindex de contacto enviado/error y 404 (157 → 147 URLs; `src/lib/sitemap-filter.ts`).
 - 2026-12-12 · mejoras-venta · Sobre mí: nombres de los grupos del stack traducidos en los 5 idiomas (antes fijos en inglés). Ficha `docs/features/2026-12-12-mejoras-venta.md`.
+- 2026-12-12 · og-por-pagina · Tarjeta OG por página y por idioma generada en el build (inicio, Sobre mí, Proyectos, Servicios, Contacto e índice de muestras ×5 idiomas, más una por cada muestra: 38 PNG). Texto en trazos con fontkitten y PNG con sharp; se retira `scripts/og-images.mjs`. Ficha `docs/features/2026-12-12-og-por-pagina.md`.
+- 2026-12-12 · mejoras-venta · Títulos de proyecto traducidos: PINN («Captación de agua atmosférica con PINN» y equivalentes) y Diplomado («Diplomado en Machine Learning · UAEMex»); `title` acepta texto u objeto por idioma.

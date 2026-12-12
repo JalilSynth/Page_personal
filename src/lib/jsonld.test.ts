@@ -115,4 +115,13 @@ describe('llms.txt', () => {
     expect(s).toContain('[Pronóstico](https://mrjalil.com/es/services/forecasting)');
     expect(s).toContain('UAEMex');
   });
+
+  it('llms-full.txt usa el título traducido cuando el proyecto lo tiene', () => {
+    const s = llmsFullTxt(
+      [{ title: { en: 'Atmospheric water harvesting with PINNs', es: 'Captación de agua atmosférica con PINN' }, tagline: { en: 'PINNs.', es: 'PINN.' }, stack: ['Python'], links: [] }],
+      [],
+    );
+    expect(s).toContain('- Atmospheric water harvesting with PINNs: PINNs. Stack: Python.');
+    expect(s).toContain('- Captación de agua atmosférica con PINN: PINN. Stack: Python.');
+  });
 });

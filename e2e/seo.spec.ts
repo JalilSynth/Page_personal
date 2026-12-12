@@ -6,6 +6,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { htmlLang } from '../src/i18n/bundle';
 import { LANGS, ui, type Lang } from '../src/i18n/ui';
+import { samples } from '../src/lib/samples';
 
 const pre = (l: Lang) => (l === 'en' ? '' : `/${l}`);
 type Node = { '@type': string; '@id': string; [k: string]: unknown };
@@ -52,6 +53,54 @@ for (const lang of LANGS) {
     expect(web.mainEntity).toEqual({ '@id': 'https://mrjalil.com/#person' });
   });
 }
+
+const pngSize = async (request: import('@playwright/test').APIRequestContext, url: string) => {
+  const res = await request.get(new URL(url).pathname);
+  expect(res.status(), url).toBe(200);
+  expect(res.headers()['content-type']).toContain('image/png');
+  const png = await res.body();
+  return [png.readUInt32BE(16), png.readUInt32BE(20)];
+};
+
+// Tarjeta OG por página (plan 2026-12-12-mejoras-venta): Sobre mí, Proyectos, Servicios, Contacto e índice de muestras.
+for (const lang of LANGS) {
+  test(`${lang}: cada página fija lleva su propia tarjeta OG`, async ({ page, request }) => {
+    const pages: [string, string][] = [
+      ['/about', 'about'],
+      ['/projects', 'projects'],
+      ['/services', 'services'],
+      ['/services/forecasting', 'services'],
+      ['/contact', 'contact'],
+      [lang === 'es' ? '/muestras' : '/samples', 'samples'],
+    ];
+    const seen = new Set<string>();
+    for (const [path, card] of pages) {
+      await page.goto(`${pre(lang)}${path}`);
+      const img = await meta(page, 'meta[property="og:image"]');
+      expect(img).toBe(`https://mrjalil.com/og/${lang}/${card}.png`);
+      expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
+      expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
+      expect((await meta(page, 'meta[property="og:image:alt"]'))?.length).toBeGreaterThan(10);
+      if (!seen.has(img!)) expect(await pngSize(request, img!)).toEqual([1200, 630]);
+      seen.add(img!);
+    }
+    expect(seen.size).toBe(5);
+  });
+}
+
+test('cada sitio de muestra lleva su tarjeta OG en todas sus páginas', async ({ page, request }) => {
+  for (const s of samples) {
+    await page.goto(s.url);
+    const img = await meta(page, 'meta[property="og:image"]');
+    expect(img).toBe(`https://mrjalil.com/og/es/samples/${s.slug}.png`);
+    expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
+    expect(await meta(page, 'meta[property="og:image:alt"]')).toContain(s.name);
+    expect(await pngSize(request, img!)).toEqual([1200, 630]);
+  }
+  // una subpágina usa la misma tarjeta que la portada de su muestra
+  await page.goto('/es/muestras/tierra-alta/carrito');
+  expect(await meta(page, 'meta[property="og:image"]')).toBe('https://mrjalil.com/og/es/samples/tierra-alta.png');
+});
 
 test('las demás páginas tienen su WebPage sin apuntar a la persona', async ({ page }) => {
   await page.goto('/es/services');
