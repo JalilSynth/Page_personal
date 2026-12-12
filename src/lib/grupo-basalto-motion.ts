@@ -1,7 +1,7 @@
 /**
  * Lógica pura del movimiento de «Grupo Basalto» (sitio de muestra): avance de la obra según el scroll,
- * tramos de cada etapa, contadores y FLIP del portafolio. Sin DOM ni Astro: la usan el chunk perezoso
- * del cliente y las pruebas.
+ * tramos, nombre de la etapa, contadores y FLIP del portafolio. Sin DOM ni Astro: la usan el chunk perezoso
+ * del cliente y las pruebas. El calendario de la obra 3D vive en grupo-basalto-obra.ts.
  */
 export const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
 
@@ -14,31 +14,13 @@ export function scrollProgress(top: number, height: number, vh: number): number 
   return clamp01((vh * 0.9 - top) / height);
 }
 
-/** Tramo local 0..1 de `p` entre `from` y `to` (para encadenar etapas). */
+/** Tramo local 0..1 de `p` entre `from` y `to` (para encadenar etapas y niveles). */
 export function segment(p: number, from: number, to: number): number {
   if (to <= from) return p >= to ? 1 : 0;
   return clamp01((p - from) / (to - from));
 }
 
-export interface BuildStages { terrain: number; cols: number; slabs: number; skin: number; glass: number; crane: number; swing: number }
-
-/** Etapas de la obra a partir del avance: terreno → estructura (columnas, losas) → fachada y vidrio. */
-export function stagesAt(p: number): BuildStages {
-  const q = clamp01(p);
-  // El brazo de la grúa se mece mientras se construye y queda en reposo (0°) al terminar.
-  const swing = q >= 1 ? 0 : Math.sin(q * Math.PI * 4) * 3.5 * (1 - q);
-  return {
-    terrain: segment(q, 0, 0.22),
-    cols: segment(q, 0.12, 0.45),
-    slabs: segment(q, 0.3, 0.65),
-    skin: segment(q, 0.6, 0.88),
-    glass: segment(q, 0.72, 1),
-    crane: segment(q, 0.05, 0.3),
-    swing: Math.round(swing * 100) / 100,
-  };
-}
-
-/** Nombre de la etapa dominante, para resaltar el paso de la lista. */
+/** Nombre de la etapa dominante, para resaltar el paso de la lista (acabados = fachada y vidrio). */
 export function stageName(p: number): 'terreno' | 'estructura' | 'acabados' {
   return p < 0.2 ? 'terreno' : p < 0.62 ? 'estructura' : 'acabados';
 }

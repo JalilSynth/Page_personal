@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ADDRESS, PHONE_TEXT, WHATSAPP, contractorJsonLd, faq, faqJsonLd, llmsTxt, projectBySlug, projectJsonLd, projects, quality, services, stats, yearsOf } from './grupo-basalto';
-import { projectSvg, heroSvg } from './grupo-basalto-art';
-import { countAt, flipDelta, formatCount, orderProjects, parseCount, scrollProgress, segment, stageName, stagesAt } from './grupo-basalto-motion';
+import { buildSvg, projectSvg, heroSvg } from './grupo-basalto-art';
+import { countAt, flipDelta, formatCount, orderProjects, parseCount, scrollProgress, segment, stageName } from './grupo-basalto-motion';
 import { estimate, matchesProject, money, validM2 } from './grupo-basalto-logic';
 
 describe('filtros del portafolio', () => {
@@ -59,7 +59,7 @@ describe('contenido ficticio y seguro', () => {
   });
   it('llms.txt marca EJEMPLO', () => expect(llmsTxt('https://x.test')).toContain('EJEMPLO'));
   it('SVG sin style en línea (CSP) y con ids únicos por proyecto', () => {
-    const svgs = [heroSvg(), ...projects.map(projectSvg)];
+    const svgs = [heroSvg(), buildSvg(), ...projects.map(projectSvg)];
     expect(svgs.every((s) => !/\sstyle=/.test(s))).toBe(true);
     const ids = svgs.flatMap((s) => [...s.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     expect(new Set(ids).size).toBe(ids.length);
@@ -79,21 +79,6 @@ describe('movimiento: avance de la obra', () => {
     expect(segment(0.1, 0.2, 0.6)).toBe(0);
     expect(segment(0.4, 0.2, 0.6)).toBeCloseTo(0.5);
     expect(segment(0.9, 0.2, 0.6)).toBe(1);
-  });
-  it('las etapas son monótonas y terminan en el estado final con la grúa en reposo', () => {
-    let prev = stagesAt(0);
-    expect(prev.terrain).toBe(0);
-    expect(prev.skin).toBe(0);
-    for (let i = 1; i <= 100; i++) {
-      const s = stagesAt(i / 100);
-      for (const k of ['terrain', 'cols', 'slabs', 'skin', 'glass', 'crane'] as const) expect(s[k]).toBeGreaterThanOrEqual(prev[k]);
-      prev = s;
-    }
-    expect(stagesAt(1)).toEqual({ terrain: 1, cols: 1, slabs: 1, skin: 1, glass: 1, crane: 1, swing: 0 });
-    expect(stagesAt(7)).toEqual(stagesAt(1));
-  });
-  it('la grúa se mece poco', () => {
-    for (let i = 0; i <= 100; i++) expect(Math.abs(stagesAt(i / 100).swing)).toBeLessThanOrEqual(3.5);
   });
   it('nombra la etapa', () => {
     expect(stageName(0)).toBe('terreno');

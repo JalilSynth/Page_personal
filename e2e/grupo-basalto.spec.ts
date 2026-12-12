@@ -8,6 +8,14 @@ const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const motionReady = (page: Page) => expect(page.locator('body')).toHaveAttribute('data-motion', 'ready');
 const names = (page: Page) => page.locator('[data-list] > [data-project]:not([hidden]) h2').allTextContents();
 
+/** Rutas pedidas por la página (para saber si se bajó el chunk 3D). */
+const watch = (page: Page) => {
+  const paths: string[] = [];
+  page.context().on('request', (r) => paths.push(new URL(r.url()).pathname));
+  return paths;
+};
+const is3dChunk = (p: string) => /grupo-basalto-obra|WebGLRenderer/.test(p); // escena y núcleo de three.js
+
 /** Pone el scroll para que la sección de la obra tenga el avance `p` (0..1), igual que scrollProgress(). */
 const scrollBuildTo = (page: Page, p: number) =>
   page.evaluate((p) => {
@@ -17,14 +25,23 @@ const scrollBuildTo = (page: Page, p: number) =>
   }, p);
 
 test.describe('Grupo Basalto: movimiento', () => {
-  test('la obra se levanta con el scroll y termina en el edificio completo', async ({ page }) => {
-    // render por defecto (el HTML, antes de que entre el movimiento): edificio terminado
+  test('obra 3D: el canvas entra sobre el póster y el scroll arma el edificio por etapas', async ({ page }) => {
+    test.setTimeout(90_000);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    const paths = watch(page);
+    // render por defecto (el HTML, antes de que entre el movimiento): póster del edificio terminado
     const html = await (await page.request.get(GB)).text();
     expect(html).toMatch(/data-build-progress="1"/);
     await page.goto(GB);
     const sec = page.locator('[data-build]');
     await expect(page.locator('.build__fig svg')).toHaveAttribute('aria-hidden', 'true');
     await motionReady(page);
+    await expect(sec).toHaveAttribute('data-render', '3d', { timeout: 60_000 });
+    await page.locator('.build__fig').scrollIntoViewIfNeeded();
+    await expect(page.locator('.build__fig.is-3d')).toHaveCount(1, { timeout: 30_000 });
+    await expect(page.locator('.build__fig canvas')).toHaveAttribute('aria-hidden', 'true');
+    expect(paths.some(is3dChunk)).toBe(true);
     const progress = async () => Number(await sec.getAttribute('data-build-progress'));
     await scrollBuildTo(page, 0.02);
     await expect.poll(progress).toBeLessThan(0.1);
@@ -33,11 +50,37 @@ test.describe('Grupo Basalto: movimiento', () => {
     await expect.poll(progress).toBeGreaterThan(0.35);
     expect(await progress()).toBeLessThan(0.65);
     await expect(sec).toHaveAttribute('data-stage', 'estructura');
-    expect(await page.locator('.build__fig').evaluate((el) => Number(el.style.getPropertyValue('--b-glass')))).toBeLessThan(1);
     await scrollBuildTo(page, 1);
     await expect.poll(progress).toBeGreaterThan(0.98);
     await expect(sec).toHaveAttribute('data-stage', 'acabados');
-    await expect(page.locator('.build__fig')).toHaveCSS('--b-skin', '1');
+    await expect(page.locator('.build__steps li[data-s="acabados"]')).toHaveText('Fachada y vidrio');
+    expect(errors).toEqual([]);
+  });
+
+  test('obra 3D: celular de gama media (4 GB, 4 núcleos) sí monta la escena', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 4 });
+      Object.defineProperty(navigator, 'deviceMemory', { get: () => 4 });
+    });
+    await page.goto(GB);
+    await expect(page.locator('[data-build]')).toHaveAttribute('data-render', '3d', { timeout: 60_000 });
+    await page.locator('.build__fig').scrollIntoViewIfNeeded();
+    await expect(page.locator('.build__fig.is-3d')).toHaveCount(1, { timeout: 30_000 });
+  });
+
+  test('obra 3D: gama muy baja (2 GB) se queda con el póster y no pide el chunk 3D', async ({ page }) => {
+    const paths = watch(page);
+    await page.addInitScript(() => Object.defineProperty(navigator, 'deviceMemory', { get: () => 2 }));
+    await page.goto(GB);
+    await motionReady(page);
+    const sec = page.locator('[data-build]');
+    await expect(sec).toHaveAttribute('data-render', 'static');
+    await expect(page.locator('.build__fig canvas')).toHaveCount(0);
+    await scrollBuildTo(page, 0.3);
+    await expect(sec).toHaveAttribute('data-build-progress', '1');
+    await expect(page.locator('.build__fig svg')).toBeVisible();
+    expect(paths.some(is3dChunk)).toBe(false);
   });
 
   test('portafolio: el filtro dispara FLIP y el orden final es el correcto', async ({ page }) => {
@@ -83,9 +126,10 @@ test.describe('Grupo Basalto: movimiento', () => {
     await expect(page.getByRole('heading', { name: /Lo que dirían nuestros clientes/ }).locator('.ejemplo')).toHaveText('Ejemplo');
   });
 
-  test('axe AA con el movimiento cargado', async ({ page }) => {
+  test('axe AA con el movimiento y la escena 3D cargados', async ({ page }) => {
     await page.goto(GB);
     await motionReady(page);
+    await expect(page.locator('[data-build]')).toHaveAttribute('data-render', '3d', { timeout: 60_000 });
     const r = await new AxeBuilder({ page }).withTags(tags).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
@@ -94,15 +138,18 @@ test.describe('Grupo Basalto: movimiento', () => {
 test.describe('Grupo Basalto: prefers-reduced-motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('inicio: todo en su estado final, sin chunk de movimiento', async ({ page }) => {
+  test('inicio: todo en su estado final, sin chunk de movimiento ni chunk 3D', async ({ page }) => {
+    const paths = watch(page);
     await page.goto(GB);
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
     const sec = page.locator('[data-build]');
     await scrollBuildTo(page, 0.1);
     await expect(sec).toHaveAttribute('data-build-progress', '1');
     await expect(sec).not.toHaveAttribute('data-stage', /.+/);
-    await expect(page.locator('.bs-glass.k0')).toHaveCSS('opacity', '1');
-    await expect(page.locator('.bs-skin.k5').first()).toHaveCSS('opacity', '1');
+    await expect(page.locator('.build__fig svg')).toBeVisible();
+    await expect(page.locator('.build__fig canvas')).toHaveCount(0);
+    await page.waitForTimeout(1500);
+    expect(paths.some(is3dChunk)).toBe(false);
     await page.locator('.stats').scrollIntoViewIfNeeded();
     await expect(page.locator('.stats .num')).toHaveText(['120,000', '18', '64']);
   });
@@ -119,12 +166,13 @@ test.describe('Grupo Basalto: prefers-reduced-motion', () => {
 test.describe('Grupo Basalto: sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('inicio: edificio terminado y cifras finales en el HTML', async ({ page }) => {
+  test('inicio: póster del edificio terminado y cifras finales en el HTML', async ({ page }) => {
     await page.goto(GB);
     await expect(page.locator('[data-build]')).toHaveAttribute('data-build-progress', '1');
+    await expect(page.locator('[data-build]')).not.toHaveAttribute('data-render', /.+/);
     await expect(page.locator('.build__fig svg')).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('.build__fig path.bs-col')).toHaveCount(5);
-    await expect(page.locator('.bs-glass.k5')).toHaveCSS('opacity', '1');
+    await expect(page.locator('.build__fig svg')).toBeVisible();
+    await expect(page.locator('.build__fig canvas')).toHaveCount(0);
     await expect(page.locator('.stats .num')).toHaveText(['120,000', '18', '64']);
     await expect(page.getByRole('heading', { name: 'El edificio se levanta mientras bajas' })).toBeVisible();
   });
