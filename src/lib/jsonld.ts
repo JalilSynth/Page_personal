@@ -90,7 +90,38 @@ export function webpage(p: PageInfo) {
   };
 }
 
-/** Grafo completo de una página. */
-export function graph(p: PageInfo) {
-  return { '@context': 'https://schema.org', '@graph': [person(p), website(), webpage(p)] };
+/** Grafo completo de una página. `extra`: nodos propios de la página (p. ej. un Service), al final. */
+export function graph(p: PageInfo, extra: Record<string, unknown>[] = []) {
+  return { '@context': 'https://schema.org', '@graph': [person(p), website(), webpage(p), ...extra] };
+}
+
+export interface ServiceInfo {
+  /** URL canónica absoluta de la ficha del servicio. */
+  url: string;
+  name: string;
+  description: string;
+  serviceType: string;
+  inLanguage: string;
+  audience: readonly string[];
+  image?: string;
+}
+
+/**
+ * Nodo Service de una ficha sin precios (no lleva `offers`): lo da Jalil (Person) y se describe en la
+ * WebPage de la misma URL. Lo usa la ficha de Inmuebles dinámicos.
+ */
+export function service(s: ServiceInfo) {
+  return {
+    '@type': 'Service',
+    '@id': `${s.url}#service`,
+    name: s.name,
+    description: s.description,
+    serviceType: s.serviceType,
+    url: s.url,
+    inLanguage: s.inLanguage,
+    provider: { '@id': PERSON_ID },
+    mainEntityOfPage: { '@id': `${s.url}#webpage` },
+    audience: s.audience.map((audienceType) => ({ '@type': 'Audience', audienceType })),
+    ...(s.image ? { image: s.image } : {}),
+  };
 }

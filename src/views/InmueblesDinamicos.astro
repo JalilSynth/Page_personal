@@ -1,0 +1,161 @@
+---
+/**
+ * Ficha de «Inmuebles dinámicos» (/services/inmuebles-dinamicos, 5 idiomas). Página propia y no una entrada
+ * de la colección `services`: este servicio es solo vitrina + demo (sin paquetes ni precios, que el esquema
+ * de la colección exige). Contacto con el flujo de siempre: /contact?service=inmuebles-dinamicos.
+ * Textos en src/i18n/inmuebles.ts. Póster: render de Blender → AVIF/WebP con astro:assets.
+ */
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button3D from '../components/Button3D.astro';
+import { useT, href } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { htmlLang } from '../i18n/bundle';
+import { inmuebles, INMUEBLES_DEMO, INMUEBLES_PAGE, INMUEBLES_SLUG, INMUEBLES_SOURCES as SRC } from '../i18n/inmuebles';
+import { service } from '../lib/jsonld';
+import poster from '../assets/inmuebles/sala-comedor.png';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const T = inmuebles[lang];
+const site = Astro.site!;
+const url = new URL(href(lang, INMUEBLES_PAGE), site).href;
+const demo = href(lang, INMUEBLES_DEMO);
+const contact = `${href(lang, '/contact')}?${new URLSearchParams({ service: INMUEBLES_SLUG })}`;
+const ogPath = '/og/inmuebles-dinamicos.png';
+const jsonld = service({
+  url,
+  name: T.page.title,
+  description: T.meta.description,
+  serviceType: T.schema.serviceType,
+  inLanguage: htmlLang[lang],
+  audience: T.schema.audience,
+  image: new URL(ogPath, site).href,
+});
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base lang={lang} title={T.meta.title} description={T.meta.description} image={{ path: ogPath, alt: T.meta.ogAlt }} graphExtra={[jsonld]}>
+  <div class="wrap page">
+    <p class="crumb"><a href={href(lang, '/services')}>← {t('services.back')}</a></p>
+    <p class="eyebrow">{T.page.eyebrow}</p>
+    <h1>{T.page.title}</h1>
+    <p class="lead prose-ui">{T.page.lead}</p>
+
+    <figure class="poster plate">
+        <Picture
+          src={poster}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1152px) 72rem, calc(100vw - 3rem)"
+          alt={T.page.posterAlt}
+          width={1280}
+          height={720}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      <figcaption class="hud hud--text">{T.page.posterCaption}</figcaption>
+    </figure>
+    <div class="actions" data-light>
+      <Button3D href={demo} variant="accent">{T.page.openDemo}</Button3D>
+      <Button3D href={contact} variant="outline">{T.page.contact}</Button3D>
+    </div>
+    <p class="note">{T.page.demoNewTab}</p>
+
+    <section aria-labelledby="s-what">
+      <h2 id="s-what">{T.what.title}</h2>
+      <div class="prose-ui">{T.what.body.map((p) => <p>{p}</p>)}</div>
+    </section>
+
+    <section aria-labelledby="s-who">
+      <h2 id="s-who">{T.who.title}</h2>
+      <ul class="who">
+        {T.who.items.map((w) => (
+          <li class="plate">
+            <h3>{w.t}</h3>
+            <p>{w.d}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="s-how">
+      <h2 id="s-how">{T.how.title}</h2>
+      <ol class="flow">
+        {T.how.steps.map((s, i) => (
+          <li>
+            <p class="hud code">{pad(i + 1)}</p>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="s-demo">
+      <h2 id="s-demo">{T.demo.title}</h2>
+      <p class="prose-ui">{T.demo.intro}</p>
+      <ul class="list">{T.demo.items.map((x) => <li>{x}</li>)}</ul>
+      <p data-light class="again"><Button3D href={demo} variant="accent">{T.page.openDemo}</Button3D></p>
+    </section>
+
+    <section aria-labelledby="s-limits">
+      <h2 id="s-limits">{T.limits.title}</h2>
+      <ul class="list">{T.limits.items.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <section aria-labelledby="s-credits" class="credits">
+      <h2 id="s-credits">{T.credits.title}</h2>
+      <dl class="prose-ui">
+        <dt>{T.credits.planLabel}</dt>
+        <dd>
+          {T.credits.plan}
+          <br /><a href={SRC.swissDoi} rel="noopener noreferrer">doi.org/10.5281/zenodo.7070952</a>{' · '}<a href={SRC.ccBy} rel="license noopener noreferrer">CC BY 4.0</a>
+        </dd>
+        <dt>{T.credits.furnitureLabel}</dt>
+        <dd>
+          {T.credits.furniture}
+          <br /><a href={SRC.polyHaven} rel="noopener noreferrer">polyhaven.com</a>{' · '}<a href={SRC.cc0} rel="license noopener noreferrer">CC0 1.0</a>
+        </dd>
+      </dl>
+    </section>
+
+    <section class="cta plate" aria-labelledby="s-cta">
+      <h2 id="s-cta">{T.cta.title}</h2>
+      <p class="prose-ui">{T.cta.body}</p>
+      <p data-light><Button3D href={contact} variant="accent">{T.cta.button}</Button3D></p>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-12); }
+  .page > section { margin-top: var(--space-16); }
+  .page > section > h2 { margin-bottom: var(--space-4); }
+  .crumb { margin: 0 0 var(--space-6); }
+  .crumb a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
+  .poster { margin: var(--space-8) 0 0; padding: 0; overflow: hidden; }
+  .poster :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .poster figcaption { margin: 0; padding: var(--space-3) var(--space-4); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-6); }
+  .note { margin: var(--space-3) 0 0; color: var(--color-text-2); font-size: 0.9375rem; }
+  .who { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+  @media (min-width: 860px) { .who { grid-template-columns: repeat(3, 1fr); } }
+  .who li { padding: var(--space-6); }
+  .who h3, .flow h3 { margin: 0 0 var(--space-2); }
+  .who p, .flow p { margin: 0; color: var(--color-text-2); }
+  .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-6); }
+  @media (min-width: 860px) { .flow { grid-template-columns: repeat(3, 1fr); } }
+  .flow li { border-top: 2px solid var(--color-accent); padding-top: var(--space-4); }
+  .flow .code { margin: 0 0 var(--space-2); color: var(--color-accent); }
+  .list { margin: var(--space-4) 0 0; padding-left: 1.1rem; display: grid; gap: var(--space-2); max-width: var(--measure); }
+  .again { margin-top: var(--space-6); }
+  .credits dl { margin: 0; }
+  .credits dt { font-weight: 600; margin-top: var(--space-4); }
+  .credits dd { margin: var(--space-1) 0 0; color: var(--color-text-2); }
+  .cta { padding: var(--space-8) var(--space-6); max-width: 44rem; }
+  .cta h2 { margin-bottom: var(--space-3); }
+  .cta p[data-light] { margin-top: var(--space-6); }
+</style>

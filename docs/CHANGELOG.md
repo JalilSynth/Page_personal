@@ -80,3 +80,4 @@
 - 2026-12-12 · mejoras-venta · Meta description propia en Sobre mí, Proyectos, Ahora y Contacto (nombre + rol + párrafo de la página) en los 5 idiomas (`src/lib/meta.ts`).
 - 2026-12-12 · mejoras-venta · Sitemap sin las páginas noindex de contacto enviado/error y 404 (157 → 147 URLs; `src/lib/sitemap-filter.ts`).
 - 2026-12-12 · mejoras-venta · Sobre mí: nombres de los grupos del stack traducidos en los 5 idiomas (antes fijos en inglés). Ficha `docs/features/2026-12-12-mejoras-venta.md`.
+- 2026-12-12 · inmuebles-dinamicos · Servicio nuevo «Inmuebles dinámicos»: ficha `/services/inmuebles-dinamicos` y demo `/demos/inmuebles-dinamicos` en los 5 idiomas (recorrido 3D desde un plano DXF; three del sitio, sin CDN; GLB 4.1 → 2.6 MB con meshopt y WebP; controles táctiles con joystick y dos dedos; atribución Swiss Dwellings CC BY 4.0 y Poly Haven CC0). Ficha `docs/features/2026-12-12-inmuebles-dinamicos.md`.

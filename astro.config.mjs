@@ -5,6 +5,23 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { inSitemap } from './src/lib/sitemap-filter.ts';
 
+/**
+ * El visor de Inmuebles dinámicos (src/scene/inmuebles-visor.ts) importa de 'three/src/Three.js' y usa
+ * addons (GLTFLoader, PointerLockControls, OrbitControls, RoomEnvironment) que importan 'three'. Solo para
+ * esos addons, 'three' se resuelve a la misma copia de src/ para no meter dos three.js en el chunk.
+ * Ningún otro módulo del sitio usa estos addons; KTX2Loader y el resto siguen con 'three'.
+ */
+const INMUEBLES_ADDONS = /three[\\/]examples[\\/]jsm[\\/](loaders[\\/]GLTFLoader|controls[\\/](PointerLock|Orbit)Controls|environments[\\/]RoomEnvironment|utils[\\/]BufferGeometryUtils)\.js(\?|$)/;
+/** @type {import('vite').Plugin} */
+const inmueblesThree = {
+  name: 'inmuebles-three',
+  enforce: 'pre',
+  resolveId(id, importer) {
+    if (id !== 'three' || !importer || !INMUEBLES_ADDONS.test(importer)) return null;
+    return this.resolve('three/src/Three.js', importer, { skipSelf: true });
+  },
+};
+
 export default defineConfig({
   site: 'https://mrjalil.com',
   trailingSlash: 'ignore',
@@ -38,5 +55,5 @@ export default defineConfig({
     },
   },
   markdown: { syntaxHighlight: false }, // Shiki usa estilos en línea incompatibles con la CSP; se decide en la fase de posts
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss(), inmueblesThree] },
 });

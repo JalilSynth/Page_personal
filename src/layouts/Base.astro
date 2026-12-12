@@ -17,8 +17,22 @@ import fontBodyBold from '@fontsource/saira/files/saira-latin-600-normal.woff2?u
  * `paths`: rutas por idioma cuando no siguen /<lang>/<ruta>. Si se da, el hreflang solo lista los
  * idiomas que trae (p. ej. créditos de muestras, que existen en en/es).
  */
-interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; paths?: Partial<Record<Lang, string>> | undefined; kind?: PageKind }
-const { lang, title, description, noindex = false, paths, kind = 'page' } = Astro.props;
+/**
+ * `image`: tarjeta para redes propia de la página (ruta absoluta en el sitio, 1200×630 PNG) y su texto
+ * alternativo; sin ella, la del idioma. `graphExtra`: nodos JSON-LD propios de la página (p. ej. Service),
+ * que se agregan al mismo @graph (un solo <script type="application/ld+json">).
+ */
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  paths?: Partial<Record<Lang, string>> | undefined;
+  kind?: PageKind;
+  image?: { path: string; alt: string };
+  graphExtra?: Record<string, unknown>[];
+}
+const { lang, title, description, noindex = false, paths, kind = 'page', image, graphExtra = [] } = Astro.props;
 const t = useT(lang);
 const fullTitle = title ? `${title} · Jalil Muñoz Robles` : t('meta.title');
 const desc = description ?? t('meta.description');
@@ -26,8 +40,8 @@ const path = stripLang(Astro.url.pathname);
 const site = Astro.site!;
 const canonical = new URL(paths?.[lang] ?? href(lang, path), site).href;
 // Tarjeta para redes (1200×630, nombre y rol), una por idioma: scripts/og-images.mjs.
-const ogImage = new URL(`/og/${lang}.png`, site).href;
-const ogAlt = `Jalil Muñoz Robles · ${t('meta.role')}`;
+const ogImage = new URL(image?.path ?? `/og/${lang}.png`, site).href;
+const ogAlt = image?.alt ?? `Jalil Muñoz Robles · ${t('meta.role')}`;
 // JSON-LD: Person, WebSite y esta página en un solo grafo con @id estables (src/lib/jsonld.ts).
 const jsonld = graph({
   kind,
@@ -38,7 +52,7 @@ const jsonld = graph({
   jobTitle: t('meta.role'),
   personDescription: t('meta.description'),
   image: ogImage,
-});
+}, graphExtra);
 const alternates = LANGS.filter((l) => !paths || paths[l]).map((l) => ({ l, url: new URL(paths?.[l] ?? href(l, path), site).href }));
 ---
 <!doctype html>

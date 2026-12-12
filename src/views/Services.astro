@@ -8,11 +8,15 @@ import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { getPublishedServices, groupByDivision } from '../lib/services';
 import { cheapest, cheapestAddon } from '../lib/pricing';
+import { inmuebles, INMUEBLES_PAGE } from '../i18n/inmuebles';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const groups = groupByDivision(await getPublishedServices());
 const pad = (n: number) => String(n).padStart(2, '0');
+// Tarjeta destacada de Inmuebles dinámicos (ficha propia, fuera de la colección: sin paquetes ni precios).
+// Sin encabezado propio para no mover el esquema de h2 por división del índice.
+const inm = inmuebles[lang];
 ---
 <Base lang={lang} title={t('services.title')} description={t('services.lead')}>
   <div class="wrap page">
@@ -20,6 +24,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <h1>{t('services.title')}</h1>
     <p class="lead prose-ui">{t('services.lead')}</p>
     <div class="tools"><CurrencyToggle lang={lang} /></div>
+
+    <div class="feat plate" data-feature="inmuebles-dinamicos">
+      <p class="hud feat__badge">{inm.card.badge}</p>
+      <p class="feat__title"><a href={href(lang, INMUEBLES_PAGE)}>{inm.page.title}</a></p>
+      <p class="feat__body">{inm.card.body}</p>
+    </div>
 
     {groups.map((g, i) => (
       <section class="div" aria-labelledby={`div-${g.division}`}>
@@ -62,6 +72,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .page { padding-top: var(--space-16); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
   .tools { margin-top: var(--space-8); min-height: 44px; }
+  .feat { position: relative; margin-top: var(--space-8); padding: var(--space-6); max-width: 44rem; border-left: 3px solid var(--color-accent); display: grid; gap: var(--space-2); }
+  .feat:focus-within { border-color: var(--color-primary); }
+  .feat p { margin: 0; }
+  .feat__badge { color: var(--color-accent); }
+  .feat__title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; }
+  .feat__title a { color: var(--color-text); text-decoration: none; }
+  .feat__title a::after { content: ''; position: absolute; inset: 0; }
+  .feat__title a:hover { color: var(--color-primary); }
+  .feat__body { color: var(--color-text-2); }
   .div { margin-top: var(--space-16); padding-top: var(--space-6); border-top: 1px solid var(--color-line-strong); }
   .div__top--fig { display: grid; gap: var(--space-8); }
   @media (min-width: 960px) { .div__top--fig { grid-template-columns: minmax(0, 1fr) 26rem; align-items: start; } }
