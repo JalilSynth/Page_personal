@@ -8,9 +8,20 @@ import { availabilityRatio, freeSlots, isoDate, nextDays } from '../lib/clinica-
 const form = document.querySelector<HTMLFormElement>('form[data-agenda]');
 if (form) init(form);
 
-/** El movimiento (trazos de íconos, recorrido, bandas) va en otro chunk y solo se pide después de `load`. */
+/**
+ * Recorrido 3D de la maqueta: respaldo fijo (el póster, sin pedir el chunk 3D) con movimiento reducido,
+ * Save-Data o gama muy baja (deviceMemory ≤ 2). No se mira hardwareConcurrency ni 4 GB: muchos celulares
+ * buenos reportan valores redondeados. La falta de WebGL2 la detecta el chunk de movimiento.
+ */
+const walkStage = document.querySelector<HTMLElement>('[data-walk]');
+if (walkStage) {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (nav.deviceMemory ?? 8) <= 2 || nav.connection?.saveData === true) walkStage.dataset.modo = 'fijo';
+}
+
+/** El movimiento (trazos de íconos, recorrido 3D, bandas) va en otro chunk y solo se pide después de `load`. */
 const motion = () => import('./clinica-alba-motion');
-if (document.querySelector('[data-draw], [data-ken]')) {
+if (document.querySelector('[data-draw], [data-walk]')) {
   const start = () => { void motion().then((m) => m.initMotion()); };
   if (document.readyState === 'complete') start();
   else addEventListener('load', () => (typeof requestIdleCallback === 'function' ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200)), { once: true });

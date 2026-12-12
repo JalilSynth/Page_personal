@@ -196,16 +196,30 @@ html { scroll-padding-bottom: 6rem; }
   .ca { padding-bottom: 0; } /* el espacio para el botón lo pone el pie, sin franja clara debajo */
 }
 
-/* Recorrido por los espacios (2026-12-11). Estado por defecto = estado final: sin JS, o con movimiento
-   reducido, la imagen se ve quieta y completa. El script solo le aplica un acercamiento muy lento
-   (transform) ligado al scroll; la ilustración o la <img> futura caen dentro de .space__media. */
+/* Espacios: ilustraciones fijas (o la <img> futura) dentro de .space__media. */
 .spaces { display: grid; gap: 2.5rem 2rem; }
 @media (min-width: 760px) { .spaces { grid-template-columns: repeat(3, 1fr); } }
 .space { margin: 0; }
-.space__media { aspect-ratio: 520 / 340; border-radius: 20px; overflow: hidden; background: var(--mist); contain: paint; }
-.space__media > svg, .space__media > img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.space__media { aspect-ratio: 520 / 340; border-radius: 20px; overflow: hidden; background: var(--mist); }
+.space__media > svg, .space__media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .space figcaption { margin-top: 0.85rem; font-size: 0.9375rem; color: var(--muted); max-width: 40ch; }
 .space figcaption strong { color: var(--teal-dark); font-weight: 800; }
+
+/* Recorrido 3D por la maqueta (2026-12-12). Estado por defecto = estado final: el póster SVG del consultorio.
+   El canvas (si hay 3D) se funde encima cuando ya pintó su primer cuadro (.is-3d); el tamaño no cambia (CLS 0). */
+.walk { margin: 0 0 clamp(2.5rem, 6vw, 3.5rem); }
+.walk__stage { position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: linear-gradient(#f6fbfa, var(--mist)); contain: paint; }
+.walk__stage > img, .walk__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.walk__stage > img { object-fit: cover; }
+.walk__canvas { opacity: 0; transition: opacity 600ms ease; }
+.walk__stage.is-3d .walk__canvas { opacity: 1; }
+.walk__stops { display: flex; gap: 0.5rem 1.25rem; flex-wrap: wrap; margin-top: 0.85rem; font-size: 0.9375rem; font-weight: 800; color: var(--muted); }
+.walk__stops li { padding-top: 0.4rem; border-top: 3px solid var(--mist-2); transition: color 300ms, border-color 300ms; }
+.walk:has([data-room="0"]) .walk__stops li:nth-child(1),
+.walk:has([data-room="1"]) .walk__stops li:nth-child(2),
+.walk:has([data-room="2"]) .walk__stops li:nth-child(3) { color: var(--teal-dark); border-color: var(--teal); }
+.walk figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 47.99rem) { .walk__stage { aspect-ratio: 4 / 3; } }
 
 /* Banda de disponibilidad de la agenda: scaleX de la razón libres/total (--r). Por defecto ya está llena
    a su razón; el script solo la anima desde 0 la primera vez que entra en vista. */
@@ -215,11 +229,13 @@ html { scroll-padding-bottom: 6rem; }
 .chip input:checked + span .band i { background: #d6ecea; }
 .agenda .hint { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
 
-/* Íconos de especialidad: los trazos se dibujan con stroke-dashoffset (script); por defecto se ven completos. */
+/* Íconos de especialidad: los trazos se dibujan con stroke-dashoffset (script); por defecto se ven completos.
+   Sin JS o con movimiento reducido, el recorrido se queda en su póster (el script tampoco monta el canvas). */
 @media (prefers-reduced-motion: reduce) {
-  .space__media > svg, .space__media > img { transform: none !important; }
+  .walk__canvas { display: none; }
+  .walk__stops li { transition: none; }
 }
 @media (scripting: none) {
-  .space__media > svg, .space__media > img { transform: none; }
+  .walk__canvas { display: none; }
   .chip .band i { transform: scaleX(var(--r, 1)); }
 }

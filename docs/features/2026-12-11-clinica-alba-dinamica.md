@@ -6,7 +6,7 @@ reutilizada: no
 ---
 ## Qué
 Movimiento calmado para «Clínica Alba» (en salud, menos es más; sin video):
-- **Recorrido por los espacios** (`#espacios` en la portada): recepción, consultorio y sala de espera, con ilustraciones por código y pie de texto. Un acercamiento muy lento (1.00 → 1.06, con un leve desplazamiento vertical) ligado al scroll mientras la imagen cruza la pantalla.
+- **Recorrido por los espacios** (`#espacios` en la portada): recepción, consultorio y sala de espera, con ilustraciones por código y pie de texto. ~~Acercamiento lento ligado al scroll~~: desde 2026-12-12 lo reemplaza el recorrido 3D por la maqueta (`2026-12-12-clinica-alba-3d.md`) y las ilustraciones quedan fijas.
 - **Banda de disponibilidad** en la agenda simulada: cada día del médico elegido lleva una banda que se llena con `transform: scaleX` (libres / total) al entrar en vista, una sola vez. El dato también va en texto para lectores de pantalla.
 - **Íconos de especialidad** que se dibujan con `stroke-dashoffset` al entrar en vista, una sola vez (el de medicina general pasó de relleno a contorno, como los demás).
 
