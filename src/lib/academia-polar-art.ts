@@ -1,49 +1,29 @@
 /**
- * Ilustraciones de «Academia Polar»: escena de portada con un osito polar, íconos de materia, marca y avatares de
- * profesores, todo dibujado a mano (por código). Propio, sin fotos. Colores en atributos (no en style) por la CSP.
- * Las clases pl-float / pl-bob / pl-spin las anima el CSS solo con transform y se apagan con prefers-reduced-motion.
+ * Ilustraciones de «Academia Polar»: fondo del hero (el osito es 3D, ver src/scene/polar-oso-scene.ts), íconos de
+ * materia, marca y avatares de profesores, todo dibujado a mano (por código). Propio, sin fotos. Colores en atributos (no en style) por la CSP.
+ * Las clases pl-float / pl-spin las anima el CSS solo con transform y se apagan con prefers-reduced-motion.
  */
 import type { Subject, Teacher } from './academia-polar';
 
 const K = { ink: '#1a1446', violet: '#5b2ee0', violetSoft: '#e9e1ff', pink: '#d11a5a', yellow: '#ffd23f', teal: '#0a7a76', blue: '#1f5fd1', orange: '#b8470a', cream: '#eef3fb', white: '#ffffff', ice: '#cfe6ff' };
 
-/** Portada, 640 × 520: osito polar con birrete rodeado de formas y símbolos de cada materia (decorativa). */
-export function heroSvg(): string {
+/**
+ * Fondo del hero, 600 × 720 (la proporción del osito 3D y de su póster): manchas violeta y los símbolos de cada materia
+ * flotando alrededor (decorativo). El osito va encima: póster de Cycles y, con 3D, el canvas.
+ */
+export function heroFondoSvg(): string {
   const star = (x: number, y: number, s: number, c: string, cls: string) => `<path class="${cls}" fill="${c}" d="M${x} ${y - s}l${s * 0.28} ${s * 0.72}l${s * 0.72} ${s * 0.28}l-${s * 0.72} ${s * 0.28}l-${s * 0.28} ${s * 0.72}l-${s * 0.28} -${s * 0.72}l-${s * 0.72} -${s * 0.28}l${s * 0.72} -${s * 0.28}z"/>`;
-  return `<svg viewBox="0 0 640 520" role="presentation" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">` +
-    `<path d="M70 300C40 180 140 60 290 50C440 40 590 120 590 280C590 430 470 490 320 490C170 490 100 420 70 300Z" fill="${K.violet}"/>` +
-    `<path d="M110 330C90 230 170 130 290 120C410 110 540 170 540 290C540 400 450 450 320 450C200 450 130 400 110 330Z" fill="${K.violetSoft}"/>` +
-    `<g stroke="${K.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">` +
-    /* cuerpo */
-    `<path d="M205 470C195 400 235 350 320 350C405 350 445 400 435 470Z" fill="${K.white}"/>` +
-    `<path d="M255 352C270 372 370 372 385 352L395 395C360 410 280 410 245 395Z" fill="${K.pink}"/>` +
-    `<path d="M370 380l22 50l-34 6l-12 -44z" fill="${K.pink}"/>` +
-    /* orejas y cabeza */
-    `<circle cx="248" cy="215" r="28" fill="${K.white}"/><circle cx="392" cy="215" r="28" fill="${K.white}"/>` +
-    `<circle cx="248" cy="217" r="12" fill="${K.ice}" stroke-width="3"/><circle cx="392" cy="217" r="12" fill="${K.ice}" stroke-width="3"/>` +
-    `<ellipse cx="320" cy="270" rx="95" ry="88" fill="${K.white}"/>` +
-    `<ellipse cx="320" cy="297" rx="40" ry="30" fill="${K.ice}" stroke-width="4"/>` +
-    `<path d="M308 284q12 -10 24 0q-12 12 -24 0z" fill="${K.ink}"/>` +
-    `<path d="M320 292v10M304 308q16 12 32 0" fill="none" stroke-width="4"/>` +
-    `<g class="pl-blink"><circle cx="285" cy="262" r="8" fill="${K.ink}"/><circle cx="355" cy="262" r="8" fill="${K.ink}"/></g>` +
-    `<circle cx="288" cy="259" r="2.5" fill="${K.white}" stroke="none"/><circle cx="358" cy="259" r="2.5" fill="${K.white}" stroke="none"/>` +
-    `<ellipse cx="262" cy="292" rx="12" ry="7" fill="${K.pink}" opacity="0.35" stroke="none"/><ellipse cx="378" cy="292" rx="12" ry="7" fill="${K.pink}" opacity="0.35" stroke="none"/>` +
-    /* birrete */
-    `<path d="M236 192L320 150L404 192L320 232Z" fill="${K.ink}"/>` +
-    `<path d="M270 212V238Q320 258 370 238V212L320 234Z" fill="${K.ink}"/>` +
-    `<path d="M404 192V236" fill="none" stroke="${K.yellow}"/><circle cx="404" cy="244" r="8" fill="${K.yellow}"/>` +
-    /* patas */
-    `<ellipse cx="262" cy="468" rx="36" ry="20" fill="${K.white}"/><ellipse cx="378" cy="468" rx="36" ry="20" fill="${K.white}"/>` +
-    `<path d="M246 470v-8M262 472v-8M278 470v-8M362 470v-8M378 472v-8M394 470v-8" fill="none" stroke-width="3"/>` +
-    `</g>` +
+  return `<svg viewBox="0 0 600 720" role="presentation" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">` +
+    `<path d="M40 380C10 210 130 70 300 60C470 50 590 170 585 360C580 560 470 670 300 668C140 666 70 560 40 380Z" fill="${K.violet}"/>` +
+    `<path d="M88 400C66 260 166 140 300 132C440 124 536 230 530 380C524 530 440 610 300 610C170 610 108 520 88 400Z" fill="${K.violetSoft}"/>` +
     /* símbolos flotantes */
     `<g stroke="${K.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">` +
-    `<g class="pl-float"><rect x="86" y="120" width="110" height="64" rx="18" fill="${K.yellow}"/><text x="150" y="162" font-family="Fredoka, system-ui, sans-serif" font-size="34" font-weight="700" fill="${K.ink}" stroke="none">x²</text></g>` +
-    `<g class="pl-float pl-d2"><rect x="470" y="96" width="112" height="60" rx="18" fill="${K.pink}"/><text x="494" y="138" font-family="Fredoka, system-ui, sans-serif" font-size="32" font-weight="700" fill="${K.white}" stroke="none">Hi!</text></g>` +
-    `<g class="pl-float pl-d3"><circle cx="548" cy="330" r="42" fill="${K.white}"/><circle cx="548" cy="330" r="7" fill="${K.blue}"/><g fill="none"><ellipse cx="548" cy="330" rx="34" ry="13"/><ellipse cx="548" cy="330" rx="34" ry="13" transform="rotate(60 548 330)"/><ellipse cx="548" cy="330" rx="34" ry="13" transform="rotate(120 548 330)"/></g></g>` +
-    `<g class="pl-float pl-d4"><path d="M92 360h38l-12 22v32q0 12 -12 12h-14q-12 0 -12 -12v-32z" fill="${K.teal}" transform="translate(-4 -4)"/><path d="M104 360v-18h14v18" fill="${K.white}" transform="translate(-4 -4)"/></g>` +
+    `<g class="pl-float"><rect x="18" y="128" width="110" height="64" rx="18" fill="${K.yellow}"/><text x="73" y="172" text-anchor="middle" font-family="Fredoka, system-ui, sans-serif" font-size="34" font-weight="700" fill="${K.ink}" stroke="none">x²</text></g>` +
+    `<g class="pl-float pl-d2"><rect x="470" y="70" width="112" height="60" rx="18" fill="${K.pink}"/><text x="526" y="112" text-anchor="middle" font-family="Fredoka, system-ui, sans-serif" font-size="32" font-weight="700" fill="${K.white}" stroke="none">Hi!</text></g>` +
+    `<g class="pl-float pl-d3"><circle cx="540" cy="470" r="42" fill="${K.white}"/><circle cx="540" cy="470" r="7" fill="${K.blue}"/><g fill="none"><ellipse cx="540" cy="470" rx="34" ry="13"/><ellipse cx="540" cy="470" rx="34" ry="13" transform="rotate(60 540 470)"/><ellipse cx="540" cy="470" rx="34" ry="13" transform="rotate(120 540 470)"/></g></g>` +
+    `<g class="pl-float pl-d4"><path d="M42 470h38l-12 22v32q0 12 -12 12h-14q-12 0 -12 -12v-32z" fill="${K.teal}"/><path d="M54 470v-18h14v18" fill="${K.white}"/></g>` +
     `</g>` +
-    star(500, 440, 22, K.yellow, 'pl-spin') + star(120, 250, 16, K.pink, 'pl-spin pl-d2') + star(560, 220, 14, K.violet, 'pl-spin pl-d3') + star(210, 90, 18, K.orange, 'pl-spin pl-d4') +
+    star(520, 620, 22, K.yellow, 'pl-spin') + star(90, 320, 16, K.pink, 'pl-spin pl-d2') + star(560, 260, 14, K.violet, 'pl-spin pl-d3') + star(200, 50, 18, K.orange, 'pl-spin pl-d4') +
     `</svg>`;
 }
 

@@ -583,7 +583,7 @@ test.describe('Academia Polar', () => {
   test('reduced-motion: sin animaciones ni transiciones', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(AP);
-    const names = await page.evaluate(() => ['.pl-float', '.pl-spin', '.pl-blink', '.hero__copy > p', '.btn', '.teacher__av'].map((s) => { const c = getComputedStyle(document.querySelector(s)!); return [c.animationName, c.transitionDuration]; }));
+    const names = await page.evaluate(() => ['.pl-float', '.pl-spin', '.hero__copy > p', '.btn', '.teacher__av'].map((s) => { const c = getComputedStyle(document.querySelector(s)!); return [c.animationName, c.transitionDuration]; }));
     for (const [a, t] of names) { expect(a).toBe('none'); expect(t).toBe('0s'); }
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.reload();
