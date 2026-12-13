@@ -9,7 +9,26 @@ const projects = defineCollection({
     order: z.number().int(),
     featured: z.boolean().default(false),
     status: z.enum(['building', 'active', 'research', 'production', 'completed', 'archived']),
-    kind: z.enum(['ml', 'physics', 'outreach', 'content']),
+    /** Familia para el filtro de Proyectos: agentes de IA, ML y datos, física, web y contenido. */
+    kind: z.enum(['agents', 'ml', 'physics', 'web', 'content']),
+    /**
+     * Evidencia para el caso de estudio: la cifra principal y la comparación contra baselines,
+     * copiadas tal cual del README del repo (nunca redondeadas ni inventadas).
+     */
+    evidence: z
+      .object({
+        /** Cifra grande (texto tal cual, p. ej. «0.587»). */
+        value: z.string(),
+        /** Qué mide la cifra, corto (p. ej. «Hit@5 en FinanceBench»). */
+        metric: t,
+        /** true si menos es mejor (errores). */
+        lowerBetter: z.boolean().default(false),
+        /** Barras de la gráfica; `ours` marca la del proyecto y `base` el baseline que se cita en el inicio. */
+        bars: z.array(z.object({ label: z.union([z.string(), t]), value: z.number(), ours: z.boolean().default(false), base: z.boolean().default(false) })).min(2),
+        /** De dónde sale (benchmark, tamaño, tabla del README). */
+        source: t,
+      })
+      .optional(),
     /** Nombre propio (string) o traducido (objeto por idioma). */
     title: z.union([z.string(), t]),
     tagline: t,

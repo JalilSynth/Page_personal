@@ -1,0 +1,57 @@
+order: 3
+featured: true
+status: active
+kind: agents
+title: Footnote
+tagline:
+  en: "Evaluation-first agentic RAG over SEC filings: every answer cites the exact page, and every part of the pipeline is measured."
+  es: "RAG agéntico sobre reportes de la SEC con la evaluación primero: cada respuesta cita la página exacta y cada pieza del pipeline se mide."
+  pt: "RAG agêntico sobre relatórios da SEC com a avaliação em primeiro lugar: cada resposta cita a página exata e cada peça do pipeline é medida."
+  fr: "RAG agentique sur les rapports SEC, l’évaluation d’abord : chaque réponse cite la page exacte et chaque pièce du pipeline est mesurée."
+  de: "Agentisches RAG über SEC-Berichte mit Evaluation zuerst: Jede Antwort zitiert die genaue Seite, jeder Teil der Pipeline wird gemessen."
+problem:
+  en: Most RAG demos show one good answer. With hundreds of near-identical financial statements in one index, retrieval quietly picks the wrong year or the wrong company.
+  es: La mayoría de las demos de RAG enseñan una buena respuesta. Con cientos de estados financieros casi idénticos en un índice, la búsqueda elige sin avisar el año o la empresa equivocados.
+  pt: "A maioria das demos de RAG mostra uma boa resposta. Com centenas de demonstrações financeiras quase idênticas num só índice, a busca escolhe sem avisar o ano ou a empresa errada."
+  fr: "La plupart des démos RAG montrent une bonne réponse. Avec des centaines d’états financiers presque identiques dans un seul index, la recherche choisit sans prévenir la mauvaise année ou la mauvaise entreprise."
+  de: "Die meisten RAG-Demos zeigen eine gute Antwort. Mit Hunderten fast identischer Abschlüsse in einem Index greift die Suche unbemerkt zum falschen Jahr oder Unternehmen."
+approach:
+  en: "A filing router, hybrid retrieval (BM25, LSA, reciprocal rank fusion) with query rewriting, and a tool-calling agent that cites pages and can abstain. Ablations with bootstrap confidence intervals, a CI gate that blocks a regression, and OpenTelemetry traces."
+  es: "Un router de reportes, búsqueda híbrida (BM25, LSA y fusión de rankings) con reescritura de la pregunta, y un agente con herramientas que cita páginas y puede abstenerse. Ablaciones con intervalos de confianza bootstrap, un gate de CI que bloquea una regresión y trazas con OpenTelemetry."
+  pt: "Um roteador de relatórios, busca híbrida (BM25, LSA e fusão de rankings) com reescrita da pergunta e um agente com ferramentas que cita páginas e pode se abster. Ablações com intervalos de confiança bootstrap, um gate de CI que bloqueia regressões e traces com OpenTelemetry."
+  fr: "Un routeur de rapports, une recherche hybride (BM25, LSA, fusion de classements) avec reformulation de la question, et un agent à outils qui cite les pages et peut s’abstenir. Ablations avec intervalles de confiance bootstrap, un gate de CI qui bloque toute régression et des traces OpenTelemetry."
+  de: "Ein Router für Berichte, hybride Suche (BM25, LSA, Rank-Fusion) mit Umformulierung der Frage und ein Agent mit Werkzeugen, der Seiten zitiert und sich enthalten kann. Ablationen mit Bootstrap-Konfidenzintervallen, ein CI-Gate gegen Regressionen und OpenTelemetry-Traces."
+results:
+  en: "On FinanceBench (150 questions, 360 filings, 53,399 pages), the gold page is in the top 5 for 58.7% of questions (95% CI 0.51–0.67), versus 10.7% for BM25 over one shared index."
+  es: "En FinanceBench (150 preguntas, 360 reportes, 53,399 páginas), la página correcta queda entre las 5 primeras en el 58.7% de las preguntas (IC 95% 0.51–0.67), contra 10.7% de BM25 con un solo índice."
+  pt: "No FinanceBench (150 perguntas, 360 relatórios, 53.399 páginas), a página correta fica entre as 5 primeiras em 58,7% das perguntas (IC 95% 0,51–0,67), contra 10,7% do BM25 com um índice único."
+  fr: "Sur FinanceBench (150 questions, 360 rapports, 53 399 pages), la bonne page est dans le top 5 pour 58,7 % des questions (IC 95 % 0,51–0,67), contre 10,7 % pour BM25 sur un index unique."
+  de: "Auf FinanceBench (150 Fragen, 360 Berichte, 53.399 Seiten) liegt die richtige Seite bei 58,7 % der Fragen unter den Top 5 (95-%-KI 0,51–0,67), gegenüber 10,7 % mit BM25 über einen gemeinsamen Index."
+state:
+  en: "Retrieval is measured. Answer quality (agent vs single-shot) is next, with a local model."
+  es: "La búsqueda ya está medida. Sigue medir la calidad de las respuestas (agente contra una sola llamada) con un modelo local."
+  pt: "A busca já está medida. Em seguida, a qualidade das respostas (agente contra uma única chamada) com um modelo local."
+  fr: "La recherche est mesurée. Prochaine étape : la qualité des réponses (agent contre appel unique) avec un modèle local."
+  de: "Die Suche ist gemessen. Als Nächstes die Antwortqualität (Agent gegen einen einzelnen Aufruf) mit einem lokalen Modell."
+stack: [Python, BM25, Hybrid retrieval, Tool-calling agent, OpenTelemetry, Streamlit, GitHub Actions]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/footnote-financial-rag' }
+evidence:
+  value: "0.587"
+  metric:
+    en: Hit@5 on FinanceBench
+    es: Hit@5 en FinanceBench
+    pt: Hit@5 no FinanceBench
+    fr: Hit@5 sur FinanceBench
+    de: Hit@5 auf FinanceBench
+  bars:
+    - { label: { en: "BM25, one index", es: "BM25, un índice", pt: "BM25, um índice", fr: "BM25, un index", de: "BM25, ein Index" }, value: 0.107 }
+    - { label: { en: BM25 + router, es: BM25 + router, pt: BM25 + roteador, fr: BM25 + routeur, de: BM25 + Router }, value: 0.187 }
+    - { label: { en: + query rewrite, es: + reescritura, pt: + reescrita, fr: + reformulation, de: + Umformulierung }, value: 0.393 }
+    - { label: { en: Footnote full, es: Footnote completo, pt: Footnote completo, fr: Footnote complet, de: Footnote komplett }, value: 0.587, ours: true }
+  source:
+    en: "FinanceBench open split: 150 questions with page-level ground truth over 360 filings. 95% CI 0.51–0.67. Repo README."
+    es: "FinanceBench, partición abierta: 150 preguntas con la página correcta marcada sobre 360 reportes. IC 95% 0.51–0.67. README del repo."
+    pt: "FinanceBench, partição aberta: 150 perguntas com a página correta marcada sobre 360 relatórios. IC 95% 0,51–0,67. README do repo."
+    fr: "FinanceBench, partie ouverte : 150 questions avec la bonne page annotée sur 360 rapports. IC 95 % 0,51–0,67. README du dépôt."
+    de: "FinanceBench, offener Teil: 150 Fragen mit annotierter Seite über 360 Berichte. 95-%-KI 0,51–0,67. README des Repos."

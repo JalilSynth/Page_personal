@@ -1,7 +1,7 @@
 order: 6
 featured: false
 status: building
-kind: ml
+kind: agents
 title: Quantum Canary
 tagline:
   en: "Quantum risk on blockchain: how much Bitcoin is exposed to a future attack with quantum computing."

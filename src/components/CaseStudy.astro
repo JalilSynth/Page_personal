@@ -1,0 +1,64 @@
+---
+/**
+ * Caso de estudio de Proyectos: cifra grande y comparación contra baselines a la izquierda,
+ * problema → enfoque → resultado → estado a la derecha (plan 2026-12-13-portafolio-nivel-2).
+ */
+import { tx, txs } from '../lib/services-schema';
+import type { CollectionEntry } from 'astro:content';
+import EvidenceBars from './EvidenceBars.astro';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { p: CollectionEntry<'projects'>; lang: Lang; index: number }
+const { p, lang, index } = Astro.props;
+const d = p.data;
+const ev = d.evidence!;
+const t = useT(lang);
+const big = lang === 'en' || lang === 'es' ? ev.value : ev.value.replace('.', ',');
+---
+<article class="case plate glow reveal" id={p.id} data-glow>
+  <div class="side">
+    <p class="hud idx"><b>{String(index).padStart(2, '0')}</b> / {t(`kind.${d.kind}`)}</p>
+    <span class={`chip chip--${d.status}`}>{t(`status.${d.status}`)}</span>
+    <h3 class="name">{txs(d.title, lang)}</h3>
+    <p class="big"><span class="num">{big}</span><span class="metric">{tx(ev.metric, lang)}</span></p>
+    <EvidenceBars ev={ev} lang={lang} />
+  </div>
+  <div class="body">
+    <p class="tag">{tx(d.tagline, lang)}</p>
+    <dl>
+      <dt class="eyebrow">{t('projects.problem')}</dt><dd>{tx(d.problem, lang)}</dd>
+      <dt class="eyebrow">{t('projects.approach')}</dt><dd>{tx(d.approach, lang)}</dd>
+      {d.results && <><dt class="eyebrow">{t('projects.results')}</dt><dd class="res">{tx(d.results, lang)}</dd></>}
+      {d.state && <><dt class="eyebrow">{t('projects.state')}</dt><dd>{tx(d.state, lang)}</dd></>}
+    </dl>
+    <ul class="stack" aria-label={t('projects.stack')}>{d.stack.map((s) => <li>{s}</li>)}</ul>
+    <p class="links">
+      {d.links.map((l) => <a href={l.url} rel="noopener">{t(`link.${l.kind}`)} <span aria-hidden="true">↗</span></a>)}
+    </p>
+  </div>
+</article>
+<style>
+  .case { display: grid; gap: var(--space-8); padding: var(--space-8) var(--space-6); }
+  @media (min-width: 900px) { .case { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: var(--space-12) var(--space-8); gap: var(--space-12); } }
+  .side { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  .side :global(.ev) { width: 100%; margin-top: var(--space-2); }
+  .idx { margin: 0; }
+  .name { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
+  .big { display: grid; gap: var(--space-1); margin: 0; }
+  .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 4.5rem); line-height: 1; color: var(--color-primary); font-variant-numeric: tabular-nums; text-shadow: 0 0 28px rgb(79 195 247 / 0.35); }
+  .metric { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-2); }
+  .tag { font-size: var(--text-lead); color: var(--color-text); margin: 0 0 var(--space-6); }
+  dl { display: grid; gap: var(--space-1); margin: 0; }
+  dd { margin: 0 0 var(--space-4); color: var(--color-text-2); }
+  .res { color: var(--color-text); font-weight: 600; padding-left: var(--space-3); border-left: 2px solid var(--color-accent); }
+  .chip { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border: 1px solid currentColor; }
+  .chip--building { color: var(--color-accent); border-style: dashed; }
+  .chip--active { color: var(--color-primary); }
+  .chip--research { color: var(--color-accent); }
+  .chip--production, .chip--completed { color: var(--color-success); }
+  .stack { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-2) 0 0; }
+  .stack li { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-2); background: var(--color-surface-2); padding: 2px 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-2) 0 0; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; }
+</style>

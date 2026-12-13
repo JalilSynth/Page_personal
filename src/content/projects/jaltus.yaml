@@ -1,4 +1,4 @@
-order: 9
+order: 12
 status: active
 kind: content
 title: Jaltus
@@ -15,11 +15,18 @@ problem:
   fr: "Publier régulièrement exige des heures à découper et formater des clips à la main."
   de: "Regelmäßig zu veröffentlichen kostet Stunden, in denen Clips von Hand geschnitten und formatiert werden."
 approach:
-  en: A pipeline that turns recordings into ready-to-upload clips with minimal manual work.
-  es: Un pipeline que convierte grabaciones en clips listos para subir con el mínimo trabajo manual.
-  pt: "Um pipeline que transforma gravações em clipes prontos para publicar, com o mínimo de trabalho manual."
-  fr: "Un pipeline qui transforme des enregistrements en clips prêts à publier, avec un minimum de travail manuel."
-  de: "Eine Pipeline, die Aufnahmen mit minimalem manuellem Aufwand in upload-fertige Clips verwandelt."
-stack: [Video automation, YouTube]
+  en: "A Python pipeline turns long gameplay sessions into vertical clips for Shorts, TikTok and Reels: local transcription, key-moment detection and automatic cutting with FFmpeg."
+  es: "Un pipeline en Python convierte sesiones largas de gameplay en clips verticales para Shorts, TikTok y Reels: transcripción local, detección de momentos clave y corte automático con FFmpeg."
+  pt: "Um pipeline em Python transforma longas sessões de gameplay em clipes verticais para Shorts, TikTok e Reels: transcrição local, detecção de momentos-chave e corte automático com FFmpeg."
+  fr: "Un pipeline Python transforme de longues sessions de jeu en clips verticaux pour Shorts, TikTok et Reels : transcription locale, détection des moments clés et découpe automatique avec FFmpeg."
+  de: "Eine Python-Pipeline macht aus langen Gameplay-Sessions vertikale Clips für Shorts, TikTok und Reels: lokale Transkription, Erkennung von Schlüsselmomenten und automatischer Schnitt mit FFmpeg."
+results:
+  en: "Whisper on GPU transcribes 16× faster: 77 minutes of footage in about 9. Covered by 68 pytest tests."
+  es: "Whisper en GPU transcribe 16 veces más rápido: 77 minutos de video en unos 9. Lo cubren 68 pruebas con pytest."
+  pt: "Whisper na GPU transcreve 16 vezes mais rápido: 77 minutos de vídeo em cerca de 9. Coberto por 68 testes com pytest."
+  fr: "Whisper sur GPU transcrit 16 fois plus vite : 77 minutes de vidéo en 9 environ. Couvert par 68 tests pytest."
+  de: "Whisper auf der GPU transkribiert 16-mal schneller: 77 Minuten Material in etwa 9. Abgedeckt von 68 pytest-Tests."
+stack: [Python, FFmpeg, Whisper, pytest, YouTube]
 # Enlace al canal pendiente (src/lib/site.ts → links.jaltus).
-links: []
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/gta6-clip-pipeline' }
