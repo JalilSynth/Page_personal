@@ -101,3 +101,4 @@
 - 2026-12-13 · muestras · Capturas 3D en vez de dibujos: 10 obras de Grupo Basalto, 23 productos de Un cafecito riquito y fachada/espacios de Clínica Alba modelados en Blender, con visor 3D común (ficha y «Ver en 3D»). Ficha `docs/features/2026-12-13-muestras-capturas-3d.md`.
 - 2026-12-13 · Tierra Alta · Fotos de los modelos 3D (Cycles, AVIF/WebP 400/800) en lugar de las ilustraciones en las tarjetas del catálogo, la ficha, el carrito y el JSON-LD. Ficha `docs/features/2026-12-13-tierra-alta-modelos-3d.md`.
 - 2026-12-13 · tierra-alta · El jarrón 3D del hero de Tierra Alta ya tiene textura de barro (anillos del torno, chamote, brillo húmedo) y el torno, salpicaduras (`tools/blender/tierra-alta-hero-tex.py`, 87 KB).
+- 2026-12-13 · contenido · qml-bench como caso de estudio en Proyectos y en Evidencia (5 idiomas, cifras del README); Evidencia en 4 columnas. Ficha `docs/features/2026-12-13-qml-bench.md`.
