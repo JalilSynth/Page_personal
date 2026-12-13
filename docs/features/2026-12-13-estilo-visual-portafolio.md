@@ -30,3 +30,8 @@ queda como sello, pero sin tapar el contenido, y se explica qué tiene de físic
 
 ## Cómo probarla
 `npx vitest run src/lib/lever-explainer.test.ts` y `npx playwright test e2e/estilo-visual.spec.ts e2e/hero.spec.ts`.
+
+## Controles de la escena (2026-12-13, segunda entrega)
+Plan `docs/plans/2026-12-13-controles-escena.md`. Velocidad del reloj por pasos (`src/lib/time-scale.ts`, con prueba) y
+enfoque de cada planeta (`setSpeed`, `setFocus` en `src/scene/hero.ts`; menú `[data-hero-ctl]` en `Home.astro`; cableado en
+`hero-boot.ts`). E2E en `e2e/estilo-visual.spec.ts`.

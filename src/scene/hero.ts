@@ -48,7 +48,7 @@ import {
 import { rng } from '../lib/sky';
 import { createStorms, STORM } from '../lib/storms';
 import { BRIGHT_STARS, starDirection } from '../lib/celestial';
-import { CAM_AU, PLANETS, frameElongation, SUN_R, SUN_ROT_DAYS, dayAt, dist, longitude, orbitAngle, size, spinAngle, type Look, type Planet } from '../lib/orbits';
+import { CAM_AU, PLANETS, frameElongation, SUN_R, SUN_ROT_DAYS, dayAt, dist, longitude, orbitAngle, size, spinAngle, type Look, type Planet, type PlanetId } from '../lib/orbits';
 import {
   BODY_SEED, CAM_H, CME_REACH, CME_REACH_SMALL, FOV, H, HALO_GAP, HALO_REACH, HALO_SCALE_SMALL, NEAR0, NEAR1, SCENE_SEED, STORM_SEED,
   beltCount, cameraTarget, isSmall, rockCount, sceneSeeds,
@@ -82,6 +82,8 @@ export interface HeroOptions {
   low?: boolean;
   /** Arranca en pausa (el visitante la pidió antes; WCAG 2.2.2). */
   paused?: boolean;
+  /** El enfoque de un planeta se soltó solo (el visitante hizo scroll hacia el alejamiento). */
+  onFocusReset?: () => void;
   /** Recibe la lectura HUD unas 4 veces por segundo. */
   onReadout?: (r: Readout) => void;
   /** Primer frame dibujado: momento de fundir el canvas sobre el póster. */
@@ -110,6 +112,10 @@ export interface HeroHandle {
   setProgress(p: number): void;
   /** Pausa o reanuda la animación (botón del HUD, WCAG 2.2.2). En pausa se dibuja el cuadro actual y nada más. */
   setPaused(paused: boolean): void;
+  /** Factor del reloj de los planetas sobre la base (1 = 1 día terrestre en 10 s). */
+  setSpeed(factor: number): void;
+  /** Lleva la cámara a un planeta (o de vuelta a la vista general con null). */
+  setFocus(id: PlanetId | null): void;
 }
 
 // Constantes de cámara, halo y semillas: src/lib/hero-view.ts (las comparte el póster calculado).
@@ -126,18 +132,24 @@ export function mountHero(o: HeroOptions): HeroHandle {
   let dead = false;
   let pending = 0;
   let wantPaused: boolean | null = null;
+  let wantSpeed: number | null = null;
+  let wantFocus: PlanetId | null | undefined;
   build(o, () => dead)
     .then((a) => {
       if (dead) return a.destroy();
       api = a;
       if (pending) a.setProgress(pending);
       if (wantPaused != null) a.setPaused(wantPaused);
+      if (wantSpeed != null) a.setSpeed(wantSpeed);
+      if (wantFocus !== undefined) a.setFocus(wantFocus);
     })
     .catch(() => { if (!dead) o.onLost?.(); });
   return {
     fire: (id) => api?.fire(id),
     setProgress: (p) => { pending = p; api?.setProgress(p); },
     setPaused: (v) => { wantPaused = v; api?.setPaused(v); },
+    setSpeed: (f) => { wantSpeed = f; api?.setSpeed(f); },
+    setFocus: (id) => { wantFocus = id; api?.setFocus(id); },
     destroy: () => { dead = true; api?.destroy(); },
   };
 }
@@ -573,6 +585,12 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   }
 
   let seconds = 0;
+  /**
+   * Reloj de los planetas (2026-12-13): segundos «de base» (1 día terrestre = 10 s). Avanza con el factor que
+   * elige el visitante (src/lib/time-scale.ts); el cinturón, las rocas y el cielo siguen el tiempo real.
+   */
+  let planetSec = 0;
+  let speed = 1;
   /** Longitud eclíptica de la cámara (grados); la fija frameJupiter. */
   let camLon = 0;
 
@@ -604,11 +622,11 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     };
     const e = frameElongation(probe, plate);
     // θ = −(L − camLon) ⇒ camLon = L + θ
-    camLon = longitude(JUP.p, dayAt(o.start, seconds)) + MathUtils.radToDeg(Math.PI + e);
+    camLon = longitude(JUP.p, dayAt(o.start, planetSec)) + MathUtils.radToDeg(Math.PI + e);
   };
 
   const placePlanets = () => {
-    const d = dayAt(o.start, seconds);
+    const d = dayAt(o.start, planetSec);
     for (const q of placed) {
       const th = orbitAngle(q.p, d, camLon);
       q.axis.position.set(q.r * Math.sin(th), 0, q.r * Math.cos(th));
@@ -942,12 +960,71 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     };
   }
 
+  // ---------- enfoque de un planeta (menú del hero, 2026-12-13) ----------
+  /** Duración del viaje de la cámara (s). */
+  const FOCUS_S = 1.4;
+  const basePos = new Vector3(), baseQuat = new Quaternion();
+  let baseNear = 0.3;
+  let focusId: PlanetId | null = null;
+  let focusT = 1;
+  const fromPos = new Vector3(), fromQuat = new Quaternion();
+  let fromNear = 0.3;
+  const fAt = new Vector3(), fDir = new Vector3(), fPos = new Vector3(), fQuat = new Quaternion();
+  const UP = new Vector3(0, 1, 0);
+  /** Pose de destino: a unos radios del planeta, entre el Sol y un costado (se ve el día y el terminador). */
+  const focusPose = (id: PlanetId) => {
+    const q = placed.find((x) => x.p.id === id)!;
+    q.axis.getWorldPosition(fAt);
+    const r = q.axis.scale.x;
+    // Tamaño en pantalla fijo (fracción del alto del marco), con los anillos de Saturno dentro.
+    const tanV = Math.tan(MathUtils.degToRad(FOV / 2));
+    const ndcR = small ? 0.38 : 0.24;
+    const radii = (q.ring ? 2.4 : 1.1) / (ndcR * tanV);
+    fDir.copy(fAt).negate().normalize().applyAxisAngle(UP, 0.6).add(new Vector3(0, 0.25, 0)).normalize();
+    fPos.copy(fAt).addScaledVector(fDir, r * radii);
+    pcam.position.copy(fPos);
+    pcam.lookAt(fAt);
+    // En pantalla ancha el planeta va arriba a la derecha: lejos de la placa del texto y encima de la franja de evidencia.
+    if (!small) {
+      pcam.rotateY(Math.atan(0.5 * tanV * pcam.aspect));
+      pcam.rotateX(-Math.atan(0.5 * tanV));
+    }
+    fQuat.copy(pcam.quaternion);
+    return r * 0.2;
+  };
+  const ease = (t: number) => t * t * (3 - 2 * t);
+  /** Después de zoom.update: pone la cámara en la pose de enfoque (o en el viaje de ida y vuelta). */
+  const applyFocus = () => {
+    if (!focusId && focusT >= 1) return;
+    if (!zoom) { pcam.position.copy(basePos); pcam.quaternion.copy(baseQuat); pcam.near = baseNear; }
+    let toNear = pcam.near;
+    if (focusId) toNear = focusPose(focusId);
+    else { fPos.copy(pcam.position); fQuat.copy(pcam.quaternion); }
+    const k = ease(focusT);
+    pcam.position.lerpVectors(fromPos, fPos, k);
+    pcam.quaternion.slerpQuaternions(fromQuat, fQuat, k);
+    pcam.near = fromNear + (toNear - fromNear) * k;
+    pcam.updateProjectionMatrix();
+    pcam.updateMatrixWorld();
+    corona.quaternion.copy(pcam.quaternion);
+  };
+  const setFocus = (id: PlanetId | null) => {
+    if (id === focusId) return;
+    fromPos.copy(pcam.position); fromQuat.copy(pcam.quaternion); fromNear = pcam.near;
+    focusId = id;
+    // en pausa o sin animación, el viaje es instantáneo
+    focusT = running && !paused && haloPulse.value ? 0 : 1;
+    host.dataset.focused = id ?? '';
+    if (id) { cursor = null; host.style.cursor = ''; }
+    if (!running) draw();
+  };
+
   let cursor: Vec2 | null = null;
   /** Rocas con física: 1 en el cinturón, 0 cuando la cámara ya salió (y su simulación se detiene). */
   const rockFade = () => 1 - MathUtils.smoothstep(prog, 0.04, 0.22);
   const draw = () => {
     placePlanets();
-    planetKit?.update(seconds);
+    planetKit?.update(planetSec);
     if (beltGroup.visible) placeBelt();
     const fade = rockFade();
     celRock.uniforms.uA!.value = rockInk.opacity = fade;
@@ -961,6 +1038,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     well.visible = !!cursor && fade > 0;
     if (cursor) well.position.set(cursor.x, cursor.y, 5);
     zoom?.update(prog);
+    applyFocus();
     if (HERO_DEBUG) debugCam?.();
     renderer.setScissorTest(false);
     renderer.clear();
@@ -973,7 +1051,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     renderer.clearDepth();
     renderer.render(solar, pcam);
     renderer.clearDepth();
-    renderer.render(fg, cam);
+    if (!focusId) renderer.render(fg, cam); // enfocado: las rocas de primer plano estorban
   };
 
   const readout = () => {
@@ -987,7 +1065,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       bodies: rockFade() > 0 ? bodies.length : 0, // fuera del cinturón no hay rocas simuladas
       nearest: best ? bd : null,
       speed: best ? Math.hypot(best.v.x, best.v.y) : null,
-      date: new Date(o.start.getTime() + (seconds / 10) * 864e5),
+      date: new Date(o.start.getTime() + (planetSec / 10) * 864e5),
       lastEvent,
     });
   };
@@ -1059,6 +1137,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     pcam.updateProjectionMatrix();
     pcam.updateMatrixWorld();
     frameJupiter(w, frame0, h);
+    basePos.copy(pcam.position); baseQuat.copy(pcam.quaternion); baseNear = pcam.near;
     corona.quaternion.copy(pcam.quaternion);
     V.set(0, 0, 0).project(pcam);
     fitHalo(w, frame0, h);
@@ -1108,6 +1187,8 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     const dt = Math.min(t - prev, 0.05);
     prev = t;
     seconds += dt;
+    planetSec += dt * speed;
+    if (focusT < 1) focusT = Math.min(1, focusT + dt / FOCUS_S);
     if (haloPulse.value) sunTime.value = t; // con reduced-motion el Sol queda quieto
     stormStep(dt);
     if (o.frozen) {
@@ -1118,7 +1199,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       if (!ready) { ready = true; o.onReady?.(); loadSky(); }
       return;
     }
-    if (rockFade() > 0) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
+    if (rockFade() > 0 && !focusId) stepper?.advance(dt, cursor); // fuera del cinturón la simulación no corre
     sky(dt);
     draw();
     if (!ready) { ready = true; o.onReady?.(); loadSky(); loadPlanetTex(); loadRocks(); }
@@ -1194,6 +1275,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     fire,
     setProgress(p: number) {
       prog = Math.min(1, Math.max(0, p));
+      if (prog > 0.1 && focusId) { setFocus(null); o.onFocusReset?.(); }
       if (prog > 0 && !zoom && !zoomLoading) loadZoom();
       if (!running) draw(); // pausado (p. ej. pestaña oculta): el siguiente frame ya sale bien
     },
@@ -1201,6 +1283,11 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       paused = v;
       if (!v) start();
     },
+    setSpeed(f: number) {
+      speed = Math.min(20, Math.max(0.1, f));
+      host.dataset.timeSpeed = String(speed);
+    },
+    setFocus,
     destroy() {
       zoom?.destroy();
       skyMap?.dispose();

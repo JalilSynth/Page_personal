@@ -18,6 +18,8 @@
  * En escritorio arranca igual que antes (load + visible + ocioso).
  */
 import { drawPoster, posterFailed } from './hero-poster';
+import { BASE_STEP, DAY_STEPS, clampStep, isMax, isMin, speedFactor } from '../lib/time-scale';
+import type { PlanetId } from '../lib/orbits';
 
 /** Móvil: la escena 3D espera al primer gesto o a esto (ms) más un momento ocioso. */
 export const DEFER_MS = 4000;
@@ -158,6 +160,23 @@ export function bootHero(): void {
     out = Object.fromEntries([...host.querySelectorAll<HTMLElement>('[data-r]')].map((e) => [e.dataset.r!, e]));
   };
   const pauseBtn = host.querySelector<HTMLButtonElement>('[data-hero-pause]');
+  // Controles de la escena (2026-12-13): velocidad del reloj por pasos y enfoque de cada planeta.
+  const ctl = host.querySelector<HTMLDetailsElement>('[data-hero-ctl]');
+  const speedOut = host.querySelector<HTMLOutputElement>('[data-speed-out]');
+  const speedBtns = [...host.querySelectorAll<HTMLButtonElement>('[data-speed]')];
+  const focusSel = host.querySelector<HTMLSelectElement>('[data-focus]');
+  // Mismo criterio que el resto del sitio: punto decimal en inglés y español (México), coma en pt/fr/de.
+  const comma = !['en', 'es'].includes((document.documentElement.lang || 'en').slice(0, 2));
+  const numFmt = { format: (v: number) => { const t = String(Math.round(v * 10) / 10); return comma ? t.replace('.', ',') : t; } };
+  let step = BASE_STEP;
+  const showSpeed = () => {
+    if (speedOut) speedOut.textContent = (speedOut.dataset.fmt ?? '{n}').replace('{n}', numFmt.format(DAY_STEPS[step]!)).replace('{x}', numFmt.format(speedFactor(step)));
+    for (const b of speedBtns) b.disabled = Number(b.dataset.speed) < 0 ? isMin(step) : isMax(step);
+    host.dataset.step = String(step);
+  };
+  // Un solo panel abierto a la vez (los dos se abren hacia arriba en el mismo lugar).
+  const pops = [...host.querySelectorAll<HTMLDetailsElement>('details.real')];
+  for (const d of pops) d.addEventListener('toggle', () => { if (d.open) for (const o of pops) if (o !== d) o.open = false; });
   let paused = readPaused();
   const showPause = () => {
     if (!pauseBtn) return;
@@ -188,10 +207,13 @@ export function bootHero(): void {
           onReady: () => {
             host.classList.add('is-live');
             if (pauseBtn && !frozen) { showPause(); pauseBtn.hidden = false; }
+            if (ctl && !frozen) { showSpeed(); ctl.hidden = false; }
           },
+          onFocusReset: () => { if (focusSel) focusSel.value = ''; },
           onLost: () => {
             scene = null;
             if (pauseBtn) pauseBtn.hidden = true;
+            if (ctl) ctl.hidden = true;
             host.classList.remove('is-live');
             hero.destroy();
           },
@@ -205,6 +227,17 @@ export function bootHero(): void {
           },
         });
         scene = hero;
+        for (const b of speedBtns) b.addEventListener('click', () => {
+          step = clampStep(step + Number(b.dataset.speed));
+          hero.setSpeed(speedFactor(step));
+          showSpeed();
+        });
+        host.querySelector('[data-speed-reset]')?.addEventListener('click', () => {
+          step = BASE_STEP;
+          hero.setSpeed(1);
+          showSpeed();
+        });
+        focusSel?.addEventListener('change', () => hero.setFocus((focusSel.value || null) as PlanetId | null));
         pauseBtn?.addEventListener('click', () => {
           paused = !paused;
           writePaused(paused);

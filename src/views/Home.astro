@@ -78,6 +78,31 @@ const labels = {
       </ul>
       <div class="hero__tools">
         <button type="button" class="hero__pause hud" data-hero-pause data-pause={t('hero.pause')} data-play={t('hero.play')} hidden>{t('hero.pause')}</button>
+        <!-- Controles de la escena (2026-12-13): velocidad del reloj y enfoque de cada planeta. Solo con la escena viva. -->
+        <details class="real ctl" data-hero-ctl hidden>
+          <summary class="hud"><span class="ctl__long">{t('hero.ctl.title')}</span><span class="ctl__short">{t('hero.ctl.short')}</span></summary>
+          <div class="real__panel ctl__panel">
+            <div class="ctl__group" role="group" aria-labelledby="ctl-speed-h">
+              <p class="hud ctl__h" id="ctl-speed-h">{t('hero.ctl.speed')}</p>
+              <div class="ctl__row">
+                <button type="button" class="ctl__btn" data-speed="-1" aria-label={t('hero.ctl.slower')}>−</button>
+                <output class="ctl__out" data-speed-out data-fmt={t('hero.ctl.day')} aria-live="polite">{t('hero.ctl.day').replace('{n}', '10').replace('{x}', '1')}</output>
+                <button type="button" class="ctl__btn" data-speed="1" aria-label={t('hero.ctl.faster')}>+</button>
+              </div>
+              <p class="ctl__lim">{t('hero.ctl.limits')}</p>
+              <button type="button" class="ctl__reset hud" data-speed-reset>{t('hero.ctl.reset')}</button>
+            </div>
+            <label class="ctl__group">
+              <span class="hud ctl__h">{t('hero.ctl.focus')}</span>
+              <select class="ctl__sel" data-focus>
+                <option value="">{t('hero.ctl.overview')}</option>
+                {Object.entries(planetNames).map(([k, v]) => <option value={k}>{v}</option>)}
+              </select>
+            </label>
+          </div>
+        </details>
+      </div>
+      <div class="hero__tools hero__tools--info">
         <details class="real">
           <summary class="hud">{t('hero.real.title')}</summary>
           <div class="real__panel">
@@ -258,10 +283,30 @@ const labels = {
   .real summary::after { content: '+'; margin-left: var(--space-2); }
   .real[open] summary::after { content: '−'; }
   /* El panel se abre hacia arriba, encima de la escena, sin mover el resto del hero. */
-  .real:not([open]) .real__panel { display: none; }
+  .real:not([open]) > .real__panel { display: none; }
+  .real[hidden] { display: none; }
+  .ctl__short { display: none; }
+  @media (max-width: 767px) { .ctl__short { display: inline; } }
+  .ctl__panel { display: grid; gap: var(--space-4); width: min(22rem, calc(100vw - 2rem)); }
+  .ctl__group { display: grid; gap: var(--space-2); }
+  .ctl__h { margin: 0; color: var(--color-accent); }
+  .ctl__row { display: flex; align-items: center; gap: var(--space-2); }
+  .ctl__btn { min-width: 44px; min-height: 44px; font-size: 1.25rem; background: var(--color-bg); color: var(--color-primary); border: 1px solid var(--color-line-strong); cursor: pointer; }
+  .ctl__btn:disabled { color: var(--color-text-2); border-color: var(--color-line); cursor: not-allowed; }
+  .ctl__btn:not(:disabled):hover, .ctl__reset:hover { border-color: var(--color-primary); }
+  .ctl__out { flex: 1; text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .ctl__lim { margin: 0; font-size: 0.8125rem; color: var(--color-text-2); }
+  .ctl__reset { justify-self: start; min-height: 44px; padding: 0 var(--space-3); background: transparent; color: var(--color-primary); border: 1px solid var(--color-line); cursor: pointer; }
+  .ctl__sel { min-height: 44px; padding: 0 var(--space-3); background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-line-strong); font: inherit; }
   .real__panel { position: absolute; right: 0; bottom: calc(100% + var(--space-2)); width: min(32rem, calc(100vw - 2rem)); padding: var(--space-4) var(--space-6); background: var(--color-surface); border: 1px solid var(--color-line-strong); font-size: 0.875rem; color: var(--color-text); z-index: 2; }
   .real__panel ul { margin: 0; padding-left: var(--space-4); display: grid; gap: var(--space-2); }
   .real__off { margin: var(--space-3) 0 0; color: var(--color-text-2); }
+  /* Móvil: los controles de la escena van sobre la esquina inferior de la franja del canvas (440 px), donde se ve
+     la escena sin hacer scroll (con scroll empieza el alejamiento y el enfoque se suelta). */
+  @media (max-width: 767px) {
+    .hero__tools:not(.hero__tools--info) { position: absolute; top: var(--space-3); right: var(--space-4); left: var(--space-4); }
+    .ctl__long { display: none; }
+  }
   @media (max-width: 767px) { .real__panel { right: auto; left: 0; position: fixed; left: 1rem; right: 1rem; width: auto; bottom: 1rem; } }
   .hero__hud { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); background: var(--color-bg); padding: var(--space-2) var(--space-3); justify-self: start; border: 1px solid var(--color-line); }
   .hero__hud div { display: flex; gap: var(--space-2); }

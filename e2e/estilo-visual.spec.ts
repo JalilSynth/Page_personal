@@ -32,11 +32,11 @@ for (const lang of LANGS) {
 
   test(`${lang}: «¿Qué es real aquí?» se abre con el teclado`, async ({ page }) => {
     await page.goto(`${pre(lang)}/`);
-    const sum = page.locator('.hero details.real summary');
+    const sum = page.locator('.hero__tools--info details.real summary');
     await expect(sum).toHaveText(new RegExp(ui[lang]['hero.real.title'].replace(/[?]/g, '\\?')));
     await sum.focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('.hero .real__panel li')).toHaveCount(ui[lang]['hero.real.items'].length);
+    await expect(page.locator('.hero__tools--info .real__panel li')).toHaveCount(ui[lang]['hero.real.items'].length);
   });
 }
 
@@ -91,4 +91,50 @@ test('Lever: controlar solo por el confusor recupera el efecto', async ({ page }
   const only = Number((await est.textContent())!.replace('−', '-'));
   expect(Math.abs(only - 0.5)).toBeLessThan(0.05);
   await expect(lx.locator('[data-lx-verdict]')).toHaveAttribute('data-ok', '1');
+});
+
+// Controles de la escena (2026-12-13): velocidad del reloj por pasos y enfoque de cada planeta.
+test('controles: la velocidad sube y baja por pasos entre 100 s y 0.5 s por día', async ({ page }) => {
+  // la escena corre con SwiftShader en CI: cada clic espera un cuadro (como en sky.spec.ts, 90 s)
+  test.setTimeout(90_000);
+  await page.goto('/es/?still=1');
+  await wake(page);
+  const hero = page.locator('[data-hero]');
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  const ctl = page.locator('[data-hero-ctl]');
+  await expect(ctl).toBeVisible();
+  await ctl.locator('summary').click();
+  const out = page.locator('[data-speed-out]');
+  await expect(out).toContainText('= 10 s');
+  const faster = page.locator('[data-speed="1"]'), slower = page.locator('[data-speed="-1"]');
+  for (let i = 0; i < 4; i++) await faster.click(); // de 10 s a 0.5 s: 4 pasos
+  await expect(faster).toBeDisabled();
+  await expect(out).toContainText('= 0.5 s');
+  await expect(hero).toHaveAttribute('data-time-speed', '20');
+  for (let i = 0; i < 7; i++) await slower.click(); // de 0.5 s a 100 s: 7 pasos
+  await expect(slower).toBeDisabled();
+  await expect(out).toContainText('= 100 s');
+  await page.locator('[data-speed-reset]').click();
+  await expect(out).toContainText('= 10 s');
+  await expect(hero).toHaveAttribute('data-time-speed', '1');
+});
+
+test('controles: enfocar un planeta y volver; el scroll suelta el enfoque', async ({ page }) => {
+  await page.goto('/es/?still=1');
+  await wake(page);
+  const hero = page.locator('[data-hero]');
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  await page.locator('[data-hero-ctl] summary').click();
+  const sel = page.locator('select[data-focus]');
+  await expect(sel.locator('option')).toHaveCount(9);
+  await sel.selectOption('saturn');
+  await expect(hero).toHaveAttribute('data-focused', 'saturn');
+  await sel.selectOption('');
+  await expect(hero).toHaveAttribute('data-focused', '');
+  await sel.selectOption('mars');
+  await expect(hero).toHaveAttribute('data-focused', 'mars');
+  await page.locator('[data-hero-ctl] summary').click();
+  await page.mouse.wheel(0, 900);
+  await expect(hero).toHaveAttribute('data-focused', '', { timeout: 5_000 });
+  await expect(sel).toHaveValue('');
 });
