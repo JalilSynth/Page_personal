@@ -15,10 +15,11 @@ describe('animación del osito', () => {
   it('el saludo sube el brazo, lo menea desde el codo y lo baja; fuera de su tiempo todo es 0', () => {
     expect(brazoSaludo(-1).hombro).toEqual([0, 0, 0]);
     expect(brazoSaludo(SALUDO_S + 0.1).codo).toEqual([0, 0, 0]);
-    expect(brazoSaludo(0.15).hombro[2]).toBeLessThan(0); // anticipación: primero se recoge
-    expect(brazoSaludo(1).hombro[2]).toBeGreaterThan(1); // arriba
+    expect(brazoSaludo(0.15).hombro[0]).toBeLessThan(0); // anticipación: primero se echa un poco atrás
+    expect(brazoSaludo(1).hombro[2]).toBeGreaterThan(0.4); // arriba, hacia afuera
+    expect(brazoSaludo(1).codo[2]).toBeGreaterThan(0.8); // antebrazo arriba
     const codo = [1.0, 1.15, 1.3, 1.45, 1.6].map((t) => brazoSaludo(t).codo[2]);
-    expect(Math.max(...codo) - Math.min(...codo)).toBeGreaterThan(0.5); // menea el antebrazo
+    expect(Math.max(...codo) - Math.min(...codo)).toBeGreaterThan(0.2); // menea el antebrazo
     expect(Math.abs(brazoSaludo(SALUDO_S - 0.01).hombro[2])).toBeLessThan(0.05);
     // Al terminar, cuerpo y cabeza vuelven a la pose de reposo.
     const fin = poseOso({ t: 10, saludo: SALUDO_S + 1, mira: [0, 0, 0] });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { PIEZAS, mallar, type Pieza } from './academia-polar-modelo';
-import { HUESOS, INDICE, SALUDO, brazoSaludo, pesosCadena, pesosVertice, poseOso, resorte, top4, CADENAS, type V3 } from './academia-polar-rig';
+import { ART, PIEZAS, mallar, type Pieza } from './academia-polar-modelo';
+import { HUESOS, INDICE, SALUDO, alMundo, aReposo, brazoSaludo, cinematica, type Hueso, pesosCadena, pesosVertice, poseOso, resorte, top4, CADENAS, type V3 } from './academia-polar-rig';
 
 const mallas = Object.fromEntries(Object.entries(PIEZAS).map(([n, p]) => [n, mallar(p.sdf, p.min, p.max, 0.04)])) as Record<Pieza, ReturnType<typeof mallar>>;
 const verts = (nombre: Pieza): V3[] => {
@@ -50,7 +50,7 @@ describe('saludo con todo el cuerpo', () => {
     expect(pose(SALUDO.anticipa * 0.95).estira).toBeLessThan(0.98);
     expect(pose(1.2).estira).toBeGreaterThan(1.0);
     expect(pose(1.2).ojos).toBeLessThan(0.8);
-    expect(pose(1.2).huesos.cabeza![2]).toBeLessThan(-0.1); // ladea la cabeza hacia la pata
+    expect(Math.abs(pose(1.2).huesos.cabeza![2])).toBeLessThan(0.1); // ladeo leve: la cabeza deja sitio a la pata
     expect(pose(SALUDO.total + 1).estira).toBeCloseTo(1, 1);
   });
   it('acción superpuesta: la muñeca va detrás del codo durante el meneo', () => {
@@ -72,5 +72,36 @@ describe('saludo con todo el cuerpo', () => {
     expect(pasa).toBe(true);
     expect(a.x).toBeCloseTo(1, 2);
     expect(a.x).toBeCloseTo(b.x, 3);
+  });
+});
+
+describe('sin choques: los brazos no atraviesan la cara ni el cuerpo en ningún cuadro', () => {
+  const lerp = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const m = (p: V3, s: number): V3 => [p[0] * s, p[1], p[2]];
+  // Esferas que cubren cada brazo (hueso, punto en reposo, radio, tramo).
+  const brazo = (l: 'd' | 'i', s: number) => [
+    ...[0.5, 0.75, 1].map((t) => [`hombro_${l}`, lerp(m(ART.hombro, s), m(ART.codo, s), t), 0.15, 'sup'] as const),
+    ...[0.33, 0.66, 1].map((t) => [`codo_${l}`, lerp(m(ART.codo, s), m(ART.muneca, s), t), 0.14, 'ante'] as const),
+    [`muneca_${l}`, m(ART.pata, s), 0.16, 'pata'] as const,
+  ];
+  it('en reposo, al saludar y al regresar (60 cuadros por segundo, varias fases del reposo)', () => {
+    let cara = 9, cuerpoD = 9, reposoD = 9, cadera = 9, pataCadera = 9;
+    for (let ts = -0.3; ts <= SALUDO.total + 0.8; ts += 1 / 60) for (const t0 of [0, 1.5, 3.1, 4.6]) {
+      const k = cinematica(poseOso({ t: t0 + Math.max(0, ts), saludo: ts, mira: [0, 0, 0] }).huesos);
+      for (const [l, s] of [['d', 1], ['i', -1]] as const) for (const [h, q, r, tramo] of brazo(l, s)) {
+        const w = alMundo(k, h as Hueso, q);
+        cara = Math.min(cara, PIEZAS.cabeza.sdf(...aReposo(k, 'cabeza', w)) - r);
+        const dc = PIEZAS.cuerpo.sdf(...aReposo(k, 'columna', w)) - r;
+        if (l === 'd' && tramo !== 'sup') { if (ts > 0 && ts < SALUDO.total) cuerpoD = Math.min(cuerpoD, dc); else reposoD = Math.min(reposoD, dc); }
+        if (l === 'i' && tramo === 'ante') cadera = Math.min(cadera, dc);
+        if (l === 'i' && tramo === 'pata') pataCadera = Math.min(pataCadera, dc);
+      }
+    }
+    expect(cara).toBeGreaterThan(0.01); // nada toca la cabeza (orejas incluidas)
+    expect(reposoD).toBeGreaterThan(-0.12); // el brazo suelto descansa contra el costado (peluche)
+    expect(cuerpoD).toBeGreaterThan(reposoD - 0.005); // y al saludar nunca se mete más que en reposo
+    expect(cadera).toBeGreaterThan(-0.04); // el antebrazo de la mano en la cadera queda por fuera
+    expect(pataCadera).toBeGreaterThan(-0.07); // la pata se apoya (peluche: se hunde apenas)
+    expect(pataCadera).toBeLessThan(0.01); // pero sí toca la cadera
   });
 });

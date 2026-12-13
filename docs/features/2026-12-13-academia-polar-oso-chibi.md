@@ -13,6 +13,7 @@ Animación (principios de animación de personajes):
 - **Reposo vivo**: respira con volumen constante, pasa el peso de una pierna a la otra (la cadera se ladea, el pecho compensa, la cabeza llega tarde y una rodilla se afloja), parpadea (a veces doble) y la mirada se reparte entre cuello y cabeza.
 - **Saludo** (3.1 s, al llegar y cada vez que lo tocan): anticipación, arco con el codo doblado, acción superpuesta (hombro → codo → muñeca con retraso; la pata llega floja), la palma gira al frente, ojitos felices, cabeza ladeada y rebote al terminar.
 - **Secundario**: orejas con resortes.
+- **Sin choques** (3.ª ronda, Jalil vio el brazo atravesar la cara): el saludo va con el brazo hacia afuera y la pata junto a la parte baja del cachete (la cabeza le cuelga encima al hombro: más arriba la atravesaría). El codo se dobla después que el hombro al subir y sigue doblado al bajar, y el meneo hacia adentro está acotado. La mano en la cadera y el brazo suelto quedan apoyados en el costado. `cinematica`/`alMundo`/`aReposo` (cinemática directa pura) y una prueba revisan 60 cuadros por segundo del reposo y el saludo contra las SDF de cabeza y cuerpo.
 
 ## Cómo
 - **Modelo por código** (`src/lib/academia-polar-modelo.ts`): cada pieza (cabeza, cuerpo, 2 brazos, 2 piernas) es una SDF de elipsoides y conos redondeados con unión suave; en el navegador se malla con *surface nets* (un vértice por celda + un paso de Newton a la superficie). ~18 000 vértices, ~60 ms en escritorio, una pieza por tarea. Colores por vértice. Ojos, nariz, boca y cojinetes son esferas rígidas pegadas a la superficie (`alFrente`).
@@ -26,7 +27,7 @@ Animación (principios de animación de personajes):
 Chunk `polar-oso-scene` 7.6 KB gz (antes 2.9 KB + 301 KB de modelo y texturas). Póster AVIF 12 KB (400) y 14 KB (600).
 
 ## Cómo probarla
-- `npx vitest run src/lib/academia-polar` (malla cerrada y orientada, proporciones, colores, pesos, saludo, resorte).
+- `npx vitest run src/lib/academia-polar` (malla cerrada y orientada, proporciones, colores, pesos, saludo, resorte, sin choques cuadro por cuadro).
 - `npx playwright test e2e/academia-polar.spec.ts`: 22/22 aquí (Chromium sin interfaz, SwiftShader).
 
 ## Pendientes

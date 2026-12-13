@@ -215,9 +215,11 @@ export function createOsoScene(o: OpcionesRenderer, assets: OsoAssets): OsoScene
   const munecaB = hueso('muneca_d'), pMuneca = HUESOS[INDICE.muneca_d]!.p, sdfBrazo = PIEZAS.brazo_d.sdf;
   const cojin = plano(COLORES.cojin);
   mats.push(cojin);
+  const cojines = new Group();
+  munecaB.add(cojines);
   for (const [dx, dy, rx, ry] of [[0, -0.035, 0.062, 0.05], [-0.068, 0.04, 0.03, 0.032], [0, 0.07, 0.03, 0.032], [0.068, 0.04, 0.03, 0.032]] as const) {
     const x = ART.pata[0] + dx, y = ART.pata[1] + dy;
-    pegar(munecaB, cojin, sub([x, y, alFrente(sdfBrazo, x, y) - 0.012], pMuneca), [rx, ry, 0.02]);
+    pegar(cojines, cojin, sub([x, y, alFrente(sdfBrazo, x, y) - 0.012], pMuneca), [rx, ry, 0.02]);
   }
 
   const sombra = sombraContacto(1.9, 1.3, 0.4);
@@ -234,6 +236,8 @@ export function createOsoScene(o: OpcionesRenderer, assets: OsoAssets): OsoScene
     const lado = 1 / Math.sqrt(p.estira); // estirar y apretar con volumen constante
     cuerpo.scale.set(lado, p.estira, lado);
     for (const ojo of ojos) ojo.scale.y = Math.max(0.08, parpadeo * p.ojos);
+    cojines.visible = p.palma > 0.01;
+    for (const c of cojines.children) c.scale.z = 0.02 * p.palma; // se asoman desde la palma
   };
   const render = () => renderer.render(scene, camera);
 

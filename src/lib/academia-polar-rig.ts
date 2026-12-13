@@ -51,7 +51,7 @@ const P = Object.fromEntries(HUESOS.map((h) => [h.n, h.p])) as Record<Hueso, V3>
 
 /** Cadenas: articulaciones en orden y la punta (fin del último hueso). */
 interface Cadena { huesos: Hueso[]; punta: V3; mezcla: number }
-const brazo = (l: 'd' | 'i'): Cadena => ({ huesos: [`hombro_${l}`, `codo_${l}`, `muneca_${l}`] as Hueso[], punta: e([0.7, 0.48, 0.1], l === 'd' ? 1 : -1), mezcla: 0.09 });
+const brazo = (l: 'd' | 'i'): Cadena => ({ huesos: [`hombro_${l}`, `codo_${l}`, `muneca_${l}`] as Hueso[], punta: e([0.7, 0.48, 0.1], l === 'd' ? 1 : -1), mezcla: 0.13 });
 const pierna = (l: 'd' | 'i'): Cadena => ({ huesos: [`cadera_${l}`, `rodilla_${l}`, `pie_${l}`] as Hueso[], punta: e([0.22, 0.08, 0.32], l === 'd' ? 1 : -1), mezcla: 0.07 });
 export const CADENAS = {
   brazo_d: brazo('d'),
@@ -147,6 +147,8 @@ export interface PoseCompleta {
   estira: number;
   /** Apertura extra de los ojos: 1 normal, < 1 ojitos felices entrecerrados. */
   ojos: number;
+  /** Cuánto se ven los cojinetes de la palma que saluda (0–1). */
+  palma: number;
 }
 
 const s = Math.sin;
@@ -156,42 +158,53 @@ const ventana = (t: number, a: number, b: number, c: number, d: number) => suave
 /** easeOutBack: llega con un pequeño rebase (arco con «remate»). */
 const back = (t: number, k = 1.9) => { const u = clamp(t, 0, 1) - 1; return 1 + (k + 1) * u ** 3 + k * u ** 2; };
 
-/** Pose base de la referencia: brazo izquierdo con la mano en la cadera (codo afuera y un poco atrás). */
-export const MANO_CADERA = { hombro: [0.05, -0.32, -0.62] as V3, codo: [0.2, 0.25, 1.95] as V3, muneca: [0, 0, 0.55] as V3 };
-/** Brazo derecho relajado, pegadito al cuerpo. */
-export const BRAZO_SUELTO: V3 = [0, 0, -0.22];
+/**
+ * Pose base de la referencia: brazo izquierdo con la mano en la cadera. Ajustada con la cinemática de abajo para que el
+ * codo quede afuera, el antebrazo libre y la pata apoyada en el costado (sin hundirse en el cuerpo).
+ */
+export const MANO_CADERA = { hombro: [-0.3, -0.3, -0.5] as V3, codo: [0, -0.2, 1.2] as V3, muneca: [0, 0, 0.3] as V3 };
+/** Brazo derecho relajado, colgando junto al cuerpo sin tocarlo. */
+export const BRAZO_SUELTO: V3 = [-0.3, 0, -0.2];
+/** Codo del brazo suelto: un poco doblado hacia afuera (relajado), la pata libre del muslo. */
+export const CODO_SUELTO = 0.15;
+/**
+ * Pose del saludo (sumada al brazo suelto): brazo hacia afuera casi horizontal, antebrazo arriba y la pata junto a la
+ * parte baja del cachete, como en la ilustración. La cabeza es grande y le cuelga encima al hombro: con el brazo más
+ * arriba la atravesaría. El meneo sale del codo y su lado de adentro está acotado para no tocar la cara.
+ */
+export const SALUDO_POSE = { hombro: [0.6, -0.2, 0.82] as V3, codo: 1.2, meneo: 0.22, muneca: 0.42, ladeo: 0.05 };
 
 /**
- * Brazo que saluda a los t segundos de empezar (0 ≤ t < SALUDO.total): giros extra sobre el brazo suelto. Cada
- * articulación sigue su propia curva con retraso respecto a la anterior (acción superpuesta): el brazo dibuja un arco
- * con el codo doblado y la pata llega al último, floja. Fuera del saludo todo en 0.
+ * Brazo que saluda a los t segundos de empezar (0 ≤ t < SALUDO.total): giros extra sobre el brazo suelto. El hombro
+ * lleva el arco (sube hacia afuera, con un pequeño rebase); el codo se dobla después que el hombro (así el antebrazo
+ * nunca cruza la cara ni el pecho) y la muñeca llega al último (acción superpuesta). Fuera del saludo todo en 0.
  */
 export function brazoSaludo(t: number): { hombro: V3; codo: V3; muneca: V3 } {
   const D = saludoDur();
   const cero: V3 = [0, 0, 0];
   if (!(t > 0) || t >= D.total) return { hombro: cero, codo: cero, muneca: cero };
-  const subida = (tt: number) => {
-    if (tt < D.anticipa) return -0.12 * suave(tt / D.anticipa); // se recoge antes de subir
-    const k = (tt - D.anticipa) / D.sube;
-    const arriba = -0.12 + 1.12 * back(k);
-    const baja = suave((tt - (D.total - D.baja)) / (D.baja * 0.85));
-    return arriba * (1 - baja);
+  const S = SALUDO_POSE;
+  // Avance 0 → 1 → 0 de una articulación con retraso r: sube tras la anticipación y baja al final.
+  const avance = (tt: number, rebase: number) => {
+    if (tt < D.anticipa) return 0;
+    const sube = rebase ? back((tt - D.anticipa) / D.sube, rebase) : suave((tt - D.anticipa) / D.sube);
+    return sube * (1 - suave((tt - (D.total - D.baja)) / (D.baja * 0.9)));
   };
-  // Mientras sube o baja, el codo se dobla de más (el brazo viaja recogido en arco, nunca estirado como palo).
-  const transito = (tt: number) => {
-    const k1 = (tt - D.anticipa * 0.6) / (D.sube + D.anticipa * 0.4), k2 = (tt - (D.total - D.baja)) / D.baja;
-    return (k1 > 0 && k1 < 1 ? s(Math.PI * k1) : 0) + (k2 > 0 && k2 < 1 ? s(Math.PI * k2) : 0);
-  };
-  const fase = (tt: number) => TAU * D.hz * Math.max(0, tt - D.anticipa - D.sube * 0.6);
-  const meneo = (tt: number) => ventana(tt, D.anticipa + D.sube * 0.5, D.anticipa + D.sube + 0.15, D.total - D.baja - 0.2, D.total - D.baja + 0.15);
-  const u = subida(t), uc = subida(t - 0.07), um = subida(t - 0.13);
-  const tr = transito(t);
-  const up = Math.max(0, u), upc = Math.max(0, uc), upm = Math.max(0, um);
-  // Arriba (como en la ilustración): brazo casi horizontal hacia afuera y antebrazo vertical, con la pata al lado del
-  // cachete y la palma al frente. Se menea desde el codo; la muñeca va detrás.
-  const hombro: V3 = [0.3 * up, -0.1 * up, 1.24 * u + 0.06 * s(fase(t) + 2.6) * meneo(t)];
-  const codo: V3 = [0.1 * upc - 0.25 * tr, 0, 1.35 * upc + 0.65 * tr + 0.38 * s(fase(t - 0.04)) * meneo(t)];
-  const muneca: V3 = [-0.1 * upm - 0.15 * transito(t - 0.06), 0, 0.05 * upm + 0.3 * transito(t - 0.06) + 0.42 * s(fase(t - 0.13) - 0.9) * meneo(t)];
+  const fase = (tt: number) => TAU * D.hz * Math.max(0, tt - D.anticipa - D.sube);
+  const meneo = (tt: number) => ventana(tt, D.anticipa + D.sube * 0.7, D.anticipa + D.sube + 0.2, D.total - D.baja - 0.25, D.total - D.baja + 0.05);
+  const u = avance(t, 0.6);
+  // El codo se dobla con el cuadrado del avance del hombro (tarde al subir, pronto al bajar) y con retraso.
+  // Al bajar, el codo sigue doblado mientras baja el hombro y se estira al final (el brazo no pasa como palo).
+  const uc = avance(t - 0.08, 0) ** (t > D.total - D.baja ? 0.7 : 1.6);
+  const um = avance(t - 0.15, 0);
+  // Anticipación: el hombro baja un poquito y el codo se afloja hacia afuera antes de subir.
+  const ant = ventana(t, 0, D.anticipa * 0.8, D.anticipa, D.anticipa + 0.2);
+  const m = meneo(t);
+  const hombro: V3 = [S.hombro[0] * u - 0.08 * ant, S.hombro[1] * u, S.hombro[2] * u + 0.04 * ant + 0.05 * s(fase(t) + 2.6) * m];
+  // El meneo del codo va más hacia afuera (−) que hacia adentro (+): la pata no se acerca a la cara.
+  const w = s(fase(t - 0.04));
+  const codo: V3 = [0, 0, S.codo * uc + S.meneo * m * (w > 0 ? 0.35 * w : w)];
+  const muneca: V3 = [-0.12 * um, 0, 0.08 * um + S.muneca * s(fase(t - 0.14) - 0.9) * m];
   return { hombro, codo, muneca };
 }
 
@@ -236,13 +249,12 @@ export function poseOso(ent: EntradaPose): PoseCompleta {
     raiz: [0.05 * ant, 0.03 * pesoTarde, cadera + 0.02 * s(fase) * arriba],
     columna: [0.015 * resp + 0.05 * ant, 0, -0.6 * cadera - 0.02 * arriba],
     pecho: [0.01 * resp, 0.05 * arriba, -0.3 * cadera - 0.02 * s(fase - 0.6) * arriba],
-    cuello: [0.4 * mx + 0.07 * ant, 0.4 * my, 0.4 * mz - 0.012 * pesoTarde + 0.04 * arriba],
-    cabeza: [0.6 * mx + 0.025 * resp - 0.04 * arriba, 0.6 * my + 0.08 * arriba, 0.6 * mz - 0.016 * pesoTarde - 0.16 * arriba - 0.05 * s(fase - 1.1) * arriba],
+    cuello: [0.4 * mx + 0.07 * ant, 0.4 * my, 0.4 * mz - 0.012 * pesoTarde],
+    cabeza: [0.6 * mx + 0.025 * resp - 0.04 * arriba, 0.6 * my + 0.08 * arriba, 0.6 * mz - 0.016 * pesoTarde + SALUDO_POSE.ladeo * arriba + 0.015 * s(fase - 1.1) * arriba],
     hombro_d: suma(BRAZO_SUELTO, suma([0, 0, -0.012 * resp], b.hombro)),
-    codo_d: suma([0, 0, 0.1], b.codo),
-    // En reposo la palma (con sus cojinetes) mira al cuerpo; al saludar gira al frente.
-    muneca_d: suma(b.muneca, [0, -1.8 * (1 - Math.min(1, Math.max(0, b.hombro[2] / 1.0))), 0]),
-    hombro_i: suma(MANO_CADERA.hombro, [0, 0, 0.01 * resp]),
+    codo_d: suma([0, 0, CODO_SUELTO], b.codo),
+    muneca_d: b.muneca,
+    hombro_i: suma(MANO_CADERA.hombro, [0, 0, 0.008 * resp]),
     codo_i: MANO_CADERA.codo,
     muneca_i: MANO_CADERA.muneca,
     // Las piernas contrarrestan la cadera para que los pies sigan plantados; una rodilla se afloja con el peso.
@@ -253,7 +265,9 @@ export function poseOso(ent: EntradaPose): PoseCompleta {
     rodilla_i: [0.08 * Math.max(0, peso) + 0.05 * ant, 0, 0],
     pie_i: [-0.03 * Math.max(0, peso), 0, 0],
   };
-  return { huesos, estira, ojos: 1 - 0.38 * arriba };
+  // Los cojinetes de la palma solo se ven al saludar (en reposo la palma mira al muslo).
+  const palma = Math.min(1, Math.max(0, b.hombro[2] / SALUDO_POSE.hombro[2]));
+  return { huesos, estira, ojos: 1 - 0.38 * arriba, palma: suave((palma - 0.2) / 0.5) };
 }
 
 /* ---------- Resortes (movimiento secundario) ---------- */
@@ -273,4 +287,41 @@ export function resorte(r: Resorte, meta: number, dt: number, k = 90, c = 7): Re
     x += v * h;
   }
   return { x, v };
+}
+
+/* ---------- Cinemática directa (para revisar choques sin three.js) ---------- */
+
+type M3 = number[]; // 3×3 por filas
+const mul = (a: M3, b: M3): M3 => [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => a[i * 3]! * b[j]! + a[i * 3 + 1]! * b[3 + j]! + a[i * 3 + 2]! * b[6 + j]!));
+const aplicarM = (m: M3, v: V3): V3 => [m[0]! * v[0] + m[1]! * v[1] + m[2]! * v[2], m[3]! * v[0] + m[4]! * v[1] + m[5]! * v[2], m[6]! * v[0] + m[7]! * v[1] + m[8]! * v[2]];
+/** Rotación de un Euler XYZ como el de three.js (R = Rx · Ry · Rz). */
+const euler = ([x, y, z]: V3): M3 => {
+  const cx = Math.cos(x), sx = Math.sin(x), cy = Math.cos(y), sy = Math.sin(y), cz = Math.cos(z), sz = Math.sin(z);
+  const rx = [1, 0, 0, 0, cx, -sx, 0, sx, cx], ry = [cy, 0, sy, 0, 1, 0, -sy, 0, cy], rz = [cz, -sz, 0, sz, cz, 0, 0, 0, 1];
+  return mul(mul(rx, ry), rz);
+};
+
+/** Rotación y posición en el mundo de cada hueso para una pose (sin estirar/apretar, que es de ±5 %). */
+export function cinematica(pose: Pose): Record<Hueso, { r: M3; p: V3 }> {
+  const out = {} as Record<Hueso, { r: M3; p: V3 }>;
+  for (const h of HUESOS) {
+    const rot = euler(pose[h.n] ?? [0, 0, 0]);
+    if (!h.padre) { out[h.n] = { r: rot, p: h.p }; continue; }
+    const pa = out[h.padre], off = aplicarM(pa.r, [h.p[0] - P[h.padre][0], h.p[1] - P[h.padre][1], h.p[2] - P[h.padre][2]]);
+    out[h.n] = { r: mul(pa.r, rot), p: [pa.p[0] + off[0], pa.p[1] + off[1], pa.p[2] + off[2]] };
+  }
+  return out;
+}
+
+/** Punto q (en reposo, pegado al hueso h) llevado al mundo con la cinemática k. */
+export function alMundo(k: Record<Hueso, { r: M3; p: V3 }>, h: Hueso, q: V3): V3 {
+  const d = aplicarM(k[h].r, [q[0] - P[h][0], q[1] - P[h][1], q[2] - P[h][2]]);
+  return [k[h].p[0] + d[0], k[h].p[1] + d[1], k[h].p[2] + d[2]];
+}
+
+/** Punto del mundo w llevado al reposo del hueso h (inversa de alMundo). */
+export function aReposo(k: Record<Hueso, { r: M3; p: V3 }>, h: Hueso, w: V3): V3 {
+  const r = k[h].r, t: M3 = [r[0]!, r[3]!, r[6]!, r[1]!, r[4]!, r[7]!, r[2]!, r[5]!, r[8]!];
+  const d = aplicarM(t, [w[0] - k[h].p[0], w[1] - k[h].p[1], w[2] - k[h].p[2]]);
+  return [P[h][0] + d[0], P[h][1] + d[1], P[h][2] + d[2]];
 }
