@@ -16,7 +16,10 @@ async function allLoaded(page: Page, sel: string, n: number) {
     const img = imgs.nth(k);
     await img.scrollIntoViewIfNeeded();
     await expect(img).toHaveAttribute('src', /^\/samples\//);
-    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    // loading="lazy": con el CI cargado (escenas 3D en paralelo) la descarga puede pasar de 5 s; se espera al load real.
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { timeout: 20_000 })
+      .toBe(true);
   }
 }
 
