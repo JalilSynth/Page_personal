@@ -269,7 +269,7 @@ function initViewer(art: HTMLElement): void {
  */
 export function fly(btn: HTMLElement): void {
   if (reduce.matches || !('animate' in Element.prototype)) return;
-  const src = btn.closest('article')?.querySelector<SVGElement>('.art svg');
+  const src = btn.closest('article')?.querySelector<HTMLElement>('.art img, .art svg');
   const badge = document.querySelector<HTMLElement>('.ta-cartlink [data-cart-count]');
   if (!src || !badge) return;
   const a = src.getBoundingClientRect(), b = badge.getBoundingClientRect();
@@ -277,7 +277,8 @@ export function fly(btn: HTMLElement): void {
   const el = document.createElement('div');
   el.className = 'ta-fly';
   el.setAttribute('aria-hidden', 'true');
-  const clone = src.cloneNode(true) as SVGElement;
+  const clone = src.cloneNode(true) as HTMLElement;
+  clone.removeAttribute('loading');
   clone.removeAttribute('role');
   clone.removeAttribute('aria-label');
   el.append(clone);

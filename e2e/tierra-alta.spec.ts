@@ -110,6 +110,18 @@ test.describe('Tierra Alta: movimiento permitido', () => {
     expect(bad).toEqual([]);
   });
 
+  test('catálogo: cada tarjeta muestra la foto del modelo 3D (AVIF/WebP) y todas existen', async ({ page }) => {
+    await page.goto(TA);
+    const imgs = page.locator('.pcard .art img');
+    await expect(imgs).toHaveCount(12);
+    await expect(page.locator('.pcard .art svg')).toHaveCount(0);
+    for (const src of await imgs.evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute('src')!))) {
+      expect((await page.request.get(src)).ok(), src).toBe(true);
+      expect((await page.request.get(src.replace('-800.webp', '-400.avif'))).ok()).toBe(true);
+    }
+    await expect(page.getByRole('img', { name: 'Foto de Canasta Palma' })).toBeAttached();
+  });
+
   test('poca memoria (deviceMemory 2): se queda la ilustración, sin pedir el visor', async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'deviceMemory', { get: () => 2 }));
     const asked: string[] = [];
@@ -117,7 +129,7 @@ test.describe('Tierra Alta: movimiento permitido', () => {
     await page.goto(JARRON, { waitUntil: 'load' });
     await page.waitForTimeout(2_500);
     await expect(page.locator('.visor3d')).toHaveCount(0);
-    await expect(page.locator('.pdp .art svg')).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Foto de Jarrón Ceniza' })).toBeVisible();
     expect(asked).toEqual([]);
   });
 
@@ -203,7 +215,7 @@ test.describe('Tierra Alta: sin JavaScript', () => {
     await expect(page.locator('svg.weave')).not.toHaveAttribute('data-draw', /.+/);
     await expect(page.locator('[data-product]')).toHaveCount(12);
     await page.goto(JARRON);
-    await expect(page.getByRole('img', { name: 'Ilustración de Jarrón Ceniza' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Foto de Jarrón Ceniza' })).toBeVisible();
     await expect(page.getByRole('slider')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Agregar al carrito' })).toBeVisible();
     await ctx.close();

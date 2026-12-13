@@ -148,7 +148,7 @@ test.describe('Tierra Alta', () => {
     expect(faq.mainEntity[0]).toMatchObject({ '@type': 'Question', acceptedAnswer: { '@type': 'Answer' } });
     const prod = (await read(`${TA}/producto/rebozo-alba`))[0];
     expect(prod).toMatchObject({ '@type': 'Product', name: 'Rebozo Alba', offers: { '@type': 'Offer', price: '2400', priceCurrency: 'MXN' } });
-    expect((await request.get(new URL(prod.image).pathname)).headers()['content-type']).toContain('image/svg+xml');
+    expect((await request.get(new URL(prod.image).pathname)).headers()['content-type']).toContain('image/webp');
     const llms = await request.get(`${TA}/llms.txt`);
     expect(llms.ok()).toBe(true);
     expect(await llms.text()).toContain('EJEMPLO');
