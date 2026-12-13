@@ -1,6 +1,6 @@
-order: 7
+order: 10
 status: active
-kind: outreach
+kind: web
 title: Ciencia que Fluye
 tagline:
   en: Website for research laboratories at the UAEMex Faculty of Sciences, built with a workflow of AI agents.

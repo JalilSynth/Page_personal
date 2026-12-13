@@ -3,25 +3,85 @@ import { pageDescription } from '../lib/meta';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import CaseStudy from '../components/CaseStudy.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Casos de estudio: los que tienen evidencia medida contra un baseline (plan 2026-12-13-portafolio-nivel-2).
+const cases = all.filter((p) => p.data.evidence);
+const rest = all.filter((p) => !p.data.evidence);
+const KINDS = ['agents', 'ml', 'physics', 'web', 'content'] as const;
+const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
 ---
 <Base lang={lang} title={t('projects.title')} description={pageDescription(lang, 'projects')}>
   <div class="wrap page">
     <h1>{t('projects.title')}</h1>
     <p class="lead prose-ui">{t('projects.lead')}</p>
-    <ul class="list">
-      {projects.map((p) => <li><ProjectCard p={p} lang={lang} full level={2} /></li>)}
-    </ul>
+
+    <section class="block" aria-labelledby="cases-h">
+      <div class="head">
+        <h2 id="cases-h">{t('projects.cases')}</h2>
+        <p class="hud hud--text">{t('projects.casesLead')}</p>
+      </div>
+      <ol class="cases">
+        {cases.map((p, i) => <li><CaseStudy p={p} lang={lang} index={i + 1} /></li>)}
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="more-h">
+      <div class="head">
+        <h2 id="more-h">{t('projects.more')}</h2>
+        <!-- Filtro: sin JS no se muestra y se ven todas las tarjetas. -->
+        <div class="filter" role="group" aria-label={t('projects.filter')} data-filter hidden>
+          <button type="button" aria-pressed="true" data-k="all">{t('projects.all')}</button>
+          {kinds.map((k) => <button type="button" aria-pressed="false" data-k={k}>{t(`kind.${k}`)}</button>)}
+        </div>
+      </div>
+      <ul class="list" data-list>
+        {rest.map((p) => <li data-kind={p.data.kind}><ProjectCard p={p} lang={lang} full fold level={3} /></li>)}
+      </ul>
+    </section>
   </div>
 </Base>
+
+<script>
+  import { initGlow } from '../lib/glow';
+  initGlow();
+  const box = document.querySelector<HTMLElement>('[data-filter]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-list] > li')];
+  if (box) {
+    box.hidden = false;
+    box.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('button[data-k]');
+      if (!b) return;
+      const k = b.dataset.k;
+      for (const o of box.querySelectorAll('button')) o.setAttribute('aria-pressed', String(o === b));
+      for (const li of items) li.hidden = k !== 'all' && li.dataset.kind !== k;
+    });
+  }
+</script>
+
 <style>
   .page { padding-top: var(--space-16); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
-  .list { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: var(--space-6); }
-  @media (min-width: 1024px) { .list { grid-template-columns: repeat(2, 1fr); } }
+  .block { margin-top: var(--space-16); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .head .hud { margin: 0; }
+  .cases { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-8); }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-6); }
+  @media (min-width: 768px) { .list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .list { grid-template-columns: repeat(3, 1fr); } }
+  .filter { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .filter[hidden] { display: none; }
+  .filter button {
+    min-height: 44px; padding: 0 var(--space-4); background: transparent; color: var(--color-text-2);
+    border: 1px solid var(--color-line-strong); font-family: var(--font-mono); font-size: 0.75rem;
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  }
+  .filter button:hover { color: var(--color-text); border-color: var(--color-primary); }
+  .filter button[aria-pressed='true'] { color: var(--color-primary-ink); background: var(--color-primary); border-color: var(--color-primary); }
 </style>

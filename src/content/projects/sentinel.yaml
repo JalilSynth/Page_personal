@@ -1,7 +1,7 @@
 order: 1
 featured: true
 status: active
-kind: ml
+kind: agents
 title: Sentinel
 tagline:
   en: "Agentic fraud detection: machine learning flags suspicious transactions, AI agents investigate and a human approves."
@@ -36,3 +36,21 @@ state:
 stack: [Python, LangGraph, MCP, PyTorch Geometric, Streamlit, Prometheus, Grafana, Ollama, Groq, Gemini]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/sentinel-fraud-detection' }
+evidence:
+  value: "0.560"
+  metric:
+    en: PR-AUC on IEEE-CIS card fraud
+    es: PR-AUC en fraude con tarjeta (IEEE-CIS)
+    pt: PR-AUC em fraude de cartão (IEEE-CIS)
+    fr: PR-AUC sur la fraude carte (IEEE-CIS)
+    de: PR-AUC bei Kartenbetrug (IEEE-CIS)
+  bars:
+    - { label: { en: Random ranking, es: Orden al azar, pt: Ordem aleatória, fr: Classement aléatoire, de: Zufällige Reihung }, value: 0.035 }
+    - { label: { en: Logistic baseline, es: Baseline logístico, pt: Baseline logístico, fr: Baseline logistique, de: Logistische Baseline }, value: 0.160, base: true }
+    - { label: { en: Sentinel LightGBM, es: LightGBM de Sentinel, pt: LightGBM do Sentinel, fr: LightGBM de Sentinel, de: Sentinel-LightGBM }, value: 0.560, ours: true }
+  source:
+    en: "IEEE-CIS, out-of-time split. On AMLworld (money laundering) the GNN reaches PR-AUC 0.726. Repo README."
+    es: "IEEE-CIS, partición por tiempo. En AMLworld (lavado de dinero) la GNN llega a PR-AUC 0.726. README del repo."
+    pt: "IEEE-CIS, divisão temporal. No AMLworld (lavagem de dinheiro) a GNN chega a PR-AUC 0,726. README do repo."
+    fr: "IEEE-CIS, découpage temporel. Sur AMLworld (blanchiment) le GNN atteint une PR-AUC de 0,726. README du dépôt."
+    de: "IEEE-CIS, zeitlicher Split. Auf AMLworld (Geldwäsche) erreicht das GNN eine PR-AUC von 0,726. README des Repos."

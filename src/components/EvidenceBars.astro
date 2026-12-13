@@ -1,0 +1,55 @@
+---
+/**
+ * Comparación contra baselines en barras HTML (sin JS ni librería de gráficas): se lee como texto,
+ * escala con la fuente y crece al entrar en pantalla si el navegador lo permite.
+ * Las cifras vienen de `evidence` en la colección `projects` (tal cual del README del repo).
+ */
+import { tx, txs } from '../lib/services-schema';
+import type { CollectionEntry } from 'astro:content';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { ev: NonNullable<CollectionEntry<'projects'>['data']['evidence']>; lang: Lang }
+const { ev, lang } = Astro.props;
+const t = useT(lang);
+const max = Math.max(...ev.bars.map((b) => b.value));
+const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const dec = (v: number) => (lang === 'en' || lang === 'es' ? v.toFixed(3) : fmt.format(v));
+---
+<figure class="ev">
+  <figcaption class="cap">
+    <span class="eyebrow">{t('projects.vs')}</span>
+    <span class="hud hud--text">{ev.lowerBetter ? t('projects.lower') : t('projects.higher')}</span>
+  </figcaption>
+  <ol class="bars">
+    {ev.bars.map((b) => (
+      <li class:list={['bar', { ours: b.ours }]}>
+        <span class="lbl">{txs(b.label, lang)}</span>
+        <!-- SVG con atributos: la CSP no permite style="" en línea. -->
+        <svg class="track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill" width={((b.value / max) * 100).toFixed(1)} height="8" /></svg>
+        <span class="val">{dec(b.value)}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="src hud hud--text">{t('projects.source')}: {tx(ev.source, lang)}</p>
+</figure>
+<style>
+  .ev { margin: 0; display: grid; gap: var(--space-3); }
+  .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); align-items: baseline; }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .bar { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'lbl val' 'track track'; column-gap: var(--space-3); row-gap: 4px; align-items: baseline; }
+  .lbl { grid-area: lbl; font-size: 0.875rem; color: var(--color-text-2); }
+  .val { grid-area: val; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text-2); font-variant-numeric: tabular-nums; }
+  .track { grid-area: track; display: block; width: 100%; height: 8px; background: var(--color-surface-2); }
+  .fill { fill: var(--color-line-strong); transform-box: fill-box; transform-origin: left; }
+  .ours .lbl, .ours .val { color: var(--color-text); font-weight: 600; }
+  .ours .fill { fill: var(--color-primary); }
+  .ours .track { filter: drop-shadow(0 0 6px rgb(79 195 247 / 0.5)); }
+  .src { margin: 0; color: var(--color-text-2); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .fill { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+      @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    }
+  }
+</style>

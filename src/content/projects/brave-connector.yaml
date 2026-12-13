@@ -1,0 +1,26 @@
+order: 8
+featured: false
+status: active
+kind: agents
+title: Brave Connector
+tagline:
+  en: "Open-source MCP server that lets Claude fill job applications in your own browser, with safety locks written in code, not in a prompt."
+  es: "Servidor MCP de código abierto que deja a Claude llenar postulaciones en tu propio navegador, con candados escritos en código, no en un prompt."
+  pt: "Servidor MCP de código aberto que deixa o Claude preencher candidaturas no seu próprio navegador, com travas escritas em código, não num prompt."
+  fr: "Serveur MCP open source qui permet à Claude de remplir des candidatures dans votre propre navigateur, avec des verrous écrits dans le code, pas dans un prompt."
+  de: "Open-Source-MCP-Server, mit dem Claude Bewerbungen in deinem eigenen Browser ausfüllt, mit Sperren im Code statt im Prompt."
+problem:
+  en: "Browser agents on a fresh browser hit login walls; agents on your real browser with no limits are risky."
+  es: "Los agentes que usan un navegador nuevo chocan con los inicios de sesión; los que usan tu navegador real sin límites son un riesgo."
+  pt: "Agentes num navegador novo esbarram em logins; agentes no seu navegador real sem limites são um risco."
+  fr: "Les agents sur un navigateur neuf butent sur les connexions ; ceux qui pilotent votre vrai navigateur sans limites sont risqués."
+  de: "Browser-Agenten in einem frischen Browser scheitern an Logins; Agenten ohne Grenzen im echten Browser sind riskant."
+approach:
+  en: "Attaches to your running Brave over CDP with Playwright. Domain allowlist and blocklist, never types passwords, files only from approved folders, submit buttons need your explicit yes, and new sites open only with a one-time code that reaches you and never the model. Includes a SQLite job tracker to rank postings first."
+  es: "Se conecta a tu Brave abierto por CDP con Playwright. Lista de dominios permitidos y bloqueados, nunca escribe contraseñas, solo adjunta archivos de carpetas aprobadas, los botones de enviar necesitan tu sí y un sitio nuevo solo se abre con un código de un uso que te llega a ti y nunca al modelo. Trae un tracker de vacantes en SQLite para rankearlas antes."
+  pt: "Conecta-se ao seu Brave aberto via CDP com Playwright. Lista de domínios permitidos e bloqueados, nunca digita senhas, só anexa arquivos de pastas aprovadas, botões de enviar precisam do seu sim e um site novo só abre com um código de uso único que chega a você e nunca ao modelo. Inclui um tracker de vagas em SQLite para ranqueá-las antes."
+  fr: "Se connecte à votre Brave ouvert via CDP avec Playwright. Liste de domaines autorisés et bloqués, ne tape jamais de mot de passe, n’attache que des fichiers de dossiers approuvés, les boutons d’envoi exigent votre accord et un nouveau site ne s’ouvre qu’avec un code à usage unique qui vous parvient, jamais au modèle. Inclut un suivi d’offres en SQLite pour les classer d’abord."
+  de: "Verbindet sich per CDP mit Playwright mit deinem laufenden Brave. Erlaubte und gesperrte Domains, tippt nie Passwörter, hängt nur Dateien aus freigegebenen Ordnern an, Absenden-Buttons brauchen dein Ja, und neue Seiten öffnen sich nur mit einem Einmalcode, der dich erreicht und nie das Modell. Mit SQLite-Job-Tracker, um Stellen vorher zu ranken."
+stack: [Python, MCP, Playwright, CDP, SQLite]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/brave-connector-mcp' }

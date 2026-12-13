@@ -1,0 +1,32 @@
+order: 5
+featured: false
+status: building
+kind: agents
+title: Redline
+tagline:
+  en: "An agent harness for Physical-Engineering's Last Exam that works like an engineering office: nothing is issued until an independent checker has marked it up."
+  es: "Un harness de agentes para Physical-Engineering's Last Exam que trabaja como un despacho de ingeniería: nada se entrega hasta que un revisor independiente lo marca."
+  pt: "Um harness de agentes para o Physical-Engineering's Last Exam que trabalha como um escritório de engenharia: nada sai antes que um revisor independente o corrija."
+  fr: "Un harness d’agents pour Physical-Engineering's Last Exam qui travaille comme un bureau d’études : rien ne sort avant qu’un vérificateur indépendant l’ait annoté."
+  de: "Ein Agenten-Harness für Physical-Engineering's Last Exam, das wie ein Ingenieurbüro arbeitet: Nichts geht raus, bevor ein unabhängiger Prüfer es korrigiert hat."
+problem:
+  en: "Long engineering tasks are graded on hard constraints and on deliverables that open: breaking one safety constraint caps an item at 0.4, and a memo at the wrong path scores zero. A plain tool-calling loop handles both badly."
+  es: "Las tareas largas de ingeniería se califican por restricciones duras y por entregables que abran: romper una restricción de seguridad limita el puntaje a 0.4 y un memo en la ruta equivocada vale cero. Un ciclo simple de herramientas falla en ambas."
+  pt: "Tarefas longas de engenharia são avaliadas por restrições rígidas e por entregáveis que abram: quebrar uma restrição de segurança limita a nota a 0,4 e um memorando no caminho errado vale zero. Um loop simples de ferramentas falha nas duas."
+  fr: "Les longues tâches d’ingénierie sont notées sur des contraintes dures et des livrables qui s’ouvrent : violer une contrainte de sécurité plafonne la note à 0,4, et un mémo au mauvais chemin vaut zéro. Une simple boucle d’outils échoue sur les deux."
+  de: "Lange Ingenieuraufgaben werden nach harten Randbedingungen und öffnungsfähigen Ergebnissen bewertet: Eine verletzte Sicherheitsbedingung deckelt die Note bei 0,4, ein Memo am falschen Pfad zählt null. Eine einfache Tool-Schleife scheitert an beidem."
+approach:
+  en: "Six measurable phases around one model: recon, a requirements register, the work loop, a format gate, a checker with a fresh context that never sees the worker's reasoning, and fixes, with a budget governor and per-phase token telemetry."
+  es: "Seis fases medibles alrededor de un modelo: reconocimiento, registro de requisitos, ciclo de trabajo, compuerta de formatos, un revisor con contexto limpio que nunca ve el razonamiento del que trabajó, y correcciones, con control de presupuesto y telemetría de tokens por fase."
+  pt: "Seis fases mensuráveis em torno de um modelo: reconhecimento, registro de requisitos, loop de trabalho, gate de formatos, um revisor com contexto limpo que nunca vê o raciocínio de quem trabalhou, e correções, com controle de orçamento e telemetria de tokens por fase."
+  fr: "Six phases mesurables autour d’un modèle : reconnaissance, registre d’exigences, boucle de travail, contrôle des formats, un vérificateur au contexte vierge qui ne voit jamais le raisonnement de l’exécutant, et corrections, avec un budget piloté et une télémétrie des tokens par phase."
+  de: "Sechs messbare Phasen um ein Modell: Erkundung, Anforderungsregister, Arbeitsschleife, Format-Gate, ein Prüfer mit frischem Kontext, der die Überlegungen des Bearbeiters nie sieht, und Korrekturen, mit Budgetsteuerung und Token-Telemetrie pro Phase."
+state:
+  en: "Built and unit-tested with a scripted model. Scores on the dev set are not published yet."
+  es: "Construido y con pruebas unitarias con un modelo simulado. Aún no hay puntajes publicados del dev set."
+  pt: "Construído e com testes unitários usando um modelo simulado. Ainda não há notas publicadas do dev set."
+  fr: "Construit et testé unitairement avec un modèle scripté. Les scores sur le dev set ne sont pas encore publiés."
+  de: "Gebaut und mit einem skriptgesteuerten Modell unitgetestet. Ergebnisse auf dem Dev-Set sind noch nicht veröffentlicht."
+stack: [Python, LLM agents, Gemma, LiteLLM, Docker, pytest]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/redline-ple-harness' }

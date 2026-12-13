@@ -1,7 +1,7 @@
 order: 2
 featured: true
 status: active
-kind: ml
+kind: agents
 title: Lever
 tagline:
   en: "Agentic causal analyst: an AI agent that runs A/B tests and uplift modeling to decide, for example, who should get a coupon."
@@ -22,11 +22,11 @@ approach:
   fr: "L’agent choisit les variables à contrôler, estime l’effet, se met lui-même à l’épreuve et recommande qui cibler. Il est évalué sur des données synthétiques dont l’effet réel est connu."
   de: "Der Agent wählt die Kontrollvariablen, schätzt den Effekt, prüft sich selbst und empfiehlt, wen man ansprechen sollte. Bewertet wird er mit synthetischen Daten, deren wahrer Effekt bekannt ist."
 results:
-  en: The agent's error when estimating the effect is 0.10, versus 0.86 when adjusting for every column.
-  es: El agente se equivoca 0.10 al estimar el efecto, contra 0.86 de ajustar por todas las columnas.
-  pt: "O erro do agente ao estimar o efeito é de 0,10, contra 0,86 ao ajustar por todas as colunas."
-  fr: "L’erreur de l’agent sur l’effet estimé est de 0,10, contre 0,86 en ajustant sur toutes les colonnes."
-  de: "Der Fehler des Agenten bei der Effektschätzung liegt bei 0,10, gegenüber 0,86 bei Adjustierung für alle Spalten."
+  en: "On LeverBench (14 scenarios, 8,000 customers each), the heuristic planner's error on the effect is 0.099, versus 0.862 when adjusting for every column, which is worse than no controls (0.464). The LLM planner is evaluated next."
+  es: "En LeverBench (14 escenarios de 8,000 clientes), el planner heurístico se equivoca 0.099 al estimar el efecto, contra 0.862 de ajustar por todas las columnas, que sale peor que no controlar nada (0.464). El planner con LLM es la siguiente evaluación."
+  pt: "No LeverBench (14 cenários de 8.000 clientes), o erro do planner heurístico no efeito é de 0,099, contra 0,862 ao ajustar por todas as colunas, pior do que não controlar nada (0,464). O planner com LLM é a próxima avaliação."
+  fr: "Sur LeverBench (14 scénarios de 8 000 clients), l’erreur du planner heuristique sur l’effet est de 0,099, contre 0,862 en ajustant sur toutes les colonnes, ce qui est pire que de ne rien contrôler (0,464). Le planner LLM est la prochaine évaluation."
+  de: "Auf LeverBench (14 Szenarien mit je 8.000 Kunden) liegt der Fehler des heuristischen Planners beim Effekt bei 0,099, gegenüber 0,862 bei Adjustierung für alle Spalten, schlechter als gar keine Kontrolle (0,464). Als Nächstes wird der LLM-Planner bewertet."
 state:
   en: "v0.1 is published. Round 2 of the benchmark is on its way: ambiguous scenarios, a replay mode and sensitivity analysis."
   es: "La v0.1 está publicada. La ronda 2 del benchmark va en camino, con escenarios ambiguos, modo replay y análisis de sensibilidad."
@@ -36,3 +36,22 @@ state:
 stack: [Python, LangGraph, Causal inference, Uplift modeling]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/lever-causal-agent' }
+evidence:
+  value: "0.099"
+  metric:
+    en: ATE error vs ground truth
+    es: Error del efecto contra la verdad
+    pt: Erro do efeito contra a verdade
+    fr: Erreur sur l’effet vs vérité
+    de: Fehler beim Effekt vs. Wahrheit
+  lowerBetter: true
+  bars:
+    - { label: { en: Every column, es: Todas las columnas, pt: Todas as colunas, fr: Toutes les colonnes, de: Alle Spalten }, value: 0.862 }
+    - { label: { en: No controls, es: Sin controles, pt: Sem controles, fr: Sans contrôle, de: Ohne Kontrollen }, value: 0.464 }
+    - { label: { en: Lever planner, es: Planner de Lever, pt: Planner do Lever, fr: Planner de Lever, de: Lever-Planner }, value: 0.099, ours: true }
+  source:
+    en: LeverBench, 14 synthetic scenarios × 8,000 customers with a known true effect. Repo README.
+    es: LeverBench, 14 escenarios sintéticos × 8,000 clientes con efecto real conocido. README del repo.
+    pt: LeverBench, 14 cenários sintéticos × 8.000 clientes com efeito real conhecido. README do repo.
+    fr: LeverBench, 14 scénarios synthétiques × 8 000 clients à effet réel connu. README du dépôt.
+    de: LeverBench, 14 synthetische Szenarien × 8.000 Kunden mit bekanntem wahrem Effekt. README des Repos.

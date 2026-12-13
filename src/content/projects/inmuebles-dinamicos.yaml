@@ -1,7 +1,7 @@
-order: 5
+order: 9
 featured: false
 status: production
-kind: ml
+kind: web
 title: Inmuebles dinámicos
 tagline:
   en: AutoCAD floor plans (DXF) turned into 3D tours you can walk through in the browser, on a computer or a phone, with nothing to install.

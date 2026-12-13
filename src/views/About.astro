@@ -53,7 +53,7 @@ const stack = [
     <section>
       <h2>{t('about.languages')}</h2>
       <p>{t('about.languages.body')}</p>
-      <p class="hud hud--text">{t('about.cv')}</p>
+      <p class="cv"><a href={`/cv/Jalil_Munoz_Robles_CV_${lang.toUpperCase()}.pdf`} download>{t('about.cv')} <span aria-hidden="true">↓</span></a></p>
     </section>
   </div>
 </Base>
@@ -66,6 +66,9 @@ const stack = [
   .roles { margin-top: var(--space-2); font-size: var(--text-lead); color: var(--color-text-2); }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
   section { margin-top: var(--space-12); }
+  .cv { margin-top: var(--space-6); }
+  .cv a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--color-primary); font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .cv a:hover { background: var(--color-primary); color: var(--color-primary-ink); }
   section h2 { margin-bottom: var(--space-4); }
   .stack { display: grid; gap: var(--space-4); }
   @media (min-width: 768px) { .stack { grid-template-columns: repeat(3, 1fr); } }
