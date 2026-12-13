@@ -1,6 +1,7 @@
 /**
  * Visor 3D de las fichas de cerámica de «Tierra Alta» (sitio de muestra): la pieza modelada en Blender
- * (tools/blender/tierra-alta.py) con sus texturas de barro, engobe y vidriado, que se gira, inclina, acerca y aleja.
+ * (tools/blender/tierra-alta.py) con sus texturas (barro, engobe, vidriado, palma, carrizo, algodón, lana), que se gira,
+ * inclina, acerca y aleja. Las telas vienen simuladas sobre su soporte (mesa o vara, malla «prop»).
  * Chunk perezoso: solo lo importa src/scripts/tierra-alta-motion.ts después de `load` y de un momento ocioso.
  *
  * - Modelo: GLB con meshopt (src/lib/glb.ts) + tres WebP: color, normales y rugosidad (canal G).
@@ -20,7 +21,9 @@ import {
   HemisphereLight,
   Mesh,
   MeshBasicMaterial,
+  MeshPhysicalMaterial,
   MeshStandardMaterial,
+  RepeatWrapping,
   PerspectiveCamera,
   PlaneGeometry,
   Scene,
@@ -32,7 +35,7 @@ import {
 } from 'three/src/Three.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { readGlb } from '../lib/glb';
-import { MODELS, cameraPos, fitDistance, type Orbit } from '../lib/tierra-alta-orbit';
+import { LOOK, MODELS, cameraPos, fitDistance, type Orbit } from '../lib/tierra-alta-orbit';
 import { studioEnvironment } from './studio-look';
 
 export interface VisorOptions {
@@ -111,8 +114,18 @@ export async function createVisor(o: VisorOptions): Promise<Visor> {
   rim.position.set(2, 3, -5);
   scene.add(key, fill, rim);
 
-  // El vidriado y el bruñido salen de los mapas: rugosidad por píxel y normales (anillos del torno, esgrafiado).
-  const mat = new MeshStandardMaterial({ map, normalMap, roughnessMap, roughness: 1, metalness: 0, normalScale: new Vector2(1, -1) });
+  // Cerámica y cestería: el vidriado, el bruñido y el tejido salen de los mapas (rugosidad por píxel y normales).
+  // Textiles: la trama se repite y la tela lleva sheen (el brillo suave del algodón y la lana en los pliegues).
+  const weave = LOOK[o.slug]?.weave;
+  let mat: MeshStandardMaterial;
+  if (weave) {
+    normalMap.wrapS = normalMap.wrapT = RepeatWrapping;
+    normalMap.repeat.set(weave[0], weave[1]);
+    mat = new MeshPhysicalMaterial({ map, normalMap, roughnessMap, roughness: 1, metalness: 0, normalScale: new Vector2(0.7, -0.7), sheen: 0.6, sheenRoughness: 0.5, sheenColor: new Color('#fff6ea') });
+  } else {
+    mat = new MeshStandardMaterial({ map, normalMap, roughnessMap, roughness: 1, metalness: 0, normalScale: new Vector2(1, -1) });
+  }
+  const wood = new MeshStandardMaterial({ color: '#5b3a24', roughness: 0.55, metalness: 0 });
   let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (const m of model.meshes) {
     const g = new BufferGeometry();
@@ -124,7 +137,7 @@ export async function createVisor(o: VisorOptions): Promise<Visor> {
     const b = g.boundingBox!;
     lo = [Math.min(lo[0]!, b.min.x), Math.min(lo[1]!, b.min.y), Math.min(lo[2]!, b.min.z)];
     hi = [Math.max(hi[0]!, b.max.x), Math.max(hi[1]!, b.max.y), Math.max(hi[2]!, b.max.z)];
-    scene.add(new Mesh(g, mat));
+    scene.add(new Mesh(g, m.name.startsWith('prop') ? wood : mat));
   }
   const target: [number, number, number] = [(lo[0]! + hi[0]!) / 2, (lo[1]! + hi[1]!) / 2, (lo[2]! + hi[2]!) / 2];
   const radius = Math.hypot(hi[0]! - lo[0]!, hi[1]! - lo[1]!, hi[2]! - lo[2]!) / 2;

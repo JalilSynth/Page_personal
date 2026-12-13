@@ -81,19 +81,31 @@ test.describe('Tierra Alta: movimiento permitido', () => {
     await expect.poll(z).toBeLessThan(1);
   });
 
-  test('las cinco piezas de cerámica cargan su modelo; textiles y cestería no traen visor', async ({ page }) => {
-    for (const slug of ['cuenco-maiz', 'plato-sol-bajo', 'jarra-olivo', 'taza-barro-par']) {
+  test('las doce piezas traen su modelo de Blender y todos sus archivos existen', async ({ page }) => {
+    const slugs = ['jarron-ceniza', 'cuenco-maiz', 'plato-sol-bajo', 'jarra-olivo', 'taza-barro-par', 'mantel-surco', 'rebozo-alba',
+      'tapete-rombos', 'funda-aurora', 'camino-trama', 'canasta-palma', 'charola-carrizo'];
+    for (const slug of slugs) {
       await page.goto(`${TA}/producto/${slug}`);
       await expect(page.locator('.pdp .art')).toHaveAttribute('data-model', slug);
+      for (const f of [`${slug}.glb`, `${slug}.webp`, `${slug}-n.webp`, `${slug}-r.webp`]) {
+        expect((await page.request.get(`/models/tierra-alta/v1/${f}`)).ok(), f).toBe(true);
+      }
     }
-    for (const slug of ['mantel-surco', 'canasta-palma']) {
-      await page.goto(`${TA}/producto/${slug}`);
-      await expect(page.locator('[data-model]')).toHaveCount(0);
-      await expect(page.getByRole('application')).toHaveCount(0);
-    }
-    for (const f of ['taza-barro-par.glb', 'taza-barro-par.webp', 'taza-barro-par-n.webp', 'taza-barro-par-r.webp']) {
-      expect((await page.request.get(`/models/tierra-alta/v1/${f}`)).ok()).toBe(true);
-    }
+  });
+
+  test('textil: el rebozo se carga con su vara y se puede girar', async ({ page }) => {
+    const bad: string[] = [];
+    page.on('console', (m) => { if (/Shader Error|tierra-alta:/.test(m.text())) bad.push(m.text()); });
+    await page.goto(`${TA}/producto/rebozo-alba`);
+    test.skip(!(await hasWebGL2(page)), 'Sin WebGL2 queda la ilustración estática.');
+    const visor = page.getByRole('application', { name: 'Modelo 3D de Rebozo Alba' });
+    await expect(visor).toBeVisible({ timeout: 20_000 });
+    const art = page.locator('.pdp .art');
+    const before = await art.getAttribute('data-orbit');
+    await visor.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(art).not.toHaveAttribute('data-orbit', before!);
+    expect(bad).toEqual([]);
   });
 
   test('poca memoria (deviceMemory 2): se queda la ilustración, sin pedir el visor', async ({ page }) => {

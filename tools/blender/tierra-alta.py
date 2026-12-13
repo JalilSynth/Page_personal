@@ -254,15 +254,20 @@ PIECES["taza-barro-par"] = dict(prof=mug, segs=80, copies=MUGS, handles=[dict(pa
 
 
 def build(slug):
+    """Devuelve [pieza, prop?]. Torno + asas, o una tela/cojín (cloth)."""
     P = PIECES[slug]
+    if "cloth" in P:
+        return P["cloth"]()
     bm = bmesh.new()
     uv = bm.loops.layers.uv.new("UVMap")
-    for place in P.get("copies", [lambda p, th=0.0: p]):
+    copies = P.get("copies", [lambda p, th=0.0: p])
+    for k, place in enumerate(copies):
         base = P.get("xf", lambda p, th: p)
-        lathe(bm, uv, P["prof"], P["segs"], lambda p, th, base=base, place=place: place(base(p, th)))
+        if k == 0 or not P.get("one_lathe"):
+            lathe(bm, uv, P["prof"], P["segs"], lambda p, th, base=base, place=place: place(base(p, th)))
         for h in P.get("handles", []):
             sweep(bm, uv, h["path"], h["w"], h["t"], m=16, power=h.get("power", 2.0), xf=place)
-    return finish(slug, bm)
+    return [finish(slug, bm)]
 
 
 # ---------------------------------------------------------------- texturas (numpy, espacio UV)
@@ -588,8 +593,555 @@ def tex_mug(F):
 
 TEX = {"jarron-ceniza": tex_vase, "cuenco-maiz": tex_bowl, "plato-sol-bajo": tex_plate, "jarra-olivo": tex_jug, "taza-barro-par": tex_mug}
 
+# ---------------------------------------------------------------- cestería y textiles
+# Unidades iguales que la cerámica (1 = 10 cm). La tela se simula en metros (la gravedad de Blender es real) y se
+# escala ×10 al final. Los textiles llevan la trama en un mapa de normales chico que se repite (REPEAT); el color y
+# la rugosidad van una sola vez sobre la pieza. Los soportes (mesa, vara) son una malla aparte llamada «prop».
+REPEAT = {}
+WEAVE = {}
+
+
+def flat_uv_strip(me, flip=False):
+    """UV de la rejilla (0–1) → franja de la pieza [H0, 1] en v."""
+    uv = me.uv_layers.active.data
+    for d in uv:
+        u, v = d.uv
+        d.uv = (u, H0 + (1 - H0) * v)
+
+
+def grid(name, w, l, nx, ny, z):
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=nx, y_subdivisions=ny, size=1, location=(0, 0, z))
+    ob = bpy.context.object
+    ob.name = name
+    ob.scale = (w, l, 1)
+    bpy.ops.object.transform_apply(scale=True)
+    return ob
+
+
+def collider(ob, thick=0.004):
+    ob.modifiers.new("col", "COLLISION")
+    ob.collision.thickness_outer = thick
+    ob.collision.cloth_friction = 8
+
+
+def simulate(cl, frames, mass=0.3, tension=40, bending=2.0, quality=8, dist=0.005):
+    m = cl.modifiers.new("cloth", "CLOTH")
+    s = m.settings
+    s.quality, s.mass, s.tension_stiffness, s.compression_stiffness = quality, mass, tension, tension
+    s.bending_stiffness, s.air_damping = bending, 2.0
+    m.collision_settings.distance_min = dist
+    m.collision_settings.use_self_collision = False
+    m.point_cache.frame_end = frames
+    scene.frame_start, scene.frame_end = 1, frames
+    for f in range(1, frames + 1):
+        scene.frame_set(f)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(cl.evaluated_get(dg))
+    cl.modifiers.clear()
+    old = cl.data
+    cl.data = me
+    bpy.data.meshes.remove(old)
+    scene.frame_set(1)
+    return cl
+
+
+def thicken(ob, t):
+    m = ob.modifiers.new("solid", "SOLIDIFY")
+    m.thickness, m.offset, m.use_even_offset = t, 0.0, True
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def to_units(ob, smooth=True):
+    """Metros → 1 = 10 cm, con la pieza apoyada en z = 0. Los soportes (cajas) van con caras planas."""
+    ob.scale = (10, 10, 10)
+    ob.location = (ob.location.x * 10, ob.location.y * 10, ob.location.z * 10)
+    bpy.context.view_layer.objects.active = ob
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    ob.select_set(True)
+    bpy.ops.object.transform_apply(location=True, scale=True, rotation=True)
+    if not smooth and ob.data.has_custom_normals:
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    ob.data.shade_flat() if not smooth else ob.data.shade_smooth()
+    return ob
+
+
+def box(name, size, loc, bm=None):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    ob = bpy.context.object
+    ob.name = name
+    ob.scale = size
+    bpy.ops.object.transform_apply(scale=True)
+    return ob
+
+
+def join(objs, name):
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.join()
+    ob = bpy.context.object
+    ob.name = name
+    ob.data.name = name
+    return ob
+
+
+def table(w, l, h, name="prop"):
+    """Mesa de madera sencilla: cubierta con canto redondeado y cuatro patas. Devuelve (mesa, colisionador)."""
+    top = box("top", (w, l, 0.035), (0, 0, h - 0.0175))
+    bev = top.modifiers.new("bev", "BEVEL")
+    bev.width, bev.segments = 0.008, 3
+    bpy.context.view_layer.objects.active = top
+    bpy.ops.object.modifier_apply(modifier="bev")
+    legs = [box("leg", (0.05, 0.05, h - 0.035), (sx * (w / 2 - 0.07), sy * (l / 2 - 0.07), (h - 0.035) / 2)) for sx in (-1, 1) for sy in (-1, 1)]
+    col = box("col", (w, l, 0.035), (0, 0, h - 0.0175))
+    collider(col)
+    t = join([top] + legs, name)
+    if not t.data.uv_layers:
+        t.data.uv_layers.new(name="UVMap")
+    return t, col
+
+
+def strands(anchors, dirs, length, n_seg=6, r=0.0022, sag=0.0, floor=None, seed=1, knot=0.0):
+    """Flecos: hilos de 4 caras desde cada ancla en su dirección, con caída (sag) y un nudo opcional cerca del
+    inicio. UV en la franja de abajo (v < H0). Devuelve un objeto."""
+    rng = np.random.default_rng(seed)
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    for k, (p0, d) in enumerate(zip(anchors, dirs)):
+        p0, d = np.array(p0, float), np.array(d, float)
+        d /= np.linalg.norm(d)
+        ln = length * (0.88 + 0.24 * rng.random())
+        sway = rng.normal(0, 0.12, 3)
+        pts = []
+        for i in range(n_seg + 1):
+            s = i / n_seg
+            q = p0 + d * ln * s + np.array([0, 0, -sag * s * s]) + sway * ln * 0.12 * s * s
+            if floor is not None:
+                q[2] = max(q[2], floor)
+            pts.append(q)
+        rows = []
+        for i, q in enumerate(pts):
+            t = pts[min(i + 1, n_seg)] - pts[max(i - 1, 0)]
+            t /= np.linalg.norm(t)
+            a_ = np.cross(t, [0, 0, 1.0]) if abs(t[2]) < 0.9 else np.cross(t, [1.0, 0, 0])
+            a_ /= np.linalg.norm(a_)
+            b_ = np.cross(t, a_)
+            s = i / n_seg
+            rr = r * (1 + (2.2 if knot and abs(s - knot) < 0.08 else 0)) * (1 - 0.4 * s ** 3)
+            rows.append([bm.verts.new(Vector(q + rr * (math.cos(j * math.pi / 2) * a_ + math.sin(j * math.pi / 2) * b_))) for j in range(4)])
+        u0 = rng.random() * 0.9
+        for i in range(n_seg):
+            for j in range(4):
+                j2 = (j + 1) % 4
+                f = bm.faces.new((rows[i][j], rows[i][j2], rows[i + 1][j2], rows[i + 1][j]))
+                for loop, (ii, jj) in zip(f.loops, ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))):
+                    loop[uv].uv = (u0 + 0.08 * ii / n_seg, 0.004 + (H0 - 0.008) * jj / 4)
+    return finish("fringe", bm)
+
+
+def edge_points(ob, pick):
+    """Vértices de un borde de la tela simulada (pick(u, v) sobre la UV original de la rejilla)."""
+    me = ob.data
+    uvl = me.uv_layers.active.data
+    seen = {}
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            vi = me.loops[li].vertex_index
+            u, v = uvl[li].uv
+            if pick(u, (v - H0) / (1 - H0)):
+                seen[vi] = (u, me.vertices[vi].co.copy())
+    return [c for _, c in sorted(seen.values(), key=lambda x: x[0])]
+
+
+def cloth_piece(slug, w, l, nx, ny, setup, frames, thick=0.003, fringe=None, **sim):
+    """Tela de w × l metros (u a lo ancho, v a lo largo) simulada sobre lo que arme setup(); devuelve [tela, prop]."""
+    prop, cols = setup()
+    cl = grid(slug, w, l, nx, ny, sim.pop("z", 1.0))
+    if sim.pop("rot90", False):
+        cl.rotation_euler = (0, 0, math.pi / 2)
+        bpy.ops.object.transform_apply(rotation=True)
+    simulate(cl, frames, **sim)
+    flat_uv_strip(cl.data)
+    parts = [cl]
+    if fringe:
+        for end in (0, 1):
+            pts = edge_points(cl, lambda u, v, end=end: abs(v - end) < 1e-4)
+            pts = pts[:: max(1, len(pts) // fringe["n"])]
+            if len(pts) < 2:
+                continue
+            dirs = [(0, 0, -1)] * len(pts) if fringe.get("hang") else None
+            if dirs is None:  # sigue la tela hacia afuera, sobre el piso
+                c = sum(pts, Vector()) / len(pts)
+                out = (c - cl.matrix_world.translation)
+                out.z = 0
+                dirs = [tuple(out.normalized())] * len(pts)
+            parts.append(strands([tuple(p) for p in pts], dirs, fringe["len"], r=fringe.get("r", 0.0022), sag=fringe.get("sag", 0),
+                                 floor=fringe.get("floor"), seed=end + 3, knot=fringe.get("knot", 0)))
+    thicken(cl, thick)
+    ob = join(parts, slug) if len(parts) > 1 else parts[0]
+    for c in cols:
+        bpy.data.objects.remove(c)
+    return [to_units(ob)] + ([to_units(prop, smooth=False)] if prop else [])
+
+
+def setup_table(w, l, h):
+    return lambda: (lambda t: (t[0], [t[1]]))(table(w, l, h))
+
+
+def setup_rod():
+    def f():
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.016, depth=1.0, vertices=32, location=(0, 0, 1.2), rotation=(0, math.pi / 2, 0))
+        rod = bpy.context.object
+        caps = []
+        for sx in (-1, 1):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.028, segments=24, ring_count=12, location=(sx * 0.5, 0, 1.2))
+            caps.append(bpy.context.object)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=1.0, vertices=24, location=(0, 0, 1.2), rotation=(0, math.pi / 2, 0))
+        col = bpy.context.object
+        collider(col, 0.003)
+        p = join([rod] + caps, "prop")
+        if not p.data.uv_layers:
+            p.data.uv_layers.new(name="UVMap")
+        return p, [col]
+    return f
+
+
+def setup_floor():
+    def f():
+        g = grid("piso", 4, 4, 1, 1, 0)
+        collider(g)
+        return None, [g]
+    return f
+
+
+# Mantel Surco: 150 × 220 cm sobre una mesa de 100 × 160 cm.
+PIECES["mantel-surco"] = dict(cloth=lambda: cloth_piece("mantel-surco", 1.5, 2.2, 54, 80, setup_table(1.0, 1.6, 0.75), 70, z=0.8, mass=0.25, bending=1.2),
+                              size=(1.5, 2.2), tile=0.024)
+# Camino Trama: 35 × 160 cm con fleco corto, sobre una mesa de 80 × 120 cm.
+PIECES["camino-trama"] = dict(cloth=lambda: cloth_piece("camino-trama", 0.35, 1.6, 14, 72, setup_table(0.8, 1.2, 0.75), 70, z=0.79, mass=0.2, bending=2.5,
+                                                         fringe=dict(n=26, len=0.035, hang=True, r=0.0016)), size=(0.35, 1.6), tile=0.024)
+# Rebozo Alba: 70 × 220 cm colgado de una vara, rapacejo anudado de 25 cm.
+PIECES["rebozo-alba"] = dict(cloth=lambda: cloth_piece("rebozo-alba", 0.7, 2.2, 26, 90, setup_rod(), 90, z=1.26, mass=0.12, bending=0.6, tension=30,
+                                                        fringe=dict(n=40, len=0.25, hang=True, r=0.0018, knot=0.12)), size=(0.7, 2.2), tile=0.018)
+# Tapete Rombos: 120 × 180 cm en el piso, con fleco en los extremos y una esquina levantada.
+PIECES["tapete-rombos"] = dict(cloth=lambda: rug(), size=(1.2, 1.8), tile=0.06)
+
+
+def rug():
+    w, l = 1.2, 1.8
+    cl = grid("tapete-rombos", w, l, 48, 72, 0.006)
+    for v in cl.data.vertices:
+        x, y = v.co.x, v.co.y
+        # esquina que se levanta un poco y ondulación suave de tapete recién extendido
+        dc = math.hypot(x - w / 2, y - l / 2)
+        v.co.z += 0.05 * max(0, 1 - dc / 0.28) ** 2.2 + 0.004 * math.sin(x * 9 + y * 4) * math.sin(y * 6)
+    flat_uv_strip(cl.data)
+    parts = [cl]
+    for end in (0, 1):
+        pts = edge_points(cl, lambda u, v, end=end: abs(v - end) < 1e-4)[::2]
+        d = (0, 1 if end else -1, 0)
+        parts.append(strands([tuple(p) for p in pts], [d] * len(pts), 0.07, r=0.003, floor=0.002, seed=end + 9))
+    thicken(cl, 0.012)
+    ob = join(parts, "tapete-rombos")
+    return [to_units(ob)]
+
+
+def cushion():
+    """Cojín de 45 × 45 cm: dos caras infladas unidas por un cordón; parado y un poco inclinado."""
+    n, W, Hh = 44, 0.45, 0.075
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    rng = np.random.default_rng(4)
+    for side in (1, -1):
+        rows = []
+        for j in range(n + 1):
+            row = []
+            for i in range(n + 1):
+                x, y = -1 + 2 * i / n, -1 + 2 * j / n
+                # los lados se meten un poco al centro (orejas en las esquinas)
+                px = x * W / 2 * (1 - 0.07 * (1 - y * y))
+                py = y * W / 2 * (1 - 0.07 * (1 - x * x))
+                puff = (max(0, 1 - abs(x) ** 2.4) * max(0, 1 - abs(y) ** 2.4)) ** 0.55
+                # arrugas: pliegues que salen de las esquinas y un hundido suave en medio
+                corner = sum(math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / 0.5) * math.sin(14 * ((x - cx) * cy - (y - cy) * cx) + side) for cx in (-1, 1) for cy in (-1, 1))
+                crease = 0.18 * corner * (1 - puff) * puff ** 0.3 + 0.06 * math.sin(4 * x - 3 * y + 2 * side) * puff - 0.07 * math.exp(-(x * x + y * y) / 0.08)
+                z = side * Hh * (puff + crease)
+                row.append(bm.verts.new((px, py, z)))
+            rows.append(row)
+        v0 = H0 + (1 - H0) * (0 if side > 0 else 0.5)
+        for j in range(n):
+            for i in range(n):
+                q = (rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i])
+                f = bm.faces.new(q if side > 0 else q[::-1])
+                ids = ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))
+                for loop, (ii, jj) in zip(f.loops, ids if side > 0 else ids[::-1]):
+                    loop[uv].uv = (ii / n, v0 + (1 - H0) * 0.5 * jj / n)
+    # las dos caras comparten la orilla: así la malla queda cerrada y las normales apuntan hacia afuera
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    body = finish("funda-aurora", bm)
+    # cordón de la costura (barrido por el contorno) y botón de madera atrás: en la franja
+    edge = []
+    for k in range(4 * n):
+        s = k / (4 * n) * 4
+        side, t = int(s), s - int(s)
+        x, y = [(-1 + 2 * t, -1), (1, -1 + 2 * t), (1 - 2 * t, 1), (-1, 1 - 2 * t)][side]
+        edge.append((x * W / 2 * (1 - 0.07 * (1 - y * y)), y * W / 2 * (1 - 0.07 * (1 - x * x))))
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    m = 8
+    rows = []
+    for k, (x, y) in enumerate(edge):
+        x2, y2 = edge[(k + 1) % len(edge)]
+        tx, ty = x2 - x, y2 - y
+        l_ = math.hypot(tx, ty)
+        nx_, ny_ = ty / l_, -tx / l_
+        rows.append([bm.verts.new((x + nx_ * 0.004 * math.cos(2 * math.pi * j / m), y + ny_ * 0.004 * math.cos(2 * math.pi * j / m), 0.004 * math.sin(2 * math.pi * j / m))) for j in range(m)])
+    for k in range(len(rows)):
+        for j in range(m):
+            f = bm.faces.new((rows[k][j], rows[k][(j + 1) % m], rows[(k + 1) % len(rows)][(j + 1) % m], rows[(k + 1) % len(rows)][j]))
+            for loop, (kk, jj) in zip(f.loops, ((k, j), (k, j + 1), (k + 1, j + 1), (k + 1, j))):
+                loop[uv].uv = (0.5 + 0.4 * kk / len(rows), 0.004 + (H0 - 0.008) * jj / m)
+    pipe = finish("cordon", bm)
+    yb = 0.13 / (W / 2)
+    back = -Hh * (max(0, 1 - abs(yb) ** 2.4)) ** 0.55
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.013, depth=0.008, vertices=24, location=(0, 0.13, back - 0.001))
+    btn = bpy.context.object
+    for li, d in enumerate(btn.data.uv_layers.active.data):
+        d.uv = (0.93 + 0.05 * (li % 4) / 4, H0 * 0.5)
+    ob = join([body, pipe, btn], "funda-aurora")
+    # parado, un poco hacia atrás y girado, apoyado en z = 0
+    ob.rotation_euler = (math.radians(74), 0, math.radians(-18))
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.transform_apply(rotation=True)
+    zmin = min(v.co.z for v in ob.data.vertices)
+    ob.location.z = -zmin
+    return [to_units(ob)]
+
+
+PIECES["funda-aurora"] = dict(cloth=cushion, size=(0.45, 0.9), tile=0.02)
+
+# Canasta Palma: 32 cm, tejida en espiral, con asas laterales.
+basket = vessel(
+    foot=[(0.0, 0.02), (1.1, 0.0), (1.22, 0.04)],
+    ctrl=[(1.26, 0.1), (1.4, 0.8), (1.52, 1.7), (1.56, 2.6), (1.54, 3.2)],
+    wall=0.1, floor_y=0.1, n_out=48, n_in=40, w_in=0.7)
+BASKET_HANDLE = catmull([(r_at(basket, 2.75) - 0.06, 2.75), (1.78, 2.84), (1.98, 2.7), (1.98, 2.4), (1.78, 2.26), (r_at(basket, 2.33) - 0.06, 2.33)], 30)
+PIECES["canasta-palma"] = dict(prof=basket, segs=96, handles=[dict(path=BASKET_HANDLE, w=0.3, t=0.1, power=2.6)],
+                               copies=[lambda p, th=0.0: p, lambda p, th=0.0: Matrix.Rotation(math.pi, 4, "Z") @ p], one_lathe=True)
+# Charola Carrizo: 38 cm de diámetro, fondo plano y orilla reforzada.
+tray = vessel(
+    foot=[(0.0, 0.0), (1.6, 0.0), (1.66, 0.02)],
+    ctrl=[(1.68, 0.05), (1.76, 0.18), (1.84, 0.3), (1.9, 0.36)],
+    wall=0.09, floor_y=0.07, n_out=16, n_in=14, w_in=1.6)
+PIECES["charola-carrizo"] = dict(prof=tray, segs=144)
+
+
+# --- texturas de fibras
+def weave_tile(kind, n=256):
+    """Mapa de normales que se repite: tafetán (algodón) o sarga gruesa (lana). 16 hilos por lado."""
+    t = (np.arange(n) + 0.5) / n * 16
+    X, Y = np.meshgrid(t, t)
+    ix, iy = np.floor(X).astype(int), np.floor(Y).astype(int)
+    fx, fy = X - ix, Y - iy
+    warp = np.sin(np.pi * fx) ** 0.7  # hilo vertical (sección redonda)
+    weft = np.sin(np.pi * fy) ** 0.7
+    if kind == "sarga":
+        over = ((ix - iy) % 4) < 2
+    else:
+        over = ((ix + iy) % 2) == 0
+    # el hilo que pasa por arriba sube en medio de su tramo
+    h = np.where(over, warp * (0.6 + 0.4 * np.sin(np.pi * fy)), weft * (0.6 + 0.4 * np.sin(np.pi * fx)))
+    r = np.random.default_rng(5)
+    h = h + 0.15 * (r.random((n, n)) - 0.5)
+    gy, gx = np.gradient(h)
+    k = 6.0 if kind == "sarga" else 4.0
+    nx, ny, nz = -gx * k, -gy * k, np.ones_like(gx)
+    l = np.sqrt(nx ** 2 + ny ** 2 + nz ** 2)
+    return np.stack([nx / l * 0.5 + 0.5, ny / l * 0.5 + 0.5, nz / l * 0.5 + 0.5], -1)
+
+
+class Flat:
+    def __init__(self, w, l):
+        U, V = np.meshgrid((np.arange(S) + 0.5) / S, (np.arange(S) + 0.5) / S)
+        self.U, self.V = U, V
+        self.t = np.clip((V - H0) / (1 - H0), 0, 1)  # a lo largo de la tela
+        self.x, self.y = U * w, self.t * l             # en metros
+        self.strip = V < H0
+        self.w, self.l = w, l
+
+
+def threads(F, pitch=0.0015, seed=0):
+    """Variación hilo por hilo (urdimbre y trama) y nudos del hilado: a 1024 px solo se ve como vetas finas."""
+    a_ = fbm(F.U * 300, F.t * 4, 300, 2, seed)
+    b_ = fbm(F.U * 6, F.t * 400, None, 2, seed + 1)
+    return 0.6 * (a_ - 0.5) + 0.4 * (b_ - 0.5)
+
+
+def tex_mantel(F):
+    CRUDO, TERRA, TERRA_D = hexrgb("#e9dcc4"), hexrgb("#a9502e"), hexrgb("#7d3a1f")
+    xs = F.x
+    # franjas anchas a lo largo, alternadas a mano: anchos de 30, 14 y 8 cm como en la ilustración
+    pattern = [(0.0, 0.0), (0.09, 0.24, TERRA), (0.42, 0.53, TERRA_D), (0.66, 0.70, TERRA), (0.80, 1.04, TERRA),
+               (1.17, 1.28, TERRA_D), (1.36, 1.40, TERRA)]
+    col = CRUDO + 0 * F.U[..., None]
+    for p in pattern[1:]:
+        m = np.clip((xs - p[0]) / 0.002, 0, 1) * np.clip((p[1] - xs) / 0.002, 0, 1)
+        col = mix(col, p[2], m)
+    th = threads(F, seed=3)
+    col = col * (1 + 0.12 * th[..., None])
+    hem = np.clip(1 - np.minimum(F.t * F.l, (1 - F.t) * F.l) / 0.02, 0, 1)  # dobladillo un poco más oscuro
+    col = col * (1 - 0.08 * hem[..., None])
+    rough = 0.88 + 0.05 * th
+    return col, rough
+
+
+def tex_camino(F):
+    ARENA, OLIVO, OLIVO_D = hexrgb("#e8dfc8"), hexrgb("#6b7a3c"), hexrgb("#46522a")
+    col = ARENA + 0 * F.U[..., None]
+    for c, w, k in ((0.06, 0.03, OLIVO), (0.12, 0.008, OLIVO_D), (0.175, 0.05, OLIVO), (0.23, 0.008, OLIVO_D), (0.29, 0.03, OLIVO)):
+        m = np.clip((w / 2 - np.abs(F.x - c)) / 0.0015, 0, 1)
+        col = mix(col, k, m)
+    th = threads(F, seed=5)
+    col = col * (1 + 0.12 * th[..., None])
+    col = np.where(F.strip[..., None], ARENA * (0.95 + 0.1 * fbm(F.U * 80, F.V * 40, 80, 2, 7))[..., None], col)
+    return col, 0.9 + 0.04 * th
+
+
+def tex_rebozo(F):
+    ANIL, ANIL_D, ORO, OXIDO, CRUDO = hexrgb("#33456a"), hexrgb("#1f2c48"), hexrgb("#d9b26e"), hexrgb("#a8472a"), hexrgb("#e6d8bd")
+    # trama en dos tonos: añil con jaspe (hilo amarrado antes de teñir: manchas alargadas claras)
+    jaspe = np.clip((fbm(F.U * 40, F.t * 3, 40, 3, 11) - 0.62) * 6, 0, 1) * (np.sin(F.y * 2 * math.pi / 0.05) > 0.3)
+    col = mix(ANIL, ANIL_D, np.clip(fbm(F.U * 8, F.t * 30, 8, 3, 13), 0, 1) * 0.6)
+    col = mix(col, hexrgb("#8a9bbd"), jaspe * 0.6)
+    # bandas de oro y óxido cerca de cada punta
+    d = np.minimum(F.t, 1 - F.t) * F.l
+    for c, w, k in ((0.06, 0.02, ORO), (0.09, 0.006, OXIDO), (0.11, 0.012, ORO), (0.135, 0.006, OXIDO)):
+        col = mix(col, k, np.clip((w / 2 - np.abs(d - c)) / 0.0015, 0, 1))
+    # orilla (cenefa) a lo largo
+    e = np.minimum(F.x, F.w - F.x)
+    col = mix(col, ORO, np.clip((0.008 - np.abs(e - 0.012)) / 0.0015, 0, 1) * 0.9)
+    th = threads(F, seed=15)
+    col = col * (1 + 0.1 * th[..., None])
+    # rapacejo: hilos de los mismos colores
+    stripe = (np.floor(F.U * 60) % 5)
+    fr = np.where(stripe[..., None] == 0, ORO, np.where(stripe[..., None] == 1, CRUDO, ANIL))
+    col = np.where(F.strip[..., None], fr * (0.9 + 0.15 * fbm(F.U * 200, F.V * 40, 200, 2, 17))[..., None], col)
+    return col, 0.82 + 0.05 * th
+
+
+def tex_tapete(F):
+    CLARO, NOGAL, GRANA, ANIL = hexrgb("#d8c3a0"), hexrgb("#4a2b1e"), hexrgb("#9e3a24"), hexrgb("#3a4a66")
+    # campo de rombos (3 × 4) dentro de una cenefa
+    bx, by = 0.11, 0.11
+    inner = (F.x > bx) & (F.x < F.w - bx) & (F.y > by) & (F.y < F.l - by)
+    cx = (F.x - bx) / (F.w - 2 * bx) * 4
+    cy = (F.y - by) / (F.l - 2 * by) * 5
+    fx, fy = cx - np.floor(cx) - 0.5, cy - np.floor(cy) - 0.5
+    dist = np.abs(fx) + np.abs(fy)
+    # escalonado de telar: el rombo se dibuja por pasos de hilo
+    step = 0.03
+    dist = np.floor(dist / step) * step
+    par = ((np.floor(cx) + np.floor(cy)) % 2).astype(bool)
+    col = NOGAL + 0 * F.U[..., None]
+    col = np.where(((dist < 0.46) & inner)[..., None], np.where(par[..., None], GRANA, ANIL), col)
+    col = np.where(((dist < 0.22) & inner)[..., None], CLARO, col)
+    col = np.where(((dist < 0.1) & inner)[..., None], np.where(par[..., None], ANIL, GRANA), col)
+    # cenefa: líneas claras y greca sencilla
+    e = np.minimum(np.minimum(F.x, F.w - F.x), np.minimum(F.y, F.l - F.y))
+    col = np.where(((e > 0.03) & (e < 0.045))[..., None], CLARO, col)
+    col = np.where(((e > 0.075) & (e < 0.085))[..., None], GRANA, col)
+    # lana: tinte natural disparejo (abrash) en franjas a lo largo
+    abrash = fbm(F.U * 3, F.t * 10, 3, 3, 21)
+    col = col * (0.86 + 0.24 * abrash[..., None])
+    th = threads(F, seed=23)
+    col = col * (1 + 0.14 * th[..., None])
+    col = np.where(F.strip[..., None], CLARO * (0.9 + 0.15 * fbm(F.U * 200, F.V * 40, 200, 2, 25))[..., None], col)
+    return col, 0.95 + 0.03 * th
+
+
+def tex_funda(F):
+    CREMA, ANIL, CURCUMA = hexrgb("#efe5cf"), hexrgb("#3b5277"), hexrgb("#d6a23c")
+    # cada cara usa media textura: q va de 0 a 1 dentro de su cara
+    q = (F.t * 2) % 1
+    col = CREMA + 0 * F.U[..., None]
+    # bandas teñidas (orillas suaves: el tinte se corre en la tela)
+    for c, w, k in ((0.22, 0.06, CURCUMA), (0.4, 0.025, ANIL), (0.58, 0.1, ANIL), (0.78, 0.03, CURCUMA)):
+        soft = 0.012 + 0.01 * fbm(F.U * 20, q * 3, 20, 2, 31)
+        m = np.clip((w / 2 - np.abs(q - c - 0.01 * (fbm(F.U * 6, q, 6, 2, 33) - 0.5))) / soft, 0, 1)
+        col = mix(col, k, m * 0.92)
+    dye = fbm(F.U * 5, q * 5, 5, 3, 35)
+    col = col * (0.92 + 0.14 * dye[..., None])
+    th = threads(F, seed=37)
+    col = col * (1 + 0.1 * th[..., None])
+    strip = np.where((F.U > 0.9)[..., None], hexrgb("#8a6440"), CREMA * 0.92)  # botón de madera / cordón crudo
+    col = np.where(F.strip[..., None], strip, col)
+    return col, 0.88 + 0.05 * th
+
+
+def tex_canasta(F):
+    PALMA, PALMA_L, ROJO, CAFE = hexrgb("#c99c62"), hexrgb("#e2c08a"), hexrgb("#9b4a2a"), hexrgb("#5e2e19")
+    # espiral: una fila de rollo cada 9 mm; puntadas inclinadas que se alternan entre filas
+    row = 0.09
+    s = F.wy / row
+    ri = np.floor(s)
+    fr = s - ri
+    coil = np.sin(np.pi * fr) ** 0.6
+    per = np.maximum(F.wx, 0) / 0.07 + 0.5 * (ri % 2) + fr * 0.6
+    st = np.abs((per % 1) - 0.5) * 2
+    stitch = np.clip((0.35 - np.abs(st - 0.5)) / 0.08, 0, 1) * coil
+    col = mix(PALMA, PALMA_L, 0.5 + 0.5 * (fbm(F.U * 30, F.wy * 6, 30, 2, 41) - 0.5) * 2)
+    col = col * (0.82 + 0.25 * coil[..., None])
+    # filas teñidas en la pared exterior (como la ilustración: bandas alternas rojo y café)
+    band = np.zeros_like(F.U)
+    for y0, y1, k in ((0.6, 0.95, ROJO), (1.25, 1.45, CAFE), (1.75, 2.1, ROJO), (2.4, 2.6, CAFE)):
+        band = np.maximum(band, ((F.y > y0) & (F.y < y1)).astype(float))
+        col = mix(col, k * (0.85 + 0.25 * coil[..., None]), ((F.y > y0) & (F.y < y1) & (F.zone == OUT)).astype(float) * 0.85)
+    col = mix(col, CAFE * 0.9, F.z(LIP) * 0.9)
+    col = col * (1 - 0.12 * stitch[..., None]) + 0.08 * stitch[..., None]
+    deep = np.clip((F.V - 0.85) / 0.15, 0, 1) * F.z(IN, FLOOR)
+    col = col * (1 - 0.35 * deep[..., None])
+    col = np.where(F.handle[..., None], mix(PALMA, CAFE, 0.6) * (0.9 + 0.2 * fbm(F.U * 120, F.V * 20, 120, 2, 43))[..., None], col)
+    h = 0.012 * coil + 0.004 * stitch + 0.0008 * fbm(F.U * 40, F.wy * 12, 40, 2, 45)
+    h = np.where(F.handle, 0.006 * np.sin(F.U * 2 * math.pi * 40) ** 2, h)
+    return col, 0.72 - 0.08 * coil, h
+
+
+def tex_charola(F):
+    CARRIZO, CARRIZO_L, ANIL, OXIDO = hexrgb("#c7a66e"), hexrgb("#e3c992"), hexrgb("#3d4f6b"), hexrgb("#a8472a")
+    r, th = F.r, F.th
+    # estacas radiales (36) y tiras que dan la vuelta por arriba y por abajo de cada estaca
+    n_sp = 36
+    sp = (th / (2 * math.pi) * n_sp) % 1
+    ring = F.wy / 0.06
+    ri, rf = np.floor(ring), ring - np.floor(ring)
+    over = ((np.floor(th / (2 * math.pi) * n_sp) + ri) % 2) == 0
+    weaver = np.sin(np.pi * rf) ** 0.5
+    spoke = np.clip((0.18 - np.abs(sp - 0.5)) / 0.05, 0, 1)
+    top_w = np.where(over, weaver, 0.4 * weaver + spoke * 0.9)
+    col = mix(CARRIZO, CARRIZO_L, np.clip(0.5 + (fbm(F.U * 60, F.wy * 8, 60, 2, 51) - 0.5) * 1.6, 0, 1))
+    col = col * (0.78 + 0.3 * top_w[..., None])
+    # anillos teñidos (radios de la ilustración) y centro añil
+    top = F.z(IN, FLOOR, LIP)
+    for rc, w, k in ((0.57, 0.12, ANIL), (0.9, 0.12, OXIDO), (1.24, 0.12, ANIL), (1.52, 0.1, OXIDO)):
+        m = np.clip((w / 2 - np.abs(r - rc)) / 0.01, 0, 1) * top * over
+        col = mix(col, k * (0.85 + 0.25 * weaver[..., None]), m * 0.88)
+    col = mix(col, ANIL * (0.85 + 0.2 * weaver[..., None]), np.clip((0.26 - r) / 0.01, 0, 1) * top)
+    col = mix(col, OXIDO * 0.8, F.z(LIP) * 0.6)
+    h = 0.01 * top_w + 0.0008 * fbm(F.U * 60, F.wy * 10, 60, 2, 53)
+    return col, 0.7 - 0.1 * top_w, h
+
+
+TEX.update({"canasta-palma": tex_canasta, "charola-carrizo": tex_charola})
+FLAT_TEX = {"mantel-surco": tex_mantel, "camino-trama": tex_camino, "rebozo-alba": tex_rebozo, "tapete-rombos": tex_tapete, "funda-aurora": tex_funda}
+WEAVE_KIND = {"tapete-rombos": "sarga"}
+
+
 # ---------------------------------------------------------------- render de revisión
-def mat(slug):
+def mat(slug, repeat=None):
     m = bpy.data.materials.new(slug)
     m.use_nodes = True
     nt = m.node_tree
@@ -606,18 +1158,40 @@ def mat(slug):
     nm_t = nt.nodes.new("ShaderNodeTexImage")
     nm_t.image = bpy.data.images.load(os.path.join(a.out, slug + "-n.png"))
     nm_t.image.colorspace_settings.name = "Non-Color"
+    if repeat:
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (repeat[0], repeat[1], 1)
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], nm_t.inputs["Vector"])
+        bsdf.inputs["Sheen Weight"].default_value = 0.6
+        bsdf.inputs["Sheen Roughness"].default_value = 0.5
     nm = nt.nodes.new("ShaderNodeNormalMap")
     nt.links.new(nm_t.outputs["Color"], nm.inputs["Color"])
     nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     return m
 
 
-def render(ob, slug):
+def wood():
+    m = bpy.data.materials.new("wood")
+    m.use_nodes = True
+    b_ = next(nd for nd in m.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
+    b_.inputs["Base Color"].default_value = (0.16, 0.08, 0.04, 1)
+    b_.inputs["Roughness"].default_value = 0.5
+    return m
+
+
+def render(obs, slug):
+    keep = set(obs) | {bpy.data.objects[n] for n in ("floor", "key", "fill", "rim", "cam")}
     for o in list(scene.collection.objects):
-        o.hide_render = o is not ob and o.name not in ("floor", "key", "fill", "rim", "cam")
+        o.hide_render = o not in keep
+    ob = obs[0]
     ob.data.materials.clear()
-    ob.data.materials.append(mat(slug))
-    bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+    ob.data.materials.append(mat(slug, REPEAT.get(slug)))
+    for pr in obs[1:]:
+        pr.data.materials.clear()
+        pr.data.materials.append(wood())
+    bb = [o.matrix_world @ Vector(c) for o in obs for c in o.bound_box]
     lo = Vector((min(p.x for p in bb), min(p.y for p in bb), min(p.z for p in bb)))
     hi = Vector((max(p.x for p in bb), max(p.y for p in bb), max(p.z for p in bb)))
     c = (lo + hi) / 2
@@ -628,6 +1202,15 @@ def render(ob, slug):
     cam = bpy.data.objects["cam"]
     cam.location = pos
     cam.rotation_euler = (c - pos).to_track_quat("-Z", "Y").to_euler()
+    scene.camera.data.clip_end = 400
+    # luces a la escala de la pieza (las telas miden metros; la cerámica, centímetros)
+    for name, d in (("key", (-4, -5, 6)), ("fill", (6, -3, 3)), ("rim", (2, 6, 5))):
+        L = bpy.data.objects[name]
+        k = max(1.0, rad / 1.6)
+        L.location = c + Vector(d) * k
+        L.data.size = {"key": 4, "fill": 6, "rim": 3}[name] * k
+        L.data.energy = {"key": 900, "fill": 250, "rim": 500}[name] * k * k
+        L.rotation_euler = (c - L.location).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = os.path.join(a.out, slug + "-preview.png")
     bpy.ops.render.render(write_still=True)
 
@@ -635,7 +1218,7 @@ def render(ob, slug):
 def setup_render():
     floor = bpy.data.meshes.new("floor")
     bmf = bmesh.new()
-    bmesh.ops.create_grid(bmf, x_segments=1, y_segments=1, size=30)
+    bmesh.ops.create_grid(bmf, x_segments=1, y_segments=1, size=120)
     bmf.to_mesh(floor)
     bmf.free()
     fl = bpy.data.objects.new("floor", floor)
@@ -671,22 +1254,34 @@ def setup_render():
 slugs = [s for s in PIECES if not a.only or s in a.only.split(",")]
 objs = {}
 for slug in slugs:
-    ob = build(slug)
-    objs[slug] = ob
-    F = Field(PIECES[slug]["prof"])
-    col, rough, h = TEX[slug](F)
+    obs = build(slug)
+    objs[slug] = obs
+    if slug in FLAT_TEX:
+        w, l = PIECES[slug]["size"]
+        col, rough = FLAT_TEX[slug](Flat(w, l))
+        save(slug + "-n", weave_tile(WEAVE_KIND.get(slug, "tafetan")))
+        tile = PIECES[slug]["tile"]
+        REPEAT[slug] = (round(w / tile, 2), round(l / (1 - H0) / tile, 2))
+        print(f"tierra-alta: {slug}: repetir la trama {REPEAT[slug]}")
+    else:
+        F = Field(PIECES[slug]["prof"])
+        col, rough, h = TEX[slug](F)
+        save(slug + "-n", normal_from(F, h))
     save(slug, col)
     save(slug + "-r", np.clip(rough, 0.03, 1))
-    save(slug + "-n", normal_from(F, h))
-    bpy.ops.object.select_all(action="DESELECT")
-    ob.select_set(True)
-    bpy.context.view_layer.objects.active = ob
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    for o in obs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = obs[0]
     bpy.ops.export_scene.gltf(filepath=os.path.join(a.out, slug + ".glb"), export_format="GLB", use_selection=True,
                               export_materials="NONE", export_yup=True, export_apply=True)
-    print(f"tierra-alta: {slug}: {len(ob.data.polygons)} caras, {len(ob.data.vertices)} vértices")
+    print(f"tierra-alta: {slug}: {sum(len(o.data.polygons) for o in obs)} caras, {sum(len(o.data.vertices) for o in obs)} vértices")
+    for o in obs:
+        o.hide_render = True
 
 if not a.no_render:
     setup_render()
-    for slug, ob in objs.items():
-        render(ob, slug)
+    for slug, obs in objs.items():
+        render(obs, slug)
 print("tierra-alta: listo en", a.out)

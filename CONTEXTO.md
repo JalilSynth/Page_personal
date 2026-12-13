@@ -124,7 +124,7 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 
 ## Decisiones tomadas (2026-12-13)
 
-1. **Tierra Alta con modelos 3D**: Jalil pidió modelar en Blender cada pieza de la muestra de alfarería y que se pueda girar, acercar y alejar. Las 5 piezas de cerámica (jarrón, cuenco, plato, jarra, par de tazas) salen de `tools/blender/tierra-alta.py` (Blender 5.3, reproducible) y se ven en un visor propio en cada ficha; textiles y cestería siguen con ilustración. Ficha `docs/features/2026-12-13-tierra-alta-modelos-3d.md`.
+1. **Tierra Alta con modelos 3D**: Jalil pidió modelar en Blender cada pieza de la muestra de alfarería y que se pueda girar, acercar y alejar. Las 12 piezas (cerámica, cestería y textiles) salen de `tools/blender/tierra-alta.py` (Blender 5.3, reproducible; telas con simulación) y se ven en un visor propio en cada ficha. Antes de publicar pidió tener todo el catálogo modelado. Ficha `docs/features/2026-12-13-tierra-alta-modelos-3d.md`.
 
 ## Decisiones pendientes
 

@@ -1,12 +1,14 @@
 import { describe as suite, expect, it } from 'vitest';
 import { products } from './tierra-alta';
-import { ORBIT, atZoomLimit, cameraPos, clampOrbit, describe, fitDistance, has3d, keyOrbit, pinchFactor, rotateBy, wheelFactor, zoomBy } from './tierra-alta-orbit';
+import { LOOK, ORBIT, atZoomLimit, cameraPos, clampOrbit, describe, fitDistance, has3d, keyOrbit, pinchFactor, rotateBy, wheelFactor, zoomBy } from './tierra-alta-orbit';
 
 const home = ORBIT.home;
 
 suite('visor 3D de Tierra Alta', () => {
-  it('solo las cinco piezas de cerámica traen modelo', () => {
-    expect(products.filter(has3d).map((p) => p.slug)).toEqual(['jarron-ceniza', 'cuenco-maiz', 'plato-sol-bajo', 'jarra-olivo', 'taza-barro-par']);
+  it('las doce piezas del catálogo traen modelo; los textiles, su trama', () => {
+    expect(products.every(has3d)).toBe(true);
+    expect(Object.keys(LOOK)).toHaveLength(products.length);
+    for (const p of products) expect(!!LOOK[p.slug]!.weave).toBe(p.category === 'textiles');
   });
 
   it('la inclinación y el zoom se quedan en sus límites; el giro da la vuelta', () => {

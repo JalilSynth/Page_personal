@@ -21,9 +21,25 @@ export const ORBIT = {
   keyZoom: 1.2,
 };
 
-/** Piezas con modelo 3D (las de cerámica). Los textiles y la cestería siguen con su ilustración. */
-export const has3d = (p: Pick<Product, 'category'>) => p.category === 'ceramica';
+/** Todas las piezas del catálogo tienen modelo de Blender (tools/blender/tierra-alta.py). */
+export const has3d = (p: Pick<Product, 'slug'>) => p.slug in LOOK;
 export const MODELS = '/models/tierra-alta/v1/';
+
+/**
+ * Material de cada pieza. Cerámica y cestería: color, rugosidad y normales una sola vez sobre la pieza.
+ * Textiles: la trama es un mapa de normales chico que se repite `weave` veces (lo imprime el script de Blender) y
+ * llevan brillo de tela (sheen). Los soportes (mesa, vara) son la malla «prop», de madera lisa.
+ */
+export interface Look { weave?: [number, number] }
+export const LOOK: Record<string, Look> = {
+  'jarron-ceniza': {}, 'cuenco-maiz': {}, 'plato-sol-bajo': {}, 'jarra-olivo': {}, 'taza-barro-par': {},
+  'canasta-palma': {}, 'charola-carrizo': {},
+  'mantel-surco': { weave: [62.5, 96.49] },
+  'camino-trama': { weave: [14.58, 70.18] },
+  'rebozo-alba': { weave: [38.89, 128.65] },
+  'tapete-rombos': { weave: [20, 31.58] },
+  'funda-aurora': { weave: [22.5, 47.37] },
+};
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const wrap = (a: number) => {
