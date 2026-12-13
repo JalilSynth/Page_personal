@@ -40,7 +40,7 @@ test.describe('Academia Polar: ruta, lugares libres y quiz', () => {
     await expect(oso).toHaveAttribute('data-saludo', /saludando|hecho/);
     await expect(oso).toHaveAttribute('data-saludo', 'hecho', { timeout: 8_000 });
     expect(asked.some((u) => /polar-oso-scene/.test(u))).toBe(true);
-    expect(asked.some((u) => /oso\.glb/.test(u))).toBe(true);
+    expect(asked.some((u) => /\/models\/academia-polar\//.test(u))).toBe(false); // el modelo se hace por código
   });
 
   test('osito 3D: sin gesto arranca solo a los ~4 s', async ({ page }) => {
