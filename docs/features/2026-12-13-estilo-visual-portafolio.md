@@ -1,0 +1,32 @@
+---
+feature: estilo-visual-portafolio
+fecha: 2026-12-13
+estado: experimental
+reutilizada: no
+---
+## Qué
+Evidencia en la primera pantalla del hero, botón para pausar la escena 3D, desplegable «¿Qué es real aquí?»,
+DPR 1 en equipos modestos, lecturas en vivo sin «—» en el HTML y una explicación
+interactiva de Lever en Proyectos. Plan: `docs/plans/2026-12-13-estilo-visual-portafolio.md`.
+
+## Por qué
+La investigación de portafolios (ML: Lilian Weng, Jay Alammar; física interactiva: Bartosz Ciechanowski; 3D:
+Bruno Simon, simone-dev, Árstraumur) y lo que piden reclutadores: titular específico y evidencia arriba, carga
+rápida, WCAG 2.2.2 (pausar movimiento automático de más de 5 s) y `prefers-reduced-motion`. El sistema solar se
+queda como sello, pero sin tapar el contenido, y se explica qué tiene de física real.
+
+## Archivos
+- `src/views/Home.astro`: franja `.ev-mini` (2×2 a la derecha de la placa en ≥ 1100 px; con reduced-motion baja
+  después del HUD para dejar libre la vista congelada), botón `[data-hero-pause]`, `details.real`, lecturas en vivo en
+  `<template data-live-hud>`.
+- `src/scripts/hero-boot.ts`: pausa con `localStorage` (`mrjalil:hero-paused`), `lowTier()`,
+  inserta las lecturas en vivo al arrancar la escena; en móvil el texto se desvanece más tarde (0.55–0.95).
+- `src/scene/hero.ts`: `setPaused()` (dibuja el cuadro y se detiene) y `low` (DPR 1).
+- `src/lib/lever-explainer.ts` (+ prueba): mundo sintético lineal, 20,000 clientes, efecto real 0.5; las 8
+  combinaciones de controles se calculan en el build.
+- `src/components/LeverExplainer.astro`, `src/i18n/lever.ts`: DAG, casillas, recta numérica; cifras de LeverBench
+  del README (0.099 contra 0.862).
+- Textos nuevos `hero.pause`, `hero.play`, `hero.real.*` en los 5 idiomas.
+
+## Cómo probarla
+`npx vitest run src/lib/lever-explainer.test.ts` y `npx playwright test e2e/estilo-visual.spec.ts e2e/hero.spec.ts`.

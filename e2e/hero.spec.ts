@@ -249,7 +249,8 @@ test.describe('con prefers-reduced-motion', () => {
       const hit = b.x < plate.x + plate.width && plate.x < b.x + b.width && b.y < plate.y + plate.height && plate.y < b.y + b.height;
       expect(hit).toBe(false);
     }
-    expect(await run(page)).toBeLessThanOrEqual(400); // solo lo que el texto ya ocupaba en móvil; en escritorio 0
+    // solo lo que el texto ya ocupaba (en móvil la placa y, desde 2026-12-13, la franja de evidencia); en escritorio poco
+    expect(await run(page)).toBeLessThanOrEqual(800);
     // el bucle se detuvo: no hay más cuadros (el cielo fijo, al llegar, pinta uno más: se espera antes)
     await expect(page.locator('[data-hero-canvas][data-sky="ready"]')).toHaveCount(1, { timeout: 20_000 });
     const frames = await page.evaluate(() => new Promise<number>((done) => {
