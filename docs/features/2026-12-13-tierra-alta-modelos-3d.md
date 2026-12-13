@@ -33,3 +33,13 @@ Lighthouse móvil: ficha de la canasta 100 (LCP 1.1 s); portada de la muestra 92
 ## Pendientes
 - Verla con GPU real (los anillos de la jarra pueden verse fuertes; se bajan en `tex_jug`).
 - Las tarjetas del catálogo siguen con su ilustración SVG (12 visores en una página serían demasiado para el celular).
+
+## Textura del jarrón del hero (2026-12-13)
+El jarrón que se levanta en el torno con el scroll era de color liso. Ahora lleva mapas horneados con
+`tools/blender/tierra-alta-hero-tex.py` (numpy + Pillow, sin Blender): detalle de color en gris (chamote, manchas de
+humedad alargadas por el giro), normales con los anillos del torneado en espiral y las pasadas de los dedos, rugosidad
+de barro mojado (valles más brillantes) y la tapa del torno con anillos de barbotina y salpicaduras. El ruido es
+periódico (filtrado en Fourier), así que no hay costura en u. La UV es la de `LatheGeometry`: al subir el barro la
+textura se estira con él. Entorno de estudio (`studio-look.ts`) a 0.35 para el brillo húmedo. Peso: 87 KB en
+`public/models/tierra-alta/v1/{pot,wheel}-hero*.webp`; se piden después de load y el canvas espera a tenerlas (máx.
+2.5 s) para no cambiar de liso a texturizado a la vista.

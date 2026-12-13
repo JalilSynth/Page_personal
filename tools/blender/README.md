@@ -119,3 +119,7 @@ node tools/blender/tierra-alta-textures.mjs --in referencias/tierra-alta/v1 --ou
 - Textiles: simulación de tela (`simulate`, en metros) sobre una mesa o una vara (malla «prop», madera lisa en la web), grosor con solidify y flecos como hilos; tapete y cojín sin simulación. La trama va en un mapa de normales que se repite: el script imprime cuántas veces (`repetir la trama`) y eso va en `LOOK` de `src/lib/tierra-alta-orbit.ts`.
 - Fotos de catálogo: `--no-render --stills` (≈ 1 min por pieza en CPU, 96 muestras con denoise) y `node tools/blender/tierra-alta-fotos.mjs --in referencias/tierra-alta/v1 --out public/samples/tierra-alta/v1`.
 - Resultado (2026-12-13): GLB 35–134 KB con meshopt; texturas 793 KB las 36. ~3 min con 32 muestras de render en CPU.
+
+## Tierra Alta: texturas del jarrón del hero
+`python tools/blender/tierra-alta-hero-tex.py --out public/models/tierra-alta/v1` (solo numpy + Pillow). Deja
+`pot-hero{,-n,-r}.webp` y `wheel-hero.webp`, que usa `src/scene/tierra-alta-pot.ts`.

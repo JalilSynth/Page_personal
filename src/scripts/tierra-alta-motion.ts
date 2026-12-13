@@ -92,6 +92,9 @@ function initHero(art: HTMLElement): void {
     };
     const m = await mount(art, { mode: 'hero' }, stop);
     if (!m) return;
+    // Que aparezca ya con la textura del barro (si tarda más de 2.5 s, entra liso y la textura llega después).
+    await Promise.race([m.scene.ready, new Promise((r) => setTimeout(r, 2500))]);
+    if (!m.canvas.isConnected) return; // se desmontó mientras tanto
     const measure = () => { bottom = hero.getBoundingClientRect().bottom + scrollY; };
     const frame = () => {
       raf = 0;
