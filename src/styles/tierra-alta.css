@@ -57,7 +57,7 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 .hero p.lead { margin-top: 1.5rem; font-size: 1.1875rem; color: var(--muted); }
 .hero__cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .hero__art { aspect-ratio: 520 / 440; border-radius: 2px; overflow: hidden; }
-.hero__art svg, .art svg { display: block; width: 100%; height: auto; }
+.hero__art svg, .art svg, .art img { display: block; width: 100%; height: auto; }
 .hero__note { margin-top: 1.5rem; font-size: 0.875rem; color: var(--muted); }
 @media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; } }
 
@@ -85,8 +85,8 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 .products > li[hidden] { display: none; }
 .pcard { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; }
 .pcard .art { overflow: hidden; border-radius: 2px; position: relative; }
-.pcard .art svg { transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.pcard:hover .art svg { transform: scale(1.04); }
+.pcard .art img, .pcard .art svg { transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pcard:hover .art img, .pcard:hover .art svg { transform: scale(1.04); }
 .pcard h3 { font-size: 1.25rem; }
 .pcard h3 a { color: var(--ink); text-decoration: none; }
 .pcard h3 a::after { content: ''; position: absolute; inset: 0; }
@@ -178,7 +178,7 @@ blockquote footer { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted)
 
 /* Créditos (tabla) */
 .ta .tablewrap { overflow-x: auto; }
-@media (prefers-reduced-motion: reduce) { .pcard .art svg { transition: none; } .pcard:hover .art svg { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pcard .art img, .pcard .art svg { transition: none; } .pcard:hover .art svg { transform: none; } }
 
 .ta .spaced { margin-block: 1.5rem; }
 .ta .mt { margin-top: 1.5rem; }
@@ -230,7 +230,7 @@ html { scroll-padding-bottom: 6rem; }
 
 /* Vuelo al carrito: clon fijo de la miniatura (lo mueve la Web Animations API). */
 .ta-fly { position: fixed; z-index: 60; pointer-events: none; will-change: transform, opacity; border-radius: 2px; overflow: hidden; box-shadow: 0 8px 24px rgb(43 33 24 / 0.25); }
-.ta-fly svg { display: block; width: 100%; height: 100%; }
+.ta-fly svg, .ta-fly img { display: block; width: 100%; height: 100%; }
 
 /* Telar que se dibuja solo (pathLength=1 en cada trazo). */
 .weave-wrap svg { display: block; width: 100%; height: auto; border-radius: 2px; }

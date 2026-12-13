@@ -35,6 +35,7 @@ ap.add_argument("--size", type=int, default=1024)
 ap.add_argument("--samples", type=int, default=48)
 ap.add_argument("--no-render", action="store_true")
 ap.add_argument("--only", default="")
+ap.add_argument("--stills", action="store_true", help="fotos de catálogo <slug>-foto.png (fondo transparente con sombra)")
 a = ap.parse_args(argv)
 a.out = os.path.abspath(a.out)
 os.makedirs(a.out, exist_ok=True)
@@ -1181,7 +1182,7 @@ def wood():
     return m
 
 
-def render(obs, slug):
+def render(obs, slug, still=False):
     keep = set(obs) | {bpy.data.objects[n] for n in ("floor", "key", "fill", "rim", "cam")}
     for o in list(scene.collection.objects):
         o.hide_render = o not in keep
@@ -1196,8 +1197,9 @@ def render(obs, slug):
     hi = Vector((max(p.x for p in bb), max(p.y for p in bb), max(p.z for p in bb)))
     c = (lo + hi) / 2
     rad = (hi - lo).length / 2
-    dist = rad / math.sin(math.radians(15)) * 1.05
-    el, az = math.radians(22), math.radians(-28)
+    dist = rad / math.sin(math.radians(15)) * (1.0 if still else 1.05)
+    # la foto usa la vista inicial del visor (ORBIT.home: theta −0.5, phi 1.12 → 26° de elevación)
+    el, az = (math.radians(26), -0.5) if still else (math.radians(22), math.radians(-28))
     pos = c + Vector((dist * math.cos(el) * math.sin(az), -dist * math.cos(el) * math.cos(az), dist * math.sin(el)))
     cam = bpy.data.objects["cam"]
     cam.location = pos
@@ -1211,7 +1213,7 @@ def render(obs, slug):
         L.data.size = {"key": 4, "fill": 6, "rim": 3}[name] * k
         L.data.energy = {"key": 900, "fill": 250, "rim": 500}[name] * k * k
         L.rotation_euler = (c - L.location).to_track_quat("-Z", "Y").to_euler()
-    scene.render.filepath = os.path.join(a.out, slug + "-preview.png")
+    scene.render.filepath = os.path.join(a.out, slug + ("-foto.png" if still else "-preview.png"))
     bpy.ops.render.render(write_still=True)
 
 
@@ -1284,4 +1286,15 @@ if not a.no_render:
     setup_render()
     for slug, obs in objs.items():
         render(obs, slug)
+if a.stills:
+    # foto de catálogo: fondo transparente, el piso solo atrapa la sombra; la página pone el color de fondo
+    if a.no_render:
+        setup_render()
+    bpy.data.objects["floor"].is_shadow_catcher = True
+    scene.render.film_transparent = True
+    scene.render.resolution_x = scene.render.resolution_y = 900
+    scene.cycles.samples = max(a.samples, 96)
+    scene.cycles.use_denoising = True
+    for slug, obs in objs.items():
+        render(obs, slug, still=True)
 print("tierra-alta: listo en", a.out)
