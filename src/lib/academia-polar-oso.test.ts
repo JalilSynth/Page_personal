@@ -2,9 +2,9 @@ import { readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { leerGlbMini } from './glb-mini';
 import {
-  BRAZO_ARRIBA, CAMARA, GRUPO, MATERIAL, OJO_D, OJO_I, PARPADEOS, PIV_BRAZO, PIV_CABEZA, POSTER, SALUDO_S, acercar, aperturaOjos, mirada,
-  respiracion, saludo,
+  CAMARA, GRUPO, MATERIAL, OJO_D, OJO_I, PARPADEOS, PIV_BRAZO, PIV_CABEZA, POSTER, SALUDO_S, acercar, aperturaOjos, mirada, respiracion,
 } from './academia-polar-oso';
+import { brazoSaludo, poseOso } from './academia-polar-rig';
 
 const glb = readFileSync('public/models/academia-polar/v1/oso.glb');
 const buf = glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength);
@@ -43,22 +43,25 @@ describe('GLB del osito (lector mínimo)', () => {
   it('rechaza lo que no es GLB', () => {
     expect(() => leerGlbMini(new ArrayBuffer(16))).toThrow();
   });
-  it('modelo y texturas dentro del presupuesto (≲ 400 KB)', () => {
-    const total = ['oso.glb', 'pelo.webp', 'pelo-n.webp'].reduce((s, f) => s + statSync(`public/models/academia-polar/v1/${f}`).size, 0);
-    expect(total).toBeLessThan(400 * 1024);
-    for (const w of [400, 600]) expect(statSync(`public/samples/academia-polar/v1/oso-${w}.avif`).size).toBeLessThan(30 * 1024);
+  it('modelo y póster dentro del presupuesto', () => {
+    expect(statSync('public/models/academia-polar/v1/oso.glb').size).toBeLessThan(300 * 1024); // sin texturas (estilo toon)
+    for (const w of [400, 600]) expect(statSync(`public/samples/academia-polar/v2/oso-${w}.avif`).size).toBeLessThan(30 * 1024);
   });
 });
 
 describe('animación del osito', () => {
-  it('el saludo sube el brazo, lo mueve y lo baja; fuera de su tiempo todo es 0', () => {
-    expect(saludo(-1)).toEqual({ brazo: 0, ladeo: 0 });
-    expect(saludo(SALUDO_S + 0.1)).toEqual({ brazo: 0, ladeo: 0 });
-    expect(saludo(0.45).brazo).toBeCloseTo(BRAZO_ARRIBA, 1);
-    const medio = [0.6, 0.8, 1.0, 1.2, 1.4].map((t) => saludo(t).brazo);
-    expect(Math.max(...medio) - Math.min(...medio)).toBeGreaterThan(0.4); // se mueve de lado a lado
-    expect(saludo(SALUDO_S - 0.01).brazo).toBeLessThan(0.05);
-    expect(saludo(1).ladeo).toBeLessThan(0);
+  it('el saludo sube el brazo, lo menea desde el codo y lo baja; fuera de su tiempo todo es 0', () => {
+    expect(brazoSaludo(-1).hombro).toEqual([0, 0, 0]);
+    expect(brazoSaludo(SALUDO_S + 0.1).codo).toEqual([0, 0, 0]);
+    expect(brazoSaludo(0.15).hombro[2]).toBeLessThan(0); // anticipación: primero se recoge
+    expect(brazoSaludo(1).hombro[2]).toBeGreaterThan(2); // arriba
+    const codo = [1.0, 1.15, 1.3, 1.45, 1.6].map((t) => brazoSaludo(t).codo[2]);
+    expect(Math.max(...codo) - Math.min(...codo)).toBeGreaterThan(0.5); // menea el antebrazo
+    expect(Math.abs(brazoSaludo(SALUDO_S - 0.01).hombro[2])).toBeLessThan(0.05);
+    // Al terminar, cuerpo y cabeza vuelven a la pose de reposo.
+    const fin = poseOso({ t: 10, saludo: SALUDO_S + 1, mira: [0, 0, 0] });
+    expect(fin.huesos.hombro_d).toEqual([0, 0, 0]);
+    expect(fin.ojos).toBe(1);
   });
   it('parpadea cada pocos segundos (uno doble) y casi siempre tiene los ojos abiertos', () => {
     let cerrados = 0, parpadeos = 0, antes = 1;

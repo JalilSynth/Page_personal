@@ -1,17 +1,17 @@
 /**
- * Osito polar del hero de «Academia Polar» (sitio de muestra): pivotes, cámara y animación (saludo, parpadeo,
+ * Osito polar del hero de «Academia Polar» (sitio de muestra): pivotes, cámara y animación (parpadeo,
  * respiración y mirada). Puro (sin DOM ni three.js): lo usa src/scene/polar-oso-scene.ts y lo vigila vitest.
  * El modelo lo hace tools/blender/academia-polar-oso.py; sus pivotes y su cámara son los mismos de aquí (si cambias
  * uno, cambia el otro). Coordenadas de three.js: y arriba, frente +z. 1 unidad ≈ 25 cm.
  */
-export type V3 = [number, number, number];
+import { SALUDO, type V3 } from './academia-polar-rig';
+
+export type { V3 };
 
 /** Rutas de los archivos del modelo (carpeta versionada: caché inmutable). */
 export const OSO_URL = '/models/academia-polar/v1/oso.glb';
-export const PELO_URL = '/models/academia-polar/v1/pelo.webp';
-export const PELO_N_URL = '/models/academia-polar/v1/pelo-n.webp';
-/** Póster (render de Cycles con la misma cámara): 600 × 720 y 400 × 480. */
-export const POSTER = { w: 600, h: 720, base: '/samples/academia-polar/v1/oso' } as const;
+/** Póster (cuadro en reposo de la misma escena toon, tools/academia-polar-oso/capturar.mjs): 600 × 720 y 400 × 480. */
+export const POSTER = { w: 600, h: 720, base: '/samples/academia-polar/v2/oso' } as const;
 
 /** Pivotes: cuello (cabeza con rasgos y birrete), hombro del brazo que saluda y centro de cada ojo. */
 export const PIV_CABEZA: V3 = [0, 1.22, 0.02];
@@ -20,15 +20,12 @@ export const OJO_I: V3 = [-0.215, 1.78, 0.54];
 export const OJO_D: V3 = [0.215, 1.78, 0.54];
 /** Cámara del póster y de la escena (proporción 5:6). */
 export const CAMARA = { pos: [0, 1.38, 6.4] as V3, target: [0, 1.22, 0] as V3, fov: 28 };
-/** Repetición de la textura de pelo en el cuerpo y del mismo relieve, más fino, en la tela. */
-export const REPETIR_PELO = 4;
-export const REPETIR_TELA = 9;
 
 /** Qué grupo mueve a cada malla del GLB. */
 export const GRUPO: Record<string, 'cabeza' | 'brazo' | 'ojo_i' | 'ojo_d' | 'cuerpo'> = {
   cuerpo: 'cuerpo', bufanda: 'cuerpo', brazo: 'brazo', cabeza: 'cabeza', rasgos: 'cabeza', birrete: 'cabeza', ojo_i: 'ojo_i', ojo_d: 'ojo_d',
 };
-/** Material de cada malla: pelo (textura + relieve), brillo (ojos y nariz) o tela (bufanda y birrete). */
+/** Material de cada malla (toon): pelo, brillo (ojos y nariz, borde de luz más fino) o tela (bufanda y birrete). */
 export const MATERIAL: Record<string, 'pelo' | 'brillo' | 'tela'> = {
   cuerpo: 'pelo', cabeza: 'pelo', brazo: 'pelo', ojo_i: 'brillo', ojo_d: 'brillo', rasgos: 'brillo', bufanda: 'tela', birrete: 'tela',
 };
@@ -38,30 +35,8 @@ const suave = (t: number) => { const k = clamp(t, 0, 1); return k * k * (3 - 2 *
 
 /* ---------- Saludo ---------- */
 
-/** Duración del saludo (s) y ángulo del brazo arriba (rad, giro sobre el eje del frente: sube hacia un lado). */
-export const SALUDO_S = 2.3;
-export const BRAZO_ARRIBA = 2.45;
-
-/**
- * Saludo de bienvenida a los t segundos: sube el brazo (con un pequeño rebote), lo mueve dos veces y medio de lado
- * a lado y lo baja. La cabeza se ladea un poco hacia la mano. Fuera de [0, SALUDO_S] todo vale 0.
- */
-export function saludo(t: number): { brazo: number; ladeo: number } {
-  if (!(t > 0) || t >= SALUDO_S) return { brazo: 0, ladeo: 0 };
-  const subir = 0.45, bajar = 0.45;
-  let brazo: number;
-  if (t < subir) {
-    const k = t / subir;
-    const back = 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; // easeOutBack
-    brazo = BRAZO_ARRIBA * back;
-  } else if (t < SALUDO_S - bajar) {
-    brazo = BRAZO_ARRIBA + 0.32 * Math.sin((t - subir) * Math.PI * 2 * 1.6);
-  } else {
-    brazo = BRAZO_ARRIBA * (1 - suave((t - (SALUDO_S - bajar)) / bajar));
-  }
-  const env = suave(t / 0.4) * (1 - suave((t - (SALUDO_S - 0.5)) / 0.5));
-  return { brazo, ladeo: -0.12 * env };
-}
+/** Duración del saludo (s). La animación (con todo el cuerpo y el brazo articulado) vive en academia-polar-rig.ts. */
+export const SALUDO_S = SALUDO.total;
 
 /* ---------- Parpadeo y respiración ---------- */
 
