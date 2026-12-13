@@ -62,15 +62,43 @@ const labels = {
           </span>
         </p>
       </div>
+      <!-- Evidencia arriba (plan 2026-12-13-estilo-visual-portafolio): las 4 cifras contra baseline en la primera pantalla. -->
+      <div class="hero__side">
+      <ul class="ev-mini" aria-label={t('home.evidence')}>
+        {evidence.map((e) => (
+          <li>
+            <a class="ev-mini__a" href={`${href(lang, '/projects')}#${e.id}`}>
+              <span class="ev-mini__name">{e.name}</span>
+              <span class="ev-mini__num">{e.value}</span>
+              <span class="ev-mini__metric">{e.metric}</span>
+              <span class="ev-mini__base">vs {e.base}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="hero__tools">
+        <button type="button" class="hero__pause hud" data-hero-pause data-pause={t('hero.pause')} data-play={t('hero.play')} hidden>{t('hero.pause')}</button>
+        <details class="real">
+          <summary class="hud">{t('hero.real.title')}</summary>
+          <div class="real__panel">
+            <ul>{t('hero.real.items').map((i: string) => <li>{i}</li>)}</ul>
+            <p class="real__off">{t('hero.real.off')}</p>
+          </div>
+        </details>
+      </div>
+      </div>
       <dl class="hero__hud hud">
-        <div><dt>{t('hero.hud.date')}</dt><dd><b data-r="date">{iso}</b></dd></div>
-        <div><dt>{t('hero.hud.earth')}</dt><dd><b>{earth}°</b></dd></div>
-        <div><dt>{t('hero.hud.stars')}</dt><dd><b>1.7 × 10⁹</b></dd></div>
-        <div class="live"><dt>{t('hero.hud.bodies')}</dt><dd><b data-r="bodies">—</b></dd></div>
-        <div class="live"><dt>{t('hero.hud.nearest')}</dt><dd><b data-r="nearest">—</b></dd></div>
-        <div class="live"><dt>{t('hero.hud.speed')}</dt><dd><b data-r="speed">—</b></dd></div>
-        <div class="live"><dt>{t('hero.hud.event')}</dt><dd><b data-r="event">—</b></dd></div>
-      </dl>
+          <div><dt>{t('hero.hud.date')}</dt><dd><b data-r="date">{iso}</b></dd></div>
+          <div><dt>{t('hero.hud.earth')}</dt><dd><b>{earth}°</b></dd></div>
+          <div><dt>{t('hero.hud.stars')}</dt><dd><b>1.7 × 10⁹</b></dd></div>
+          <!-- Lecturas en vivo: hero-boot.ts las inserta cuando arranca la escena (sin escena, nada de «—»). -->
+          <template data-live-hud>
+            <div class="live"><dt>{t('hero.hud.bodies')}</dt><dd><b data-r="bodies"></b></dd></div>
+            <div class="live"><dt>{t('hero.hud.nearest')}</dt><dd><b data-r="nearest"></b></dd></div>
+            <div class="live"><dt>{t('hero.hud.speed')}</dt><dd><b data-r="speed"></b></dd></div>
+            <div class="live"><dt>{t('hero.hud.event')}</dt><dd><b data-r="event"></b></dd></div>
+          </template>
+        </dl>
     </div>
   </section>
 
@@ -197,6 +225,44 @@ const labels = {
   }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text); max-width: 34rem; }
   .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+  /* Franja compacta de evidencia en el hero: 2×2 a la derecha de la placa en escritorio, debajo en móvil. */
+  .ev-mini { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .ev-mini__a { display: grid; gap: 2px; height: 100%; padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-line); color: inherit; text-decoration: none; }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .ev-mini__a { background: var(--surface-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  }
+  @media (prefers-reduced-transparency: reduce) { .ev-mini__a { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  .ev-mini__a:hover, .ev-mini__a:focus-visible { border-color: var(--color-primary); color: inherit; }
+  .ev-mini__name { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+  .ev-mini__num { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1.1; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .ev-mini__metric { font-size: 0.8125rem; color: var(--color-text); line-height: 1.3; }
+  .ev-mini__base { font-family: var(--font-mono); font-size: var(--text-hud); color: var(--color-text-2); }
+  /* Escritorio: 2×2 a la derecha de la placa. Con movimiento reducido la escena congelada (vista de los 8
+     planetas) necesita ese lado libre (zoom.ts, freeArea): la franja baja después del HUD. */
+  @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+    .hero__inner { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); align-items: end; }
+    .hero__side { justify-self: end; width: min(100%, 30rem); }
+    .hero__hud { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__side { order: 1; max-width: 40rem; }
+    .hero__tools { justify-content: flex-start; }
+  }
+  .hero__side { display: grid; gap: var(--space-2); }
+  .hero__tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); position: relative; }
+  .hero__pause, .real summary { min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--space-3); background: var(--color-bg); border: 1px solid var(--color-line); color: var(--color-primary); cursor: pointer; }
+  .hero__pause[hidden] { display: none; }
+  .hero__pause:hover, .real summary:hover { border-color: var(--color-primary); }
+  .real summary { list-style: none; }
+  .real summary::-webkit-details-marker { display: none; }
+  .real summary::after { content: '+'; margin-left: var(--space-2); }
+  .real[open] summary::after { content: '−'; }
+  /* El panel se abre hacia arriba, encima de la escena, sin mover el resto del hero. */
+  .real:not([open]) .real__panel { display: none; }
+  .real__panel { position: absolute; right: 0; bottom: calc(100% + var(--space-2)); width: min(32rem, calc(100vw - 2rem)); padding: var(--space-4) var(--space-6); background: var(--color-surface); border: 1px solid var(--color-line-strong); font-size: 0.875rem; color: var(--color-text); z-index: 2; }
+  .real__panel ul { margin: 0; padding-left: var(--space-4); display: grid; gap: var(--space-2); }
+  .real__off { margin: var(--space-3) 0 0; color: var(--color-text-2); }
+  @media (max-width: 767px) { .real__panel { right: auto; left: 0; position: fixed; left: 1rem; right: 1rem; width: auto; bottom: 1rem; } }
   .hero__hud { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); background: var(--color-bg); padding: var(--space-2) var(--space-3); justify-self: start; border: 1px solid var(--color-line); }
   .hero__hud div { display: flex; gap: var(--space-2); }
   .hero__hud dd { margin: 0; }

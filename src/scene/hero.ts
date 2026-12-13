@@ -78,6 +78,10 @@ export interface HeroOptions {
    * corrida al área que no tapa el texto. Se vuelve a dibujar solo al redimensionar.
    */
   frozen?: boolean;
+  /** Equipo modesto (poca memoria o pocos núcleos): DPR 1. */
+  low?: boolean;
+  /** Arranca en pausa (el visitante la pidió antes; WCAG 2.2.2). */
+  paused?: boolean;
   /** Recibe la lectura HUD unas 4 veces por segundo. */
   onReadout?: (r: Readout) => void;
   /** Primer frame dibujado: momento de fundir el canvas sobre el póster. */
@@ -104,6 +108,8 @@ export interface HeroHandle {
   fire(id: SkyEventId): void;
   /** Avance del scroll sobre el hero, 0–1 (alejamiento de la cámara). */
   setProgress(p: number): void;
+  /** Pausa o reanuda la animación (botón del HUD, WCAG 2.2.2). En pausa se dibuja el cuadro actual y nada más. */
+  setPaused(paused: boolean): void;
 }
 
 // Constantes de cámara, halo y semillas: src/lib/hero-view.ts (las comparte el póster calculado).
@@ -119,16 +125,19 @@ export function mountHero(o: HeroOptions): HeroHandle {
   let api: HeroHandle | null = null;
   let dead = false;
   let pending = 0;
+  let wantPaused: boolean | null = null;
   build(o, () => dead)
     .then((a) => {
       if (dead) return a.destroy();
       api = a;
       if (pending) a.setProgress(pending);
+      if (wantPaused != null) a.setPaused(wantPaused);
     })
     .catch(() => { if (!dead) o.onLost?.(); });
   return {
     fire: (id) => api?.fire(id),
     setProgress: (p) => { pending = p; api?.setProgress(p); },
+    setPaused: (v) => { wantPaused = v; api?.setPaused(v); },
     destroy: () => { dead = true; api?.destroy(); },
   };
 }
@@ -1036,7 +1045,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     cw = w;
     ch = h;
     frame0 = f0 > 0 ? Math.min(f0, h) : h;
-    const dpr = Math.min(devicePixelRatio, small ? 1.5 : 2);
+    const dpr = Math.min(devicePixelRatio, o.low ? 1 : small ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     setFrame(frame0);
@@ -1092,6 +1101,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   let tick = 0;
   let raf = 0;
   let ready = false;
+  let paused = !!o.paused;
   const loop = (ms: number) => {
     if (!visible || document.hidden) { running = false; return; }
     const t = ms / 1000;
@@ -1113,6 +1123,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     draw();
     if (!ready) { ready = true; o.onReady?.(); loadSky(); loadPlanetTex(); loadRocks(); }
     if (++tick % 15 === 0) readout();
+    if (paused) { running = false; readout(); return; } // en pausa: este cuadro y se detiene
     raf = requestAnimationFrame(loop);
   };
   const start = () => {
@@ -1185,6 +1196,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       prog = Math.min(1, Math.max(0, p));
       if (prog > 0 && !zoom && !zoomLoading) loadZoom();
       if (!running) draw(); // pausado (p. ej. pestaña oculta): el siguiente frame ya sale bien
+    },
+    setPaused(v: boolean) {
+      paused = v;
+      if (!v) start();
     },
     destroy() {
       zoom?.destroy();

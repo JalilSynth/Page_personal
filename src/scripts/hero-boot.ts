@@ -22,6 +22,15 @@ import { drawPoster, posterFailed } from './hero-poster';
 /** Móvil: la escena 3D espera al primer gesto o a esto (ms) más un momento ocioso. */
 export const DEFER_MS = 4000;
 export const DEFER_QUERY = '(pointer: coarse), (max-width: 767px)';
+/** Preferencia de pausa del visitante (botón del HUD, WCAG 2.2.2). */
+export const PAUSE_KEY = 'mrjalil:hero-paused';
+
+interface NavHints { deviceMemory?: number; hardwareConcurrency?: number }
+/** Equipo modesto: poca memoria o pocos núcleos (la escena corre con DPR 1). */
+export const lowTier = (n: NavHints = navigator as NavHints) => (n.deviceMemory ?? 8) <= 4 || (n.hardwareConcurrency ?? 8) <= 4;
+
+const readPaused = () => { try { return localStorage.getItem(PAUSE_KEY) === '1'; } catch { return false; } };
+const writePaused = (v: boolean) => { try { if (v) localStorage.setItem(PAUSE_KEY, '1'); else localStorage.removeItem(PAUSE_KEY); } catch { /* sin almacenamiento */ } };
 interface Labels {
   idle: string;
   waiting: string;
@@ -45,12 +54,14 @@ function trackScroll(host: HTMLElement, onP: (p: number) => void): void {
   const clamp = (x: number) => Math.min(1, Math.max(0, x));
   let raf = 0;
   let last = -1;
-  let box: { on: boolean; top: number; run: number; out: number; y0: number } | null = null;
+  let box: { on: boolean; top: number; fade: [number, number]; run: number; out: number; y0: number } | null = null;
   const layout = () => {
     const on = getComputedStyle(host).getPropertyValue('--hero-on').trim() === '1'; // sin pista con reduced-motion
     const top = header ? header.getBoundingClientRect().height : 0;
     host.style.setProperty('--hdr', `${top}px`);
-    return { on, top, run: host.offsetHeight - stage.offsetHeight, out: inner.offsetTop + inner.offsetHeight, y0: host.getBoundingClientRect().top + scrollY };
+    // Móvil: el texto (con la franja de evidencia) es más alto que la pantalla; se desvanece solo cuando ya pasó.
+    const fade: [number, number] = matchMedia('(max-width: 767px)').matches ? [0.55, 0.95] : [0.15, 0.5];
+    return { on, top, fade, run: host.offsetHeight - stage.offsetHeight, out: inner.offsetTop + inner.offsetHeight, y0: host.getBoundingClientRect().top + scrollY };
   };
   const measure = () => {
     raf = 0;
@@ -59,8 +70,9 @@ function trackScroll(host: HTMLElement, onP: (p: number) => void): void {
     const y = scrollY + box.top - box.y0;
     const p = box.run > 0 ? clamp(y / box.run) : 0;
     const q = clamp(y / box.out);
-    inner.style.opacity = q > 0.15 ? String(1 - clamp((q - 0.15) / 0.35)) : '';
-    host.classList.toggle('is-away', q > 0.5);
+    const [f0, f1] = box.fade;
+    inner.style.opacity = q > f0 ? String(1 - clamp((q - f0) / (f1 - f0))) : '';
+    host.classList.toggle('is-away', q > f1);
     // En reposo el canvas mide solo su marco inicial; al alejarse crece a toda la escena.
     host.classList.toggle('is-far', y > 0);
     // Sin WebGL: el póster pasa a la vista de los 8 planetas con el mismo scroll.
@@ -138,7 +150,21 @@ export function bootHero(): void {
   if (!frozen) trackScroll(host, (p) => { progress = p; scene?.setProgress(p); });
 
   const labels = JSON.parse(canvas.dataset.labels ?? '{}') as Labels;
-  const out = Object.fromEntries([...host.querySelectorAll<HTMLElement>('[data-r]')].map((e) => [e.dataset.r!, e]));
+  // Las lecturas en vivo viven en un <template>: sin escena no hay campos «—» en la página.
+  let out: Record<string, HTMLElement> = {};
+  const addLive = () => {
+    const tpl = host.querySelector<HTMLTemplateElement>('template[data-live-hud]');
+    if (tpl) { tpl.replaceWith(tpl.content.cloneNode(true)); }
+    out = Object.fromEntries([...host.querySelectorAll<HTMLElement>('[data-r]')].map((e) => [e.dataset.r!, e]));
+  };
+  const pauseBtn = host.querySelector<HTMLButtonElement>('[data-hero-pause]');
+  let paused = readPaused();
+  const showPause = () => {
+    if (!pauseBtn) return;
+    pauseBtn.textContent = paused ? pauseBtn.dataset.play! : pauseBtn.dataset.pause!;
+    pauseBtn.dataset.state = paused ? 'paused' : 'running';
+    host.classList.toggle('is-paused', paused);
+  };
   const lang = document.documentElement.lang || 'en';
   const nf = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const still = new URLSearchParams(location.search).has('still');
@@ -146,6 +172,7 @@ export function bootHero(): void {
   const go = () => {
     const context = webgl2(canvas);
     if (!context) return; // sin WebGL2: se queda el póster (y su vista de los 8 planetas)
+    addLive();
     import('../scene/hero')
       .then(({ mountHero }) => {
         const hero = mountHero({
@@ -155,10 +182,16 @@ export function bootHero(): void {
           start,
           still: still || frozen,
           frozen,
+          low: lowTier(),
+          paused: paused && !frozen,
           names: labels.planets,
-          onReady: () => host.classList.add('is-live'),
+          onReady: () => {
+            host.classList.add('is-live');
+            if (pauseBtn && !frozen) { showPause(); pauseBtn.hidden = false; }
+          },
           onLost: () => {
             scene = null;
+            if (pauseBtn) pauseBtn.hidden = true;
             host.classList.remove('is-live');
             hero.destroy();
           },
@@ -172,6 +205,12 @@ export function bootHero(): void {
           },
         });
         scene = hero;
+        pauseBtn?.addEventListener('click', () => {
+          paused = !paused;
+          writePaused(paused);
+          hero.setPaused(paused);
+          showPause();
+        });
         if (progress > 0) hero.setProgress(progress);
         if (import.meta.env.DEV) (window as unknown as { __hero: typeof hero }).__hero = hero;
       })
