@@ -1,0 +1,14 @@
+---
+/**
+ * Ventana con el visor 3D de un producto (sitios de muestra). La abre cualquier botón [data-visor-open]
+ * (src/scripts/visor3d-dialog.ts); sin JS los botones quedan ocultos y se ve la captura en la tarjeta.
+ */
+---
+<dialog class="v3d-dialog" data-visor-dialog aria-labelledby="v3d-title">
+  <div class="v3d-dialog__head">
+    <h2 id="v3d-title" data-visor-title>Modelo 3D</h2>
+    <button class="v3d-dialog__close" type="button" data-visor-close aria-label="Cerrar">×</button>
+  </div>
+  <div class="shot3d v3d-dialog__art" data-visor-art data-look="product"></div>
+  <p class="v3d-dialog__note">Modelo hecho por código en Blender. Gíralo y acércalo.</p>
+</dialog>

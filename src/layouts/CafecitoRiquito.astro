@@ -8,6 +8,8 @@ import { ogSampleKey, ogUrl } from '../lib/og';
 import { allOgCards } from '../lib/og-data';
 import '../styles/demo-shell.css';
 import '../styles/cafecito-riquito.css';
+import '../styles/visor3d.css';
+import Visor3dDialog from '../components/Visor3dDialog.astro';
 import SampleBar from '../components/SampleBar.astro';
 import fDisplay from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
 import k400 from '@fontsource/karla/files/karla-latin-400-normal.woff2?url';
@@ -94,6 +96,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sit
       <span class="wa__t">WhatsApp</span><small>Ejemplo</small><span class="sr-only">: número de muestra, no atiende nadie</span>
     </a>
     <p class="sr-only" role="status" data-live></p>
+    <Visor3dDialog />
     <script>
       import '../scripts/cafecito-riquito';
     </script>

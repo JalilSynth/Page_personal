@@ -35,7 +35,7 @@ test.describe('Grupo Basalto: movimiento', () => {
     expect(html).toMatch(/data-build-progress="1"/);
     await page.goto(GB);
     const sec = page.locator('[data-build]');
-    await expect(page.locator('.build__fig svg')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.build__fig img')).toHaveAttribute('aria-hidden', 'true');
     await motionReady(page);
     await expect(sec).toHaveAttribute('data-render', '3d', { timeout: 60_000 });
     await page.locator('.build__fig').scrollIntoViewIfNeeded();
@@ -79,7 +79,7 @@ test.describe('Grupo Basalto: movimiento', () => {
     await expect(page.locator('.build__fig canvas')).toHaveCount(0);
     await scrollBuildTo(page, 0.3);
     await expect(sec).toHaveAttribute('data-build-progress', '1');
-    await expect(page.locator('.build__fig svg')).toBeVisible();
+    await expect(page.locator('.build__fig img')).toBeVisible();
     expect(paths.some(is3dChunk)).toBe(false);
   });
 
@@ -146,7 +146,7 @@ test.describe('Grupo Basalto: prefers-reduced-motion', () => {
     await scrollBuildTo(page, 0.1);
     await expect(sec).toHaveAttribute('data-build-progress', '1');
     await expect(sec).not.toHaveAttribute('data-stage', /.+/);
-    await expect(page.locator('.build__fig svg')).toBeVisible();
+    await expect(page.locator('.build__fig img')).toBeVisible();
     await expect(page.locator('.build__fig canvas')).toHaveCount(0);
     await page.waitForTimeout(1500);
     expect(paths.some(is3dChunk)).toBe(false);
@@ -170,8 +170,8 @@ test.describe('Grupo Basalto: sin JavaScript', () => {
     await page.goto(GB);
     await expect(page.locator('[data-build]')).toHaveAttribute('data-build-progress', '1');
     await expect(page.locator('[data-build]')).not.toHaveAttribute('data-render', /.+/);
-    await expect(page.locator('.build__fig svg')).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('.build__fig svg')).toBeVisible();
+    await expect(page.locator('.build__fig img')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.build__fig img')).toBeVisible();
     await expect(page.locator('.build__fig canvas')).toHaveCount(0);
     await expect(page.locator('.stats .num')).toHaveText(['120,000', '18', '64']);
     await expect(page.getByRole('heading', { name: 'El edificio se levanta mientras bajas' })).toBeVisible();

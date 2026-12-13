@@ -2,13 +2,16 @@
 import { BASE, catName, mxn } from '../../lib/cafecito-riquito';
 import type { Item } from '../../lib/cafecito-riquito';
 import { isHot } from '../../lib/cafecito-riquito-logic';
-import { catIcon } from '../../lib/cafecito-riquito-art';
+import { modelSrc, shotSrc, shotSrcset } from '../../lib/shots3d';
 interface Props { item: Item; tag?: 'h2' | 'h3' }
 const { item: i, tag: H = 'h3' } = Astro.props;
 ---
 <li class={`item item--${i.cat}`} data-cat={i.cat}>
-  <Fragment set:html={catIcon(i.cat)} />
-  {isHot(i.id) && <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>}
+  <div class="item__shot">
+    <img src={shotSrc('cafecito-menu', i.id)} srcset={shotSrcset('cafecito-menu', i.id)} sizes="8.5rem" width="800" height="800" loading="lazy" decoding="async" alt={`${i.name}, modelo 3D en su taza o plato.`} />
+    {isHot(i.id) && <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>}
+    <button class="item__3d" type="button" data-visor-open={modelSrc('cafecito-menu', i.id)} data-shot={shotSrc('cafecito-menu', i.id, 800)} data-name={i.name} aria-label={`Ver en 3D: ${i.name}`} hidden>Ver en 3D</button>
+  </div>
   <div class="item__body">
     <div class="item__head">
       <H>{i.name}</H>

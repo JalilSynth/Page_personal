@@ -2,7 +2,7 @@
 import GrupoBasalto from '../../../../../layouts/GrupoBasalto.astro';
 import ProjectCard from '../../../../../components/grupo-basalto/ProjectCard.astro';
 import { BASE, m2f, projectJsonLd, projects, statuses, types, type Project } from '../../../../../lib/grupo-basalto';
-import { projectSvg } from '../../../../../lib/grupo-basalto-art';
+import { modelSrc, shotSrc, shotSrcset } from '../../../../../lib/shots3d';
 
 export function getStaticPaths() {
   return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: projects[i - 1], next: projects[i + 1] } }));
@@ -18,7 +18,9 @@ const similar = projects.filter((x) => x.type === p.type && x.slug !== p.slug).s
     <p class="meta mt"><span>{types[p.type]}</span><span class={`st-${p.status}`}>{statuses[p.status]}</span><span>{p.year}</span></p>
     <p class="lead muted">{p.blurb}</p>
     <div class="fx">
-      <div class="fx__art" set:html={projectSvg(p)} />
+      <div class="fx__art shot3d" data-visor3d={modelSrc('grupo-basalto', p.slug)} data-auto data-look="arch" data-bg="#dcd9d2" data-name={p.name} data-home="-0.56,1.1,0.72">
+        <img src={shotSrc('grupo-basalto', p.slug, 1200)} srcset={shotSrcset('grupo-basalto', p.slug)} sizes="(min-width: 900px) 60vw, 100vw" width="1200" height="750" alt={`Modelo 3D de ${p.name} sobre su terreno, en vista de tres cuartos.`} />
+      </div>
       <dl class="fx__data">
         <div><dt>Superficie <span class="ejemplo">Ejemplo</span></dt><dd>{m2f(p.m2)}</dd></div>
         <div><dt>Niveles</dt><dd>{p.levels}</dd></div>
@@ -38,7 +40,7 @@ const similar = projects.filter((x) => x.type === p.type && x.slug !== p.slug).s
         <p class="mt"><a class="btn" href={`${BASE}/cotizacion`}>Pedir cotización</a></p>
       </div>
     </div>
-    <p class="notice">Proyecto, cliente, cifras y ubicación ficticios: este dibujo es una ilustración hecha por código, no una foto de una obra real.</p>
+    <p class="notice">Proyecto, cliente, cifras y ubicación ficticios: la imagen es un modelo 3D hecho por código en Blender (gíralo y acércalo), no una foto de una obra real.</p>
     <nav class="pn" aria-label="Otros proyectos">
       {prev ? <a class="btn btn--ghost" href={`${BASE}/proyectos/${prev.slug}`}>← {prev.name}</a> : <span />}
       {next ? <a class="btn btn--ghost" href={`${BASE}/proyectos/${next.slug}`}>{next.name} →</a> : <span />}

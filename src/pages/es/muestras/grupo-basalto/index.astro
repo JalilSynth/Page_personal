@@ -3,7 +3,6 @@ import GrupoBasalto from '../../../../layouts/GrupoBasalto.astro';
 import Includes from '../../../../components/grupo-basalto/Includes.astro';
 import ProjectCard from '../../../../components/grupo-basalto/ProjectCard.astro';
 import { BASE, contractorJsonLd, faq, faqJsonLd, featured, quality, services, stats, steps, testimonials } from '../../../../lib/grupo-basalto';
-import { buildSvg, heroSvg } from '../../../../lib/grupo-basalto-art';
 const site = Astro.site!.origin;
 ---
 <GrupoBasalto
@@ -12,7 +11,7 @@ const site = Astro.site!.origin;
   jsonld={[contractorJsonLd(site), faqJsonLd()]}
 >
   <section class="hero" aria-labelledby="g-hero">
-    <div class="hero__art" set:html={heroSvg()} />
+    <div class="hero__art"><img src="/samples/grupo-basalto/v1/portada-900.webp" srcset="/samples/grupo-basalto/v1/portada-900.webp 900w, /samples/grupo-basalto/v1/portada-1800.webp 1800w" sizes="100vw" width="1800" height="900" alt="" fetchpriority="high" /></div>
     <div class="hero__in">
       <div class="wrap">
         <h1 id="g-hero">Obra que <em>se entrega</em> como se planeó.</h1>
@@ -38,7 +37,7 @@ const site = Astro.site!.origin;
           <li data-s="acabados">Fachada y vidrio</li>
         </ol>
       </div>
-      <div class="build__fig" aria-hidden="true" set:html={buildSvg()} />
+      <div class="build__fig" aria-hidden="true"><img src="/samples/grupo-basalto/v1/obra-760.webp" srcset="/samples/grupo-basalto/v1/obra-760.webp 760w, /samples/grupo-basalto/v1/obra-1510.webp 1510w" sizes="(min-width: 900px) 55vw, 100vw" width="1510" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async" /></div>
     </div>
   </section>
 
