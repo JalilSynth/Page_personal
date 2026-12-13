@@ -1,0 +1,26 @@
+order: 5
+featured: false
+status: active
+kind: mcp
+title: sentinel-mcp
+tagline:
+  en: "Sentinel's investigation tools published as an MCP server, so an analyst can investigate fraud and money laundering from any MCP client."
+  es: "Las herramientas de investigación de Sentinel publicadas como servidor MCP, para que un analista investigue fraude y lavado desde cualquier cliente MCP."
+  pt: "As ferramentas de investigação do Sentinel publicadas como servidor MCP, para que um analista investigue fraude e lavagem a partir de qualquer cliente MCP."
+  fr: "Les outils d’enquête de Sentinel publiés comme serveur MCP, pour qu’un analyste enquête sur la fraude et le blanchiment depuis n’importe quel client MCP."
+  de: "Die Ermittlungswerkzeuge von Sentinel als MCP-Server, damit Analysten Betrug und Geldwäsche aus jedem MCP-Client untersuchen können."
+problem:
+  en: The agents' evidence tools were only usable inside the pipeline; an analyst reviewing a case needs the same tools in their own assistant.
+  es: Las herramientas de evidencia de los agentes solo servían dentro del pipeline; un analista que revisa un caso necesita las mismas en su propio asistente.
+  pt: "As ferramentas de evidência dos agentes só funcionavam dentro do pipeline; um analista que revisa um caso precisa das mesmas no seu próprio assistente."
+  fr: "Les outils de preuve des agents n’étaient utilisables que dans le pipeline ; un analyste qui revoit un dossier a besoin des mêmes dans son propre assistant."
+  de: "Die Beweiswerkzeuge der Agenten waren nur in der Pipeline nutzbar; wer einen Fall prüft, braucht dieselben Werkzeuge im eigenen Assistenten."
+approach:
+  en: "12 tools (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, open, investigate and review a case…) plus an investigate_alert prompt, over stdio or streamable HTTP, with an optional Neo4j graph backend. Blocking an account still needs a human approval that survives restarts."
+  es: "12 herramientas (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, abrir, investigar y revisar un caso…) y un prompt investigate_alert, por stdio o HTTP streamable, con Neo4j opcional para el grafo. Bloquear una cuenta sigue necesitando la aprobación de un humano, que sobrevive a reinicios."
+  pt: "12 ferramentas (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, abrir, investigar e revisar um caso…) e um prompt investigate_alert, via stdio ou HTTP streamable, com Neo4j opcional para o grafo. Bloquear uma conta continua exigindo a aprovação de um humano, que sobrevive a reinícios."
+  fr: "12 outils (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, ouvrir, enquêter et revoir un dossier…) et un prompt investigate_alert, en stdio ou HTTP streamable, avec Neo4j en option pour le graphe. Bloquer un compte exige toujours l’accord d’un humain, qui survit aux redémarrages."
+  de: "12 Werkzeuge (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, Fall öffnen, untersuchen und prüfen…) und ein investigate_alert-Prompt, über stdio oder Streamable HTTP, optional mit Neo4j als Graph-Backend. Eine Kontosperre braucht weiterhin die Freigabe eines Menschen, die Neustarts übersteht."
+stack: [Python, MCP, LangGraph, Neo4j, pandas]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/sentinel-fraud-detection' }

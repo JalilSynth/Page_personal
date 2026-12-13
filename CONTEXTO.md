@@ -34,6 +34,7 @@ Jalil Muñoz Robles: físico (UAEMex, Facultad de Ciencias) y científico de dat
 - **Jaltus** — canal de YouTube de GTA 6 con pipeline automatizado de clips (repo privado; enlazar al canal).
 
 - **Sentinel** (`sentinel-fraud-detection`), **Lever** (`lever-causal-agent`) y **Footnote** (`footnote-financial-rag`): los tres casos de estudio con cifra contra baseline en Proyectos (2026-12-13).
+- **Servidores MCP** (filtro propio): sentinel-mcp (dentro del repo de Sentinel), Brave Connector y MCP de productividad (`sistema-productividad`, privado: sin enlace).
 - **Redline** (`redline-ple-harness`, harness de agentes para PLE, sin puntajes aún), **Brave Connector** (`brave-connector-mcp`), **Quantum Canary** (en construcción) e **Inmuebles dinámicos** (demo 3D en producción).
 - CV en PDF en los 5 idiomas en `public/cv/` (sin teléfono ni correo; fuente `empleo/web/cv_*.html` en los archivos del proyecto de Claude).
 
