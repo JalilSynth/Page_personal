@@ -110,3 +110,18 @@ node tools/blender/cafecito-textures.mjs --in referencias/cafecito/v1 --out publ
   del final, y `preview-cro.png` (primer plano del cuernito).
 - Empaque sin meshopt (`--no-meshopt`): el GLB pesa más pero la página no carga el decodificador (~7.5 KB gz de JS).
   Resultado: GLB 281.7 KB + WebP 72.9 KB (`cup` 17.0, `plate` 22.0, `croissant` 6.4, `croissant-n` 27.5) = 354.6 KB.
+
+# Tierra Alta: las 5 piezas de cerámica (visor 3D de las fichas)
+
+```
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/tierra-alta.py -- --out referencias/tierra-alta/v1
+for s in jarron-ceniza cuenco-maiz plato-sol-bajo jarra-olivo taza-barro-par; do
+  node tools/gltf/pack-mesh.mjs --in referencias/tierra-alta/v1/$s.glb --out public/models/tierra-alta/v1/$s.glb --qnor 10 --quv 12
+done
+node tools/blender/tierra-alta-textures.mjs --in referencias/tierra-alta/v1 --out public/models/tierra-alta/v1
+```
+
+- Sin Blender instalado sirve el módulo de pip (`pip install bpy==5.3.1`, Python 3.13): `python tools/blender/tierra-alta.py -- --out ...`.
+- Perfiles de torno con grosor real (pie, pared, labio redondeado, interior, fondo), asas barridas (superelipse) y pico de la jarra deformando la boca. 10–16k triángulos por pieza.
+- Texturas con numpy en el espacio UV: color, normales (anillos del torno, bruñido, esgrafiado hundido) y rugosidad (bruñido vs. engobe mate vs. vidriado brillante). `--no-render` omite los renders de revisión (`<slug>-preview.png`, Cycles).
+- Resultado (2026-12-13): GLB 85–134 KB con meshopt; texturas 290 KB las 15 (≈ 45–75 KB por pieza).

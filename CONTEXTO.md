@@ -121,6 +121,10 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 
 1. **Halo del Sol aceptado** con límites: la regla «sin bloom» pasa a «sin bloom, excepto el halo del Sol». Radio corto, nunca sobre la placa ni el texto, AA intacto, estático con reduced-motion y reducido en móvil. Detalle en `docs/design/2026-11-26-direccion-unsc.md` («Halo del Sol»).
 
+## Decisiones tomadas (2026-12-13)
+
+1. **Tierra Alta con modelos 3D**: Jalil pidió modelar en Blender cada pieza de la muestra de alfarería y que se pueda girar, acercar y alejar. Las 5 piezas de cerámica (jarrón, cuenco, plato, jarra, par de tazas) salen de `tools/blender/tierra-alta.py` (Blender 5.3, reproducible) y se ven en un visor propio en cada ficha; textiles y cestería siguen con ilustración. Ficha `docs/features/2026-12-13-tierra-alta-modelos-3d.md`.
+
 ## Decisiones pendientes
 
 - Fusionar la rama `hero-sol` (Sol animado) a `main` y desplegar, después de que Jalil la vea en `npm run dev`.

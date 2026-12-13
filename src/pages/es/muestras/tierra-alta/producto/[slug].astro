@@ -3,12 +3,14 @@ import TierraAlta from '../../../../../layouts/TierraAlta.astro';
 import Card from '../../../../../components/tierra-alta/Card.astro';
 import { BASE, categories, mxn, productJsonLd, products, type Product } from '../../../../../lib/tierra-alta';
 import { artBg, productSvg } from '../../../../../lib/tierra-alta-art';
+import { has3d } from '../../../../../lib/tierra-alta-orbit';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: Product };
 const site = Astro.site!.origin;
+const m3d = has3d(p);
 const related = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
 const more = related.length >= 3 ? related : [...related, ...products.filter((x) => x.category !== p.category && x.slug !== p.slug)].slice(0, 3);
 ---
@@ -22,7 +24,7 @@ const more = related.length >= 3 ? related : [...related, ...products.filter((x)
       </ol>
     </nav>
     <article class="pdp" aria-labelledby="p-name">
-      <div class="art" set:html={productSvg(p)} data-spin360={p.kind === 'vase' ? '' : undefined} data-name={p.kind === 'vase' ? p.name : undefined} data-bg={p.kind === 'vase' ? artBg(p) : undefined} />
+      <div class="art" set:html={productSvg(p)} data-model={m3d ? p.slug : undefined} data-name={m3d ? p.name : undefined} data-bg={m3d ? artBg(p) : undefined} />
       <div class="pdp__info">
         <h1 id="p-name">{p.name}</h1>
         <p class="pdp__meta">{categories[p.category]} · {p.technique}</p>
