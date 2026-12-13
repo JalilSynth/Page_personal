@@ -99,3 +99,4 @@
 - 2026-12-13 · portafolio · Filtro «Servidores MCP» en Proyectos con sentinel-mcp, Brave Connector y el MCP de productividad (repo privado, sin enlace).
 - 2026-12-13 · muestras · Academia Polar: osito polar chibi nuevo, de pie y sin ropa (modelo por código con SDF + surface nets, contorno oscuro, toon de dos tonos), esqueleto de 19 huesos, reposo con paso de peso y saludo con principios de animación; sin descargas 3D. Ficha `docs/features/2026-12-13-academia-polar-oso-chibi.md`.
 - 2026-12-13 · Tierra Alta · Fotos de los modelos 3D (Cycles, AVIF/WebP 400/800) en lugar de las ilustraciones en las tarjetas del catálogo, la ficha, el carrito y el JSON-LD. Ficha `docs/features/2026-12-13-tierra-alta-modelos-3d.md`.
+- 2026-12-13 · tierra-alta · El jarrón 3D del hero de Tierra Alta ya tiene textura de barro (anillos del torno, chamote, brillo húmedo) y el torno, salpicaduras (`tools/blender/tierra-alta-hero-tex.py`, 87 KB).
