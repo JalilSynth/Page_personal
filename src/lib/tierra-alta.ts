@@ -61,7 +61,10 @@ export function inBand(price: number, band: PriceBand): boolean {
 
 export const mxn = (n: number) => `$${n.toLocaleString('es-MX')} MXN`;
 export const productUrl = (slug: string) => `${BASE}/producto/${slug}`;
-export const imgUrl = (slug: string) => `${BASE}/img/${slug}.svg`;
+/** Foto de catálogo: render de Blender del modelo 3D de la pieza (tools/blender/tierra-alta-fotos.mjs). */
+export const PHOTOS = '/samples/tierra-alta/v1/';
+export const photoUrl = (slug: string, size: 400 | 800 = 400, ext: 'webp' | 'avif' = 'webp') => `${PHOTOS}${slug}-${size}.${ext}`;
+export const imgUrl = (slug: string) => photoUrl(slug, 400);
 export const FREE_SHIPPING = 1500;
 export const SHIPPING_FEE = 150;
 
@@ -115,7 +118,7 @@ export const productJsonLd = (p: Product, site: string) => ({
   '@type': 'Product',
   name: p.name,
   description: `${p.blurb} ${p.detail}`,
-  image: `${site}${imgUrl(p.slug)}`,
+  image: `${site}${photoUrl(p.slug, 800)}`,
   sku: p.slug,
   category: categories[p.category],
   material: p.technique,

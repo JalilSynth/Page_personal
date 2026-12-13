@@ -2,7 +2,8 @@
 import TierraAlta from '../../../../../layouts/TierraAlta.astro';
 import Card from '../../../../../components/tierra-alta/Card.astro';
 import { BASE, categories, mxn, productJsonLd, products, type Product } from '../../../../../lib/tierra-alta';
-import { artBg, productSvg } from '../../../../../lib/tierra-alta-art';
+import { artBg } from '../../../../../lib/tierra-alta-art';
+import Photo from '../../../../../components/tierra-alta/Photo.astro';
 import { has3d } from '../../../../../lib/tierra-alta-orbit';
 
 export function getStaticPaths() {
@@ -24,7 +25,7 @@ const more = related.length >= 3 ? related : [...related, ...products.filter((x)
       </ol>
     </nav>
     <article class="pdp" aria-labelledby="p-name">
-      <div class="art" set:html={productSvg(p)} data-model={m3d ? p.slug : undefined} data-name={m3d ? p.name : undefined} data-bg={m3d ? artBg(p) : undefined} />
+      <div class="art" data-model={m3d ? p.slug : undefined} data-name={m3d ? p.name : undefined} data-bg={m3d ? artBg(p) : undefined}><Photo p={p} sizes="(min-width: 860px) 55vw, 100vw" eager /></div>
       <div class="pdp__info">
         <h1 id="p-name">{p.name}</h1>
         <p class="pdp__meta">{categories[p.category]} · {p.technique}</p>

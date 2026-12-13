@@ -24,6 +24,7 @@
 /backdrop/v1/*
   Cache-Control: public, max-age=31536000, immutable
 /samples/umbral-nori/v1/*
+/samples/tierra-alta/v1/*
   Cache-Control: public, max-age=31536000, immutable
 /models/cafecito/v1/*
 /models/tierra-alta/v1/*
