@@ -211,13 +211,14 @@ export function createOsoScene(o: OpcionesRenderer, assets: OsoAssets): OsoScene
   // Rayita de la nariz a la boca.
   pegar(cabezaB, nariz, sub([0, 1.545, alFrente(sdfCabeza, 0, 1.545) - 0.004], pCabeza), [0.008, 0.032, 0.008]);
 
-  // Cojinetes de la pata que saluda (en la palma, al frente): uno grande y tres deditos, rígidos en la muñeca.
+  // Cojinetes de la pata que saluda (en la palma, al frente): uno grande junto a la muñeca y tres deditos hacia la punta
+  // de la pata (abajo en reposo, arriba al saludar), rígidos en la muñeca.
   const munecaB = hueso('muneca_d'), pMuneca = HUESOS[INDICE.muneca_d]!.p, sdfBrazo = PIEZAS.brazo_d.sdf;
   const cojin = plano(COLORES.cojin);
   mats.push(cojin);
   const cojines = new Group();
   munecaB.add(cojines);
-  for (const [dx, dy, rx, ry] of [[0, -0.035, 0.062, 0.05], [-0.068, 0.04, 0.03, 0.032], [0, 0.07, 0.03, 0.032], [0.068, 0.04, 0.03, 0.032]] as const) {
+  for (const [dx, dy, rx, ry] of [[0, 0.035, 0.062, 0.05], [-0.068, -0.04, 0.03, 0.032], [0, -0.07, 0.03, 0.032], [0.068, -0.04, 0.03, 0.032]] as const) {
     const x = ART.pata[0] + dx, y = ART.pata[1] + dy;
     pegar(cojines, cojin, sub([x, y, alFrente(sdfBrazo, x, y) - 0.012], pMuneca), [rx, ry, 0.02]);
   }
