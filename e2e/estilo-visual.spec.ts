@@ -95,6 +95,8 @@ test('Lever: controlar solo por el confusor recupera el efecto', async ({ page }
 
 // Controles de la escena (2026-12-13): velocidad del reloj por pasos y enfoque de cada planeta.
 test('controles: la velocidad sube y baja por pasos entre 100 s y 0.5 s por día', async ({ page }) => {
+  // la escena corre con SwiftShader en CI: cada clic espera un cuadro (como en sky.spec.ts, 90 s)
+  test.setTimeout(90_000);
   await page.goto('/es/?still=1');
   await wake(page);
   const hero = page.locator('[data-hero]');
@@ -105,11 +107,11 @@ test('controles: la velocidad sube y baja por pasos entre 100 s y 0.5 s por día
   const out = page.locator('[data-speed-out]');
   await expect(out).toContainText('= 10 s');
   const faster = page.locator('[data-speed="1"]'), slower = page.locator('[data-speed="-1"]');
-  for (let i = 0; i < 10; i++) if (await faster.isEnabled()) await faster.click();
+  for (let i = 0; i < 4; i++) await faster.click(); // de 10 s a 0.5 s: 4 pasos
   await expect(faster).toBeDisabled();
   await expect(out).toContainText('= 0.5 s');
   await expect(hero).toHaveAttribute('data-time-speed', '20');
-  for (let i = 0; i < 10; i++) if (await slower.isEnabled()) await slower.click();
+  for (let i = 0; i < 7; i++) await slower.click(); // de 0.5 s a 100 s: 7 pasos
   await expect(slower).toBeDisabled();
   await expect(out).toContainText('= 100 s');
   await page.locator('[data-speed-reset]').click();
