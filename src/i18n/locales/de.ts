@@ -91,6 +91,7 @@ export const de: LocaleBundle = {
     "projects.higher": "höher ist besser",
     "projects.lower": "niedriger ist besser",
     "kind.agents": "KI-Agenten",
+    "kind.mcp": "MCP-Server",
     "kind.ml": "ML und Daten",
     "kind.physics": "Physik",
     "kind.web": "Web",
