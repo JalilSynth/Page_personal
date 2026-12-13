@@ -69,6 +69,7 @@ test.describe('Tierra Alta: movimiento permitido', () => {
     test.skip(!(await hasWebGL2(page)), 'Sin WebGL2 queda la ilustración estática.');
     const art = page.locator('.pdp .art');
     await expect(page.getByRole('application', { name: 'Modelo 3D de Jarra Olivo' })).toBeVisible({ timeout: 20_000 });
+    await expect(art).toHaveAttribute('data-orbit', /\d/); // el visor ya cargó el modelo y dibujó
     const before = await art.getAttribute('data-orbit');
     const box = (await art.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -101,6 +102,7 @@ test.describe('Tierra Alta: movimiento permitido', () => {
     const visor = page.getByRole('application', { name: 'Modelo 3D de Rebozo Alba' });
     await expect(visor).toBeVisible({ timeout: 20_000 });
     const art = page.locator('.pdp .art');
+    await expect(art).toHaveAttribute('data-orbit', /\d/); // el visor ya cargó el modelo y dibujó
     const before = await art.getAttribute('data-orbit');
     await visor.focus();
     await page.keyboard.press('ArrowLeft');
@@ -169,6 +171,7 @@ test.describe('Tierra Alta: reduced-motion', () => {
     await page.goto(JARRON);
     test.skip(!(await hasWebGL2(page)), 'Sin WebGL2 queda la ilustración estática.');
     await expect(page.getByRole('application', { name: 'Modelo 3D de Jarrón Ceniza' })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.pdp .art')).toHaveAttribute('data-orbit', /\d/);
     const before = await page.locator('.pdp .art').getAttribute('data-orbit');
     await page.waitForTimeout(800);
     await expect(page.locator('.pdp .art')).toHaveAttribute('data-orbit', before!);
