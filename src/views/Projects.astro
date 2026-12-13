@@ -13,7 +13,7 @@ const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.da
 // Casos de estudio: los que tienen evidencia medida contra un baseline (plan 2026-12-13-portafolio-nivel-2).
 const cases = all.filter((p) => p.data.evidence);
 const rest = all.filter((p) => !p.data.evidence);
-const KINDS = ['agents', 'ml', 'physics', 'web', 'content'] as const;
+const KINDS = ['agents', 'mcp', 'ml', 'physics', 'web', 'content'] as const;
 const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
 ---
 <Base lang={lang} title={t('projects.title')} description={pageDescription(lang, 'projects')}>

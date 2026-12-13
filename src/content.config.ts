@@ -9,8 +9,8 @@ const projects = defineCollection({
     order: z.number().int(),
     featured: z.boolean().default(false),
     status: z.enum(['building', 'active', 'research', 'production', 'completed', 'archived']),
-    /** Familia para el filtro de Proyectos: agentes de IA, ML y datos, física, web y contenido. */
-    kind: z.enum(['agents', 'ml', 'physics', 'web', 'content']),
+    /** Familia para el filtro de Proyectos: agentes de IA, servidores MCP, ML y datos, física, web y contenido. */
+    kind: z.enum(['agents', 'mcp', 'ml', 'physics', 'web', 'content']),
     /**
      * Evidencia para el caso de estudio: la cifra principal y la comparación contra baselines,
      * copiadas tal cual del README del repo (nunca redondeadas ni inventadas).
