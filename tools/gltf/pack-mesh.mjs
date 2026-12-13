@@ -1,11 +1,11 @@
 /**
  * Empaca un GLB de solo mallas (sin texturas) para la web: cuantización (KHR_mesh_quantization) y meshopt
  * (EXT_meshopt_compression). Lo lee src/lib/glb.ts. Para modelos con texturas, ver pack.mjs.
- * Con --meshopt no solo cuantiza (lo lee src/lib/glb-mini.ts sin decodificador de meshopt, para no crecer el chunk 3D).
+ * Con --meshopt no solo cuantiza (sin decodificador de meshopt; lo usó el osito de Academia Polar hasta 2026-12-13).
  * Con --no-meshopt solo cuantiza: el GLB pesa más, pero la página se ahorra el decodificador (~7.5 KB gz de JS).
  *
  *   node tools/gltf/pack-mesh.mjs --in referencias/ultraviola/v1/model.glb --out public/models/ultraviola/v1/headphones.glb
- *   node tools/gltf/pack-mesh.mjs --in referencias/academia-polar/oso-v1/model.glb --out public/models/academia-polar/v1/oso.glb --meshopt no
+ *   node tools/gltf/pack-mesh.mjs --in modelo.glb --out public/models/x/v1/modelo.glb --meshopt no
  */
 import { mkdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';

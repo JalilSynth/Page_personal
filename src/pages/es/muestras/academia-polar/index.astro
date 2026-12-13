@@ -29,7 +29,7 @@ const site = Astro.site!.origin;
         <div class="hero-oso__fondo" set:html={heroFondoSvg()} />
         <picture class="hero-oso__poster">
           <source type="image/avif" srcset={`${POSTER.base}-400.avif 400w, ${POSTER.base}-600.avif 600w`} sizes="(min-width: 56rem) 28rem, 80vw" />
-          <img src={`${POSTER.base}-600.webp`} srcset={`${POSTER.base}-400.webp 400w, ${POSTER.base}-600.webp 600w`} sizes="(min-width: 56rem) 28rem, 80vw" width={POSTER.w} height={POSTER.h} alt="Osito polar de Academia Polar, sentado y sonriente, con birrete y bufanda violeta con franjas amarillas." fetchpriority="high" decoding="async" />
+          <img src={`${POSTER.base}-600.webp`} srcset={`${POSTER.base}-400.webp 400w, ${POSTER.base}-600.webp 600w`} sizes="(min-width: 56rem) 28rem, 80vw" width={POSTER.w} height={POSTER.h} alt="Osito polar de Academia Polar, de pie y sonriente, con una pata en la cadera." fetchpriority="high" decoding="async" />
         </picture>
       </div>
     </div>

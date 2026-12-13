@@ -1,14 +1,11 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { leerGlbMini } from './glb-mini';
+import { PIEZAS, mallar, type Pieza } from './academia-polar-modelo';
 import { HUESOS, INDICE, SALUDO, brazoSaludo, pesosCadena, pesosVertice, poseOso, resorte, top4, CADENAS, type V3 } from './academia-polar-rig';
 
-const glb = readFileSync('public/models/academia-polar/v1/oso.glb');
-const mallas = leerGlbMini(glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength));
-const verts = (nombre: string): V3[] => {
-  const m = mallas.find((x) => x.name === nombre)!;
-  const a = m.position.array, out: V3[] = [];
-  for (let i = 0; i < a.length; i += 3) out.push([0, 1, 2].map((c) => (a[i + c]! / 32767) * m.scale[c]! + m.translation[c]!) as V3);
+const mallas = Object.fromEntries(Object.entries(PIEZAS).map(([n, p]) => [n, mallar(p.sdf, p.min, p.max, 0.04)])) as Record<Pieza, ReturnType<typeof mallar>>;
+const verts = (nombre: Pieza): V3[] => {
+  const a = mallas[nombre].pos, out: V3[] = [];
+  for (let i = 0; i < a.length; i += 3) out.push([a[i]!, a[i + 1]!, a[i + 2]!]);
   return out;
 };
 
@@ -22,7 +19,8 @@ describe('esqueleto del osito', () => {
     let antes = 1;
     for (let k = 0; k <= 40; k++) {
       const u = k / 40;
-      const p: V3 = [0.5 + (0.53 - 0.5) * u, 1.06 + (0.4 - 1.06) * u, 0.08 + (0.58 - 0.08) * u];
+      const a = HUESOS[INDICE.hombro_d]!.p, b = c.punta;
+      const p: V3 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
       const w = pesosCadena(p, c);
       expect([...w.values()].reduce((s, x) => s + x, 0)).toBeCloseTo(1, 5);
       const h = w.get('hombro_d') ?? 0;
@@ -31,15 +29,16 @@ describe('esqueleto del osito', () => {
     }
   });
   it('todos los vértices con piel quedan pesados y normalizados; el brazo usa sus tres articulaciones', () => {
-    for (const nombre of ['cuerpo', 'brazo', 'cabeza', 'bufanda', 'birrete']) {
+    for (const nombre of Object.keys(PIEZAS) as Pieza[]) {
       const usados = new Set<number>();
       for (const p of verts(nombre)) {
         const w = top4(pesosVertice(nombre, p));
         expect(w.w.reduce((s, x) => s + x, 0)).toBeCloseTo(1, 5);
         w.i.forEach((i, k) => { if (w.w[k]! > 0.3) usados.add(i); });
       }
-      if (nombre === 'brazo') for (const n of ['hombro_d', 'codo_d', 'muneca_d'] as const) expect(usados.has(INDICE[n]), n).toBe(true);
-      if (nombre === 'cuerpo') for (const n of ['raiz', 'pecho', 'muneca_i', 'pie_d', 'pie_i'] as const) expect(usados.has(INDICE[n]), n).toBe(true);
+      if (nombre === 'brazo_d') for (const n of ['hombro_d', 'codo_d', 'muneca_d'] as const) expect(usados.has(INDICE[n]), n).toBe(true);
+      if (nombre === 'pierna_i') for (const n of ['cadera_i', 'rodilla_i', 'pie_i'] as const) expect(usados.has(INDICE[n]), n).toBe(true);
+      if (nombre === 'cuerpo') for (const n of ['raiz', 'columna', 'pecho'] as const) expect(usados.has(INDICE[n]), n).toBe(true);
       if (nombre === 'cabeza') for (const n of ['oreja_i', 'oreja_d'] as const) expect(usados.has(INDICE[n]), n).toBe(true);
     }
   });

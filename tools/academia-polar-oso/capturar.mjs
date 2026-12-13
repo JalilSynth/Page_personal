@@ -1,7 +1,7 @@
 /**
  * Captura el osito 3D de Academia Polar con la escena real (src/scene/polar-oso-scene.ts) en Chromium sin interfaz.
  *
- *   node tools/academia-polar-oso/capturar.mjs poster            → public/samples/academia-polar/v2/oso-{400,600}.{avif,webp}
+ *   node tools/academia-polar-oso/capturar.mjs poster            → public/samples/academia-polar/v3/oso-{400,600}.{avif,webp}
  *   node tools/academia-polar-oso/capturar.mjs gif <carpeta>     → cuadros PNG del saludo (24 fps, 7.5 s) para armar un GIF
  *
  * El póster es el cuadro 0 en reposo, así el canvas se funde sobre él sin salto. Levanta su propio Vite (sin Astro).
@@ -24,7 +24,7 @@ try {
   const png = async (t, s, px = 0, py = 0) => Buffer.from((await page.evaluate(([t, s, px, py]) => window.cuadro(t, s, px, py), [t, s, px, py])).split(',')[1], 'base64');
   if (modo === 'poster') {
     const base = await png(0, -1);
-    const dir = 'public/samples/academia-polar/v2';
+    const dir = 'public/samples/academia-polar/v3';
     mkdirSync(dir, { recursive: true });
     for (const w of [400, 600]) {
       const img = sharp(base).resize(w, Math.round((w * 6) / 5));
