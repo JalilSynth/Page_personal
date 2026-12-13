@@ -2,7 +2,8 @@
 import ClinicaAlba from '../../../../layouts/ClinicaAlba.astro';
 import Includes from '../../../../components/clinica-alba/Includes.astro';
 import { ADDRESS, BASE, PHONE_TEXT, clinicJsonLd, doctors, faq, faqJsonLd, hours, mxn, spaces, specialties, specialtyOf, stats, testimonials } from '../../../../lib/clinica-alba';
-import { avatarSvg, heroSvg, iconSvg, spaceSvg } from '../../../../lib/clinica-alba-art';
+import { avatarSvg, iconSvg, spaceSvg } from '../../../../lib/clinica-alba-art';
+import { shotSrc, shotSrcset } from '../../../../lib/shots3d';
 import { CAM_KEYS } from '../../../../lib/clinica-alba-maqueta';
 const site = Astro.site!.origin;
 ---
@@ -22,7 +23,7 @@ const site = Astro.site!.origin;
         </div>
         <p class="hero__note">Clínica ficticia: no se atiende a nadie y la agenda es una simulación. En una emergencia llama al 911.</p>
       </div>
-      <div class="hero__art" set:html={heroSvg()} />
+      <div class="hero__art"><img src={shotSrc('clinica-alba', 'fachada', 520)} srcset={shotSrcset('clinica-alba', 'fachada')} sizes="(min-width: 900px) 520px, 100vw" width="1040" height="880" alt="Fachada de Clínica Alba en maqueta 3D: planta baja de vidrio con marquesina verde azulado, planta alta con celosía de madera, cruz y árboles." fetchpriority="high" /></div>
     </section>
 
     <div class="ca-grid">
@@ -64,7 +65,7 @@ const site = Astro.site!.origin;
                 <figure class="space">
                   <div class="space__media">
                     {sp.photo
-                      ? <img src={sp.photo} alt={sp.photoAlt ?? ''} width="520" height="340" loading="lazy" decoding="async" />
+                      ? <img src={sp.photo} srcset={`${sp.photo} 520w, ${sp.photo.replace('-520.', '-1040.')} 1040w`} sizes="(min-width: 760px) 33vw, 100vw" alt={sp.photoAlt ?? ''} width="520" height="340" loading="lazy" decoding="async" />
                       : <Fragment set:html={spaceSvg(sp.slug)} />}
                   </div>
                   <figcaption><strong>{sp.name}.</strong> {sp.caption}</figcaption>

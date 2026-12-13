@@ -3,7 +3,6 @@ import CafecitoRiquito from '../../../../layouts/CafecitoRiquito.astro';
 import Includes from '../../../../components/cafecito-riquito/Includes.astro';
 import ItemRow from '../../../../components/cafecito-riquito/ItemRow.astro';
 import { ADDRESS, BASE, HOURS, PHONE_TEXT, SITE_NAME, faq, faqJsonLd, featured, items, orgJsonLd, testimonials } from '../../../../lib/cafecito-riquito';
-import { heroSvg } from '../../../../lib/cafecito-riquito-art';
 const site = Astro.site!.origin;
 const points = [
   { t: 'Café de temporada', d: 'Un espresso de la casa y un filtrado distinto cada semana, molido al momento. (Ejemplo: no hay tostador real detrás.)' },
@@ -32,7 +31,7 @@ const steps = [
         </div>
         <p class="hero__note">Cafetería ficticia: no sirve nada y el pedido es una simulación.</p>
       </div>
-      <div class="hero__pin"><div class="hero__art" data-pour-scene set:html={heroSvg()} /></div>
+      <div class="hero__pin"><div class="hero__art" data-pour-scene><img class="cr-poster" src="/samples/cafecito-menu/v1/portada-520.webp" srcset="/samples/cafecito-menu/v1/portada-520.webp 520w, /samples/cafecito-menu/v1/portada-1040.webp 1040w" sizes="(min-width: 600px) 32rem, 100vw" width="1040" height="844" alt="Capuchino en taza de cerámica terracota con un corazón de leche, junto a un cuernito en un platón ovalado: captura del modelo 3D." fetchpriority="high" /></div></div>
     </div>
   </section>
 

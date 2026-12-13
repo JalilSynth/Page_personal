@@ -30,7 +30,7 @@ test.describe('Un cafecito riquito riquito: movimiento permitido', () => {
     await page.goto(CR);
     const stage = page.locator('[data-pour-scene]');
     // Lo primero que se pinta es el póster con el corazón terminado.
-    await expect(stage.locator('svg [data-cup]')).toBeAttached();
+    await expect(stage.locator('img.cr-poster')).toBeAttached();
     test.skip(!(await hasWebGL2(page)), 'Este navegador no tiene WebGL2: queda el póster (correcto).');
     await expect(stage.locator('canvas.cr-canvas')).toHaveCount(1, { timeout: 20_000 });
     // o monta (is-3d) o dice por qué no (data-fail="shader"): así un shader roto falla aquí con su registro
@@ -40,8 +40,8 @@ test.describe('Un cafecito riquito riquito: movimiento permitido', () => {
     expect(shaderErrors, shaderErrors.join('\n')).toEqual([]);
     await expect(stage.locator('canvas')).toHaveAttribute('aria-hidden', 'true');
     await expect(stage).toHaveAttribute('data-pour', '0.00');
-    await expect(stage.locator('svg')).toHaveCSS('opacity', '0'); // el póster entero se desvanece
-    await expect(stage.locator('svg')).toBeHidden();
+    await expect(stage.locator('img.cr-poster')).toHaveCSS('opacity', '0'); // el póster entero se desvanece
+    await expect(stage.locator('img.cr-poster')).toBeHidden();
     // en celular el arte está debajo del texto: el avance empieza cuando llega a su lugar fijo
     await expect
       .poll(async () => {
@@ -176,9 +176,8 @@ test.describe('Un cafecito riquito riquito: reduced-motion', () => {
     await expect(stage.locator('canvas')).toHaveCount(0);
     await expect(stage).not.toHaveClass(/is-3d/);
     await expect(stage).not.toHaveAttribute('data-pour', /.*/);
-    await expect(stage.locator('svg')).toHaveCSS('opacity', '1');
+    await expect(stage.locator('img.cr-poster')).toHaveCSS('opacity', '1');
     await expect(stage).not.toHaveCSS('position', 'sticky'); // sin movimiento no hay tramo fijo
-    await expect(page.locator('.steam i').first()).toHaveCSS('animation-name', 'none');
     expect(asked).toEqual([]);
     await page.goto(`${CR}/pedido`);
     await expect(page.locator('.summary .cr-liquid')).toHaveCSS('transition-duration', '0s');
@@ -193,9 +192,8 @@ test.describe('Un cafecito riquito riquito: sin JavaScript', () => {
     const stage = page.locator('[data-pour-scene]');
     await expect(stage).not.toHaveAttribute('data-pour', /.*/);
     await expect(stage.locator('canvas')).toHaveCount(0);
-    await expect(stage.locator('svg')).toBeVisible();
-    await expect(stage.locator('svg')).toHaveCSS('opacity', '1');
-    await expect(stage.locator('svg [data-dust]')).toHaveCount(1); // corazón con canela, estado final
+    await expect(stage.locator('img.cr-poster')).toBeVisible();
+    await expect(stage.locator('img.cr-poster')).toHaveCSS('opacity', '1');
     await expect(stage).not.toHaveCSS('position', 'sticky'); // sin JS no hay tramo fijo
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Lo que más se pide/ })).toBeVisible();

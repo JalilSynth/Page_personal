@@ -79,7 +79,7 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
 .cr .hero .btn { box-shadow: 0 4px 0 #0e0704; border-color: #f7efe2; }
 .hero__note { margin-top: 1.25rem; font-size: 0.95rem; color: #ddcfbd; }
-.hero__art svg { display: block; width: min(100%, 32rem); height: auto; margin-inline: auto; }
+.hero__art > img { display: block; width: min(100%, 32rem); height: auto; aspect-ratio: 640 / 520; margin-inline: auto; }
 .hero__copy > * { animation: cr-in 520ms var(--ease) both; }
 .hero__copy > :nth-child(2) { animation-delay: 70ms; } .hero__copy > :nth-child(3) { animation-delay: 140ms; } .hero__copy > :nth-child(4) { animation-delay: 210ms; } .hero__copy > :nth-child(5) { animation-delay: 280ms; }
 .hero__art { animation: cr-pop 600ms var(--ease) 120ms both; }
@@ -91,27 +91,27 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 
 /* vapor suave sobre las bebidas calientes del menú: opacity + transform, muy tenue */
 .item { position: relative; }
-.steam { position: absolute; top: 0.15rem; left: calc(1.25rem + 1rem); display: flex; gap: 0.4rem; pointer-events: none; }
+.steam { position: absolute; top: 0.4rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.4rem; pointer-events: none; }
 .steam i { display: block; width: 3px; height: 0.9rem; border-radius: 99px; background: var(--muted); opacity: 0; transform-origin: 50% 100%; animation: cr-wisp 3.6s ease-in-out infinite; }
 .steam i:nth-child(2) { animation-delay: -1.2s; height: 1.1rem; } .steam i:nth-child(3) { animation-delay: -2.4s; }
 .steam.is-io:not(.is-on) i { animation-play-state: paused; } /* el script lo pausa fuera de pantalla */
 @keyframes cr-wisp { 0% { opacity: 0; transform: translateY(6px) scaleY(0.6); } 40% { opacity: 0.28; } 100% { opacity: 0; transform: translateY(-6px) scaleY(1.1); } }
 @media (scripting: none) { .steam i { animation: none; opacity: 0.18; } }
 
-/* Portada 3D (2026-12-12): el canvas cubre exactamente al póster SVG y se funde encima cuando ya dibujó su primer
+/* Portada 3D (2026-12-12): el canvas cubre exactamente al póster (captura de la misma escena 3D con el corazón terminado, 2026-12-13) y se funde encima cuando ya dibujó su primer
    cuadro (.is-3d); entonces se desvanece el póster entero. Sin JS, con
    reduced-motion o sin WebGL2 no hay canvas y el póster muestra el corazón terminado. */
 .hero__art { position: relative; }
 .cr-canvas { position: absolute; top: 0; left: 50%; display: block; width: min(100%, 32rem); height: auto; aspect-ratio: 640 / 520; transform: translateX(-50%); opacity: 0; transition: opacity 450ms ease-out; pointer-events: none; }
 /* El póster se desvanece entero (el <svg>, capa propia: solo compositor) y luego se oculta: así no se vuelve a
    rasterizar a cada cuadro de la transición ni al terminar. */
-.hero__art > svg { transition: opacity 450ms ease-out, visibility 0s linear 0s; }
+.hero__art > img { transition: opacity 450ms ease-out, visibility 0s linear 0s; }
 .hero__art.is-3d .cr-canvas { opacity: 1; }
-.hero__art.is-3d > svg { opacity: 0; visibility: hidden; transition: opacity 450ms ease-out, visibility 0s linear 450ms; will-change: opacity; }
+.hero__art.is-3d > img { opacity: 0; visibility: hidden; transition: opacity 450ms ease-out, visibility 0s linear 450ms; will-change: opacity; }
 /* Con el 3D a la vista el vapor del póster se detiene: sus trazos SVG no van en el compositor y, animados, harían
    que la página pintara un cuadro tras otro aunque el póster ya no se vea. El 3D tiene su propio vapor. */
 .hero__art.is-3d .cr-steam { animation: none; }
-@media (scripting: none) { .hero__art > svg { opacity: 1; visibility: visible; } .cr-canvas { display: none; } }
+@media (scripting: none) { .hero__art > img { opacity: 1; visibility: visible; } .cr-canvas { display: none; } }
 
 /* Portada fija mientras se vierte la leche: la celda (.hero__pin) es alta y el arte se queda pegado arriba (celular:
    debajo del texto; escritorio: centrado, junto con el texto). Solo con JS y movimiento permitido, desde el primer
@@ -152,7 +152,11 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .item[hidden] { display: none; }
 .item:nth-child(2) { animation-delay: 40ms; } .item:nth-child(3) { animation-delay: 80ms; } .item:nth-child(4) { animation-delay: 120ms; } .item:nth-child(5) { animation-delay: 160ms; } .item:nth-child(6) { animation-delay: 200ms; }
 @media (hover: hover) and (pointer: fine) { .item:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--ink); } }
-.item > svg { flex: none; width: 3.25rem; height: 3.25rem; }
+.item__shot { position: relative; flex: none; width: 8.5rem; align-self: flex-start; }
+.item__shot > img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 1rem; }
+.item__3d { display: block; width: 100%; min-height: 44px; margin-top: 0.35rem; padding: 0 0.5rem; font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }
+.item__3d:hover { background: var(--ink); color: var(--paper); }
+@media (max-width: 30rem) { .item__shot { width: 6.5rem; } }
 .item__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
 .item__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
 .cr .item__head h2, .cr .item__head h3 { font-size: 1.2rem; }
@@ -162,8 +166,7 @@ html { scroll-padding-bottom: 6rem; } /* un foco o ancla no queda bajo el botón
 .item__text { font-size: 0.97rem; }
 .item__cat { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--sage); }
 .item__add { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; padding-inline: 0.2rem; font-weight: 700; }
-.item--cafe > svg { background: var(--terracotta-soft); } .item--metodos > svg { background: var(--tint); } .item--sin-cafe > svg { background: var(--sage-soft); } .item--panaderia > svg { background: #fbe3b4; }
-.item > svg { border-radius: 1rem; padding: 0.3rem; }
+.item--cafe .item__shot > img { background: var(--terracotta-soft); } .item--metodos .item__shot > img { background: var(--tint); } .item--sin-cafe .item__shot > img { background: var(--sage-soft); } .item--panaderia .item__shot > img { background: #fbe3b4; }
 
 /* visita */
 .visit { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
