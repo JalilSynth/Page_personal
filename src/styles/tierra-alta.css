@@ -214,13 +214,19 @@ html { scroll-padding-bottom: 6rem; }
 .hero__art.is-3d .ta-canvas { opacity: 1; }
 .hero__art.is-3d [data-pot] { opacity: 0; }
 
-/* Visor 360° de la ficha (solo existe si hay WebGL2 y movimiento permitido). */
+/* Visor 3D de las fichas de cerámica (solo existe si hay WebGL2; modelo de Blender). */
 .pdp .art { position: relative; }
-.spin360 { position: absolute; inset: 0; opacity: 0; transition: opacity 450ms ease-out; cursor: grab; touch-action: pan-y; }
-.spin360.is-drag { cursor: grabbing; }
-.pdp .art.is-3d .spin360 { opacity: 1; }
-.spin360:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
-.spin360__hint { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
+.visor3d { position: absolute; inset: 0; opacity: 0; transition: opacity 450ms ease-out; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.visor3d.is-drag { cursor: grabbing; }
+.visor3d__canvas { display: block; width: 100%; height: 100%; }
+.pdp .art.is-3d .visor3d { opacity: 1; }
+.visor3d:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
+.visor3d__bar { position: absolute; right: 0.75rem; bottom: 0.75rem; display: flex; gap: 0.5rem; opacity: 0; transition: opacity 450ms ease-out; }
+.pdp .art.is-3d .visor3d__bar { opacity: 1; }
+.visor3d__btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; font: 600 1.25rem/1 var(--font); color: var(--ink); background: rgb(251 247 240 / 0.92); border: 1px solid #8c7a63; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 8px rgb(43 33 24 / 0.15); }
+.visor3d__btn:hover { background: var(--paper); border-color: var(--ink); }
+.visor3d__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.visor3d__hint { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
 
 /* Vuelo al carrito: clon fijo de la miniatura (lo mueve la Web Animations API). */
 .ta-fly { position: fixed; z-index: 60; pointer-events: none; will-change: transform, opacity; border-radius: 2px; overflow: hidden; box-shadow: 0 8px 24px rgb(43 33 24 / 0.25); }
@@ -238,7 +244,7 @@ html { scroll-padding-bottom: 6rem; }
 .weave[data-draw='go'] .d1 .draw:nth-child(even) { transition-delay: 120ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ta-canvas, .hero__art [data-pot], .spin360 { transition: none; }
+  .ta-canvas, .hero__art [data-pot], .visor3d, .visor3d__bar { transition: none; }
   .weave .draw, .weave[data-draw] .draw { stroke-dashoffset: 0; transition: none; }
 }
 @media (scripting: none) {
