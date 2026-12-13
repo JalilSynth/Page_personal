@@ -7,7 +7,14 @@ export function initVisorDialog(): void {
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-visor-open]');
   if (!dlg || !buttons.length || typeof dlg.showModal !== 'function') return;
   const art = dlg.querySelector<HTMLElement>('[data-visor-art]')!;
-  const img = dlg.querySelector<HTMLImageElement>('[data-visor-img]')!;
+  // La captura se crea aquí y no en el HTML: un <img> sin src en el marcado sale como imagen rota.
+  const img = document.createElement('img');
+  img.width = 800;
+  img.height = 800;
+  img.alt = '';
+  img.decoding = 'async';
+  img.dataset.visorImg = '';
+  art.prepend(img);
   const title = dlg.querySelector<HTMLElement>('[data-visor-title]')!;
   let teardown: (() => void) | null = null;
   let opener: HTMLElement | null = null;
