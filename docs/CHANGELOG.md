@@ -102,3 +102,4 @@
 - 2026-12-13 · Tierra Alta · Fotos de los modelos 3D (Cycles, AVIF/WebP 400/800) en lugar de las ilustraciones en las tarjetas del catálogo, la ficha, el carrito y el JSON-LD. Ficha `docs/features/2026-12-13-tierra-alta-modelos-3d.md`.
 - 2026-12-13 · tierra-alta · El jarrón 3D del hero de Tierra Alta ya tiene textura de barro (anillos del torno, chamote, brillo húmedo) y el torno, salpicaduras (`tools/blender/tierra-alta-hero-tex.py`, 87 KB).
 - 2026-12-13 · samples · Miniaturas de la galería recapturadas con el estado actual de las 8 muestras (Tierra Alta con jarrón texturizado, oso nuevo de Academia Polar, renders 3D de Clínica Alba y Grupo Basalto). `scripts/capture-samples.mjs` acepta CHROMIUM_PATH para capturar en la nube.
+- 2026-12-13 · contenido · qml-bench como caso de estudio en Proyectos y en Evidencia (5 idiomas, cifras del README); Evidencia en 4 columnas. Ficha `docs/features/2026-12-13-qml-bench.md`.
