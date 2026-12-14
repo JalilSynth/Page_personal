@@ -58,6 +58,12 @@ export const de: LocaleBundle = {
     "hero.ctl.reset": "Zurück auf 10 s",
     "hero.ctl.focus": "Fokus auf",
     "hero.ctl.overview": "Übersicht",
+    "hero.ctl.orbit": "Umkreisen",
+    "hero.ctl.up": "Nach oben drehen",
+    "hero.ctl.down": "Nach unten drehen",
+    "hero.ctl.left": "Nach links drehen",
+    "hero.ctl.right": "Nach rechts drehen",
+    "hero.ctl.drag": "Oder auf der Szene ziehen (mit dem Finger seitwärts).",
     "hero.play": "Animation fortsetzen",
     "hero.real.title": "Was ist hier echt?",
     "hero.real.items": [

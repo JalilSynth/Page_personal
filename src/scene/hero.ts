@@ -24,8 +24,6 @@ import {
   Group,
   IcosahedronGeometry,
   InstancedMesh,
-  Line,
-  LineBasicMaterial,
   MathUtils,
   Matrix4,
   Mesh,
@@ -116,6 +114,8 @@ export interface HeroHandle {
   setSpeed(factor: number): void;
   /** Lleva la cámara a un planeta (o de vuelta a la vista general con null). */
   setFocus(id: PlanetId | null): void;
+  /** Gira la cámara alrededor del planeta enfocado (radianes: azimut y elevación). Sin enfoque no hace nada. */
+  orbitBy(dYaw: number, dPitch: number): void;
 }
 
 // Constantes de cámara, halo y semillas: src/lib/hero-view.ts (las comparte el póster calculado).
@@ -150,6 +150,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
     setPaused: (v) => { wantPaused = v; api?.setPaused(v); },
     setSpeed: (f) => { wantSpeed = f; api?.setSpeed(f); },
     setFocus: (id) => { wantFocus = id; api?.setFocus(id); },
+    orbitBy: (a, b) => api?.orbitBy(a, b),
     destroy: () => { dead = true; api?.destroy(); },
   };
 }
@@ -540,9 +541,9 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     mars: (n, P) => (Math.abs(n.y) > 0.92 ? P[2]! : Math.sin(n.x * 3.3 + 2) * Math.cos(n.z * 4.4) + 0.4 * Math.sin(n.y * 5) > 0.5 ? P[1]! : P[0]!),
   };
 
-  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; orbit: Line; ring: Mesh | null }
+  // Sin líneas de trayectoria desde 2026-12-14 (pedido de Jalil): solo los planetas.
+  interface Placed { p: Planet; r: number; axis: Group; spin: Mesh; ring: Mesh | null }
   const placed: Placed[] = [];
-  const orbitMat = new LineBasicMaterial({ color: col('--scene-orbit'), transparent: true, opacity: 0.9 });
   for (const p of PLANETS) {
     const P = pal(`--scene-pal-${p.id}`);
     const spot = p.spot ? { c: col(`--scene-spot-${p.id}`), at: new Vector3(0.75, -0.35, 0.56).normalize() } : null;
@@ -571,16 +572,8 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       ringMesh = ring;
     }
     const R = dist(p.a);
-    const pts: number[] = [];
-    for (let k = 0; k <= 128; k++) {
-      const t = (k / 128) * 2 * Math.PI;
-      pts.push(R * Math.sin(t), 0, R * Math.cos(t));
-    }
-    const og = new BufferGeometry();
-    og.setAttribute('position', new Float32BufferAttribute(pts, 3));
-    const orbit = new Line(og, orbitMat);
-    solar.add(axis, orbit);
-    placed.push({ p, r: R, axis, spin, orbit, ring: ringMesh });
+    solar.add(axis);
+    placed.push({ p, r: R, axis, spin, ring: ringMesh });
     await pause();
   }
 
@@ -971,6 +964,17 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   let fromNear = 0.3;
   const fAt = new Vector3(), fDir = new Vector3(), fPos = new Vector3(), fQuat = new Quaternion();
   const UP = new Vector3(0, 1, 0);
+  const fSide = new Vector3();
+  /** Órbita del visitante alrededor del planeta enfocado (arrastre o botones; 2026-12-14). */
+  let orbitYaw = 0, orbitPitch = 0;
+  const PITCH_MAX = 1.2;
+  const orbitBy = (dYaw: number, dPitch: number) => {
+    if (!focusId) return;
+    orbitYaw += dYaw;
+    orbitPitch = Math.min(PITCH_MAX, Math.max(-PITCH_MAX, orbitPitch + dPitch));
+    host.dataset.orbit = `${orbitYaw.toFixed(2)},${orbitPitch.toFixed(2)}`;
+    if (!running) draw();
+  };
   /** Pose de destino: a unos radios del planeta, entre el Sol y un costado (se ve el día y el terminador). */
   const focusPose = (id: PlanetId) => {
     const q = placed.find((x) => x.p.id === id)!;
@@ -980,7 +984,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     const tanV = Math.tan(MathUtils.degToRad(FOV / 2));
     const ndcR = small ? 0.38 : 0.24;
     const radii = (q.ring ? 2.4 : 1.1) / (ndcR * tanV);
-    fDir.copy(fAt).negate().normalize().applyAxisAngle(UP, 0.6).add(new Vector3(0, 0.25, 0)).normalize();
+    fDir.copy(fAt).negate().normalize().applyAxisAngle(UP, 0.6 + orbitYaw).add(new Vector3(0, 0.25, 0)).normalize();
+    // elevación: se gira sobre el eje horizontal perpendicular a la vista (acotada para no pasar por los polos)
+    fSide.crossVectors(UP, fDir).normalize();
+    fDir.applyAxisAngle(fSide, -orbitPitch);
     fPos.copy(fAt).addScaledVector(fDir, r * radii);
     pcam.position.copy(fPos);
     pcam.lookAt(fAt);
@@ -1012,6 +1019,9 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     if (id === focusId) return;
     fromPos.copy(pcam.position); fromQuat.copy(pcam.quaternion); fromNear = pcam.near;
     focusId = id;
+    orbitYaw = 0; orbitPitch = 0;
+    host.dataset.orbit = '0.00,0.00';
+    host.classList.toggle('is-focused', !!id);
     // en pausa o sin animación, el viaje es instantáneo
     focusT = running && !paused && haloPulse.value ? 0 : 1;
     host.dataset.focused = id ?? '';
@@ -1215,9 +1225,34 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   };
 
   // Los controles de la página (enlaces, botones, la placa del texto) tienen prioridad sobre el Sol.
-  const onUi = (e: Event) => e.target instanceof Element && !!e.target.closest('a, button, input, select, textarea, summary, label, .hero__plate');
+  const onUi = (e: Event) => e.target instanceof Element && !!e.target.closest('a, button, input, select, textarea, summary, label, output, .hero__plate, .real__panel, .hero__hud, .ev-mini');
+  // Arrastre con el planeta enfocado: la cámara gira a su alrededor. Con el dedo solo cuenta el gesto
+  // horizontal (el vertical sigue siendo scroll: touch-action pan-y en el CSS).
+  let drag: { id: number; x: number; y: number; moved: boolean } | null = null;
+  let dragged = false;
+  const onDown = (e: PointerEvent) => {
+    if (!focusId || onUi(e) || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    dragged = false;
+    host.setPointerCapture?.(e.pointerId);
+    if (e.pointerType === 'mouse') { e.preventDefault(); host.style.cursor = 'grabbing'; }
+  };
+  const onDrag = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (Math.abs(dx) + Math.abs(dy) > 0) { drag.moved = true; dragged = true; }
+    orbitBy(-dx * 0.008, e.pointerType === 'touch' ? 0 : dy * 0.006);
+  };
+  const onUp = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null;
+    host.releasePointerCapture?.(e.pointerId);
+    host.style.cursor = focusId ? 'grab' : '';
+  };
   const onMove = (e: PointerEvent) => {
     if (e.pointerType === 'touch') return;
+    if (focusId) { if (!drag) { const want = onUi(e) ? '' : 'grab'; if (host.style.cursor !== want) host.style.cursor = want; } return; }
     const r = canvas.getBoundingClientRect();
     cursor = { x: ((e.clientX - r.left) / r.width - 0.5) * W, y: (0.5 - (e.clientY - r.top) / frameH) * H };
     // mano sobre el Sol (solo escritorio, solo si reacciona)
@@ -1228,7 +1263,8 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   // Clic o toque en el Sol: una tormenta desde ese punto (src/lib/storms.ts, con cooldown). Sin
   // preventDefault: el scroll y el teclado siguen igual. Con reduced-motion no hace nada.
   const onSunClick = (e: MouseEvent) => {
-    if (!haloPulse.value || onUi(e)) return;
+    if (dragged) { dragged = false; return; } // el clic que cierra un arrastre no es un clic en el Sol
+    if (!haloPulse.value || onUi(e) || focusId) return;
     const hit = sunHit(e.clientX, e.clientY);
     if (!hit) return;
     if (storms.trigger(sunTime.value, hit.angle, hit.mu)) {
@@ -1243,6 +1279,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   if (!o.frozen) {
     host.addEventListener('pointermove', onMove);
     host.addEventListener('pointerleave', onLeave);
+    host.addEventListener('pointerdown', onDown);
+    host.addEventListener('pointermove', onDrag);
+    host.addEventListener('pointerup', onUp);
+    host.addEventListener('pointercancel', onUp);
     host.addEventListener('click', onSunClick);
   }
   document.addEventListener('visibilitychange', onVis);
@@ -1288,6 +1328,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       host.dataset.timeSpeed = String(speed);
     },
     setFocus,
+    orbitBy,
     destroy() {
       zoom?.destroy();
       skyMap?.dispose();
@@ -1299,6 +1340,10 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
       ro.disconnect();
       host.removeEventListener('pointermove', onMove);
       host.removeEventListener('pointerleave', onLeave);
+      host.removeEventListener('pointerdown', onDown);
+      host.removeEventListener('pointermove', onDrag);
+      host.removeEventListener('pointerup', onUp);
+      host.removeEventListener('pointercancel', onUp);
       host.removeEventListener('click', onSunClick);
       document.removeEventListener('visibilitychange', onVis);
       canvas.removeEventListener('webglcontextlost', onLost);

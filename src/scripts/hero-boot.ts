@@ -165,6 +165,8 @@ export function bootHero(): void {
   const speedOut = host.querySelector<HTMLOutputElement>('[data-speed-out]');
   const speedBtns = [...host.querySelectorAll<HTMLButtonElement>('[data-speed]')];
   const focusSel = host.querySelector<HTMLSelectElement>('[data-focus]');
+  const orbitCtl = host.querySelector<HTMLElement>('[data-orbit-ctl]');
+  const showOrbit = () => { if (orbitCtl) orbitCtl.hidden = !focusSel?.value; };
   // Mismo criterio que el resto del sitio: punto decimal en inglés y español (México), coma en pt/fr/de.
   const comma = !['en', 'es'].includes((document.documentElement.lang || 'en').slice(0, 2));
   const numFmt = { format: (v: number) => { const t = String(Math.round(v * 10) / 10); return comma ? t.replace('.', ',') : t; } };
@@ -209,7 +211,7 @@ export function bootHero(): void {
             if (pauseBtn && !frozen) { showPause(); pauseBtn.hidden = false; }
             if (ctl && !frozen) { showSpeed(); ctl.hidden = false; }
           },
-          onFocusReset: () => { if (focusSel) focusSel.value = ''; },
+          onFocusReset: () => { if (focusSel) focusSel.value = ''; showOrbit(); },
           onLost: () => {
             scene = null;
             if (pauseBtn) pauseBtn.hidden = true;
@@ -237,7 +239,12 @@ export function bootHero(): void {
           hero.setSpeed(1);
           showSpeed();
         });
-        focusSel?.addEventListener('change', () => hero.setFocus((focusSel.value || null) as PlanetId | null));
+        focusSel?.addEventListener('change', () => { hero.setFocus((focusSel.value || null) as PlanetId | null); showOrbit(); });
+        // Botones de órbita: un paso de ~20° en azimut o ~14° en elevación.
+        for (const b of host.querySelectorAll<HTMLButtonElement>('[data-orbit]')) b.addEventListener('click', () => {
+          const [y, p] = b.dataset.orbit!.split(',').map(Number) as [number, number];
+          hero.orbitBy(y * 0.35, p * 0.25);
+        });
         pauseBtn?.addEventListener('click', () => {
           paused = !paused;
           writePaused(paused);

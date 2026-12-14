@@ -358,7 +358,7 @@ export function drawPoster(o: PosterOpts): PosterHandle | null {
     const W = Math.round(cw * dpr), Hh = Math.round(ch * dpr);
     const stat = offscreen(W, Hh), mov = offscreen(W, Hh);
     const statCtx = stat.getContext('2d', CTX)!;
-    drawOrbits(statCtx, cam, dpr);
+    // sin trayectorias desde 2026-12-14 (la escena tampoco las dibuja)
     const bodies = solarObjects(cam, camLon, day, dpr);
     if (await b.tick()) return;
     const sunTex = await sunTexture(cam, day, seeds.spots, halo.px, b);
@@ -409,48 +409,6 @@ export function drawPoster(o: PosterOpts): PosterHandle | null {
     o.root.dataset.sky = 'ready';
   };
 
-  // ---------- órbitas: líneas de 1 px físico del color de la escena, recortadas en el plano cercano ----------
-  function drawOrbits(g: CanvasRenderingContext2D, cam: Cam, dpr: number) {
-    g.save();
-    g.scale(dpr, dpr);
-    g.strokeStyle = C.orbit;
-    g.globalAlpha = 0.9;
-    g.lineWidth = 1 / dpr;
-    g.lineCap = 'butt';
-    g.lineJoin = 'round';
-    const proj = (v: V3) => {
-      const w = -v[2];
-      return [((cam.px * v[0]) / w + 1) / 2 * cam.cw, (1 - (cam.py * v[1] + cam.by * v[2]) / w) / 2 * cam.ch];
-    };
-    for (const p of PLANETS) {
-      const R = dist(p.a);
-      g.beginPath();
-      let prev: V3 | null = null;
-      let pen = false;
-      for (let k = 0; k <= 128; k++) {
-        const t = (k / 128) * 2 * Math.PI;
-        const v = toView(cam, [R * Math.sin(t), 0, R * Math.cos(t)]);
-        if (prev) {
-          let a = prev, b = v;
-          const ina = -a[2] > NEAR, inb = -b[2] > NEAR;
-          if (ina || inb) {
-            if (!ina || !inb) {
-              const s = (-NEAR - a[2]) / (b[2] - a[2]);
-              const m: V3 = [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, -NEAR];
-              if (!ina) a = m; else b = m;
-            }
-            const pa = proj(a), pb = proj(b);
-            if (!pen || !ina) g.moveTo(pa[0]!, pa[1]!);
-            g.lineTo(pb[0]!, pb[1]!);
-            pen = inb;
-          } else pen = false;
-        }
-        prev = v;
-      }
-      g.stroke();
-    }
-    g.restore();
-  }
 
   // ---------- Sol, planetas y cinturón como objetos analíticos ----------
   interface Obj {

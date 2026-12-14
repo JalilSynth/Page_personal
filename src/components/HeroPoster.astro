@@ -13,8 +13,8 @@
  * visto con la cámara inicial de la escena en la longitud del bake (scripts/sky/bake.py,
  * POSTER_GAIN y fondo ya horneados). Créditos en /credits.
  */
-import { rng, compressR, AU } from '../lib/sky';
-import { W, H, SUN, S, K, R_BELT, VIEW_16_10, posterCam, posterPlanets, overview, project as proj } from '../lib/poster';
+import { rng } from '../lib/sky';
+import { W, H, SUN, R_BELT, VIEW_16_10, posterCam, posterPlanets, overview, project as proj } from '../lib/poster';
 
 interface Props { date: Date; alt: string; names: Record<string, string> }
 const { date, alt, names } = Astro.props;
@@ -28,11 +28,6 @@ const project = (lon: number, r: number) => proj(lon, r, CAM);
 const rad = (d: number) => (d * Math.PI) / 180;
 const f = (n: number) => Math.round(n * 10) / 10;
 
-// Órbitas
-const orbits = (['mercury', 'venus', 'earth', 'mars'] as const).map((p) => ({
-  rx: f(S * compressR(AU[p]!)),
-  ry: f(S * K * compressR(AU[p]!)),
-}));
 
 // El encuadre inicial lleva los mismos 5 planetas de siempre; los 8 van en la vista lejana.
 const INNER = ['mercury', 'venus', 'earth', 'mars', 'jupiter'];
@@ -115,9 +110,6 @@ const rocks = lanes.map((ly, i) => {
   <rect class="sky" width={W} height={H} />
   <image href="/sky/v1/poster-1920.webp" width={W} height={H} preserveAspectRatio="xMidYMid slice" />
 
-  <g class="orbits">
-    {orbits.map((o) => <ellipse cx={SUN.x} cy={SUN.y} rx={o.rx} ry={o.ry} />)}
-  </g>
 
   <!-- Detrás del Sol -->
   <g>{belt.filter((b) => !b.front).map((b) => <circle class="belt" cx={b.x} cy={b.y} r={b.r} />)}</g>
@@ -175,7 +167,6 @@ const rocks = lanes.map((ly, i) => {
 
 {views.map((v) => (
   <svg class={`poster poster--all poster--${v.cls}`} viewBox={`0 0 ${v.vw} ${v.vh}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <g class="orbits">{v.orbits.map((o) => <ellipse cx={v.sun.x} cy={v.sun.y} rx={o.rx} ry={o.ry} />)}</g>
     <circle class="sun-all" cx={v.sun.x} cy={v.sun.y} r={v.sun.r} />
     {v.planets.map((p) => (
       <g class={`planet ${p.id}`}>
@@ -217,7 +208,6 @@ const rocks = lanes.map((ly, i) => {
     .poster { inset: 0 -30% auto auto; width: auto; height: 440px; aspect-ratio: 16 / 9; }
   }
   .sky { fill: var(--color-bg); }
-  .orbits ellipse { fill: none; stroke: var(--scene-orbit); stroke-width: 1; stroke-dasharray: 2 6; }
   .belt { fill: var(--scene-rock); opacity: 0.55; }
   .sun .rim { fill: var(--scene-sun-rim); }
   .sun .disc { fill: var(--scene-sun); stroke: var(--scene-ink); stroke-width: 3; }
@@ -244,7 +234,6 @@ const rocks = lanes.map((ly, i) => {
     .poster--wide { display: none; }
     .poster--tall { display: block; }
   }
-  .poster--all .orbits ellipse { stroke-dasharray: none; opacity: 0.8; vector-effect: non-scaling-stroke; }
   .sun-all { fill: var(--scene-sun); stroke: var(--scene-sun-rim); stroke-width: 2; vector-effect: non-scaling-stroke; }
   .poster--all .mark { fill: none; stroke: var(--color-primary); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .poster--all .ring { fill: none; stroke: var(--scene-saturn-ring); stroke-width: 1.5; vector-effect: non-scaling-stroke; }

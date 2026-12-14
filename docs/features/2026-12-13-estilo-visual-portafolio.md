@@ -35,3 +35,8 @@ queda como sello, pero sin tapar el contenido, y se explica qué tiene de físic
 Plan `docs/plans/2026-12-13-controles-escena.md`. Velocidad del reloj por pasos (`src/lib/time-scale.ts`, con prueba) y
 enfoque de cada planeta (`setSpeed`, `setFocus` en `src/scene/hero.ts`; menú `[data-hero-ctl]` en `Home.astro`; cableado en
 `hero-boot.ts`). E2E en `e2e/estilo-visual.spec.ts`.
+
+## Órbita y escena sin trayectorias (2026-12-14)
+Plan `docs/plans/2026-12-14-orbita-y-sin-trayectorias.md`. `orbitBy()` en `src/scene/hero.ts` (arrastre con pointer
+capture y botones `[data-orbit]`), panel de controles a la izquierda en escritorio, y sin líneas de órbita en la escena,
+el póster (`hero-poster.ts`) ni `HeroPoster.astro`. E2E en `e2e/estilo-visual.spec.ts`.
