@@ -99,6 +99,17 @@ const labels = {
                 {Object.entries(planetNames).map(([k, v]) => <option value={k}>{v}</option>)}
               </select>
             </label>
+            <!-- Órbita alrededor del planeta enfocado (2026-12-14): botones como alternativa al arrastre (WCAG 2.5.7). -->
+            <div class="ctl__group" role="group" aria-labelledby="ctl-orbit-h" data-orbit-ctl hidden>
+              <p class="hud ctl__h" id="ctl-orbit-h">{t('hero.ctl.orbit')}</p>
+              <div class="ctl__pad">
+                <button type="button" class="ctl__btn" data-orbit="0,1" aria-label={t('hero.ctl.up')}>↑</button>
+                <button type="button" class="ctl__btn" data-orbit="1,0" aria-label={t('hero.ctl.left')}>←</button>
+                <button type="button" class="ctl__btn" data-orbit="-1,0" aria-label={t('hero.ctl.right')}>→</button>
+                <button type="button" class="ctl__btn" data-orbit="0,-1" aria-label={t('hero.ctl.down')}>↓</button>
+              </div>
+              <p class="ctl__lim">{t('hero.ctl.drag')}</p>
+            </div>
           </div>
         </details>
       </div>
@@ -287,6 +298,9 @@ const labels = {
   .real[hidden] { display: none; }
   .ctl__short { display: none; }
   @media (max-width: 767px) { .ctl__short { display: inline; } }
+  /* Escritorio: el panel de controles se abre a la izquierda de los botones (sobre la placa), para que el planeta
+     enfocado, arriba a la derecha, siga a la vista mientras se usa. */
+  @media (min-width: 768px) { .ctl > .ctl__panel { right: calc(100% + var(--space-2)); bottom: 0; } }
   .ctl__panel { display: grid; gap: var(--space-4); width: min(22rem, calc(100vw - 2rem)); }
   .ctl__group { display: grid; gap: var(--space-2); }
   .ctl__h { margin: 0; color: var(--color-accent); }
@@ -297,6 +311,14 @@ const labels = {
   .ctl__out { flex: 1; text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .ctl__lim { margin: 0; font-size: 0.8125rem; color: var(--color-text-2); }
   .ctl__reset { justify-self: start; min-height: 44px; padding: 0 var(--space-3); background: transparent; color: var(--color-primary); border: 1px solid var(--color-line); cursor: pointer; }
+  .ctl__group[hidden] { display: none; }
+  .ctl__pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-areas: '. u .' 'l . r' '. d .'; gap: var(--space-1); }
+  .ctl__pad [data-orbit='0,1'] { grid-area: u; }
+  .ctl__pad [data-orbit='1,0'] { grid-area: l; }
+  .ctl__pad [data-orbit='-1,0'] { grid-area: r; }
+  .ctl__pad [data-orbit='0,-1'] { grid-area: d; }
+  /* Con un planeta enfocado, el gesto horizontal del dedo gira la cámara; el vertical sigue siendo scroll. */
+  .hero.is-focused { touch-action: pan-y; }
   .ctl__sel { min-height: 44px; padding: 0 var(--space-3); background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-line-strong); font: inherit; }
   .real__panel { position: absolute; right: 0; bottom: calc(100% + var(--space-2)); width: min(32rem, calc(100vw - 2rem)); padding: var(--space-4) var(--space-6); background: var(--color-surface); border: 1px solid var(--color-line-strong); font-size: 0.875rem; color: var(--color-text); z-index: 2; }
   .real__panel ul { margin: 0; padding-left: var(--space-4); display: grid; gap: var(--space-2); }

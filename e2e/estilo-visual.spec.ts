@@ -138,3 +138,34 @@ test('controles: enfocar un planeta y volver; el scroll suelta el enfoque', asyn
   await expect(hero).toHaveAttribute('data-focused', '', { timeout: 5_000 });
   await expect(sel).toHaveValue('');
 });
+
+// Órbita alrededor del planeta enfocado (2026-12-14): arrastre y botones (alternativa sin arrastre, WCAG 2.5.7).
+test('órbita: con un planeta enfocado, los botones y el arrastre giran la cámara', async ({ page }, info) => {
+  test.setTimeout(90_000);
+  await page.goto('/es/?still=1');
+  await wake(page);
+  const hero = page.locator('[data-hero]');
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  await page.locator('[data-hero-ctl] summary').click();
+  const pad = page.locator('[data-orbit-ctl]');
+  await expect(pad).toBeHidden(); // sin enfoque no hay órbita
+  await page.locator('select[data-focus]').selectOption('jupiter');
+  await expect(pad).toBeVisible();
+  await expect(hero).toHaveAttribute('data-orbit', '0.00,0.00');
+  await page.locator('[data-orbit="1,0"]').click();
+  await expect(hero).toHaveAttribute('data-orbit', '0.35,0.00');
+  for (let i = 0; i < 8; i++) await page.locator('[data-orbit="0,1"]').click();
+  await expect(hero).toHaveAttribute('data-orbit', '0.35,1.20'); // la elevación se acota
+  if (info.project.name === 'desktop') {
+    await page.locator('[data-hero-ctl] summary').click(); // cierra el panel
+    await page.mouse.move(1150, 150);
+    await page.mouse.down();
+    for (let i = 1; i <= 10; i++) await page.mouse.move(1150 - i * 10, 150);
+    await page.mouse.up();
+    await expect(hero).not.toHaveAttribute('data-orbit', '0.35,1.20');
+  }
+  // volver a la vista general esconde la órbita
+  if ((await page.locator('[data-hero-ctl]').getAttribute('open')) === null) await page.locator('[data-hero-ctl] summary').click();
+  await page.locator('select[data-focus]').selectOption('');
+  await expect(pad).toBeHidden();
+});
