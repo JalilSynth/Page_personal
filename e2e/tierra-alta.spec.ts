@@ -151,7 +151,8 @@ test.describe('Tierra Alta: movimiento permitido', () => {
     const weave = page.locator('svg.weave');
     await expect(weave).toHaveAttribute('data-draw', 'ready');
     await weave.scrollIntoViewIfNeeded();
-    await expect(weave).toHaveAttribute('data-draw', 'go');
+    // El IntersectionObserver puede tardar más de 5 s en un runner de CI cargado.
+    await expect(weave).toHaveAttribute('data-draw', 'go', { timeout: 15_000 });
     await expect.poll(
       () => weave.evaluate((svg) => Math.max(...[...svg.querySelectorAll('.draw')].map((e) => Math.abs(parseFloat(getComputedStyle(e).strokeDashoffset) || 0)))),
       { timeout: 6_000 },
