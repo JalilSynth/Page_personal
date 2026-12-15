@@ -1,13 +1,124 @@
 {
   "base": "/samples/umbral-nori/v1",
   "dishes": {
+    "baby-squids": {
+      "layers": [
+        "0-citrus",
+        "1-sauce",
+        "2-batter",
+        "3-squid"
+      ],
+      "full": true
+    },
+    "bosque-de-algas": {
+      "layers": [
+        "0-seeds",
+        "1-sauce",
+        "2-topping-avocado",
+        "3-rice",
+        "4-nori",
+        "5-filling"
+      ],
+      "full": true
+    },
+    "brasa-lenta": {
+      "layers": [
+        "0-seeds",
+        "1-sauce",
+        "2-tempura",
+        "3-rice",
+        "4-nori",
+        "5-filling"
+      ],
+      "full": true
+    },
+    "camarones-roca": {
+      "layers": [
+        "0-herb",
+        "1-sauce",
+        "2-batter",
+        "3-shrimp"
+      ],
+      "full": true
+    },
+    "kushiage-de-queso": {
+      "layers": [
+        "0-sauce",
+        "1-panko",
+        "2-cheese",
+        "3-skewer"
+      ],
+      "full": true
+    },
+    "marea-alta": {
+      "layers": [
+        "0-seeds",
+        "1-sauce",
+        "2-topping-fish",
+        "3-rice",
+        "4-nori",
+        "5-filling"
+      ],
+      "full": true
+    },
+    "mochi-ajonjoli": {
+      "layers": [
+        "0-mochi",
+        "1-cream"
+      ],
+      "full": true
+    },
+    "mochi-fresa": {
+      "layers": [
+        "0-mochi",
+        "1-cream"
+      ],
+      "full": true
+    },
+    "mochi-maracuya": {
+      "layers": [
+        "0-mochi",
+        "1-cream"
+      ],
+      "full": true
+    },
+    "mochi-matcha": {
+      "layers": [
+        "0-mochi",
+        "1-cream"
+      ],
+      "full": true
+    },
+    "raiz-dorada": {
+      "layers": [
+        "0-seeds",
+        "1-sauce",
+        "2-tempura",
+        "3-rice",
+        "4-nori",
+        "5-filling"
+      ],
+      "full": true
+    },
     "umbral": {
       "layers": [
         "0-herb",
         "1-sauce",
         "2-topping-fish",
         "3-rice",
-        "4-nori"
+        "4-nori",
+        "5-filling"
+      ],
+      "full": true
+    },
+    "volcan-de-medianoche": {
+      "layers": [
+        "0-herb",
+        "1-sauce",
+        "2-tempura",
+        "3-rice",
+        "4-nori",
+        "5-filling"
       ],
       "full": true
     }

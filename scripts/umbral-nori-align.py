@@ -3,7 +3,8 @@
 # Uso (desde la raíz): python scripts/umbral-nori-align.py [id-del-platillo ...]
 #
 # Entrada: referencias/umbral-nori/crudas/<id>/<nombre>.png (git-ignorado), una foto por capa o «full»,
-#   con fondo transparente o liso (blanco/gris claro: se quita por relleno desde las orillas).
+#   con cualquier fondo: se quita con rembg (modelo isnet-general-use, CPU; `pip install "rembg[cpu]"`) y se
+#   guarda en caché en referencias/umbral-nori/sinfondo/<id>/<nombre>.png.
 # Salida: referencias/umbral-nori/recortes/<id>/<nombre>.png, 1024² con alfa, escalada y centrada en la
 #   posición ARMADA de la capa (la misma que usa place() en src/lib/umbral-nori-art.ts). Después:
 #   node scripts/umbral-nori-assets.mjs
@@ -28,10 +29,13 @@ THICK = {'rice': 30, 'nori': 6, 'filling': 22, 'tempura': 14, 'topping-fish': 12
 
 # Ancho objetivo (unidades del viewBox) por tipo de capa, medido sobre los recortes del rollo Umbral.
 WIDTH = {
-    'herb': 150, 'seeds': 190, 'sauce': 200, 'topping-fish': 232, 'topping-avocado': 232, 'tempura': 236,
+    'herb': 150, 'seeds': 170, 'sauce': 200, 'topping-fish': 232, 'topping-avocado': 232, 'tempura': 236,
     'rice': 224, 'nori': 228, 'filling': 196, 'shrimp': 250, 'batter': 240, 'squid': 250, 'citrus': 120,
     'skewer': 300, 'cheese': 150, 'panko': 230, 'mochi': 200, 'cream': 112,
 }
+# Capas planas que la IA a veces entrega vistas desde arriba (círculo): se achatan a la perspectiva de 3/4 del
+# aro de arroz (alto / ancho máximo), para que se vean como las del rollo Umbral.
+FLAT = {'seeds': 0.5, 'herb': 0.6, 'sauce': 0.55, 'topping-fish': 0.62, 'topping-avocado': 0.62, 'tempura': 0.62}
 # Desplazamiento vertical del centro visual respecto a place().y (las capas gruesas se ven en 3/4).
 DY_THICK = 32
 
@@ -61,38 +65,34 @@ def place(d):
     return ys
 
 
+_SESSION = None
+
+
 def cut_background(im: Image.Image) -> Image.Image:
-    """Quita un fondo liso por relleno desde las orillas si la imagen no trae alfa útil."""
+    """Recorta el platillo con rembg (isnet-general-use, local y gratis): las fotos llegan con fondo blanco
+    o negro, a veces mezclado, y un relleno por color no basta. Si ya traen alfa útil, se respeta."""
+    global _SESSION
     im = im.convert('RGBA')
-    a = np.asarray(im).astype(np.int16)
-    if (a[..., 3] < 250).mean() > 0.05:
-        return im  # ya trae transparencia
-    rgb = a[..., :3]
-    corners = np.concatenate([rgb[:8, :8].reshape(-1, 3), rgb[-8:, -8:].reshape(-1, 3),
-                              rgb[:8, -8:].reshape(-1, 3), rgb[-8:, :8].reshape(-1, 3)])
-    bg = np.median(corners, axis=0)
-    dist = np.abs(rgb - bg).sum(axis=2)
-    cand = dist < 40
-    # relleno desde las orillas (BFS por capas con numpy)
-    mask = np.zeros_like(cand)
-    mask[0, :] = cand[0, :]; mask[-1, :] = cand[-1, :]; mask[:, 0] = cand[:, 0]; mask[:, -1] = cand[:, -1]
-    while True:
-        grow = mask.copy()
-        grow[1:, :] |= mask[:-1, :]; grow[:-1, :] |= mask[1:, :]; grow[:, 1:] |= mask[:, :-1]; grow[:, :-1] |= mask[:, 1:]
-        grow &= cand
-        if (grow == mask).all():
-            break
-        mask = grow
-    alpha = np.where(mask, 0, 255).astype(np.uint8)
-    # borde suave: transición según la distancia al color de fondo
-    edge = (~mask) & (dist < 90)
-    alpha[edge] = np.clip((dist[edge] - 30) * 4, 0, 255).astype(np.uint8)
-    out = np.asarray(im).copy()
-    out[..., 3] = np.minimum(out[..., 3], alpha)
-    return Image.fromarray(out)
+    if (np.asarray(im)[..., 3] < 250).mean() > 0.05:
+        return im
+    from rembg import new_session, remove  # pip install "rembg[cpu]"
+    if _SESSION is None:
+        _SESSION = new_session('isnet-general-use')
+    return remove(im, session=_SESSION)
 
 
-def fit(im: Image.Image, cx: float, cy: float, w: float, max_h: float | None = None) -> Image.Image:
+def cut_cached(src: Path) -> Image.Image:
+    """cut_background con caché en sinfondo/ (rembg tarda unos segundos por foto)."""
+    cache = ROOT / 'sinfondo' / src.parent.name / src.name
+    if cache.exists() and cache.stat().st_mtime >= src.stat().st_mtime:
+        return Image.open(cache).convert('RGBA')
+    out = cut_background(Image.open(src))
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    out.save(cache)
+    return out
+
+
+def fit(im: Image.Image, cx: float, cy: float, w: float, max_h: float | None = None, flat: float | None = None) -> Image.Image:
     a = np.asarray(im)[..., 3]
     ys, xs = np.nonzero(a > 40)
     box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
@@ -100,7 +100,10 @@ def fit(im: Image.Image, cx: float, cy: float, w: float, max_h: float | None = N
     s = (w * K) / crop.width
     if max_h and crop.height * s > max_h * K:
         s = (max_h * K) / crop.height
-    crop = crop.resize((max(1, round(crop.width * s)), max(1, round(crop.height * s))), Image.LANCZOS)
+    sy = s
+    if flat and crop.height / crop.width > flat:
+        sy = s * flat * crop.width / crop.height
+    crop = crop.resize((max(1, round(crop.width * s)), max(1, round(crop.height * sy))), Image.LANCZOS)
     canvas = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
     canvas.alpha_composite(crop, (round(cx * K - crop.width / 2), round(cy * K - crop.height / 2)))
     return canvas
@@ -127,13 +130,15 @@ def main(ids):
                 cy = 215
             if d['cat'] == 'postres':
                 cy = 250 if kind == 'mochi' else 215
-            img = fit(cut_background(Image.open(src)), 175, cy, WIDTH.get(kind, 220), max_h=170)
+            max_h = 150 if d['cat'] != 'rollos' else 170
+            img = fit(cut_cached(src), 175, cy, WIDTH.get(kind, 220), max_h=max_h,
+                      flat=FLAT.get(kind) if d['cat'] == 'rollos' else None)
             img.save(OUT / did / f'{name}.png')
             print(f'  ✓ {did}/{name}')
         src = RAW / did / 'full.png'
         if src.exists():
             # el platillo armado ocupa casi todo el cuadro, como el full del Umbral (348 de ancho, centro 200)
-            img = fit(cut_background(Image.open(src)), 200, 200, 348, max_h=372)
+            img = fit(cut_cached(src), 200, 200, 348, max_h=372)
             img.save(OUT / did / 'full.png')
             print(f'  ✓ {did}/full')
 
