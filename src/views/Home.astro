@@ -222,18 +222,12 @@ const labels = {
   .hero.is-live .hero__canvas { opacity: 1; }
   .hero.is-live :global(.poster) { opacity: 0; transition: opacity 600ms var(--ease-out); }
   /*
-   * Póster calculado (2026-12-12): es el primer cuadro de la escena, así que el cambio se hace por capas.
-   * El cinturón y las rocas (se mueven) se funden mientras entra el canvas; Sol, planetas y órbitas se
-   * quitan cuando el canvas ya está entero; el cielo se queda debajo del canvas (transparente) hasta que
-   * llega el de la escena (is-sky) y termina su fundido. Al alejarse con el scroll ya no coincide: fuera.
+   * Foto de la escena (2026-12-15): se funde mientras entra el canvas (los dos 600 ms). No coincide al
+   * píxel con el primer cuadro (la foto es de una fecha y un tamaño), así que nada de quitarla por capas.
    */
-  .hero.is-live :global(.poster-live [data-layer='moving']) { opacity: 0; transition: opacity 600ms var(--ease-out); }
-  .hero.is-live :global(.poster-live [data-layer='static']) { opacity: 0; transition: opacity 0s linear 600ms; }
-  .hero.is-live.is-sky :global(.poster-live [data-layer='sky']) { opacity: 0; transition: opacity 0s linear 650ms; }
-  .hero.is-live.is-far :global(.poster-live) { opacity: 0; transition: opacity 600ms var(--ease-out); }
-  /* Vista fija (movimiento reducido): otra cámara (los 8 planetas), así que nada de fundido. Sol,
-     planetas y rocas del póster se van en el primer cuadro; el cielo, cuando la escena tiene el suyo. */
-  .hero.is-frozen.is-live :global(.poster-live [data-layer]) { transition: none; }
+  .hero.is-live :global(.poster-live) { opacity: 0; transition: opacity 600ms var(--ease-out); }
+  /* Vista fija (movimiento reducido): otra cámara (los 8 planetas), así que nada de fundido. */
+  .hero.is-frozen.is-live :global(.poster-live) { transition: none; }
   /* Etiquetas HUD de la escena (las crea src/scene/zoom.ts). */
   .hero :global(.hero__labels) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
   .hero :global(.hero__labels text) { fill: var(--color-text); paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; }
@@ -323,9 +317,10 @@ const labels = {
   .ctl__group { display: grid; gap: var(--space-2); }
   .ctl__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: calc(-1 * var(--space-2)) 0 0; }
   .ctl__title { margin: 0; color: var(--color-text-2); }
-  .ctl__hide { min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); background: transparent; color: var(--color-primary); border: 1px solid var(--color-line); cursor: pointer; }
+  /* Rojo (2026-12-15, pedido de Jalil): el botón de cerrar se distingue del resto del panel. */
+  .ctl__hide { min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); background: color-mix(in srgb, var(--color-error) 14%, transparent); color: var(--color-error); border: 1px solid var(--color-error); cursor: pointer; }
   .ctl__hide span { font-size: 1.25rem; line-height: 1; }
-  .ctl__hide:hover { border-color: var(--color-primary); }
+  .ctl__hide:hover { background: var(--color-error); color: var(--color-bg); }
   .ctl__h { margin: 0; color: var(--color-accent); }
   .ctl__row { display: flex; align-items: center; gap: var(--space-2); }
   .ctl__btn { min-width: 44px; min-height: 44px; font-size: 1.25rem; background: var(--color-bg); color: var(--color-primary); border: 1px solid var(--color-line-strong); cursor: pointer; }

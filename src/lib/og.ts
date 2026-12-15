@@ -2,7 +2,7 @@
  * Tarjetas para redes (og:image / twitter:image) por página: qué dice cada una y en qué URL vive.
  * Solo textos que ya están en el sitio (diccionarios, colecciones y catálogo de muestras): nada
  * de afirmaciones nuevas. Las dibuja src/lib/og-render.ts y las sirve, ya en PNG, el endpoint
- * estático src/pages/og/[...card].png.ts en el build. Plan: docs/plans/2026-12-12-mejoras-venta.md.
+ * estático src/pages/og/v2/[...card].jpg.ts en el build. Plan: docs/plans/2026-12-12-mejoras-venta.md.
  */
 import { ui, LANGS, type Lang } from '../i18n/ui';
 import { stripLang, href, samplesPath } from '../i18n/utils';
@@ -30,8 +30,14 @@ const NAME = 'Jalil Muñoz Robles';
 const NAME_LINES = ['Jalil', 'Muñoz Robles'];
 const domain = (path: string) => `mrjalil.com${path === '/' ? '' : path}`;
 
-/** URL pública (ruta) de la tarjeta con esa clave. */
-export const ogUrl = (key: string): string => `/og/${key}.png`;
+/**
+ * URL pública (ruta) de la tarjeta con esa clave. La carpeta es la versión (v2 desde 2026-12-15, foto
+ * de la escena): las redes guardan la imagen por URL, así que un diseño nuevo va en carpeta nueva.
+ */
+export const ogUrl = (key: string): string => `/og/v2/${key}.jpg`;
+
+/** Tipo MIME de una imagen OG por su extensión (las tarjetas son JPEG; una página puede pasar su PNG). */
+export const ogType = (path: string): string => (/\.png$/i.test(path) ? 'image/png' : 'image/jpeg');
 
 /** Clave de la tarjeta de un sitio de muestra (las muestras solo existen en español). */
 export const ogSampleKey = (slug: SampleSlug): string => `es/samples/${slug}`;

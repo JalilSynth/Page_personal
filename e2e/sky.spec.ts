@@ -3,6 +3,8 @@
  * presupuesto de texturas, vista fija sin KTX2, póster sin WebGL, contraste AA del
  * texto encima del cielo y página de créditos.
  *
+ * 2026-12-15: el póster es una foto fija de la escena (/hero/vN/, scripts/hero-still.mjs) y ya no pide
+ * ningún equirectangular; solo la vista fija (movimiento reducido) usa still-eq.
  * 2026-12-12 (póster calculado, docs/features/2026-12-12-hero-poster-calculado.md): el póster ya no usa
  * poster-1920.webp; dibuja el cielo con el mismo equirectangular de la vista fija (still-eq-2048 en
  * pantallas < 640 px, still-eq-4096 en las demás), pedido al arrancar.
@@ -18,8 +20,6 @@ const MB = 1024 * 1024;
  */
 const wake = (page: Page) => page.keyboard.press('Shift');
 
-/** Cielo del póster calculado (src/scripts/hero-poster.ts: posterSkyFile). */
-const posterSky = (isMobile: boolean) => (isMobile ? '/sky/v1/still-eq-2048.webp' : '/sky/v1/still-eq-4096.webp');
 
 /** Peticiones del cielo y del lector KTX2 (también las del worker), con su hora. El póster va aparte. */
 const watchSky = (page: Page) => {
@@ -137,13 +137,13 @@ test.describe('escena animada', () => {
     const ktx = sky.reqs.filter((r) => r.path.endsWith('.ktx2'));
     // 2K: una cara por archivo (el encoder WASM no pasa de 12.6 Mpix por archivo)
     expect(ktx.map((r) => r.path).sort()).toEqual(isMobile ? ['/sky/v1/sky-1k.ktx2'] : [0, 1, 2, 3, 4, 5].map((i) => `/sky/v1/sky-2k-${i}.ktx2`));
-    // lo de la escena (cubo y lector) llega después del primer cuadro; el cielo del póster, antes
-    const scene = sky.reqs.filter((r) => !r.path.includes('still-eq'));
+    // lo de la escena (cubo y lector) llega después del primer cuadro
+    const scene = sky.reqs;
     for (const r of scene) expect(r.t, r.path).toBeGreaterThanOrEqual(live - 5);
     // el LCP ya pasó cuando se pide el lector
     for (const r of scene) expect(r.t, r.path).toBeGreaterThanOrEqual(lcp - 5);
-    // del equirectangular solo baja el del póster (antes: ninguno; cambio del 2026-12-12)
-    expect([...new Set(sky.paths().filter((p) => p.includes('still-eq')))]).toEqual([posterSky(isMobile)]);
+    // ningún equirectangular: el póster es una foto (2026-12-15) y la escena animada usa el cubo
+    expect(sky.paths().filter((p) => p.includes('still-eq'))).toEqual([]);
     const total = [...sky.sizes.values()].reduce((a, b) => a + b, 0);
     if (isMobile) expect(total).toBeLessThanOrEqual(3 * MB);
   });
@@ -181,7 +181,7 @@ test.describe('con prefers-reduced-motion', () => {
     await page.goto('/');
     await expect(page.locator('[data-hero]')).toHaveClass(/is-frozen/, { timeout: 15_000 });
     await skyReady(page);
-    // un solo pedido: el póster y la vista fija comparten el bitmap decodificado (src/lib/still-sky.ts)
+    // un solo pedido: el de la vista fija (el póster es una foto desde 2026-12-15)
     expect(sky.paths()).toEqual([isMobile ? '/sky/v1/still-eq-2048.webp' : '/sky/v1/still-eq-4096.webp']);
   });
 
@@ -194,7 +194,7 @@ test.describe('con prefers-reduced-motion', () => {
   });
 });
 
-test('sin WebGL: el póster trae el cielo real y no se baja nada de la escena', async ({ page, isMobile }) => {
+test('sin WebGL: el póster trae el cielo real y no se baja nada de la escena', async ({ page }) => {
   const sky = watchSky(page);
   await page.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext;
@@ -203,11 +203,13 @@ test('sin WebGL: el póster trae el cielo real y no se baja nada de la escena', 
     } as typeof get;
   });
   await page.goto('/');
-  // póster calculado (2026-12-12): canvas 2D con el cielo del equirectangular, sin la imagen del SVG
-  await expect(page.locator('[data-poster][data-sky="ready"]')).toHaveCount(1, { timeout: 15_000 });
+  // póster (2026-12-15): la foto de la escena (cielo incluido), sin la imagen del SVG
+  const img = page.locator('[data-poster-img]');
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
   await page.waitForLoadState('networkidle');
   await expect(page.locator('[data-hero]')).not.toHaveClass(/is-live/);
-  expect(sky.paths()).toEqual([posterSky(isMobile)]);
+  await expect(page.locator('[data-poster]')).toBeVisible();
+  expect(sky.paths()).toEqual([]);
   expect(await page.evaluate(() => performance.getEntriesByType('resource').some((e) => e.name.endsWith('/sky/v1/poster-1920.webp')))).toBe(false);
 });
 

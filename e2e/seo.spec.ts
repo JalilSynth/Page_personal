@@ -31,17 +31,14 @@ for (const lang of LANGS) {
     expect(web.inLanguage).toBe(htmlLang[lang]);
     expect(web.mainEntity).toEqual({ '@id': 'https://mrjalil.com/#person' });
 
-    // tarjeta para redes: propia del idioma, 1200×630, PNG servido
+    // tarjeta para redes: propia del idioma, 1200×630, JPEG servido (v2, foto de la escena)
     const img = await meta(page, 'meta[property="og:image"]');
-    expect(img).toBe(`https://mrjalil.com/og/${lang}.png`);
+    expect(img).toBe(`https://mrjalil.com/og/v2/${lang}.jpg`);
     expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
     expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
     expect(await meta(page, 'meta[property="og:image:alt"]')).toBe(`Jalil Muñoz Robles · ${ui[lang]['meta.role']}`);
-    const res = await request.get(new URL(img!).pathname);
-    expect(res.status()).toBe(200);
-    expect(res.headers()['content-type']).toContain('image/png');
-    const png = await res.body();
-    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect(await jpgSize(request, img!)).toEqual([1200, 630]);
+    expect(await meta(page, 'meta[property="og:image:type"]')).toBe('image/jpeg');
   });
 
   test(`${lang}: Sobre mí es ProfilePage, con el nombre en el H1 y los datos en texto plano`, async ({ page }) => {
@@ -54,12 +51,19 @@ for (const lang of LANGS) {
   });
 }
 
-const pngSize = async (request: import('@playwright/test').APIRequestContext, url: string) => {
+/** Ancho y alto de la tarjeta JPEG servida (marcador SOFn), y que pese menos de 300 KB (límite práctico de WhatsApp). */
+const jpgSize = async (request: import('@playwright/test').APIRequestContext, url: string) => {
   const res = await request.get(new URL(url).pathname);
   expect(res.status(), url).toBe(200);
-  expect(res.headers()['content-type']).toContain('image/png');
-  const png = await res.body();
-  return [png.readUInt32BE(16), png.readUInt32BE(20)];
+  expect(res.headers()['content-type']).toContain('image/jpeg');
+  const b = await res.body();
+  expect(b.length, url).toBeLessThan(300_000);
+  for (let i = 2; i < b.length; ) {
+    const m = b[i + 1]!;
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return [0, 0];
 };
 
 // Tarjeta OG por página (plan 2026-12-12-mejoras-venta): Sobre mí, Proyectos, Servicios, Contacto e índice de muestras.
@@ -77,11 +81,11 @@ for (const lang of LANGS) {
     for (const [path, card] of pages) {
       await page.goto(`${pre(lang)}${path}`);
       const img = await meta(page, 'meta[property="og:image"]');
-      expect(img).toBe(`https://mrjalil.com/og/${lang}/${card}.png`);
+      expect(img).toBe(`https://mrjalil.com/og/v2/${lang}/${card}.jpg`);
       expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
       expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
       expect((await meta(page, 'meta[property="og:image:alt"]'))?.length).toBeGreaterThan(10);
-      if (!seen.has(img!)) expect(await pngSize(request, img!)).toEqual([1200, 630]);
+      if (!seen.has(img!)) expect(await jpgSize(request, img!)).toEqual([1200, 630]);
       seen.add(img!);
     }
     expect(seen.size).toBe(5);
@@ -92,14 +96,14 @@ test('cada sitio de muestra lleva su tarjeta OG en todas sus páginas', async ({
   for (const s of samples) {
     await page.goto(s.url);
     const img = await meta(page, 'meta[property="og:image"]');
-    expect(img).toBe(`https://mrjalil.com/og/es/samples/${s.slug}.png`);
+    expect(img).toBe(`https://mrjalil.com/og/v2/es/samples/${s.slug}.jpg`);
     expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
     expect(await meta(page, 'meta[property="og:image:alt"]')).toContain(s.name);
-    expect(await pngSize(request, img!)).toEqual([1200, 630]);
+    expect(await jpgSize(request, img!)).toEqual([1200, 630]);
   }
   // una subpágina usa la misma tarjeta que la portada de su muestra
   await page.goto('/es/muestras/tierra-alta/carrito');
-  expect(await meta(page, 'meta[property="og:image"]')).toBe('https://mrjalil.com/og/es/samples/tierra-alta.png');
+  expect(await meta(page, 'meta[property="og:image"]')).toBe('https://mrjalil.com/og/v2/es/samples/tierra-alta.jpg');
 });
 
 test('las demás páginas tienen su WebPage sin apuntar a la persona', async ({ page }) => {

@@ -52,7 +52,7 @@ describe('ogKey', () => {
     expect(ogKey(lang, path)).toBe(key);
     expect(cards[ogKey(lang, path)]).toBeDefined();
   });
-  it('URL pública', () => expect(ogUrl('es/samples/tierra-alta')).toBe('/og/es/samples/tierra-alta.png'));
+  it('URL pública', () => expect(ogUrl('es/samples/tierra-alta')).toBe('/og/v2/es/samples/tierra-alta.jpg'));
 });
 
 describe('dibujo', () => {
@@ -81,7 +81,7 @@ describe('dibujo', () => {
     }
   });
   it('SVG con texto en trazos que sharp convierte en PNG de 1200×630', async () => {
-    const svg = renderCardSvg(cards['es/projects']!, fonts, colors);
+    const svg = renderCardSvg(cards['es/projects']!, fonts, colors, ogAssets().scene);
     expect(svg).not.toContain('<text');
     const meta = await sharp(await sharp(Buffer.from(svg)).png().toBuffer()).metadata();
     expect([meta.width, meta.height, meta.format]).toEqual([OG_W, OG_H, 'png']);

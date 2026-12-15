@@ -1,6 +1,6 @@
 /**
  * Equirectangular del cielo fijo (still-eq-*.webp) decodificado una sola vez por página.
- * Lo comparten el póster calculado (src/scripts/hero-poster.ts) y la vista fija de la escena
+ * Lo usa la vista fija de la escena
  * (src/scene/skymap.ts): con movimiento reducido en escritorio son 4096×2048 px, ~32 MB decodificados,
  * y antes se decodificaban dos veces. Opciones iguales a las de la escena: sin premultiplicar ni
  * convertir color (la subida a WebGL es directa). Nadie debe cerrar (`close()`) el bitmap.

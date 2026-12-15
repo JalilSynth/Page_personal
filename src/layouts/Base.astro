@@ -7,7 +7,7 @@ import { useT, stripLang, href, pageUrl } from '../i18n/utils';
 import { LANGS, type Lang } from '../i18n/ui';
 import { htmlLang, ogLocale } from '../i18n/bundle';
 import { graph, type PageKind } from '../lib/jsonld';
-import { ogKey, ogUrl } from '../lib/og';
+import { ogKey, ogType, ogUrl } from '../lib/og';
 import { allOgCards } from '../lib/og-data';
 // Fuentes de arriba del pliegue: precargadas para que el texto no se recorra al cambiar
 // de la fuente de respaldo (CLS). Son los mismos archivos que importa global.css.
@@ -42,7 +42,7 @@ const path = stripLang(Astro.url.pathname);
 const site = Astro.site!;
 const canonical = pageUrl(paths?.[lang] ?? href(lang, path), site);
 // Tarjeta para redes (1200×630), una por página y por idioma, generada en el build
-// (src/lib/og.ts y src/pages/og/[...card].png.ts). Sin tarjeta propia, la del inicio del idioma.
+// (src/lib/og.ts y src/pages/og/v2/[...card].jpg.ts). Sin tarjeta propia, la del inicio del idioma.
 // Una página puede pasar la suya en `image` (Inmuebles dinámicos usa el render de la demo).
 const og = ogKey(lang, Astro.url.pathname);
 const ogImage = new URL(image?.path ?? ogUrl(og), site).href;
@@ -80,7 +80,8 @@ const alternates = LANGS.filter((l) => !paths || paths[l]).map((l) => ({ l, url:
     {alternates.filter(({ l }) => l !== lang).map(({ l }) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta property="og:site_name" content="mrjalil · Jalil Muñoz Robles" />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content={ogType(ogImage)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
