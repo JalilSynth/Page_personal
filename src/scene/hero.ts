@@ -112,11 +112,14 @@ export interface HeroHandle {
   setPaused(paused: boolean): void;
   /** Factor del reloj de los planetas sobre la base (1 = 1 día terrestre en 10 s). */
   setSpeed(factor: number): void;
-  /** Lleva la cámara a un planeta (o de vuelta a la vista general con null). */
-  setFocus(id: PlanetId | null): void;
+  /** Lleva la cámara a un planeta o al Sol (o de vuelta a la vista general con null). */
+  setFocus(id: FocusId | null): void;
   /** Gira la cámara alrededor del planeta enfocado (radianes: azimut y elevación). Sin enfoque no hace nada. */
   orbitBy(dYaw: number, dPitch: number): void;
 }
+
+/** Lo que se puede enfocar desde el menú de la escena: un planeta o el Sol (2026-12-15). */
+export type FocusId = PlanetId | 'sun';
 
 // Constantes de cámara, halo y semillas: src/lib/hero-view.ts (las comparte el póster calculado).
 /** Eje de giro de las manchas (deriva de las regiones activas). */
@@ -133,7 +136,7 @@ export function mountHero(o: HeroOptions): HeroHandle {
   let pending = 0;
   let wantPaused: boolean | null = null;
   let wantSpeed: number | null = null;
-  let wantFocus: PlanetId | null | undefined;
+  let wantFocus: FocusId | null | undefined;
   build(o, () => dead)
     .then((a) => {
       if (dead) return a.destroy();
@@ -958,7 +961,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   const FOCUS_S = 1.4;
   const basePos = new Vector3(), baseQuat = new Quaternion();
   let baseNear = 0.3;
-  let focusId: PlanetId | null = null;
+  let focusId: FocusId | null = null;
   let focusT = 1;
   const fromPos = new Vector3(), fromQuat = new Quaternion();
   let fromNear = 0.3;
@@ -976,15 +979,24 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     if (!running) draw();
   };
   /** Pose de destino: a unos radios del planeta, entre el Sol y un costado (se ve el día y el terminador). */
-  const focusPose = (id: PlanetId) => {
-    const q = placed.find((x) => x.p.id === id)!;
-    q.axis.getWorldPosition(fAt);
-    const r = q.axis.scale.x;
-    // Tamaño en pantalla fijo (fracción del alto del marco), con los anillos de Saturno dentro.
+  const focusPose = (id: FocusId) => {
     const tanV = Math.tan(MathUtils.degToRad(FOV / 2));
     const ndcR = small ? 0.38 : 0.24;
-    const radii = (q.ring ? 2.4 : 1.1) / (ndcR * tanV);
-    fDir.copy(fAt).negate().normalize().applyAxisAngle(UP, 0.6 + orbitYaw).add(new Vector3(0, 0.25, 0)).normalize();
+    let r: number, radii: number;
+    if (id === 'sun') {
+      // El Sol (2026-12-15): de frente, desde el lado de la cámara de siempre, con la corona y sus bucles dentro.
+      fAt.set(0, 0, 0);
+      r = SUN_R;
+      radii = (small ? 0.95 : 0.55) / (ndcR * tanV);
+      fDir.copy(basePos).normalize().applyAxisAngle(UP, orbitYaw);
+    } else {
+      const q = placed.find((x) => x.p.id === id)!;
+      q.axis.getWorldPosition(fAt);
+      r = q.axis.scale.x;
+      // Tamaño en pantalla fijo (fracción del alto del marco), con los anillos de Saturno dentro.
+      radii = (q.ring ? 2.4 : 1.1) / (ndcR * tanV);
+      fDir.copy(fAt).negate().normalize().applyAxisAngle(UP, 0.6 + orbitYaw).add(new Vector3(0, 0.25, 0)).normalize();
+    }
     // elevación: se gira sobre el eje horizontal perpendicular a la vista (acotada para no pasar por los polos)
     fSide.crossVectors(UP, fDir).normalize();
     fDir.applyAxisAngle(fSide, -orbitPitch);
@@ -992,9 +1004,11 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     pcam.position.copy(fPos);
     pcam.lookAt(fAt);
     // En pantalla ancha el planeta va arriba a la derecha: lejos de la placa del texto y encima de la franja de evidencia.
+    // El Sol, más grande, un poco más al centro y más abajo (la corona no se corta arriba).
     if (!small) {
-      pcam.rotateY(Math.atan(0.5 * tanV * pcam.aspect));
-      pcam.rotateX(-Math.atan(0.5 * tanV));
+      const ox = id === 'sun' ? 0.42 : 0.5, oy = id === 'sun' ? 0.3 : 0.5;
+      pcam.rotateY(Math.atan(ox * tanV * pcam.aspect));
+      pcam.rotateX(-Math.atan(oy * tanV));
     }
     fQuat.copy(pcam.quaternion);
     return r * 0.2;
@@ -1015,9 +1029,13 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     pcam.updateMatrixWorld();
     corona.quaternion.copy(pcam.quaternion);
   };
-  const setFocus = (id: PlanetId | null) => {
+  let fitted: [number, number] | null = null;
+  const setFocus = (id: FocusId | null) => {
     if (id === focusId) return;
     fromPos.copy(pcam.position); fromQuat.copy(pcam.quaternion); fromNear = pcam.near;
+    // Con el Sol enfocado no hay placa cerca: halo y CME completos; al salir, los que dejó fitHalo.
+    if (id === 'sun' && focusId !== 'sun') { fitted = [haloScale.value, uCmeMax.value]; haloScale.value = small ? HALO_SCALE_SMALL : 1; uCmeMax.value = small ? CME_REACH_SMALL : CME_REACH; }
+    else if (id !== 'sun' && focusId === 'sun' && fitted) { [haloScale.value, uCmeMax.value] = fitted; fitted = null; }
     focusId = id;
     orbitYaw = 0; orbitPitch = 0;
     host.dataset.orbit = '0.00,0.00';
@@ -1151,6 +1169,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
     corona.quaternion.copy(pcam.quaternion);
     V.set(0, 0, 0).project(pcam);
     fitHalo(w, frame0, h);
+    if (focusId === 'sun') { fitted = [haloScale.value, uCmeMax.value]; haloScale.value = small ? HALO_SCALE_SMALL : 1; uCmeMax.value = small ? CME_REACH_SMALL : CME_REACH; }
     // Luz desde el Sol en pantalla y algo de lado (no desde atrás), para que se lea día y noche en cada roca.
     sunOrtho.value.set((V.x * W) / 2, H / 2 - (((1 - V.y) / 2) * h * H) / frame0, -4);
     if (!stepper) makeRocks();
@@ -1264,7 +1283,7 @@ async function build(o: HeroOptions, dead: () => boolean): Promise<HeroHandle> {
   // preventDefault: el scroll y el teclado siguen igual. Con reduced-motion no hace nada.
   const onSunClick = (e: MouseEvent) => {
     if (dragged) { dragged = false; return; } // el clic que cierra un arrastre no es un clic en el Sol
-    if (!haloPulse.value || onUi(e) || focusId) return;
+    if (!haloPulse.value || onUi(e) || (focusId && focusId !== 'sun')) return; // con el Sol enfocado también hay tormentas
     const hit = sunHit(e.clientX, e.clientY);
     if (!hit) return;
     if (storms.trigger(sunTime.value, hit.angle, hit.mu)) {

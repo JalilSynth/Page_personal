@@ -126,7 +126,7 @@ test('controles: enfocar un planeta y volver; el scroll suelta el enfoque', asyn
   await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
   await page.locator('[data-hero-ctl] summary').click();
   const sel = page.locator('select[data-focus]');
-  await expect(sel.locator('option')).toHaveCount(9);
+  await expect(sel.locator('option')).toHaveCount(10); // vista general, el Sol y los 8 planetas
   await sel.selectOption('saturn');
   await expect(hero).toHaveAttribute('data-focused', 'saturn');
   await sel.selectOption('');
@@ -168,4 +168,50 @@ test('órbita: con un planeta enfocado, los botones y el arrastre giran la cáma
   if ((await page.locator('[data-hero-ctl]').getAttribute('open')) === null) await page.locator('[data-hero-ctl] summary').click();
   await page.locator('select[data-focus]').selectOption('');
   await expect(pad).toBeHidden();
+});
+
+// 2026-12-15: enfoque al Sol, «Ocultar controles» dentro del panel y el modo «Ver escena».
+test('controles: enfocar el Sol y ocultar el menú desde el propio panel', async ({ page }) => {
+  await page.goto('/es/?still=1');
+  await wake(page);
+  const hero = page.locator('[data-hero]');
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  const ctl = page.locator('[data-hero-ctl]');
+  await ctl.locator('summary').click();
+  await page.locator('select[data-focus]').selectOption('sun');
+  await expect(hero).toHaveAttribute('data-focused', 'sun');
+  await expect(page.locator('[data-orbit-ctl]')).toBeVisible();
+  const hide = page.locator('[data-ctl-hide]');
+  await expect(hide).toHaveText(new RegExp(ui.es['hero.ctl.hide']));
+  await hide.click();
+  await expect(ctl).not.toHaveAttribute('open', /.*/);
+  await expect(ctl.locator('summary')).toBeFocused();
+  await expect(hero).toHaveAttribute('data-focused', 'sun'); // ocultar el menú no suelta el enfoque
+});
+
+test('«Ver escena» esconde los cuadros; «Mostrar todo» y el menú siguen a mano', async ({ page }) => {
+  await page.goto('/es/?still=1');
+  await wake(page);
+  const hero = page.locator('[data-hero]');
+  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+  const view = page.locator('[data-scene-view]');
+  const back = page.locator('[data-scene-back]');
+  await expect(back).toBeHidden();
+  await view.click();
+  await expect(hero).toHaveClass(/is-scene/);
+  for (const s of ['.hero__plate', '.ev-mini', '.hero__hud', '[data-hero-pause]']) await expect(page.locator(s)).toBeHidden();
+  await expect(back).toBeFocused();
+  await expect(page.locator('[data-hero-ctl] summary')).toBeVisible();
+  await page.locator('[data-hero-ctl] summary').click();
+  await expect(page.locator('select[data-focus]')).toBeVisible(); // solo el menú de la escena
+  await expect(page.locator('.hero__plate')).toBeHidden();
+  await page.locator('[data-ctl-hide]').click();
+  await back.click();
+  await expect(hero).not.toHaveClass(/is-scene/);
+  await expect(page.locator('.hero__plate')).toBeVisible();
+  await expect(view).toBeFocused();
+  // Escape también regresa los cuadros
+  await view.click();
+  await page.keyboard.press('Escape');
+  await expect(hero).not.toHaveClass(/is-scene/);
 });

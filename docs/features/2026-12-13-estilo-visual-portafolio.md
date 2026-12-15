@@ -40,3 +40,10 @@ enfoque de cada planeta (`setSpeed`, `setFocus` en `src/scene/hero.ts`; menú `[
 Plan `docs/plans/2026-12-14-orbita-y-sin-trayectorias.md`. `orbitBy()` en `src/scene/hero.ts` (arrastre con pointer
 capture y botones `[data-orbit]`), panel de controles a la izquierda en escritorio, y sin líneas de órbita en la escena,
 el póster (`hero-poster.ts`) ni `HeroPoster.astro`. E2E en `e2e/estilo-visual.spec.ts`.
+
+## Sol libre, enfoque al Sol y «Ver escena» (2026-12-15)
+Plan `docs/plans/2026-12-15-sol-libre-y-ver-escena.md`. `FocusId = PlanetId | 'sun'` en `src/scene/hero.ts` (pose del Sol
+en `focusPose`, halo completo mientras está enfocado). `Home.astro`: tarjetas `.ev-mini` compactas, fila `.hero__base`
+(HUD + «¿Qué es real aquí?»), `.ctl__top` con `[data-ctl-hide]`, botones `[data-scene-view]` / `[data-scene-back]` y clase
+`is-scene` (lógica en `src/scripts/hero-boot.ts`). Pruebas en `e2e/estilo-visual.spec.ts`.
+
