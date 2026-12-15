@@ -163,8 +163,9 @@ export const dishes: Dish[] = [
     id, cat: 'postres', name: `Mochi de ${flavor}`, price: 55, unit: 'pieza', raw: false, desc,
     allergens: [...al] as Allergen[],
     layers: [
-      { kind: 'mochi', label: 'Masa de mochi', detail: 'Arroz glutinoso (sin gluten) y azúcar', color: dough },
+      // de arriba abajo: el relleno sube y la masa baja en la vista explosionada
       { kind: 'cream', label: 'Relleno', detail: desc.split(' con ')[1]!.replace(/\.$/, ''), color: fill },
+      { kind: 'mochi', label: 'Masa de mochi', detail: 'Arroz glutinoso (sin gluten) y azúcar', color: dough },
     ],
   })),
 ];

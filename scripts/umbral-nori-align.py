@@ -61,7 +61,7 @@ def place(d):
         else:
             ys[k] = top - 3
     if d['cat'] == 'postres':
-        ys[0], ys[1] = 230, 212
+        ys = [230 if l['kind'] == 'mochi' else 212 for l in d['layers']]
     return ys
 
 
