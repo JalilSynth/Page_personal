@@ -117,6 +117,11 @@ for (const lang of LANGS) {
   }
 }
 
+// Las pruebas de gestos (W, dos dedos, botón de acción, exterior) esperan muchos cuadros del visor. En el runner de CI
+// (4 núcleos, WebGL por software) cada cuadro tarda segundos y rozan el límite; se corren antes de cada
+// publicación en la máquina local (suite completa) y en CI se omiten. La carga de la demo sí corre en CI.
+const gestos = () => test.skip(!!process.env.CI, 'gestos del visor: solo en la suite local (WebGL por software en CI es demasiado lento)');
+
 // ---------- demo ----------
 
 /** Abre la demo y junta errores de consola y peticiones fuera del sitio. */
@@ -164,6 +169,7 @@ for (const lang of ['en', 'es'] as const) {
 }
 
 test('demo: exterior (caminar desde la reja, girar alrededor y vistas Fachada y Vista aérea)', async ({ page }) => {
+  gestos();
   const { root, errors } = await openDemo(page, '/es/demos/inmuebles-dinamicos');
   const V = inmuebles.es.viewer;
   // En táctil el menú se pliega al elegir una vista: se vuelve a abrir antes de cada botón.
@@ -193,11 +199,6 @@ test('demo: si el modelo no llega, estado de error con Reintentar', async ({ pag
   await expect(page.getByRole('button', { name: inmuebles.es.viewer.retry })).toBeVisible();
 });
 
-
-// Las pruebas de gestos (W, dos dedos, botón de acción) esperan muchos cuadros del visor. En el runner de CI
-// (4 núcleos, WebGL por software) cada cuadro tarda segundos y rozan el límite; se corren antes de cada
-// publicación en la máquina local (suite completa) y en CI se omiten. La carga de la demo sí corre en CI.
-const gestos = () => test.skip(!!process.env.CI, 'gestos del visor: solo en la suite local (WebGL por software en CI es demasiado lento)');
 
 test.describe('demo en escritorio', () => {
   test.skip(({ isMobile }) => isMobile, 'solo escritorio');
@@ -256,8 +257,10 @@ test.describe('demo táctil', () => {
     await boton.tap();
     await expect(root).toHaveAttribute('data-control', 'joystick');
     await expect(page.locator('[data-v="stick"]')).toBeVisible();
+    // Dos cargas del modelo (6.7 MB) con WebGL por software en CI: más tiempo que el de openDemo.
+    test.setTimeout(300_000);
     await page.reload();
-    await expect(page.locator('[data-visor]')).toHaveAttribute('data-state', 'ready', { timeout: 60_000 });
+    await expect(page.locator('[data-visor]')).toHaveAttribute('data-state', 'ready', { timeout: 120_000 });
     await expect(page.locator('[data-visor]')).toHaveAttribute('data-control', 'joystick');
   });
 
