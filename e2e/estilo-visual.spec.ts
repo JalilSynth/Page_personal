@@ -30,13 +30,21 @@ for (const lang of LANGS) {
     }
   });
 
-  test(`${lang}: «¿Qué es real aquí?» se abre con el teclado`, async ({ page }) => {
+  test(`${lang}: «¿Qué es real aquí?» se abre con el teclado`, async ({ page, isMobile }) => {
+    // escritorio a 1440×900: en 1280×720 el botón queda bajo el pliegue, el foco desplaza y el texto del hero se desvanece
+    if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${pre(lang)}/`);
     const sum = page.locator('.hero__tools--info details.real summary');
     await expect(sum).toHaveText(new RegExp(ui[lang]['hero.real.title'].replace(/[?]/g, '\\?')));
     await sum.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.hero__tools--info .real__panel li')).toHaveCount(ui[lang]['hero.real.items'].length);
+    // 2026-12-15: botón rojo de cerrar dentro del panel; el foco vuelve al que lo abrió
+    const close = page.locator('.hero__tools--info .real__panel [data-pop-close]');
+    await expect(close).toHaveText(new RegExp(ui[lang]['hero.real.close']));
+    await close.click();
+    await expect(page.locator('.hero__tools--info details.real')).not.toHaveAttribute('open', /.*/);
+    await expect(sum).toBeFocused();
   });
 }
 

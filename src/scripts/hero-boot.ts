@@ -207,11 +207,13 @@ export function bootHero(): void {
   });
   // Al bajar por la página los cuadros vuelven: el resto del sitio no se queda sin su texto.
   viewOnScroll = (p) => { if (p > 0.1) setView(false, false); };
-  // «Ocultar controles» dentro del panel (2026-12-15): cierra el menú sin buscar el botón que lo abrió; el foco vuelve a él.
-  host.querySelector('[data-ctl-hide]')?.addEventListener('click', () => {
-    if (!ctl) return;
-    ctl.open = false;
-    ctl.querySelector('summary')?.focus();
+  // Botón de cerrar dentro de cada panel (2026-12-15): «Ocultar controles» y «Cerrar» de «¿Qué es real aquí?».
+  // Cierra el panel sin buscar el botón que lo abrió; el foco vuelve a él.
+  for (const b of host.querySelectorAll<HTMLButtonElement>('[data-pop-close]')) b.addEventListener('click', () => {
+    const d = b.closest('details');
+    if (!d) return;
+    d.open = false;
+    d.querySelector('summary')?.focus();
   });
   let paused = readPaused();
   const showPause = () => {

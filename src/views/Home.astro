@@ -88,7 +88,7 @@ const labels = {
             <!-- Ocultar desde el propio panel (2026-12-15): no hay que buscar el botón que lo abrió. -->
             <div class="ctl__top">
               <p class="hud ctl__title">{t('hero.ctl.title')}</p>
-              <button type="button" class="ctl__hide hud" data-ctl-hide>{t('hero.ctl.hide')}<span aria-hidden="true">×</span></button>
+              <button type="button" class="ctl__hide hud" data-ctl-hide data-pop-close>{t('hero.ctl.hide')}<span aria-hidden="true">×</span></button>
             </div>
             <div class="ctl__group" role="group" aria-labelledby="ctl-speed-h">
               <p class="hud ctl__h" id="ctl-speed-h">{t('hero.ctl.speed')}</p>
@@ -142,6 +142,11 @@ const labels = {
           <details class="real">
             <summary class="hud">{t('hero.real.title')}</summary>
             <div class="real__panel">
+              <!-- Cerrar desde el propio panel (2026-12-15, pedido de Jalil): mismo botón rojo que el de los controles. -->
+              <div class="ctl__top real__top">
+                <p class="hud ctl__title">{t('hero.real.title')}</p>
+                <button type="button" class="ctl__hide hud" data-pop-close>{t('hero.real.close')}<span aria-hidden="true">×</span></button>
+              </div>
               <ul>{t('hero.real.items').map((i: string) => <li>{i}</li>)}</ul>
               <p class="real__off">{t('hero.real.off')}</p>
             </div>
@@ -321,6 +326,9 @@ const labels = {
   .ctl__hide { min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); background: color-mix(in srgb, var(--color-error) 14%, transparent); color: var(--color-error); border: 1px solid var(--color-error); cursor: pointer; }
   .ctl__hide span { font-size: 1.25rem; line-height: 1; }
   .ctl__hide:hover { background: var(--color-error); color: var(--color-bg); }
+  .real__top { margin-bottom: var(--space-3); }
+  /* Sin JS el botón no haría nada: el panel se cierra con su propio «−». */
+  @media (scripting: none) { .ctl__hide { display: none; } }
   .ctl__h { margin: 0; color: var(--color-accent); }
   .ctl__row { display: flex; align-items: center; gap: var(--space-2); }
   .ctl__btn { min-width: 44px; min-height: 44px; font-size: 1.25rem; background: var(--color-bg); color: var(--color-primary); border: 1px solid var(--color-line-strong); cursor: pointer; }
