@@ -1,6 +1,6 @@
 /**
  * Arranque de la demo de «Inmuebles dinámicos»: comprueba WebGL, descarga recorrido.json, el GLB y los
- * lightmaps desde /inmuebles/v1/ con barra de avance (bytes reales; el total lo calcula la página en el
+ * lightmaps (y el cielo, si el recorrido tiene exterior) desde /inmuebles/v2/ con barra de avance (bytes reales; el total lo calcula la página en el
  * build) y carga el visor (chunk perezoso con three.js). Si algo falla, muestra el estado de error con
  * «Reintentar». Todo sale del mismo sitio: nada de CDN.
  */
@@ -50,6 +50,7 @@ async function main(root: HTMLElement) {
   let recorrido: Recorrido;
   let glb: ArrayBuffer;
   const lightmaps: Record<string, ImageBitmap> = {};
+  let cielo: ImageBitmap | undefined;
   try {
     recorrido = JSON.parse(new TextDecoder().decode(await download(`${base}recorrido.json`, tick))) as Recorrido;
     const entries = Object.entries(recorrido.lightmaps ?? {});
@@ -60,10 +61,16 @@ async function main(root: HTMLElement) {
         lightmaps[name] = await createImageBitmap(new Blob([buf], { type: 'image/jpeg' }));
       })),
       import('../scene/inmuebles-visor'),
+      recorrido.exterior
+        ? download(`${base}cielo.jpg`, tick).then(async (buf) => {
+          // Equirectangular: se voltea al decodificar (un ImageBitmap no se voltea al subirlo a WebGL).
+          cielo = await createImageBitmap(new Blob([buf], { type: 'image/jpeg' }), { imageOrientation: 'flipY' });
+        })
+        : null,
     ]);
     glb = model;
     bar.value = 100;
-    const visor = await viewer.startVisor({ root, recorrido, glb, lightmaps, labels: L, touch, onLost: () => fail('generic') });
+    const visor = await viewer.startVisor({ root, recorrido, glb, lightmaps, cielo, labels: L, touch, onLost: () => fail('generic') });
     root.dataset.state = 'ready';
     $('loading').hidden = true;
     addEventListener('pagehide', () => visor.dispose(), { once: true });

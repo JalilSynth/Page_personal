@@ -30,6 +30,8 @@ Los créditos de los sitios de muestra van aparte, en `/samples/credits` (`src/l
 ## Inmuebles dinámicos (demo `/demos/inmuebles-dinamicos`, ficha `/services/inmuebles-dinamicos`)
 - Plano: departamento faf4f871 de «Swiss Dwellings», Archilyse AG, Zenodo, DOI 10.5281/zenodo.7070952, **CC BY 4.0**. Modificado (convertido a modelo 3D con `swiss_dwellings.py` del prototipo: muros recortados en los vanos, coordenadas desplazadas; amueblado). Atribución en la ficha, en la demo (menú, pantalla de carga y pie) y en `/credits`.
 - Muebles: modelos de Poly Haven, **CC0** (side_table_01, modern_coffee_table_01, potted_plant_02, wooden_table_02, dining_chair_02, modern_ceiling_lamp_01). Se acredita aunque CC0 no lo exige.
+- Exterior (v2): modelos y texturas de Poly Haven, **CC0** (street_lamp_01, outdoor_table_chair_set_01, planter_box_01, potted_plant_04, throw_pillows_01, ceramic_vase_01, texturas de muros, fachada, camino y grava) y cielo HDRI «kloofendal_48d_partly_cloudy_puresky» (Poly Haven, **CC0**), servido como `cielo.jpg`.
+- Cuadros, pasto, deck y otras texturas propias: generadas por Jalil en la web de Higgsfield (plan ilimitado, sin créditos de API).
 - Pisos y demás muebles: generados por el prototipo (sin licencias de terceros).
 
 ## Código y fuentes
