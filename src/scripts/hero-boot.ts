@@ -12,14 +12,25 @@
  * el cambio del póster a la vista de los 8 planetas. El espacio de scroll lo
  * reserva el CSS desde el primer render; si no lo hay (reduced-motion), no hace nada.
  *
- * Póster calculado (2026-12-12): antes que nada dibuja en 2D el primer cuadro de la escena
- * (src/scripts/hero-poster.ts, sin three.js). Por eso en móvil (pointer: coarse o < 768 px) la
- * escena puede esperar al primer gesto o a un momento ocioso tras ~4 s sin que se note el cambio.
+ * Póster (2026-12-15): una foto fija de la escena actual (HeroPoster.astro, scripts/hero-still.mjs);
+ * si no carga, vuelve el SVG del <noscript>. Por eso en móvil (pointer: coarse o < 768 px) la
+ * escena puede esperar al primer gesto o a un momento ocioso tras ~4 s.
  * En escritorio arranca igual que antes (load + visible + ocioso).
  */
-import { drawPoster, posterFailed } from './hero-poster';
 import { BASE_STEP, DAY_STEPS, clampStep, isMax, isMin, speedFactor } from '../lib/time-scale';
 import type { FocusId } from '../scene/hero';
+
+/**
+ * La foto del póster no cargó: se oculta y entra el SVG de siempre, que vive en el
+ * <noscript data-poster-fallback> de al lado (con JS el navegador lo deja como texto sin parsear;
+ * su imagen se baja solo en este caso).
+ */
+export function posterFailed(root: HTMLElement) {
+  root.classList.add('is-failed');
+  const ns = root.parentElement?.querySelector<HTMLElement>('noscript[data-poster-fallback]');
+  if (!ns || ns.nextElementSibling?.matches('[data-poster-svg]')) return;
+  ns.insertAdjacentHTML('afterend', ns.textContent ?? '');
+}
 
 /** Móvil: la escena 3D espera al primer gesto o a esto (ms) más un momento ocioso. */
 export const DEFER_MS = 4000;
@@ -114,17 +125,14 @@ export function bootHero(): void {
   if (frozen) host.classList.add('is-frozen');
   const start = new Date(host.dataset.start ?? Date.now());
 
-  // Póster calculado: primero, para que salga en el primer render o justo después.
+  // Foto de la escena: si no carga (o ya falló antes de este script), vuelve el SVG.
   const posterRoot = host.querySelector<HTMLElement>('[data-poster]');
-  if (posterRoot) {
-    try {
-      if (!drawPoster({ host, sceneCanvas: canvas, root: posterRoot, start })) posterFailed(posterRoot);
-    } catch {
-      posterFailed(posterRoot); // vuelve el SVG
-    }
+  const posterImg = posterRoot?.querySelector<HTMLImageElement>('[data-poster-img]');
+  if (posterRoot && posterImg) {
+    const fail = () => posterFailed(posterRoot);
+    if (posterImg.complete && !posterImg.naturalWidth) fail();
+    else posterImg.addEventListener('error', fail, { once: true });
   }
-  // El cielo del póster se queda bajo el canvas hasta que la escena tiene el suyo (también en la
-  // vista fija: sin él, entre el primer cuadro y el cielo quedaría el fondo liso).
   new MutationObserver((_, mo) => {
     if (canvas.dataset.sky !== 'ready') return;
     host.classList.add('is-sky');

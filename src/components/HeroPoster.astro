@@ -1,8 +1,10 @@
 ---
 /**
- * Póster del hero. Con JS (2026-12-12) se ve el póster calculado (.poster-live, src/scripts/hero-poster.ts):
- * el primer cuadro de la escena 3D dibujado en 2D con la misma cámara, fecha y semillas. El SVG de abajo
- * queda en <noscript> para cuando no hay JS, y se inserta si el cálculo falla; su encuadre es el de 16:10 del build.
+ * Póster del hero. Con JS (2026-12-15) se ve una foto fija de la escena 3D actual (.poster-live): la sacó
+ * scripts/hero-still.mjs de la escena real, sin texto encima, para escritorio (marco de 1920×819) y móvil
+ * (430×440). Antes era el primer cuadro calculado en 2D (src/scripts/hero-poster.ts, retirado del arranque
+ * el 2026-12-15 porque se quedaba atrás del estilo de la escena). El SVG de abajo queda en <noscript> para
+ * cuando no hay JS, y se inserta si la foto no carga; su encuadre es el de 16:10 del build.
  *
  * SVG (fase 0): sistema solar interior visto desde el
  * cinturón de asteroides, calculado en el build. En la fase 1 la escena
@@ -15,6 +17,7 @@
  */
 import { rng } from '../lib/sky';
 import { W, H, SUN, R_BELT, VIEW_16_10, posterCam, posterPlanets, overview, project as proj } from '../lib/poster';
+import { HERO_STILL } from '../lib/hero-still';
 
 interface Props { date: Date; alt: string; names: Record<string, string> }
 const { date, alt, names } = Astro.props;
@@ -79,13 +82,14 @@ const rocks = lanes.map((ly, i) => {
 });
 ---
 <div class="poster-live" data-poster role="img" aria-label={alt}>
-  <canvas data-layer="sky" aria-hidden="true"></canvas>
-  <canvas data-layer="static" aria-hidden="true"></canvas>
-  <canvas data-layer="moving" aria-hidden="true"></canvas>
+  <picture>
+    <source media="(max-width: 767px)" srcset={`${HERO_STILL}/scene-m-860.webp 860w, ${HERO_STILL}/scene-m-1290.webp 1290w`} sizes="100vw" />
+    <img data-poster-img src={`${HERO_STILL}/scene-1920.webp`} srcset={`${HERO_STILL}/scene-1920.webp 1920w, ${HERO_STILL}/scene-2880.webp 2880w`} sizes="100vw" width="1920" height="819" alt="" fetchpriority="high" decoding="async" />
+  </picture>
 </div>
 
-<!-- Sin JS: el SVG de siempre (con JS ni se baja su imagen). Si el póster calculado falla,
-     hero-poster.ts (posterFailed) lo saca de aquí y lo inserta. -->
+<!-- Sin JS: el SVG de siempre (con JS ni se baja su imagen). Si la foto no carga,
+     hero-boot.ts (posterFailed) lo saca de aquí y lo inserta. -->
 <noscript data-poster-fallback>
 <svg
   class="poster"
@@ -190,18 +194,19 @@ const rocks = lanes.map((ly, i) => {
 
 <style>
   .poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  /* Póster calculado: mismo marco que el canvas 3D (en móvil, la franja de 440 px de --hero-frame0). */
-  .poster-live { position: absolute; inset: 0; display: none; pointer-events: none; }
-  .poster-live canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .poster-live:not(.is-painted) [data-layer='static'], .poster-live:not(.is-painted) [data-layer='moving'] { opacity: 0; }
-  .poster-live:not(.is-sky-dark) [data-layer='sky'] { opacity: 0; }
+  /* Foto de la escena: mismo marco que el canvas 3D (en móvil, la franja de 440 px de --hero-frame0).
+     cover + 68 % 33 %: el Sol de la foto cae donde lo pone la escena entre 1280 y 1920 px de ancho
+     (la cámara escala con el alto del marco y ancla el Sol a ~72 % del ancho); en móvil, 55 % (Sol al centro). */
+  .poster-live { position: absolute; inset: 0; display: none; pointer-events: none; background: var(--color-bg); }
+  .poster-live img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 68% 33%; }
   @media (scripting: enabled) {
     .poster-live { display: block; }
-    /* si el cálculo falla: el fondo liso (y la escena 3D, si hay WebGL) */
+    /* si la foto no carga: el SVG de siempre (y la escena 3D, si hay WebGL) */
     .poster-live.is-failed { display: none; }
   }
   @media (max-width: 767px) {
     .poster-live { bottom: auto; height: 440px; }
+    .poster-live img { object-position: 55% 50%; }
   }
   /* Móvil: el póster ocupa la franja superior, anclado para que el Sol quede en cuadro */
   @media (max-width: 767px) {

@@ -1,7 +1,7 @@
 /**
  * Encuadre y semillas del hero, sin three.js (2026-12-12, póster calculado).
  *
- * Lo comparten la escena (src/scene/hero.ts) y el póster 2D (src/scripts/hero-poster.ts):
+ * Lo usa la escena (src/scene/hero.ts); hasta el 2026-12-15 también el póster 2D (hero-poster.ts, retirado):
  * misma cámara, misma regla de encuadre de Júpiter, mismos números aleatorios en el mismo
  * orden. Así el póster dibuja el primer cuadro de la escena sin bajar three.js.
  *

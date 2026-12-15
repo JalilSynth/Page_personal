@@ -3,6 +3,8 @@
  * las mismas fuentes Saira del sitio), así que el PNG sale igual en cualquier máquina sin
  * depender de fuentes del sistema ni de un navegador. Diseño heredado del antiguo scripts/og-images.mjs (Playwright, retirado el 2026-12-12)
  * (fase SEO 2026-12-04): fondo de la escena, marco HUD, órbitas y el Sol a la derecha.
+ * Desde 2026-12-15 el fondo es la foto real de la escena del hero (src/assets/og-scene.jpg, de
+ * scripts/hero-still.mjs) con un degradado a la izquierda para el texto; sin foto, las órbitas de antes.
  */
 import type { Font } from 'fontkitten';
 import type { OgCard } from './og';
@@ -78,7 +80,8 @@ export const TEXT_X = 80;
 export const TITLE_W = 640;
 export const SUB_W = 600;
 
-export function renderCardSvg(card: OgCard, fonts: OgFonts, c: OgColors): string {
+/** `scene`: data URI (JPEG) de la foto de la escena, 1200×630. */
+export function renderCardSvg(card: OgCard, fonts: OgFonts, c: OgColors, scene?: string): string {
   const up = (s: string) => s.toLocaleUpperCase('es');
   const parts: string[] = [];
   // Etiqueta
@@ -98,14 +101,21 @@ export function renderCardSvg(card: OgCard, fonts: OgFonts, c: OgColors): string
   parts.push(textPaths(fonts.body, card.footer, 24, TEXT_X, OG_H - 64, c.text2, 0.08));
 
   const orbits = [70, 120, 175, 240, 320, 410].map((r) => `<ellipse cx="1010" cy="330" rx="${r}" ry="${(r * 0.42).toFixed(1)}"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
-<rect width="${OG_W}" height="${OG_H}" fill="${c.bg}"/>
-<g fill="none" stroke="${c.line}" stroke-width="1.5">${orbits}</g>
+  const drawn = `<g fill="none" stroke="${c.line}" stroke-width="1.5">${orbits}</g>
 <circle cx="1010" cy="330" r="26" fill="${c.sun}"/>
 <circle cx="1010" cy="330" r="38" fill="none" stroke="${c.sun}" stroke-opacity="0.35" stroke-width="6"/>
 <circle cx="1130" cy="272" r="7" fill="${c.primary}"/>
 <circle cx="882" cy="394" r="11" fill="#e8b48a"/>
-<circle cx="1210" cy="420" r="9" fill="#e8d08a"/>
+<circle cx="1210" cy="420" r="9" fill="#e8d08a"/>`;
+  // Foto de la escena + velo del color de fondo a la izquierda: el texto queda legible sobre las estrellas.
+  const photo = scene
+    ? `<defs><linearGradient id="veil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c.bg}" stop-opacity="0.92"/><stop offset="0.42" stop-color="${c.bg}" stop-opacity="0.7"/><stop offset="0.62" stop-color="${c.bg}" stop-opacity="0"/></linearGradient></defs>
+<image href="${scene}" x="0" y="0" width="${OG_W}" height="${OG_H}" preserveAspectRatio="xMidYMid slice"/>
+<rect width="${OG_W}" height="${OG_H}" fill="url(#veil)"/>`
+    : drawn;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
+<rect width="${OG_W}" height="${OG_H}" fill="${c.bg}"/>
+${photo}
 <rect x="28.5" y="28.5" width="${OG_W - 57}" height="${OG_H - 57}" fill="none" stroke="${c.line}"/>
 ${parts.join('\n')}
 </svg>`;
