@@ -1,0 +1,56 @@
+order: 16
+featured: false
+status: active
+kind: ml
+title: DocuLens
+tagline:
+  en: "Reads Mexican CFDI invoices from digital or scanned PDFs and returns validated JSON: RFCs, folio fiscal, date, amounts and line items."
+  es: "Lee facturas CFDI en PDF, digitales o escaneadas, y devuelve JSON validado: RFC, folio fiscal, fecha, montos y conceptos."
+  pt: "Lê faturas mexicanas CFDI em PDF, digitais ou digitalizadas, e devolve JSON validado: RFC, folio fiscal, data, valores e itens."
+  fr: "Lit les factures mexicaines CFDI en PDF, numériques ou scannées, et renvoie un JSON validé : RFC, folio fiscal, date, montants et lignes."
+  de: "Liest mexikanische CFDI-Rechnungen als PDF, digital oder gescannt, und liefert validiertes JSON: RFC, Folio fiscal, Datum, Beträge und Positionen."
+problem:
+  en: "Accounts payable teams in Mexico get invoices as PDFs, some with selectable text and some as scans or photos. Someone copies RFCs, the folio fiscal and the amounts by hand, and one wrong character breaks reconciliation with the tax authority (SAT)."
+  es: "Cuentas por pagar en México recibe facturas en PDF, unas con texto seleccionable y otras escaneadas o fotografiadas. Alguien copia a mano los RFC, el folio fiscal y los montos, y un solo carácter mal copiado rompe la conciliación con el SAT."
+  pt: "As equipes de contas a pagar no México recebem faturas em PDF, algumas com texto selecionável e outras digitalizadas ou fotografadas. Alguém copia à mão os RFC, o folio fiscal e os valores, e um único caractere errado quebra a conciliação com o fisco (SAT)."
+  fr: "Au Mexique, les services fournisseurs reçoivent des factures en PDF, certaines avec du texte sélectionnable, d’autres scannées ou photographiées. Quelqu’un recopie à la main les RFC, le folio fiscal et les montants, et un seul caractère faux casse le rapprochement avec le fisc (SAT)."
+  de: "Kreditorenbuchhaltungen in Mexiko erhalten Rechnungen als PDF, teils mit markierbarem Text, teils gescannt oder fotografiert. Jemand tippt RFC, Folio fiscal und Beträge ab, und ein einziges falsches Zeichen bricht den Abgleich mit der Steuerbehörde (SAT)."
+approach:
+  en: "Detects whether the PDF has a text layer. Scans are cleaned with OpenCV (invert dark bands, denoise, flatten lighting, deskew) and read with Tesseract 5 in Spanish. A custom spaCy NER and OCR-tolerant regex rules propose candidates; a resolver keeps the first that validates: RFCs repaired with the SAT check digit, IVA = 16 % of subtotal and total = subtotal + IVA, deriving a missing amount. Served with FastAPI, a demo page and Docker. Data is 100 % synthetic (own generator, 5 layouts, layout E held out)."
+  es: "Detecta si el PDF trae capa de texto. Los escaneos se limpian con OpenCV (invierte franjas oscuras, quita ruido, aplana la iluminación, endereza) y se leen con Tesseract 5 en español. Un NER propio en spaCy y reglas regex tolerantes al OCR proponen candidatos; un resolvedor se queda con el primero que valida: RFC reparado con el dígito verificador del SAT, IVA = 16 % del subtotal y total = subtotal + IVA, y deduce un monto faltante. Se sirve con FastAPI, una página de demo y Docker. Datos 100 % sintéticos (generador propio, 5 diseños, el E se reserva para evaluar)."
+  pt: "Detecta se o PDF tem camada de texto. As digitalizações são limpas com OpenCV (inverte faixas escuras, tira ruído, aplana a iluminação, endireita) e lidas com Tesseract 5 em espanhol. Um NER próprio em spaCy e regras regex tolerantes ao OCR propõem candidatos; um resolvedor fica com o primeiro que valida: RFC reparado com o dígito verificador do SAT, IVA = 16 % do subtotal e total = subtotal + IVA, deduzindo um valor faltante. Servido com FastAPI, página de demo e Docker. Dados 100 % sintéticos (gerador próprio, 5 layouts, o E reservado para avaliação)."
+  fr: "Détecte si le PDF a une couche texte. Les scans sont nettoyés avec OpenCV (inversion des bandes sombres, débruitage, aplanissement de l’éclairage, redressement) puis lus par Tesseract 5 en espagnol. Un NER spaCy maison et des règles regex tolérantes à l’OCR proposent des candidats ; un résolveur garde le premier qui se valide : RFC réparé par la clé de contrôle du SAT, IVA = 16 % du sous-total et total = sous-total + IVA, avec déduction d’un montant manquant. Servi avec FastAPI, une page de démo et Docker. Données 100 % synthétiques (générateur maison, 5 mises en page, la E réservée à l’évaluation)."
+  de: "Erkennt, ob das PDF eine Textebene hat. Scans werden mit OpenCV bereinigt (dunkle Bänder invertieren, entrauschen, Beleuchtung ausgleichen, geraderichten) und mit Tesseract 5 auf Spanisch gelesen. Ein eigenes spaCy-NER und OCR-tolerante Regex-Regeln schlagen Kandidaten vor; ein Resolver nimmt den ersten, der validiert: RFC per SAT-Prüfziffer repariert, IVA = 16 % der Zwischensumme und Gesamt = Zwischensumme + IVA, ein fehlender Betrag wird abgeleitet. Ausgeliefert mit FastAPI, Demoseite und Docker. Daten zu 100 % synthetisch (eigener Generator, 5 Layouts, Layout E nur für die Evaluierung)."
+results:
+  en: "On 40 synthetic invoices, each as a digital and a scanned PDF: macro F1 1.000 digital and 0.903 scanned with the hybrid extractor (regex alone 0.886, NER alone 0.790). The regex rules were written after seeing every layout, so the digital 1.000 is optimistic. OpenCV preprocessing cuts the OCR character error rate from 0.330 to 0.101 and lifts scanned F1 from 0.731 to 0.903; binarization made Tesseract 5 worse, so it is off. On the never-seen layout E the NER alone drops to 0.45 on scans while the hybrid holds 0.92. Weak spot: the folio fiscal (UUID) on scans, F1 0.58. Median latency 24 ms per digital invoice and 1.75 s per scanned page on 4 vCPU."
+  es: "Con 40 facturas sintéticas, cada una en PDF digital y escaneado: macro F1 de 1.000 en digital y 0.903 en escaneado con el extractor híbrido (solo regex 0.886, solo NER 0.790). Las regex se escribieron viendo todos los diseños, así que el 1.000 digital es optimista. El preprocesamiento con OpenCV baja el error de caracteres del OCR de 0.330 a 0.101 y sube el F1 escaneado de 0.731 a 0.903; binarizar empeoró a Tesseract 5, por eso va apagado. En el diseño E, nunca visto, el NER solo cae a 0.45 en escaneos y el híbrido se mantiene en 0.92. Punto débil: el folio fiscal (UUID) en escaneos, F1 0.58. Latencia mediana de 24 ms por factura digital y 1.75 s por página escaneada en 4 vCPU."
+  pt: "Com 40 faturas sintéticas, cada uma em PDF digital e digitalizado: macro F1 de 1,000 no digital e 0,903 no digitalizado com o extrator híbrido (só regex 0,886, só NER 0,790). As regex foram escritas vendo todos os layouts, então o 1,000 digital é otimista. O pré-processamento com OpenCV reduz a taxa de erro de caracteres do OCR de 0,330 para 0,101 e eleva o F1 digitalizado de 0,731 para 0,903; binarizar piorou o Tesseract 5, por isso fica desligado. No layout E, nunca visto, o NER sozinho cai para 0,45 nas digitalizações e o híbrido se mantém em 0,92. Ponto fraco: o folio fiscal (UUID) nas digitalizações, F1 0,58. Latência mediana de 24 ms por fatura digital e 1,75 s por página digitalizada em 4 vCPU."
+  fr: "Sur 40 factures synthétiques, chacune en PDF numérique et scanné : macro F1 de 1,000 en numérique et 0,903 en scanné avec l’extracteur hybride (regex seule 0,886, NER seul 0,790). Les regex ont été écrites en voyant toutes les mises en page, donc le 1,000 numérique est optimiste. Le prétraitement OpenCV fait passer le taux d’erreur de caractères de l’OCR de 0,330 à 0,101 et le F1 scanné de 0,731 à 0,903 ; la binarisation dégradait Tesseract 5, elle est donc désactivée. Sur la mise en page E, jamais vue, le NER seul tombe à 0,45 sur les scans tandis que l’hybride tient 0,92. Point faible : le folio fiscal (UUID) sur les scans, F1 0,58. Latence médiane de 24 ms par facture numérique et 1,75 s par page scannée sur 4 vCPU."
+  de: "Auf 40 synthetischen Rechnungen, jeweils als digitales und gescanntes PDF: Makro-F1 1,000 digital und 0,903 gescannt mit dem hybriden Extraktor (nur Regex 0,886, nur NER 0,790). Die Regex-Regeln entstanden mit Blick auf alle Layouts, daher ist das digitale 1,000 optimistisch. Die OpenCV-Vorverarbeitung senkt die Zeichenfehlerrate des OCR von 0,330 auf 0,101 und hebt das gescannte F1 von 0,731 auf 0,903; Binarisierung verschlechterte Tesseract 5 und ist deshalb aus. Auf dem nie gesehenen Layout E fällt das NER allein bei Scans auf 0,45, das hybride Verfahren hält 0,92. Schwachstelle: der Folio fiscal (UUID) bei Scans, F1 0,58. Median-Latenz 24 ms pro digitaler Rechnung und 1,75 s pro gescannter Seite auf 4 vCPU."
+state:
+  en: "v0.1, public repo with CI. Next: a hand-labeled set of my own real invoices. The comparison against Claude has code ready but has not been run, so there are no LLM numbers."
+  es: "v0.1, repo público con CI. Sigue un set de facturas reales propias etiquetado a mano. La comparación contra Claude tiene el código listo pero no se ha corrido: no hay cifras de LLM."
+  pt: "v0.1, repo público com CI. Em seguida, um conjunto de faturas reais próprias rotulado à mão. A comparação com o Claude tem o código pronto, mas ainda não foi executada: não há números de LLM."
+  fr: "v0.1, dépôt public avec CI. Prochaine étape : un jeu de mes propres factures réelles étiquetées à la main. La comparaison avec Claude a son code prêt mais n’a pas été lancée : pas de chiffres LLM."
+  de: "v0.1, öffentliches Repo mit CI. Als Nächstes: ein handbeschrifteter Satz eigener echter Rechnungen. Der Vergleich mit Claude ist fertig programmiert, aber noch nicht gelaufen, daher gibt es keine LLM-Zahlen."
+stack: [Python, OpenCV, Tesseract, spaCy, PyMuPDF, FastAPI, Docker, GitHub Actions]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/doculens-cfdi-extractor' }
+evidence:
+  value: "0.903"
+  metric:
+    en: Macro F1 on scanned invoices
+    es: Macro F1 en facturas escaneadas
+    pt: Macro F1 em faturas digitalizadas
+    fr: Macro F1 sur factures scannées
+    de: Makro-F1 bei gescannten Rechnungen
+  bars:
+    - { label: { en: spaCy NER only, es: Solo NER de spaCy, pt: Só NER do spaCy, fr: NER spaCy seul, de: Nur spaCy-NER }, value: 0.790 }
+    - { label: { en: Regex + validation, es: Regex + validación, pt: Regex + validação, fr: Regex + validation, de: Regex + Validierung }, value: 0.886, base: true }
+    - { label: { en: DocuLens hybrid, es: Híbrido de DocuLens, pt: Híbrido do DocuLens, fr: Hybride DocuLens, de: DocuLens hybrid }, value: 0.903, ours: true }
+  source:
+    en: "40 synthetic CFDI invoices, scanned, default OpenCV preprocessing. Digital PDFs reach 1.000. Repo README and results/metrics.json."
+    es: "40 facturas CFDI sintéticas escaneadas, preprocesamiento OpenCV por defecto. En PDF digital llega a 1.000. README del repo y results/metrics.json."
+    pt: "40 faturas CFDI sintéticas digitalizadas, pré-processamento OpenCV padrão. Em PDF digital chega a 1,000. README do repo e results/metrics.json."
+    fr: "40 factures CFDI synthétiques scannées, prétraitement OpenCV par défaut. En PDF numérique on atteint 1,000. README du dépôt et results/metrics.json."
+    de: "40 synthetische CFDI-Rechnungen, gescannt, Standard-Vorverarbeitung mit OpenCV. Digitale PDFs erreichen 1,000. README des Repos und results/metrics.json."

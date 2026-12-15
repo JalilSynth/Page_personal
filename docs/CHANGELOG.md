@@ -112,3 +112,4 @@
 - 2026-12-15 · muestras · Umbral Nori: en los mochis el relleno sube y la masa baja en la vista explosionada (capas `0-cream`, `1-mochi`).
 - 2026-12-15 · muestras · Academia Polar y Clínica Alba: retratos fotorrealistas de personas ficticias (Higgsfield, IA) en lugar de los avatares SVG. Ficha `docs/features/2026-12-15-retratos-muestras.md`.
 - 2026-12-15 · hero/seo · Botón «Ocultar controles» en rojo; placeholder del hero = foto fija de la escena actual (`scripts/hero-still.mjs`, `public/hero/v1/`; adiós póster calculado); tarjetas OG con esa foto, en JPEG y en `/og/v2/` para que WhatsApp no reuse la vista previa vieja. Ficha `docs/features/2026-12-15-hero-foto-og-v2.md`.
+- 2026-12-15 · proyectos · DocuLens como caso de estudio (5 idiomas, cifras del README) e Interlock (fase 1, sin enlace: repo privado); Brave Connector y qml-bench al día con sus repos; franja Evidencia a 5 columnas. Ficha `docs/features/2026-12-15-proyectos-doculens-interlock.md`.
