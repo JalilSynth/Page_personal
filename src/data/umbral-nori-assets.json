@@ -63,29 +63,29 @@
     },
     "mochi-ajonjoli": {
       "layers": [
-        "0-mochi",
-        "1-cream"
+        "0-cream",
+        "1-mochi"
       ],
       "full": true
     },
     "mochi-fresa": {
       "layers": [
-        "0-mochi",
-        "1-cream"
+        "0-cream",
+        "1-mochi"
       ],
       "full": true
     },
     "mochi-maracuya": {
       "layers": [
-        "0-mochi",
-        "1-cream"
+        "0-cream",
+        "1-mochi"
       ],
       "full": true
     },
     "mochi-matcha": {
       "layers": [
-        "0-mochi",
-        "1-cream"
+        "0-cream",
+        "1-mochi"
       ],
       "full": true
     },

@@ -128,7 +128,7 @@ export function place(d: Dish): Placed[] {
     if (d.cat !== 'rollos') { ys[k] = 210; continue; }
     if (t) { top -= t; ys[k] = top; } else ys[k] = top - 3;
   }
-  if (d.cat === 'postres') { ys[0] = 230; ys[1] = 212; }
+  if (d.cat === 'postres') d.layers.forEach((l, k) => (ys[k] = l.kind === 'mochi' ? 230 : 212));
   for (let k = 0; k < n; k++) {
     const ex = n === 1 ? 200 : 64 + (k * 286) / (n - 1);
     out.push({ layer: d.layers[k]!, y: ys[k]!, dy: ex - ys[k]!, labelY: ex });
@@ -147,7 +147,7 @@ export function dishSvg(d: Dish, opts: { layers?: boolean; title?: string; asset
     body += img(href('full'));
   } else if (d.cat === 'postres' && !opts.layers) {
     // mochi cerrado en el carrusel
-    const dough = d.layers[0]!.color;
+    const dough = (d.layers.find((l) => l.kind === 'mochi') ?? d.layers[0]!).color;
     body += `<ellipse cx="${CX}" cy="230" rx="96" ry="82" fill="${dough}"/><ellipse cx="${CX - 30}" cy="196" rx="30" ry="16" fill="#fff" opacity=".4"/><ellipse cx="${CX}" cy="290" rx="80" ry="12" fill="${shade(dough, 0.8)}" opacity=".6"/>`;
   } else {
     // se dibuja de abajo hacia arriba para que la capa superior quede encima
