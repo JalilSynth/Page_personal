@@ -19,7 +19,9 @@ import {
   BoxGeometry,
   Color,
   DirectionalLight,
+  EquirectangularReflectionMapping,
   Euler,
+  Fog,
   Group,
   HemisphereLight,
   Mesh,
@@ -61,6 +63,14 @@ export interface Recorrido {
   puertas?: { nodo: string; cierre: number; pos: [number, number] }[];
   pantallas?: { nodo: string; pos: P3 }[];
   lightmaps?: Record<string, string>;
+  exterior?: {
+    inicio: { posicion: P3; objetivo: P3 };
+    terreno: [number, number, number, number];
+    centro?: [number, number];
+    farolas?: P3[];
+    suelo?: number;
+    vistas?: { nombre: string; posicion: P3; objetivo: P3 }[];
+  };
 }
 
 export interface VisorOptions {
@@ -69,6 +79,8 @@ export interface VisorOptions {
   glb: ArrayBuffer;
   /** Lightmaps ya decodificados, por nombre de objeto (claves de recorrido.lightmaps). */
   lightmaps: Record<string, ImageBitmap>;
+  /** Cielo equirectangular de día (ya volteado en Y), opcional. */
+  cielo?: ImageBitmap | undefined;
   labels: InmueblesCopy['viewer'];
   touch: boolean;
   /** Se llama si el contexto WebGL se pierde. */
@@ -135,14 +147,20 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
   const gltf = await loader.parseAsync(o.glb, '');
 
   let techo: Object3D | null = null;
+  let azotea: Object3D | null = null;
   const muros: Object3D[] = [];
+  const obstaculos: Object3D[] = [];
   const lamparasMalla: Mesh[] = [];
   gltf.scene.traverse((obj) => {
     const m = obj as Mesh;
     if (!m.isMesh) return;
     m.castShadow = m.receiveShadow = true;
     if (m.name.startsWith('Techo')) techo = m;
+    if (m.name.startsWith('Azotea')) azotea = m;
     if (m.name.startsWith('Muros')) muros.push(m);
+    if (m.name.startsWith('Cerca') || m.name.startsWith('Arboles')) obstaculos.push(m);
+    if (m.name.startsWith('Vidrio')) { m.castShadow = false; m.renderOrder = 2; }
+    if (m.name.startsWith('Terreno')) m.castShadow = false;
     if (m.name.startsWith('modern_ceiling_lamp') || m.name.startsWith('Lampara_mesa')) {
       m.material = (m.material as MeshStandardMaterial).clone();
       lamparasMalla.push(m);
@@ -330,6 +348,39 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     });
   }
 
+  // ---------- exterior: cielo, sombras que cubren el terreno, farolas ----------
+  const ext = recorrido.exterior;
+  const fondo = new Color(0xbfd4ea);
+  let cielo: Texture | null = null;
+  if (o.cielo) {
+    cielo = new Texture(o.cielo);
+    cielo.mapping = EquirectangularReflectionMapping;
+    cielo.colorSpace = SRGBColorSpace;
+    cielo.flipY = false; // el ImageBitmap ya viene volteado
+    cielo.needsUpdate = true;
+  }
+  const lucesExterior: PointLight[] = [];
+  if (ext) {
+    escena.fog = new Fog(0xc9d8e6, 45, 160);
+    const [x0, y0, x1, y1] = ext.terreno;
+    const c = aThree([(x0 + x1) / 2, (y0 + y1) / 2, 0]);
+    const r = Math.max(x1 - x0, y1 - y0) * 0.75 + 4;
+    sol.target.position.copy(c);
+    escena.add(sol.target);
+    sol.position.copy(c).add(new Vector3(14, 22, 9));
+    Object.assign(sol.shadow.camera, { left: -r, right: r, top: r, bottom: -r, far: 120 });
+    sol.shadow.camera.updateProjectionMatrix();
+    const s2 = touch ? 2048 : 4096;
+    sol.shadow.mapSize.set(s2, s2);
+    for (const p of ext.farolas ?? []) {
+      const l = new PointLight(0xffd29a, 0, 14, 2);
+      l.position.copy(aThree(p));
+      l.userData.base = 6;
+      escena.add(l);
+      lucesExterior.push(l);
+    }
+  }
+
   // ---------- día / noche, velocidad ----------
   let dia = true;
   function ponerDia(d: boolean) {
@@ -339,7 +390,9 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
     hemi.intensity = d ? (horneada ? 0.15 : 1.8) : 0.08;
     escena.environmentIntensity = d ? (horneada ? 0.25 : 0.5) : 0.03;
     sol.intensity = d ? 2.2 : 0;
-    (escena.background as Color).set(d ? 0xbfd4ea : 0x0d1320);
+    escena.background = d && cielo ? cielo : fondo.set(d ? 0xbfd4ea : 0x0d1320);
+    if (escena.fog) (escena.fog as Fog).color.set(d ? 0xc9d8e6 : 0x0d1320);
+    for (const l of lucesExterior) l.intensity = d ? 0 : (l.userData.base as number);
     renderer.toneMappingExposure = d ? 1 : 1.15;
     $('day')?.setAttribute('aria-pressed', String(d));
     $('night')?.setAttribute('aria-pressed', String(!d));
@@ -389,18 +442,21 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
   onTap($('tday'), () => ponerDia(!dia));
 
   // ---------- modos ----------
-  type Modo = 'caminar' | 'maqueta';
+  type Modo = 'caminar' | 'maqueta' | 'exterior';
   let modo: Modo = 'caminar';
   const capaTactil = $<HTMLElement>('touch');
   function ponerModo(m: Modo) {
     modo = m;
     cancelarDestino();
-    if (techo) (techo as Object3D).visible = m === 'caminar';
-    orbita.enabled = m === 'maqueta';
+    if (techo) (techo as Object3D).visible = m !== 'maqueta';
+    if (azotea) (azotea as Object3D).visible = m !== 'maqueta';
+    orbita.enabled = m !== 'caminar';
+    orbita.maxPolarAngle = m === 'exterior' ? Math.PI * 0.48 : Math.PI;
     if (capaTactil) capaTactil.hidden = !touch || m !== 'caminar';
     root.dataset.mode = m;
     $('walk')?.setAttribute('aria-pressed', String(m === 'caminar'));
     $('model')?.setAttribute('aria-pressed', String(m === 'maqueta'));
+    $('orbit')?.setAttribute('aria-pressed', String(m === 'exterior'));
     if (m !== 'caminar') resaltar(null);
     if (m === 'maqueta') {
       if (primera.isLocked) primera.unlock();
@@ -412,6 +468,29 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
       orbita.target.copy(centro);
       orbita.update();
     }
+    if (m === 'exterior') {
+      if (primera.isLocked) primera.unlock();
+      soltarPunteros();
+      const v = ext?.vistas?.find((x) => x.posicion[2] > 3);
+      if (v) { camara.position.copy(aThree(v.posicion)); orbita.target.copy(aThree(v.objetivo)); }
+      orbita.update();
+    }
+  }
+  /** Una vista exterior: a pie si está a la altura de los ojos; si está alta, girando alrededor de la casa. */
+  function irVista(v: { posicion: P3; objetivo: P3 }) {
+    if (v.posicion[2] > 3) {
+      ponerModo('exterior');
+      camara.position.copy(aThree(v.posicion));
+      orbita.target.copy(aThree(v.objetivo));
+      orbita.update();
+    } else {
+      ponerModo('caminar');
+      camara.position.copy(aThree(v.posicion));
+      const t = aThree(v.objetivo);
+      t.y = camara.position.y;
+      camara.lookAt(t);
+    }
+    if (touch) cerrarMenu();
   }
   function irA(i: number) {
     const h = recorrido.habitaciones[i];
@@ -425,6 +504,21 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
 
   onTap($('walk'), () => ponerModo('caminar'));
   onTap($('model'), () => ponerModo('maqueta'));
+  const bloqueExt = $<HTMLElement>('exterior');
+  if (ext && bloqueExt) {
+    bloqueExt.hidden = false;
+    onTap($('outside'), () => irVista(ext.inicio));
+    onTap($('orbit'), () => { ponerModo('exterior'); if (touch) cerrarMenu(); });
+    const vistas = $<HTMLElement>('views');
+    for (const v of ext.vistas ?? []) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vz-btn';
+      b.textContent = L.views_[v.nombre] ?? v.nombre;
+      onTap(b, () => irVista(v));
+      vistas?.appendChild(b);
+    }
+  }
   const mira = $('reticle');
   primera.addEventListener('lock', () => { if (mira) mira.hidden = false; });
   primera.addEventListener('unlock', () => { if (mira) mira.hidden = true; });
@@ -754,7 +848,7 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
   const rayo = new Raycaster();
   const origen = new Vector3();
   function libre(dir: Vector3) {
-    const obst = muros.concat(puertasCerradas());
+    const obst = muros.concat(obstaculos, puertasCerradas());
     // A la altura de rodillas y de pecho, para no atravesar muros.
     for (const alto of [-1.1, -0.4]) {
       origen.copy(camara.position);
@@ -762,6 +856,13 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
       rayo.set(origen, dir);
       rayo.far = 0.35;
       if (rayo.intersectObjects(obst, true).length) return false;
+    }
+    // No salir del terreno.
+    if (ext) {
+      const [x0, y0, x1, y1] = ext.terreno;
+      const px = camara.position.x + dir.x * 0.4;
+      const py = -(camara.position.z + dir.z * 0.4);
+      if (px < x0 + 0.3 || px > x1 - 0.3 || py < y0 + 0.3 || py > y1 - 0.3) return false;
     }
     return true;
   }
@@ -863,6 +964,7 @@ export async function startVisor(o: VisorOptions): Promise<{ dispose: () => void
       primera.dispose();
       orbita.dispose();
       envTex.dispose();
+      cielo?.dispose();
       pmrem.dispose();
       renderer.dispose();
     },

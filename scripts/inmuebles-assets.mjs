@@ -1,12 +1,15 @@
 /**
  * Recursos de «Inmuebles dinámicos» (ficha /services/inmuebles-dinamicos y demo /demos/inmuebles-dinamicos)
  * a partir de la salida del prototipo (carpeta `salida_swiss`, que no se modifica):
+ * La carpeta lleva versión (caché inmutable en public/_headers): si el modelo cambia, se sube la versión
+ * (VERSION abajo, INMUEBLES_ASSETS en src/i18n/inmuebles.ts y public/_headers) y se borra la anterior.
  *
- *   - public/inmuebles/v1/modelo.glb       el GLB de Blender, con geometría comprimida (meshopt) y texturas WebP;
- *   - public/inmuebles/v1/recorrido.json   habitaciones, luces, puertas y pantallas (copia tal cual);
- *   - public/inmuebles/v1/lightmaps/*.jpg  luz horneada (recomprimida con mozjpeg, mismas dimensiones);
+ *   - public/inmuebles/v2/modelo.glb       el GLB de Blender, con geometría comprimida (meshopt) y texturas WebP;
+ *   - public/inmuebles/v2/recorrido.json   habitaciones, luces, puertas, pantallas y exterior (copia tal cual);
+ *   - public/inmuebles/v2/cielo.jpg        cielo de día (Poly Haven, CC0), de prototipo/assets/cielo/;
+ *   - public/inmuebles/v2/lightmaps/*.jpg  luz horneada (recomprimida con mozjpeg, mismas dimensiones);
  *   - src/assets/inmuebles/sala-comedor.png  render para el póster (Astro saca AVIF/WebP en el build);
- *   - public/og/inmuebles-dinamicos.png    tarjeta para redes 1200×630.
+ *   - public/og/inmuebles-dinamicos.png    tarjeta para redes 1200×630 (render de la fachada).
  *
  *   node scripts/inmuebles-assets.mjs --src "D:/Inmuebles dinamicos/prototipo/salida_swiss"
  *
@@ -34,7 +37,8 @@ const { MeshoptEncoder } = await import(pathToFileURL(fromCli.resolve('meshoptim
 
 const { values: a } = parseArgs({ options: { src: { type: 'string', default: 'D:/Inmuebles dinamicos/prototipo/salida_swiss' } } });
 const src = a.src;
-const out = join(root, 'public/inmuebles/v1');
+const VERSION = 'v2';
+const out = join(root, 'public/inmuebles', VERSION);
 mkdirSync(join(out, 'lightmaps'), { recursive: true });
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 const report = [];
@@ -60,6 +64,16 @@ report.push(['modelo.glb', statSync(glbIn).size, glb.length]);
 copyFileSync(join(src, 'recorrido.json'), join(out, 'recorrido.json'));
 report.push(['recorrido.json', statSync(join(src, 'recorrido.json')).size, statSync(join(out, 'recorrido.json')).size]);
 
+// --- cielo (fondo de día del exterior): mozjpeg, mismas dimensiones ---
+const cielo = join(src, '../assets/cielo/cielo.jpg');
+{
+  const inBuf = readFileSync(cielo);
+  const re = await sharp(inBuf).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  const best = re.length < inBuf.length * 0.95 ? re : inBuf;
+  writeFileSync(join(out, 'cielo.jpg'), best);
+  report.push(['cielo.jpg', inBuf.length, best.length]);
+}
+
 // --- lightmaps: mozjpeg; si no gana al menos 5 %, se copia el original ---
 for (const f of readdirSync(join(src, 'lightmaps')).filter((f) => f.endsWith('.jpg'))) {
   const inBuf = readFileSync(join(src, 'lightmaps', f));
@@ -83,7 +97,9 @@ const band = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.or
   <text x="64" y="600" font-family="Consolas, monospace" font-size="24" fill="#d7dee8" letter-spacing="2">DXF → BLENDER → 3D · mrjalil.com</text>
 </svg>`);
 mkdirSync(join(root, 'public/og'), { recursive: true });
-await sharp(join(src, render)).resize(1200, 630, { fit: 'cover', position: 'centre' }).composite([{ input: band }]).png({ compressionLevel: 9 }).toFile(join(root, 'public/og/inmuebles-dinamicos.png'));
+// La fachada (si existe) vende mejor el exterior; si no, la sala. PNG con paleta: ~5 veces más ligero.
+const fachada = readdirSync(src).find((f) => /^render_00_Fachada\.png$/.test(f)) ?? render;
+await sharp(join(src, fachada)).resize(1200, 630, { fit: 'cover', position: 'centre' }).composite([{ input: band }]).png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(join(root, 'public/og/inmuebles-dinamicos.png'));
 
 let tin = 0, tout = 0;
 for (const [name, i, o] of report) {

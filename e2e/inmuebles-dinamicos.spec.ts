@@ -3,7 +3,7 @@
  *   - ficha /services/inmuebles-dinamicos en los 5 idiomas: idioma, hreflang, Service en el JSON-LD, póster
  *     AVIF con tamaño explícito, atribución CC BY 4.0 / CC0, demo y CTA de contacto; axe AA;
  *   - tarjeta destacada en /services;
- *   - demo /demos/inmuebles-dinamicos: carga sus recursos de /inmuebles/v1/ sin pedir nada fuera del sitio,
+ *   - demo /demos/inmuebles-dinamicos: carga sus recursos de /inmuebles/v2/ sin pedir nada fuera del sitio,
  *     sin errores de consola, monta el canvas; estado de error si falta el modelo;
  *   - escritorio: W camina y Shift cambia la velocidad; táctil (proyecto mobile): joystick y arrastre a la vez
  *     con dos dedos (CDP Input.dispatchTouchEvent), botón de acción, velocidad y Día/Noche.
@@ -12,7 +12,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { htmlLang } from '../src/i18n/bundle';
 import { LANGS, type Lang } from '../src/i18n/ui';
+import { readFileSync } from 'node:fs';
 import { inmuebles } from '../src/i18n/inmuebles';
+
+const recorridoV2 = JSON.parse(readFileSync(new URL('../public/inmuebles/v2/recorrido.json', import.meta.url), 'utf8')) as {
+  lightmaps: Record<string, string>;
+  exterior: { inicio: { posicion: [number, number, number] } };
+};
 
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const pre = (l: Lang) => (l === 'en' ? '' : `/${l}`);
@@ -124,7 +130,7 @@ async function openDemo(page: Page, url: string) {
     const u = new URL(r.url());
     if (u.protocol === 'data:' || u.protocol === 'blob:') return;
     if (!['localhost', '127.0.0.1'].includes(u.hostname)) external.push(r.url());
-    if (u.pathname.startsWith('/inmuebles/v1/')) assets.push(u.pathname);
+    if (u.pathname.startsWith('/inmuebles/v2/')) assets.push(u.pathname);
   });
   // el visor carga 3 MB y compila con WebGL por software en CI: mucho más que los 30 s por defecto
   test.setTimeout(150_000);
@@ -144,8 +150,8 @@ for (const lang of ['en', 'es'] as const) {
     expect(await root.locator('canvas').evaluate((c: HTMLCanvasElement) => c.width > 0 && c.height > 0)).toBe(true);
     await expect(page.locator('[data-v="loading"]')).toBeHidden();
     expect(new Set(assets)).toEqual(new Set([
-      '/inmuebles/v1/recorrido.json', '/inmuebles/v1/modelo.glb',
-      ...['Muros', 'Techo', 'Piso', 'Piso_madera', 'Piso_ceramica', 'Marcos', 'Muebles'].map((n) => `/inmuebles/v1/lightmaps/${n}.jpg`),
+      '/inmuebles/v2/recorrido.json', '/inmuebles/v2/modelo.glb', '/inmuebles/v2/cielo.jpg',
+      ...Object.values(recorridoV2.lightmaps).map((f) => `/inmuebles/v2/${f}`),
     ]));
     expect(external).toEqual([]);
     expect(errors).toEqual([]);
@@ -157,8 +163,29 @@ for (const lang of ['en', 'es'] as const) {
   });
 }
 
+test('demo: exterior (caminar desde la reja, girar alrededor y vistas Fachada y Vista aérea)', async ({ page }) => {
+  const { root, errors } = await openDemo(page, '/es/demos/inmuebles-dinamicos');
+  const V = inmuebles.es.viewer;
+  // En táctil el menú se pliega al elegir una vista: se vuelve a abrir antes de cada botón.
+  const menu = async () => { if (await root.locator('[data-v="panel"]').getAttribute('data-open') !== '1') await root.locator('[data-v="menu"]').click(); };
+  await menu();
+  await expect(root.locator('[data-v="exterior"]')).toBeVisible();
+  await expect(root.locator('[data-v="views"] button')).toHaveText([V.views_['Fachada']!, V.views_['Vista aérea']!]);
+  // Caminar afuera: a pie, en la reja (fuera del departamento).
+  await root.locator('[data-v="outside"]').click();
+  await expect(root).toHaveAttribute('data-mode', 'caminar');
+  const [ix, iy] = recorridoV2.exterior.inicio.posicion;
+  await expect.poll(async () => { const c = await cam(root); return Math.hypot(c.x - ix, -c.z - iy); }, { timeout: 15_000 }).toBeLessThan(0.3);
+  // Vista aérea: modo de giro alrededor de la casa.
+  await menu();
+  await root.locator('[data-v="views"] button').nth(1).click();
+  await expect(root).toHaveAttribute('data-mode', 'exterior');
+  await expect(root.locator('[data-v="orbit"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
 test('demo: si el modelo no llega, estado de error con Reintentar', async ({ page }) => {
-  await page.route('**/inmuebles/v1/modelo.glb', (r) => r.fulfill({ status: 404, body: 'no' }));
+  await page.route('**/inmuebles/v2/modelo.glb', (r) => r.fulfill({ status: 404, body: 'no' }));
   await page.goto('/es/demos/inmuebles-dinamicos');
   const root = page.locator('[data-visor]');
   await expect(root).toHaveAttribute('data-state', 'error', { timeout: 30_000 });

@@ -81,6 +81,27 @@ Lighthouse móvil (3 corridas, `astro preview`, la ficha en español): rendimien
 buenas prácticas 100, SEO 100; LCP ~0.98 s, CLS 0. El TBT (2.8–5.8 s) viene del fondo 3D del sitio
 (`backdrop-*.js`), no de la ficha: `/es/services/forecasting` da 71 en la misma máquina.
 
+## v2 (2026-12-15)
+Modelo nuevo de `salida_swiss` (muebles a la medida, cuadros, TV, exterior). Recursos en `public/inmuebles/v2/`
+(v1 borrada; caché inmutable en `_headers`). Lo nuevo en el visor (port de `prototipo/visor/index.html`):
+- `recorrido.exterior` (inicio, terreno, farolas, vistas): menú «Exterior» con «Caminar afuera» (a pie desde la
+  reja), «Ver la casa por fuera» (OrbitControls sin bajar del horizonte) y un botón por vista (`views_` traduce
+  los nombres). Modo nuevo `data-mode="exterior"`; la azotea se oculta en la maqueta, como el techo.
+- Cielo equirectangular de día (`cielo.jpg`, Poly Haven CC0; el ImageBitmap se voltea al decodificar), niebla,
+  sombra del sol que cubre todo el terreno (2048 en táctil, 4096 en PC) y farola que se enciende de noche.
+- Colisiones también contra cerca y árboles, y sin salir del terreno.
+- Póster de redes con el render de la fachada (PNG con paleta).
+
+| Recurso | v1 | v2 |
+|---|---|---|
+| modelo.glb (meshopt + WebP) | 2,617 KB | 5,031 KB (de 9,009 KB) |
+| lightmaps (7 → 17) | 615 KB | 1,589 KB |
+| cielo.jpg | — | 78 KB |
+| **Total** | 3,236 KB | **6,704 KB** |
+
+Lo que más pesa del GLB son los árboles (22 mil triángulos sin soldar) y la farola: bajarles polígonos en
+el prototipo es lo siguiente si se quiere aligerar.
+
 ## Pendiente
 - Cuando un modelo nuevo cambie, subir la carpeta a `/inmuebles/v2/` (caché inmutable).
 - El mobiliario y la cámara inicial vienen del prototipo; no se tocaron.

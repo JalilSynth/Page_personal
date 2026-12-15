@@ -286,6 +286,76 @@
   "Piso madera": "lightmaps/Piso_madera.jpg",
   "Piso ceramica": "lightmaps/Piso_ceramica.jpg",
   "Marcos": "lightmaps/Marcos.jpg",
-  "Muebles": "lightmaps/Muebles.jpg"
+  "Muebles": "lightmaps/Muebles.jpg",
+  "Marcos cuadros": "lightmaps/Marcos_cuadros.jpg",
+  "Azotea": "lightmaps/Azotea.jpg",
+  "Banqueta": "lightmaps/Banqueta.jpg",
+  "Camino": "lightmaps/Camino.jpg",
+  "Terraza": "lightmaps/Terraza.jpg",
+  "Terreno": "lightmaps/Terreno.jpg",
+  "Cerca": "lightmaps/Cerca.jpg",
+  "Ventanales": "lightmaps/Ventanales.jpg",
+  "Arboles": "lightmaps/Arboles.jpg",
+  "Arbustos": "lightmaps/Arbustos.jpg"
+ },
+ "exterior": {
+  "inicio": {
+   "posicion": [
+    7.652,
+    -11.718,
+    1.6
+   ],
+   "objetivo": [
+    5.895,
+    3.245,
+    1.5
+   ]
+  },
+  "terreno": [
+   -6.01,
+   -12.52,
+   17.48,
+   16.92
+  ],
+  "centro": [
+   5.895,
+   5.735
+  ],
+  "farolas": [
+   [
+    6.352,
+    -12.118,
+    3.58
+   ]
+  ],
+  "suelo": -0.12,
+  "vistas": [
+   {
+    "nombre": "Fachada",
+    "posicion": [
+     9.432,
+     -8.088,
+     1.6
+    ],
+    "objetivo": [
+     5.895,
+     3.245,
+     1.56
+    ]
+   },
+   {
+    "nombre": "Vista aérea",
+    "posicion": [
+     -1.886,
+     -8.972,
+     10.611
+    ],
+    "objetivo": [
+     5.895,
+     5.735,
+     0.5
+    ]
+   }
+  ]
  }
 }

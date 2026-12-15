@@ -93,7 +93,7 @@ const es = {
   viewer: {
     title: 'Recorrido virtual',
     metaTitle: 'Demo de Inmuebles dinámicos: recorrido 3D',
-    metaDescription: 'Recorrido 3D de un departamento de 75 m² generado desde su plano: muebles, Día y Noche, luces por habitación, puertas y TV. Funciona con teclado o con el dedo.',
+    metaDescription: 'Recorrido 3D de un departamento de 75 m² generado desde su plano: muebles, Día y Noche, luces por habitación, puertas, TV y exterior con jardín. Funciona con teclado o con el dedo.',
     back: 'Volver',
     backLabel: 'Volver a Inmuebles dinámicos',
     menu: 'Menú',
@@ -101,6 +101,10 @@ const es = {
     walkDesktop: 'Caminar',
     clickIntro: 'Doble clic en el piso para caminar ahí, o sobre una luz, pantalla o puerta para usarla. Arrastra para mirar.',
     model: 'Ver maqueta desde arriba',
+    exterior: 'Exterior',
+    outside: 'Caminar afuera (desde la reja)',
+    orbitHouse: 'Ver la casa por fuera (girar)',
+    views_: { Fachada: 'Fachada', 'Vista aérea': 'Vista aérea' } as Record<string, string>,
     speed: 'Velocidad',
     speedKey: 'Shift',
     lighting: 'Iluminación',
@@ -120,12 +124,14 @@ const es = {
       'También con teclado: W A S D o flechas para caminar y E frente a un objeto.',
       'Velocidad: Shift cambia x1 → x2 → x4 (o teclas 1, 2, 3).',
       'En maqueta: arrastra para girar, rueda para acercar.',
+      'Afuera: camina alrededor de la casa y entra por la puerta. En «Ver la casa por fuera», arrastra para girar.',
     ],
     helpTouch: [
       'Joystick (abajo a la izquierda): caminar.',
       'Arrastra en cualquier otra parte: mirar. Se pueden usar los dos dedos a la vez.',
       'Cuando tengas enfrente una luz, lámpara, pantalla o puerta, toca el botón de acción.',
       'En maqueta: arrastra para girar y pellizca para acercar.',
+      'Afuera: camina alrededor de la casa y entra por la puerta. En «Ver la casa por fuera», arrastra para girar.',
     ],
     act: {
       lightOn: 'Encender la luz · {room}',
@@ -148,6 +154,7 @@ const es = {
       'Doble toque sobre una luz, lámpara, pantalla o puerta: encenderla, apagarla, abrirla o cerrarla.',
       'Arrastra con un dedo: mirar alrededor.',
       'El botón «Doble toque» arriba a la derecha cambia a joystick.',
+      'Afuera: camina alrededor de la casa y entra por la puerta. En «Ver la casa por fuera», arrastra para girar.',
     ],
     joystick: 'Joystick para caminar',
     loading: 'Cargando el recorrido…',
@@ -158,7 +165,7 @@ const es = {
     errorGeneric: 'Algo falló al preparar la escena.',
     retry: 'Reintentar',
     noscript: 'Este recorrido se dibuja en tu navegador con JavaScript y WebGL. Actívalos para caminar por el departamento.',
-    credit: 'Plano: Swiss Dwellings (Archilyse AG), CC BY 4.0, modificado · Muebles: Poly Haven, CC0',
+    credit: 'Plano: Swiss Dwellings (Archilyse AG), CC BY 4.0, modificado · Muebles y cielo: Poly Haven, CC0',
     rooms_: { 'Sala comedor': 'Sala comedor', Recámara: 'Recámara', Cocina: 'Cocina', Baño: 'Baño' } as Record<string, string>,
   },
 };
@@ -252,7 +259,7 @@ const en: InmueblesCopy = {
   viewer: {
     title: 'Virtual tour',
     metaTitle: 'Inmuebles dinámicos demo: 3D walkthrough',
-    metaDescription: '3D walkthrough of a 75 m² apartment generated from its floor plan: furniture, Day and Night, per-room lights, doors and TV. Works with a keyboard or a finger.',
+    metaDescription: '3D walkthrough of a 75 m² apartment generated from its floor plan: furniture, Day and Night, per-room lights, doors, TV and an outdoor garden. Works with a keyboard or a finger.',
     back: 'Back',
     backLabel: 'Back to Inmuebles dinámicos',
     menu: 'Menu',
@@ -260,6 +267,10 @@ const en: InmueblesCopy = {
     walkDesktop: 'Walk',
     clickIntro: 'Double-click the floor to walk there, or a light, screen or door to use it. Drag to look around.',
     model: 'Top-down model view',
+    exterior: 'Outside',
+    outside: 'Walk outside (from the gate)',
+    orbitHouse: 'Orbit the house',
+    views_: { Fachada: 'Facade', 'Vista aérea': 'Aerial view' },
     speed: 'Speed',
     speedKey: 'Shift',
     lighting: 'Lighting',
@@ -279,12 +290,14 @@ const en: InmueblesCopy = {
       'Keyboard also works: W A S D or arrows to walk, E in front of an object.',
       'Speed: Shift cycles x1 → x2 → x4 (or keys 1, 2, 3).',
       'In model view: drag to rotate, scroll to zoom.',
+      'Outside: walk around the house and go in through the front door. In “Orbit the house”, drag to rotate.',
     ],
     helpTouch: [
       'Joystick (bottom left): walk.',
       'Drag anywhere else: look. Both fingers work at the same time.',
       'When a light, lamp, screen or door is in front of you, tap the action button.',
       'In model view: drag to rotate and pinch to zoom.',
+      'Outside: walk around the house and go in through the front door. In “Orbit the house”, drag to rotate.',
     ],
     act: {
       lightOn: 'Turn on the light · {room}',
@@ -307,6 +320,7 @@ const en: InmueblesCopy = {
       'Double-tap a light, lamp, screen or door: turn it on or off, open or close it.',
       'Drag with one finger: look around.',
       'The “Double tap” button at the top right switches to the joystick.',
+      'Outside: walk around the house and go in through the front door. In “Orbit the house”, drag to rotate.',
     ],
     joystick: 'Joystick to walk',
     loading: 'Loading the tour…',
@@ -317,7 +331,7 @@ const en: InmueblesCopy = {
     errorGeneric: 'Something went wrong while preparing the scene.',
     retry: 'Try again',
     noscript: 'This tour is drawn in your browser with JavaScript and WebGL. Turn them on to walk through the apartment.',
-    credit: 'Floor plan: Swiss Dwellings (Archilyse AG), CC BY 4.0, modified · Furniture: Poly Haven, CC0',
+    credit: 'Floor plan: Swiss Dwellings (Archilyse AG), CC BY 4.0, modified · Furniture and sky: Poly Haven, CC0',
     rooms_: { 'Sala comedor': 'Living-dining room', Recámara: 'Bedroom', Cocina: 'Kitchen', Baño: 'Bathroom' },
   },
 };
@@ -409,7 +423,7 @@ const pt: InmueblesCopy = {
   viewer: {
     title: 'Tour virtual',
     metaTitle: 'Demo de Inmuebles dinámicos: tour 3D',
-    metaDescription: 'Tour 3D de um apartamento de 75 m² gerado a partir da planta: móveis, Dia e Noite, luzes por cômodo, portas e TV. Funciona com teclado ou com o dedo.',
+    metaDescription: 'Tour 3D de um apartamento de 75 m² gerado a partir da planta: móveis, Dia e Noite, luzes por cômodo, portas, TV e área externa com jardim. Funciona com teclado ou com o dedo.',
     back: 'Voltar',
     backLabel: 'Voltar para Inmuebles dinámicos',
     menu: 'Menu',
@@ -417,6 +431,10 @@ const pt: InmueblesCopy = {
     walkDesktop: 'Caminhar',
     clickIntro: 'Clique duas vezes no chão para caminhar até lá, ou numa luz, tela ou porta para usá-la. Arraste para olhar.',
     model: 'Ver maquete de cima',
+    exterior: 'Exterior',
+    outside: 'Caminhar lá fora (desde o portão)',
+    orbitHouse: 'Ver a casa por fora (girar)',
+    views_: { Fachada: 'Fachada', 'Vista aérea': 'Vista aérea' },
     speed: 'Velocidade',
     speedKey: 'Shift',
     lighting: 'Iluminação',
@@ -436,12 +454,14 @@ const pt: InmueblesCopy = {
       'Também pelo teclado: W A S D ou setas para caminhar e E diante de um objeto.',
       'Velocidade: Shift alterna x1 → x2 → x4 (ou teclas 1, 2, 3).',
       'Na maquete: arraste para girar, role para aproximar.',
+      'Lá fora: caminhe ao redor da casa e entre pela porta. Em «Ver a casa por fora», arraste para girar.',
     ],
     helpTouch: [
       'Joystick (embaixo à esquerda): caminhar.',
       'Arraste em qualquer outro lugar: olhar. Dá para usar os dois dedos ao mesmo tempo.',
       'Quando houver uma luz, luminária, tela ou porta à sua frente, toque no botão de ação.',
       'Na maquete: arraste para girar e faça pinça para aproximar.',
+      'Lá fora: caminhe ao redor da casa e entre pela porta. Em «Ver a casa por fora», arraste para girar.',
     ],
     act: {
       lightOn: 'Acender a luz · {room}',
@@ -464,6 +484,7 @@ const pt: InmueblesCopy = {
       'Toque duplo numa luz, luminária, tela ou porta: acender, apagar, abrir ou fechar.',
       'Arraste com um dedo: olhar ao redor.',
       'O botão «Toque duplo» no canto superior direito muda para o joystick.',
+      'Lá fora: caminhe ao redor da casa e entre pela porta. Em «Ver a casa por fora», arraste para girar.',
     ],
     joystick: 'Joystick para caminhar',
     loading: 'Carregando o tour…',
@@ -474,7 +495,7 @@ const pt: InmueblesCopy = {
     errorGeneric: 'Algo falhou ao preparar a cena.',
     retry: 'Tentar de novo',
     noscript: 'Este tour é desenhado no seu navegador com JavaScript e WebGL. Ative-os para caminhar pelo apartamento.',
-    credit: 'Planta: Swiss Dwellings (Archilyse AG), CC BY 4.0, modificada · Móveis: Poly Haven, CC0',
+    credit: 'Planta: Swiss Dwellings (Archilyse AG), CC BY 4.0, modificada · Móveis e céu: Poly Haven, CC0',
     rooms_: { 'Sala comedor': 'Sala de estar e jantar', Recámara: 'Quarto', Cocina: 'Cozinha', Baño: 'Banheiro' },
   },
 };
@@ -566,7 +587,7 @@ const fr: InmueblesCopy = {
   viewer: {
     title: 'Visite virtuelle',
     metaTitle: 'Démo d’Inmuebles dinámicos : visite 3D',
-    metaDescription: 'Visite 3D d’un appartement de 75 m² générée à partir de son plan : mobilier, Jour et Nuit, lumières par pièce, portes et télévision. Fonctionne au clavier ou au doigt.',
+    metaDescription: 'Visite 3D d’un appartement de 75 m² générée à partir de son plan : mobilier, Jour et Nuit, lumières par pièce, portes, télévision et extérieur avec jardin. Fonctionne au clavier ou au doigt.',
     back: 'Retour',
     backLabel: 'Retour à Inmuebles dinámicos',
     menu: 'Menu',
@@ -574,6 +595,10 @@ const fr: InmueblesCopy = {
     walkDesktop: 'Marcher',
     clickIntro: 'Double-cliquez sur le sol pour y aller, ou sur une lumière, un écran ou une porte pour l’utiliser. Glissez pour regarder.',
     model: 'Voir la maquette d’en haut',
+    exterior: 'Extérieur',
+    outside: 'Marcher dehors (depuis le portail)',
+    orbitHouse: 'Faire le tour de la maison (orbite)',
+    views_: { Fachada: 'Façade', 'Vista aérea': 'Vue aérienne' },
     speed: 'Vitesse',
     speedKey: 'Shift',
     lighting: 'Éclairage',
@@ -593,12 +618,14 @@ const fr: InmueblesCopy = {
       'Le clavier marche aussi : W A S D ou flèches pour marcher, E devant un objet.',
       'Vitesse : Shift passe de x1 → x2 → x4 (ou touches 1, 2, 3).',
       'En maquette : glissez pour tourner, molette pour zoomer.',
+      'Dehors : faites le tour de la maison et entrez par la porte. Dans « Faire le tour de la maison », faites glisser pour tourner.',
     ],
     helpTouch: [
       'Joystick (en bas à gauche) : marcher.',
       'Glissez n’importe où ailleurs : regarder. Les deux doigts fonctionnent en même temps.',
       'Quand une lumière, une lampe, un écran ou une porte est devant vous, touchez le bouton d’action.',
       'En maquette : glissez pour tourner et pincez pour zoomer.',
+      'Dehors : faites le tour de la maison et entrez par la porte. Dans « Faire le tour de la maison », faites glisser pour tourner.',
     ],
     act: {
       lightOn: 'Allumer la lumière · {room}',
@@ -621,6 +648,7 @@ const fr: InmueblesCopy = {
       'Double appui sur une lumière, une lampe, un écran ou une porte : l’allumer, l’éteindre, l’ouvrir ou la fermer.',
       'Glissez avec un doigt : regarder autour.',
       'Le bouton « Double appui » en haut à droite passe au joystick.',
+      'Dehors : faites le tour de la maison et entrez par la porte. Dans « Faire le tour de la maison », faites glisser pour tourner.',
     ],
     joystick: 'Joystick pour marcher',
     loading: 'Chargement de la visite…',
@@ -631,7 +659,7 @@ const fr: InmueblesCopy = {
     errorGeneric: 'Un problème est survenu lors de la préparation de la scène.',
     retry: 'Réessayer',
     noscript: 'Cette visite est dessinée dans votre navigateur avec JavaScript et WebGL. Activez-les pour parcourir l’appartement.',
-    credit: 'Plan : Swiss Dwellings (Archilyse AG), CC BY 4.0, modifié · Mobilier : Poly Haven, CC0',
+    credit: 'Plan : Swiss Dwellings (Archilyse AG), CC BY 4.0, modifié · Mobilier et ciel : Poly Haven, CC0',
     rooms_: { 'Sala comedor': 'Séjour-salle à manger', Recámara: 'Chambre', Cocina: 'Cuisine', Baño: 'Salle de bains' },
   },
 };
@@ -723,7 +751,7 @@ const de: InmueblesCopy = {
   viewer: {
     title: 'Virtueller Rundgang',
     metaTitle: 'Demo von Inmuebles dinámicos: 3D-Rundgang',
-    metaDescription: '3D-Rundgang durch eine 75-m²-Wohnung, erzeugt aus ihrem Grundriss: Möbel, Tag und Nacht, Licht pro Raum, Türen und Fernseher. Funktioniert mit Tastatur oder Finger.',
+    metaDescription: '3D-Rundgang durch eine 75-m²-Wohnung, erzeugt aus ihrem Grundriss: Möbel, Tag und Nacht, Licht pro Raum, Türen, Fernseher und Außenbereich mit Garten. Funktioniert mit Tastatur oder Finger.',
     back: 'Zurück',
     backLabel: 'Zurück zu Inmuebles dinámicos',
     menu: 'Menü',
@@ -731,6 +759,10 @@ const de: InmueblesCopy = {
     walkDesktop: 'Gehen',
     clickIntro: 'Doppelklicken Sie auf den Boden, um dorthin zu gehen, oder auf ein Licht, einen Bildschirm oder eine Tür, um sie zu bedienen. Ziehen zum Umsehen.',
     model: 'Modell von oben ansehen',
+    exterior: 'Außen',
+    outside: 'Draußen gehen (ab dem Tor)',
+    orbitHouse: 'Haus von außen umkreisen',
+    views_: { Fachada: 'Fassade', 'Vista aérea': 'Luftansicht' },
     speed: 'Geschwindigkeit',
     speedKey: 'Shift',
     lighting: 'Beleuchtung',
@@ -750,12 +782,14 @@ const de: InmueblesCopy = {
       'Auch per Tastatur: W A S D oder Pfeiltasten zum Gehen, E vor einem Objekt.',
       'Geschwindigkeit: Shift schaltet x1 → x2 → x4 (oder Tasten 1, 2, 3).',
       'In der Modellansicht: ziehen zum Drehen, Mausrad zum Zoomen.',
+      'Draußen: um das Haus gehen und durch die Tür hinein. Bei „Haus von außen umkreisen“ ziehen zum Drehen.',
     ],
     helpTouch: [
       'Joystick (unten links): gehen.',
       'Irgendwo sonst ziehen: umsehen. Beide Finger funktionieren gleichzeitig.',
       'Wenn ein Licht, eine Lampe, ein Bildschirm oder eine Tür vor Ihnen ist, tippen Sie auf die Aktionstaste.',
       'In der Modellansicht: ziehen zum Drehen, mit zwei Fingern zoomen.',
+      'Draußen: um das Haus gehen und durch die Tür hinein. Bei „Haus von außen umkreisen“ ziehen zum Drehen.',
     ],
     act: {
       lightOn: 'Licht einschalten · {room}',
@@ -778,6 +812,7 @@ const de: InmueblesCopy = {
       'Doppeltippen auf Licht, Lampe, Bildschirm oder Tür: ein- oder ausschalten, öffnen oder schließen.',
       'Mit einem Finger ziehen: umsehen.',
       'Die Taste „Doppeltippen“ oben rechts wechselt zum Joystick.',
+      'Draußen: um das Haus gehen und durch die Tür hinein. Bei „Haus von außen umkreisen“ ziehen zum Drehen.',
     ],
     joystick: 'Joystick zum Gehen',
     loading: 'Rundgang wird geladen…',
@@ -788,7 +823,7 @@ const de: InmueblesCopy = {
     errorGeneric: 'Beim Vorbereiten der Szene ist etwas schiefgelaufen.',
     retry: 'Erneut versuchen',
     noscript: 'Dieser Rundgang wird in Ihrem Browser mit JavaScript und WebGL gezeichnet. Aktivieren Sie beides, um durch die Wohnung zu gehen.',
-    credit: 'Grundriss: Swiss Dwellings (Archilyse AG), CC BY 4.0, geändert · Möbel: Poly Haven, CC0',
+    credit: 'Grundriss: Swiss Dwellings (Archilyse AG), CC BY 4.0, geändert · Möbel und Himmel: Poly Haven, CC0',
     rooms_: { 'Sala comedor': 'Wohn- und Essbereich', Recámara: 'Schlafzimmer', Cocina: 'Küche', Baño: 'Bad' },
   },
 };
@@ -799,8 +834,8 @@ export const inmuebles: Record<Lang, InmueblesCopy> = { en, es, pt, fr, de };
 export const INMUEBLES_SLUG = 'inmuebles-dinamicos';
 export const INMUEBLES_PAGE = `/services/${INMUEBLES_SLUG}`;
 export const INMUEBLES_DEMO = `/demos/${INMUEBLES_SLUG}`;
-/** Carpeta con versión de los recursos del modelo (public/inmuebles/v1). */
-export const INMUEBLES_ASSETS = '/inmuebles/v1/';
+/** Carpeta con versión de los recursos del modelo (public/inmuebles/v2; la genera scripts/inmuebles-assets.mjs). */
+export const INMUEBLES_ASSETS = '/inmuebles/v2/';
 
 /** Fuentes de la atribución (ATRIBUCION.txt del prototipo). */
 export const INMUEBLES_SOURCES = {
