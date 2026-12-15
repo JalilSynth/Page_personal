@@ -172,6 +172,7 @@ test('órbita: con un planeta enfocado, los botones y el arrastre giran la cáma
 
 // 2026-12-15: enfoque al Sol, «Ocultar controles» dentro del panel y el modo «Ver escena».
 test('controles: enfocar el Sol y ocultar el menú desde el propio panel', async ({ page }) => {
+  test.setTimeout(90_000); // en CI la escena va con SwiftShader y el runner puede ir cargado (pasaba de 30 s)
   await page.goto('/es/?still=1');
   await wake(page);
   const hero = page.locator('[data-hero]');
@@ -190,6 +191,7 @@ test('controles: enfocar el Sol y ocultar el menú desde el propio panel', async
 });
 
 test('«Ver escena» esconde los cuadros; «Mostrar todo» y el menú siguen a mano', async ({ page }) => {
+  test.setTimeout(90_000); // en CI la escena va con SwiftShader y el runner puede ir cargado (pasaba de 30 s)
   await page.goto('/es/?still=1');
   await wake(page);
   const hero = page.locator('[data-hero]');
