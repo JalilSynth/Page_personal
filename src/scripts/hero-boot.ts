@@ -19,7 +19,7 @@
  */
 import { drawPoster, posterFailed } from './hero-poster';
 import { BASE_STEP, DAY_STEPS, clampStep, isMax, isMin, speedFactor } from '../lib/time-scale';
-import type { PlanetId } from '../lib/orbits';
+import type { FocusId } from '../scene/hero';
 
 /** Móvil: la escena 3D espera al primer gesto o a esto (ms) más un momento ocioso. */
 export const DEFER_MS = 4000;
@@ -149,7 +149,8 @@ export function bootHero(): void {
   if (deferred) host.dataset.deferred = '1'; // para las pruebas
   let progress = 0;
   let scene: { setProgress(p: number): void } | null = null;
-  if (!frozen) trackScroll(host, (p) => { progress = p; scene?.setProgress(p); });
+  let viewOnScroll: ((p: number) => void) | null = null;
+  if (!frozen) trackScroll(host, (p) => { progress = p; scene?.setProgress(p); viewOnScroll?.(p); });
 
   const labels = JSON.parse(canvas.dataset.labels ?? '{}') as Labels;
   // Las lecturas en vivo viven en un <template>: sin escena no hay campos «—» en la página.
@@ -179,6 +180,31 @@ export function bootHero(): void {
   // Un solo panel abierto a la vez (los dos se abren hacia arriba en el mismo lugar).
   const pops = [...host.querySelectorAll<HTMLDetailsElement>('details.real')];
   for (const d of pops) d.addEventListener('toggle', () => { if (d.open) for (const o of pops) if (o !== d) o.open = false; });
+  // «Ver escena» (2026-12-15): esconde todos los cuadros del hero; quedan solo «Mostrar todo» y el menú de la escena.
+  const viewBtn = host.querySelector<HTMLButtonElement>('[data-scene-view]');
+  const backBtn = host.querySelector<HTMLButtonElement>('[data-scene-back]');
+  const setView = (on: boolean, focus = true) => {
+    if (host.classList.contains('is-scene') === on) return;
+    host.classList.toggle('is-scene', on);
+    if (viewBtn) viewBtn.hidden = on;
+    if (backBtn) backBtn.hidden = !on;
+    for (const d of pops) if (d !== ctl) d.open = false;
+    if (focus) (on ? backBtn : viewBtn)?.focus();
+  };
+  viewBtn?.addEventListener('click', () => setView(true));
+  backBtn?.addEventListener('click', () => setView(false));
+  host.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !host.classList.contains('is-scene')) return;
+    if (ctl?.open) { ctl.open = false; ctl.querySelector('summary')?.focus(); } else setView(false);
+  });
+  // Al bajar por la página los cuadros vuelven: el resto del sitio no se queda sin su texto.
+  viewOnScroll = (p) => { if (p > 0.1) setView(false, false); };
+  // «Ocultar controles» dentro del panel (2026-12-15): cierra el menú sin buscar el botón que lo abrió; el foco vuelve a él.
+  host.querySelector('[data-ctl-hide]')?.addEventListener('click', () => {
+    if (!ctl) return;
+    ctl.open = false;
+    ctl.querySelector('summary')?.focus();
+  });
   let paused = readPaused();
   const showPause = () => {
     if (!pauseBtn) return;
@@ -210,12 +236,15 @@ export function bootHero(): void {
             host.classList.add('is-live');
             if (pauseBtn && !frozen) { showPause(); pauseBtn.hidden = false; }
             if (ctl && !frozen) { showSpeed(); ctl.hidden = false; }
+            if (viewBtn && !frozen) viewBtn.hidden = false;
           },
           onFocusReset: () => { if (focusSel) focusSel.value = ''; showOrbit(); },
           onLost: () => {
             scene = null;
             if (pauseBtn) pauseBtn.hidden = true;
             if (ctl) ctl.hidden = true;
+            setView(false, false);
+            if (viewBtn) viewBtn.hidden = true;
             host.classList.remove('is-live');
             hero.destroy();
           },
@@ -239,7 +268,7 @@ export function bootHero(): void {
           hero.setSpeed(1);
           showSpeed();
         });
-        focusSel?.addEventListener('change', () => { hero.setFocus((focusSel.value || null) as PlanetId | null); showOrbit(); });
+        focusSel?.addEventListener('change', () => { hero.setFocus((focusSel.value || null) as FocusId | null); showOrbit(); });
         // Botones de órbita: un paso de ~20° en azimut o ~14° en elevación.
         for (const b of host.querySelectorAll<HTMLButtonElement>('[data-orbit]')) b.addEventListener('click', () => {
           const [y, p] = b.dataset.orbit!.split(',').map(Number) as [number, number];
