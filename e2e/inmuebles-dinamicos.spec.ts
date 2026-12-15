@@ -265,6 +265,9 @@ test.describe('demo táctil', () => {
   });
 
   test('controles táctiles visibles, menú plegado, caminando desde el inicio', async ({ page }) => {
+    // Con el modelo v2 (exterior), en CI cada cuadro con WebGL por software tarda tanto que el hilo principal no
+    // alcanza a responder un evaluate en 150 s. La carga en móvil ya la cubre la prueba de recursos de arriba.
+    gestos();
     const { root } = await openDemo(page, '/es/demos/inmuebles-dinamicos?control=joystick');
     await expect(root).toHaveAttribute('data-touch', '1');
     await expect(root).toHaveAttribute('data-mode', 'caminar');
