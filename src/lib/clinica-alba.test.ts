@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { clinicJsonLd, doctors, faqJsonLd, llmsTxt, spaces, specialties } from './clinica-alba';
-import { avatarSvg, heroSvg, iconSvg, spaceSvg } from './clinica-alba-art';
+import { heroSvg, iconSvg, spaceSvg } from './clinica-alba-art';
 import { availabilityRatio, daySlotCount, freeSlots, isoDate, nextDays } from './clinica-alba-slots';
 
 describe('clinica-alba', () => {
@@ -28,7 +28,7 @@ describe('clinica-alba', () => {
     expect(freeSlots('x', '2026-12-06')).toEqual([]);
   });
   it('SVG sin style (CSP) ni recursos externos', () => {
-    for (const s of [heroSvg(), ...specialties.map((x) => iconSvg(x.icon)), ...doctors.map(avatarSvg), ...spaces.map((x) => spaceSvg(x.slug))]) expect(s).not.toMatch(/style=|href=|url\(/);
+    for (const s of [heroSvg(), ...specialties.map((x) => iconSvg(x.icon)), ...spaces.map((x) => spaceSvg(x.slug))]) expect(s).not.toMatch(/style=|href=|url\(/);
   });
   it('sin promesas medicas en el copy', () => {
     const txt = JSON.stringify([specialties, doctors, llmsTxt('')]).toLowerCase();

@@ -1,8 +1,8 @@
 ---
 import ClinicaAlba from '../../../../layouts/ClinicaAlba.astro';
 import Includes from '../../../../components/clinica-alba/Includes.astro';
-import { ADDRESS, BASE, PHONE_TEXT, clinicJsonLd, doctors, faq, faqJsonLd, hours, mxn, spaces, specialties, specialtyOf, stats, testimonials } from '../../../../lib/clinica-alba';
-import { avatarSvg, iconSvg, spaceSvg } from '../../../../lib/clinica-alba-art';
+import { ADDRESS, BASE, PHONE_TEXT, clinicJsonLd, doctorPhoto, doctors, faq, faqJsonLd, hours, mxn, spaces, specialties, specialtyOf, stats, testimonials } from '../../../../lib/clinica-alba';
+import { iconSvg, spaceSvg } from '../../../../lib/clinica-alba-art';
 import { shotSrc, shotSrcset } from '../../../../lib/shots3d';
 import { CAM_KEYS } from '../../../../lib/clinica-alba-maqueta';
 const site = Astro.site!.origin;
@@ -78,13 +78,13 @@ const site = Astro.site!.origin;
         <section class="sect" id="medicos" aria-labelledby="c-med">
           <header>
             <h2 id="c-med">Nuestros médicos</h2>
-            <p class="muted">Perfiles y cédulas inventados para esta muestra. Los avatares son ilustraciones, no fotos de personas.</p>
+            <p class="muted">Perfiles y cédulas inventados para esta muestra. Los retratos están generados con IA: no son personas reales.</p>
           </header>
           <ul class="docs">
             {doctors.map((d) => (
               <li>
                 <article class="doc">
-                  <div class="doc__av" set:html={avatarSvg(d)} />
+                  <img class="doc__av" src={doctorPhoto(d.slug)} alt={`Retrato de ${d.name} (persona ficticia)`} width="320" height="320" loading="lazy" decoding="async" />
                   <h3>{d.name}</h3>
                   <p class="role">{specialtyOf(d.specialty).name}</p>
                   <p>{d.bio}</p>

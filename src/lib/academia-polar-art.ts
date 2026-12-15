@@ -1,9 +1,9 @@
 /**
  * Ilustraciones de «Academia Polar»: fondo del hero (el osito es 3D, ver src/scene/polar-oso-scene.ts), íconos de
- * materia, marca y avatares de profesores, todo dibujado a mano (por código). Propio, sin fotos. Colores en atributos (no en style) por la CSP.
+ * materia, marca e íconos, todo dibujado a mano (por código). Propio, sin fotos. Colores en atributos (no en style) por la CSP.
  * Las clases pl-float / pl-spin las anima el CSS solo con transform y se apagan con prefers-reduced-motion.
  */
-import type { Subject, Teacher } from './academia-polar';
+import type { Subject } from './academia-polar';
 
 const K = { ink: '#1a1446', violet: '#5b2ee0', violetSoft: '#e9e1ff', pink: '#d11a5a', yellow: '#ffd23f', teal: '#0a7a76', blue: '#1f5fd1', orange: '#b8470a', cream: '#eef3fb', white: '#ffffff', ice: '#cfe6ff' };
 
@@ -47,21 +47,3 @@ export function subjectIcon(s: Subject): string {
   return `<svg viewBox="0 0 48 48" role="presentation" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="44" height="44" rx="14" fill="${d.bg}"/><g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d.glyph}</g></svg>`;
 }
 
-/** Avatar ilustrado de un profesor (no es una foto), 120 × 120. */
-export function avatarSvg(t: Teacher): string {
-  const { skin, hair, shirt } = t;
-  const back = t.style === 'largo' ? `<path d="M30 70q-6 -48 30 -50q36 2 30 50l4 34h-68z" fill="${hair}"/>` : '';
-  const top =
-    t.style === 'largo' ? `<path d="M34 56q2 -30 26 -30q26 0 26 30q-14 -10 -26 -16q-12 8 -26 16z" fill="${hair}"/>` :
-    t.style === 'rizo' ? `<g fill="${hair}"><circle cx="38" cy="44" r="14"/><circle cx="52" cy="34" r="15"/><circle cx="68" cy="34" r="15"/><circle cx="82" cy="44" r="14"/></g>` :
-    t.style === 'gorra' ? `<path d="M34 54q2 -26 26 -26q24 0 26 26z" fill="${K.ink}"/><path d="M34 54h62q4 0 4 5H34z" fill="${K.ink}"/><circle cx="60" cy="31" r="3" fill="${K.yellow}"/>` :
-    `<path d="M34 56q0 -28 26 -28q26 0 26 28q-10 -12 -26 -12q-16 0 -26 12z" fill="${hair}"/>`;
-  return `<svg viewBox="0 0 120 120" role="presentation" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">` +
-    `<circle cx="60" cy="60" r="58" fill="${K.violetSoft}"/>` +
-    `<g stroke="${K.ink}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${back}` +
-    `<path d="M14 112q4 -30 46 -30t46 30a58 58 0 0 1 -92 0z" fill="${shirt}"/>` +
-    `<rect x="52" y="68" width="16" height="16" rx="6" fill="${skin}"/>` +
-    `<ellipse cx="60" cy="56" rx="26" ry="28" fill="${skin}"/>${top}` +
-    `<circle cx="50" cy="58" r="3" fill="${K.ink}" stroke="none"/><circle cx="70" cy="58" r="3" fill="${K.ink}" stroke="none"/>` +
-    `<path d="M51 70q9 8 18 0" fill="none"/></g></svg>`;
-}
