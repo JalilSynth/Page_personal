@@ -79,6 +79,7 @@ const en = {
     'hero.ctl.drag': 'Or drag over the scene (with a finger, sideways).',
     'hero.play': 'Resume animation',
     'hero.real.title': 'What\'s real here?',
+    'hero.real.close': 'Close',
     'hero.real.items': [
       'Planet positions: real mean longitudes for today\'s date (JPL/Standish mean elements) and real orbital periods.',
       'Clock: 1 Earth day = 10 s, so every planet keeps its true pace relative to the others.',
@@ -314,6 +315,7 @@ const es: UIDict = {
     'hero.ctl.drag': 'O arrastra sobre la escena (con el dedo, de lado a lado).',
     'hero.play': 'Reanudar animación',
     'hero.real.title': '¿Qué es real aquí?',
+    'hero.real.close': 'Cerrar',
     'hero.real.items': [
       'Posiciones de los planetas: longitudes medias reales para la fecha de hoy (elementos medios de Standish, JPL) y periodos orbitales reales.',
       'Reloj: 1 día terrestre = 10 s, así que cada planeta conserva su ritmo real respecto a los demás.',

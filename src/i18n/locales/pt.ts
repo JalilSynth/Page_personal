@@ -70,6 +70,7 @@ export const pt: LocaleBundle = {
     "hero.ctl.drag": "Ou arraste sobre a cena (com o dedo, de lado a lado).",
     "hero.play": "Retomar animação",
     "hero.real.title": "O que é real aqui?",
+    "hero.real.close": "Fechar",
     "hero.real.items": [
       "Posições dos planetas: longitudes médias reais para a data de hoje (elementos médios de Standish, JPL) e períodos orbitais reais.",
       "Relógio: 1 dia terrestre = 10 s, então cada planeta mantém seu ritmo real em relação aos outros.",

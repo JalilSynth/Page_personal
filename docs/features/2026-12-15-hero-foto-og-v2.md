@@ -5,13 +5,15 @@ estado: viable
 reutilizada: no
 ---
 ## Qué
-Tres cambios pedidos por Jalil el 2026-12-15:
+Cambios pedidos por Jalil el 2026-12-15:
 1. El botón «Ocultar controles» del panel de la escena es rojo (`--color-error`, relleno al pasar el cursor).
 2. El placeholder del hero (lo que se ve mientras carga three.js; en móvil hasta ~4 s) es una foto fija de la
    escena 3D actual, en vez del póster calculado en 2D (`hero-poster.ts`, retirado), que se había quedado atrás
    del estilo de la escena (Júpiter de caricatura, sin protuberancias). Se funde 600 ms mientras entra el canvas.
 3. Las tarjetas para redes (og:image) usan esa misma foto de fondo, en JPEG (~60 KB) y en una URL nueva
    (`/og/v2/<clave>.jpg`), para que WhatsApp, Facebook, etc. no reusen la imagen vieja que tenían guardada.
+4. «¿Qué es real aquí?» lleva el mismo botón rojo de cerrar dentro del panel («Cerrar», en los 5 idiomas). Los dos
+   botones usan `data-pop-close` (hero-boot.ts cierra su `<details>` y devuelve el foco al resumen); sin JS no se muestran.
 ## Por qué
 La vista previa de WhatsApp mostraba el diseño viejo (órbitas dibujadas) y el placeholder no se parecía a la escena.
 ## Archivos

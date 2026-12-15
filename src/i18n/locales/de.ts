@@ -70,6 +70,7 @@ export const de: LocaleBundle = {
     "hero.ctl.drag": "Oder auf der Szene ziehen (mit dem Finger seitwärts).",
     "hero.play": "Animation fortsetzen",
     "hero.real.title": "Was ist hier echt?",
+    "hero.real.close": "Schließen",
     "hero.real.items": [
       "Planetenpositionen: echte mittlere Längen für das heutige Datum (mittlere Bahnelemente nach Standish, JPL) und echte Umlaufzeiten.",
       "Uhr: 1 Erdtag = 10 s, so behält jeder Planet sein echtes Tempo im Verhältnis zu den anderen.",
