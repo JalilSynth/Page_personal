@@ -190,6 +190,8 @@ test('controles: enfocar el Sol y ocultar el menú desde el propio panel', async
 });
 
 test('«Ver escena» esconde los cuadros; «Mostrar todo» y el menú siguen a mano', async ({ page }) => {
+  // recorre toda la escena (entrar, menú, salir, Escape): en el runner de CI cargado pasa de 30 s
+  test.slow();
   await page.goto('/es/?still=1');
   await wake(page);
   const hero = page.locator('[data-hero]');

@@ -33,7 +33,8 @@ if (!existsSync(SRC)) {
       const meta = await sharp(join(SRC, id, file)).metadata();
       if (meta.width !== meta.height) { problems.push(`${id}/${file}: no es cuadrado (${meta.width}×${meta.height})`); continue; }
       if (!meta.hasAlpha) { problems.push(`${id}/${file}: sin alfa`); continue; }
-      if (!dry) {
+      // caché inmutable: un WebP ya publicado no se reescribe (para rehacerlo, sube VER a v2)
+      if (!dry && !existsSync(join(OUT, id, `${name}.webp`))) {
         mkdirSync(join(OUT, id), { recursive: true });
         await sharp(join(SRC, id, file)).resize(800, 800).webp({ quality: 80, alphaQuality: 90 }).toFile(join(OUT, id, `${name}.webp`));
       }
