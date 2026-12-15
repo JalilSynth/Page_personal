@@ -146,8 +146,7 @@
 /* profesores */
 .teachers { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .teacher { padding: 1.5rem; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow), var(--depth); text-align: center; }
-.teacher__av { display: block; width: 7.5rem; margin: 0 auto 1rem; transition: transform 300ms var(--ease); }
-.teacher__av svg { display: block; width: 100%; height: auto; }
+.teacher__av { display: block; width: 7.5rem; height: 7.5rem; margin: 0 auto 1rem; border-radius: 50%; border: var(--line); object-fit: cover; background: var(--violet-soft); transition: transform 300ms var(--ease); }
 .teacher .role { font-weight: 600; color: var(--violet); margin-bottom: 0.5rem; }
 .teacher p:last-child { font-size: 0.95rem; }
 @media (hover: hover) and (pointer: fine) { .teacher:hover .teacher__av { transform: rotate(-4deg) scale(1.05); } }

@@ -2,7 +2,7 @@
  * Ilustraciones de «Clínica Alba»: SVG hechos por código (propios, sin fotos de personas ni bancos
  * de imágenes). Colores en atributos fill/stroke, no en style, para respetar la CSP.
  */
-import type { Doctor, Icon, Space } from './clinica-alba';
+import type { Icon, Space } from './clinica-alba';
 
 export function heroSvg(): string {
   return `<svg viewBox="0 0 520 440" role="img" aria-label="Ilustración: la fachada de una clínica con puerta de vidrio, una cruz azul y plantas en la entrada">
@@ -35,23 +35,6 @@ const glyph: Record<Icon, string> = {
 };
 /** Los trazos llevan pathLength="1" y data-draw: el script los dibuja (stroke-dashoffset) al entrar en vista; sin JS se ven completos. */
 export const iconSvg = (i: Icon) => `<svg viewBox="0 0 24 24" aria-hidden="true">${glyph[i]}</svg>`;
-
-/** Avatar ilustrado (no es la foto de nadie): cabeza, cabello y bata, con colores del perfil. */
-export function avatarSvg(d: Doctor): string {
-  const hair = [
-    `<path d="M30 46c-2-16 6-24 18-24s20 8 18 24c-4-8-10-12-18-12s-14 4-18 12z" fill="${d.hair}"/>`,
-    `<path d="M31 44c-1-14 7-21 17-21s18 7 17 21c-3-6-8-9-17-9s-14 3-17 9z" fill="${d.hair}"/>`,
-    `<path d="M28 60c-4-20 4-38 20-38s24 18 20 38c-2-10-4-20-8-24-8 2-16 2-24 0-4 4-6 14-8 24z" fill="${d.hair}"/>`,
-  ][d.hairStyle];
-  return `<svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" fill="#dff0ee"/>
-  <path d="M10 96c2-20 16-30 38-30s36 10 38 30z" fill="${d.coat}"/><path d="M40 66l8 14 8-14" fill="none" stroke="#14727a" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="42" y="54" width="12" height="16" rx="5" fill="${d.skin}"/>
-  ${d.hairStyle === 2 ? hair : ''}
-  <ellipse cx="48" cy="44" rx="16" ry="18" fill="${d.skin}"/>
-  ${d.hairStyle !== 2 ? hair : `<path d="M32 42c2-12 8-16 16-16s14 4 16 16c-6-6-10-8-16-8s-10 2-16 8z" fill="${d.hair}"/>`}
-  <circle cx="42" cy="46" r="1.8" fill="#2b2118"/><circle cx="54" cy="46" r="1.8" fill="#2b2118"/>
-  <path d="M43 53c3 2.5 7 2.5 10 0" fill="none" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/></svg>`;
-}
 
 /**
  * Ilustración de un espacio (recepción, consultorio, sala de espera). Decorativa (aria-hidden): el texto

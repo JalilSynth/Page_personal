@@ -22,15 +22,17 @@ export const specialties: Specialty[] = [
   { slug: 'nutricion', name: 'Nutrición', icon: 'nutricion', blurb: 'Consulta de orientación alimentaria, con un plan conversado a tu ritmo y tus hábitos.', price: 650, schema: 'DietNutrition' },
 ];
 
-export interface Doctor { slug: string; name: string; specialty: string; cedula: string; bio: string; skin: string; hair: string; hairStyle: 0 | 1 | 2; coat: string }
+export interface Doctor { slug: string; name: string; specialty: string; cedula: string; bio: string }
+/** Retrato de un médico (persona ficticia, generada con IA), 320 × 320. */
+export const doctorPhoto = (slug: string) => `/samples/clinica-alba/v1/medicos/${slug}-320.webp`;
 export const doctors: Doctor[] = [
-  { slug: 'elodia-marbella', name: 'Dra. Elodia Marbella', specialty: 'medicina-general', cedula: '0000001', bio: 'Atiende consulta general y coordina con el resto del equipo.', skin: '#e0b090', hair: '#3b2a22', hairStyle: 0, coat: '#ffffff' },
-  { slug: 'teodoro-albarran', name: 'Dr. Teodoro Albarrán', specialty: 'medicina-general', cedula: '0000002', bio: 'Consulta general para personas adultas y seguimiento de rutina.', skin: '#c68e69', hair: '#26211f', hairStyle: 1, coat: '#ffffff' },
-  { slug: 'ximena-torrealba', name: 'Dra. Ximena Torrealba', specialty: 'pediatria', cedula: '0000003', bio: 'Consulta pediátrica con explicaciones claras para madres, padres y tutores.', skin: '#f0c8a8', hair: '#7a4a2a', hairStyle: 2, coat: '#ffffff' },
-  { slug: 'casilda-montenegro', name: 'Dra. Casilda Montenegro', specialty: 'ginecologia', cedula: '0000004', bio: 'Consulta ginecológica y orientación en un trato cercano.', skin: '#b87f5c', hair: '#1e1a1a', hairStyle: 0, coat: '#ffffff' },
-  { slug: 'ofelia-zarzamora', name: 'Dra. Ofelia Zarzamora', specialty: 'dermatologia', cedula: '0000005', bio: 'Consulta dermatológica con revisión tranquila y sin prisas.', skin: '#e8bd9a', hair: '#a8672f', hairStyle: 2, coat: '#ffffff' },
-  { slug: 'fausto-bellavista', name: 'Dr. Fausto Bellavista', specialty: 'cardiologia', cedula: '0000006', bio: 'Consulta de cardiología y seguimiento con estudios que traigas contigo.', skin: '#d2a07a', hair: '#8a8a8a', hairStyle: 1, coat: '#ffffff' },
-  { slug: 'renata-cumbres', name: 'Lic. Renata Cumbres', specialty: 'nutricion', cedula: '0000007', bio: 'Orientación alimentaria conversada, adaptada a tus horarios y gustos.', skin: '#c99774', hair: '#3a2519', hairStyle: 2, coat: '#e5f2f0' },
+  { slug: 'elodia-marbella', name: 'Dra. Elodia Marbella', specialty: 'medicina-general', cedula: '0000001', bio: 'Atiende consulta general y coordina con el resto del equipo.' },
+  { slug: 'teodoro-albarran', name: 'Dr. Teodoro Albarrán', specialty: 'medicina-general', cedula: '0000002', bio: 'Consulta general para personas adultas y seguimiento de rutina.' },
+  { slug: 'ximena-torrealba', name: 'Dra. Ximena Torrealba', specialty: 'pediatria', cedula: '0000003', bio: 'Consulta pediátrica con explicaciones claras para madres, padres y tutores.' },
+  { slug: 'casilda-montenegro', name: 'Dra. Casilda Montenegro', specialty: 'ginecologia', cedula: '0000004', bio: 'Consulta ginecológica y orientación en un trato cercano.' },
+  { slug: 'ofelia-zarzamora', name: 'Dra. Ofelia Zarzamora', specialty: 'dermatologia', cedula: '0000005', bio: 'Consulta dermatológica con revisión tranquila y sin prisas.' },
+  { slug: 'fausto-bellavista', name: 'Dr. Fausto Bellavista', specialty: 'cardiologia', cedula: '0000006', bio: 'Consulta de cardiología y seguimiento con estudios que traigas contigo.' },
+  { slug: 'renata-cumbres', name: 'Lic. Renata Cumbres', specialty: 'nutricion', cedula: '0000007', bio: 'Orientación alimentaria conversada, adaptada a tus horarios y gustos.' },
 ];
 
 export const specialtyOf = (slug: string) => specialties.find((s) => s.slug === slug)!;

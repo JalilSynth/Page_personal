@@ -110,3 +110,4 @@
 - 2026-12-15 · muestras · Umbral Nori: fotos reales (completa y por capa) para los 12 platillos que faltaban; alineación con rembg (`scripts/umbral-nori-align.py`). Ficha `docs/features/2026-12-11-umbral-nori.md`.
 - 2026-12-15 · inmuebles · Demo de Inmuebles dinámicos v2: modelo nuevo (muebles, cuadros, exterior con fachada, jardín, cerca y árboles) en `/inmuebles/v2/`, menú «Exterior» (caminar desde la reja, girar alrededor, Fachada y Vista aérea), cielo de día y farola de noche. Ficha `docs/features/2026-12-12-inmuebles-dinamicos.md`.
 - 2026-12-15 · muestras · Umbral Nori: en los mochis el relleno sube y la masa baja en la vista explosionada (capas `0-cream`, `1-mochi`).
+- 2026-12-15 · muestras · Academia Polar y Clínica Alba: retratos fotorrealistas de personas ficticias (Higgsfield, IA) en lugar de los avatares SVG. Ficha `docs/features/2026-12-15-retratos-muestras.md`.

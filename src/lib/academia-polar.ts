@@ -60,14 +60,16 @@ export const courses: Course[] = [
 ];
 export const courseBySlug = (slug: string) => courses.find((c) => c.slug === slug)!;
 
-export interface Teacher { slug: string; name: string; role: string; bio: string; skin: string; hair: string; shirt: string; style: 'corto' | 'largo' | 'rizo' | 'gorra' }
-/** Nombres inventados; sin fotos, avatares ilustrados. */
+export interface Teacher { slug: string; name: string; role: string; bio: string }
+/** Nombres inventados; retratos generados con IA de personas que no existen. */
 export const teachers: Teacher[] = [
-  { slug: 'valeria-cordero', name: 'Valeria Cordero', role: 'Matemáticas', bio: 'Explica con dibujos en el pizarrón y no avanza hasta que todos se ríen del mismo chiste de fracciones.', skin: '#c68863', hair: '#2b1b17', shirt: '#5b2ee0', style: 'largo' },
-  { slug: 'ivan-najera', name: 'Iván Nájera', role: 'Física y química', bio: 'Trae al salón vasos, resortes y cosas que se derriten. Cree que se entiende mejor lo que se toca.', skin: '#e0ac86', hair: '#4a2f1d', shirt: '#0a7a76', style: 'rizo' },
-  { slug: 'camila-soto', name: 'Camila Soto', role: 'Inglés', bio: 'Hace que el grupo hable desde la primera clase, aunque sea con tres palabras y muchas señas.', skin: '#8d5a3b', hair: '#171012', shirt: '#d11a5a', style: 'corto' },
-  { slug: 'mateo-lara', name: 'Mateo Lara', role: 'Preparación para exámenes de ingreso', bio: 'Enseña a leer las preguntas, a repartir el tiempo y a no regalar puntos por nervios.', skin: '#f0c7a0', hair: '#7a4a1f', shirt: '#b8470a', style: 'gorra' },
+  { slug: 'valeria-cordero', name: 'Valeria Cordero', role: 'Matemáticas', bio: 'Explica con dibujos en el pizarrón y no avanza hasta que todos se ríen del mismo chiste de fracciones.' },
+  { slug: 'ivan-najera', name: 'Iván Nájera', role: 'Física y química', bio: 'Trae al salón vasos, resortes y cosas que se derriten. Cree que se entiende mejor lo que se toca.' },
+  { slug: 'camila-soto', name: 'Camila Soto', role: 'Inglés', bio: 'Hace que el grupo hable desde la primera clase, aunque sea con tres palabras y muchas señas.' },
+  { slug: 'mateo-lara', name: 'Mateo Lara', role: 'Preparación para exámenes de ingreso', bio: 'Enseña a leer las preguntas, a repartir el tiempo y a no regalar puntos por nervios.' },
 ];
+/** Retrato de un profesor (persona ficticia, generada con IA), 320 × 320. */
+export const teacherPhoto = (slug: string) => `/samples/academia-polar/v3/profes/${slug}-320.webp`;
 export const teacherBySlug = (slug: string) => teachers.find((t) => t.slug === slug)!;
 
 /** Grupos con fecha de inicio (de ejemplo). `days`: 1 = lunes … 6 = sábado; la fecha de inicio cae en uno de ellos. */
@@ -175,7 +177,7 @@ export const llmsTxt = (site: string) => `# ${SITE_NAME}
 
 ## Qué es
 - ${courses.length} cursos de ejemplo para primaria, secundaria y preparatoria: ${subjects.map((s) => s.name).join(', ')}.
-- ${teachers.length} profesores ficticios con avatares ilustrados (sin fotos).
+- ${teachers.length} profesores ficticios con retratos generados con IA (no son personas reales).
 - Calendario de ${groups.length} grupos con fecha de inicio de ejemplo.
 - Inscripción simulada: no envía ni guarda datos.
 

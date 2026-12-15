@@ -4,8 +4,8 @@ import Includes from '../../../../components/academia-polar/Includes.astro';
 import Calendar from '../../../../components/academia-polar/Calendar.astro';
 import Ruta from '../../../../components/academia-polar/Ruta.astro';
 import Quiz from '../../../../components/academia-polar/Quiz.astro';
-import { BASE, courses, faq, faqJsonLd, levels, orgJsonLd, stats, subjectName, teachers, testimonials } from '../../../../lib/academia-polar';
-import { avatarSvg, heroFondoSvg } from '../../../../lib/academia-polar-art';
+import { BASE, courses, faq, faqJsonLd, levels, orgJsonLd, stats, subjectName, teacherPhoto, teachers, testimonials } from '../../../../lib/academia-polar';
+import { heroFondoSvg } from '../../../../lib/academia-polar-art';
 import { POSTER } from '../../../../lib/academia-polar-oso';
 const site = Astro.site!.origin;
 ---
@@ -79,12 +79,12 @@ const site = Astro.site!.origin;
     <div class="wrap">
       <header>
         <h2 id="p-prof">Quienes te acompañan en clase</h2>
-        <p class="muted">Nombres inventados. Los avatares ilustrados sustituyen a las fotos.</p>
+        <p class="muted">Nombres inventados. Los retratos están generados con IA: no son personas reales.</p>
       </header>
       <ul class="teachers">
         {teachers.map((t) => (
           <li class="teacher">
-            <span class="teacher__av" set:html={avatarSvg(t)} />
+            <img class="teacher__av" src={teacherPhoto(t.slug)} alt={`Retrato de ${t.name} (persona ficticia)`} width="320" height="320" loading="lazy" decoding="async" />
             <h3>{t.name}</h3>
             <p class="role">{t.role}</p>
             <p>{t.bio}</p>
