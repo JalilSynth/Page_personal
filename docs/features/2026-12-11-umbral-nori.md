@@ -39,6 +39,11 @@ estado: experimental
   completa con axe limpio.
 - `src/lib/umbral-nori-art.test.ts`: manifiesto vacío = vectorial idéntico; `full` y capas parciales.
 
+- **Fotos reales de los 13 platillos (2026-12-15, 0 créditos):** generadas en higgsfield.ai (Nano Banana,
+  1:1, modo ilimitado) con prompts de solo texto («cutout on a plain pure white background … 35 degrees from
+  above»), una foto `full` y una por capa. `scripts/umbral-nori-align.py` quita el fondo con rembg, aplana
+  semillas/salsas/coberturas a la perspectiva 3/4 de los rollos y las centra en la posición armada. Arroz y
+  nori de los rollos se reusan del Umbral. Crudas y recortes viven en `referencias/umbral-nori/` (git-ignorado).
+
 ## Pendiente
-Rollo de estilo con GPT Image (espera el sí de Jalil al estilo y a los créditos), recortes por capa, video del
-hero (Seedance, ≤ 72 frames por capítulo).
+Video del hero (Seedance, ≤ 72 frames por capítulo).
