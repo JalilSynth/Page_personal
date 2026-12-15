@@ -28,11 +28,11 @@ results:
   fr: "Sur make_moons (3 graines), une VQC hybride à 2 qubits et 24 paramètres atteint 0,950 ± 0,017, à égalité avec un SVM RBF réglé (0,950 ± 0,029) ; le MLP PyTorch obtient 0,961 ± 0,025. Aucun modèle quantique ne bat la meilleure baseline classique, sur aucun jeu de données. Avec le modèle de bruit FakeManilaV2 d’IBM, la VQC reste à 0,950. Le noyau IQP semblait s’améliorer avec le bruit (0,889 → 0,944), mais sans bruit avec une bandwidth b = 0,5 il donne le même 0,944 : c’était la bandwidth, pas le matériel."
   de: "Auf make_moons (3 Seeds) erreicht ein hybrider VQC mit 2 Qubits und 24 Parametern 0,950 ± 0,017 und liegt gleichauf mit einer abgestimmten RBF-SVM (0,950 ± 0,029); das PyTorch-MLP kommt auf 0,961 ± 0,025. Kein Quantenmodell schlägt auf irgendeinem Datensatz die beste klassische Baseline. Mit dem Rauschmodell FakeManilaV2 von IBM hält der VQC 0,950. Der IQP-Kernel schien sich mit Rauschen zu verbessern (0,889 → 0,944), doch rauschfrei mit Bandbreite b = 0,5 ergibt er dieselben 0,944: Es lag an der Bandbreite, nicht an der Hardware."
 state:
-  en: "Published with green CI. Next: inference on real IBM Quantum hardware on the free Open plan. Paid targets (Braket SV1) stay blocked."
-  es: "Publicado con CI en verde. Sigue la inferencia en hardware real de IBM Quantum con el plan gratuito Open. Los destinos de pago (Braket SV1) siguen bloqueados."
-  pt: "Publicado com CI verde. Em seguida, a inferência em hardware real da IBM Quantum no plano gratuito Open. Os destinos pagos (Braket SV1) seguem bloqueados."
-  fr: "Publié avec une CI au vert. Prochaine étape : l’inférence sur du vrai matériel IBM Quantum avec le plan gratuit Open. Les cibles payantes (Braket SV1) restent bloquées."
-  de: "Veröffentlicht mit grüner CI. Als Nächstes: Inferenz auf echter IBM-Quantum-Hardware im kostenlosen Open-Plan. Kostenpflichtige Ziele (Braket SV1) bleiben gesperrt."
+  en: "Published with green CI. A manual GitHub Actions workflow to run inference on real IBM Quantum hardware (free Open plan) is ready; there are no hardware results yet. Paid targets (Braket SV1) stay blocked."
+  es: "Publicado con CI en verde. Ya está listo un flujo manual en GitHub Actions para correr la inferencia en hardware real de IBM Quantum (plan gratuito Open); aún no hay resultados en hardware. Los destinos de pago (Braket SV1) siguen bloqueados."
+  pt: "Publicado com CI verde. Já está pronto um fluxo manual no GitHub Actions para rodar a inferência em hardware real da IBM Quantum (plano gratuito Open); ainda não há resultados em hardware. Os destinos pagos (Braket SV1) seguem bloqueados."
+  fr: "Publié avec une CI au vert. Un workflow manuel GitHub Actions pour lancer l’inférence sur du vrai matériel IBM Quantum (plan gratuit Open) est prêt ; pas encore de résultats sur matériel. Les cibles payantes (Braket SV1) restent bloquées."
+  de: "Veröffentlicht mit grüner CI. Ein manueller GitHub-Actions-Workflow für Inferenz auf echter IBM-Quantum-Hardware (kostenloser Open-Plan) ist bereit; Hardware-Ergebnisse gibt es noch nicht. Kostenpflichtige Ziele (Braket SV1) bleiben gesperrt."
 stack: [Python, PennyLane, PyTorch, Qiskit Aer, Amazon Braket, Docker, GitHub Actions]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/qml-bench' }
