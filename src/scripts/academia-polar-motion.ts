@@ -71,7 +71,7 @@ const enReposo = (fn: () => void) => { if ('requestIdleCallback' in window) requ
 /* ---------- 1. Hero: osito polar 3D ---------- */
 
 /**
- * Funde el osito 3D sobre su póster. Al arrancar, si el hero está a la vista, saluda (una vez, dos movimientos). En
+ * Funde el osito 3D sobre su póster. Al arrancar, si el hero está a la vista, saluda con todo el cuerpo (y otra vez si lo tocan). En
  * reposo respira, parpadea cada pocos segundos y ladea la cabeza hacia el puntero (o el toque); al bajar por la página
  * mira hacia abajo, a la ruta. Bucle de rAF a ~30 cuadros por segundo solo con el hero a la vista y la pestaña activa.
  */
@@ -125,6 +125,13 @@ async function osoHero(el: HTMLElement): Promise<Cierre | null> {
   });
   const ro = new ResizeObserver(() => { medir(); pedir(); });
   const alOcultar = (e: PageTransitionEvent) => { if (!e.persisted) cerrar(); };
+  // Un toque o clic en el osito lo hace saludar otra vez (si no está saludando ya). Es un detalle decorativo.
+  const otraVez = () => {
+    if (cerrado || el.dataset.saludo === 'saludando') return;
+    tSaludo = performance.now();
+    el.dataset.saludo = 'saludando';
+    pedir();
+  };
 
   function cerrar() {
     if (cerrado) return;
@@ -135,6 +142,7 @@ async function osoHero(el: HTMLElement): Promise<Cierre | null> {
     removeEventListener('pointermove', alPuntero);
     removeEventListener('pointerdown', alPuntero);
     removeEventListener('pagehide', alOcultar);
+    canvas.removeEventListener('pointerdown', otraVez);
     document.removeEventListener('visibilitychange', pedir);
     el.classList.remove('is-3d');
     delete el.dataset.saludo;
@@ -159,6 +167,7 @@ async function osoHero(el: HTMLElement): Promise<Cierre | null> {
   addEventListener('pointermove', alPuntero, { passive: true });
   addEventListener('pointerdown', alPuntero, { passive: true });
   addEventListener('pagehide', alOcultar);
+  canvas.addEventListener('pointerdown', otraVez);
   document.addEventListener('visibilitychange', pedir);
   canvas.addEventListener('webglcontextlost', cerrar, { once: true });
   return cerrar;

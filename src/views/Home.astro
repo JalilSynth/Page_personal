@@ -62,15 +62,92 @@ const labels = {
           </span>
         </p>
       </div>
+      <!-- Evidencia arriba (plan 2026-12-13-estilo-visual-portafolio): las 4 cifras contra baseline en la primera pantalla. -->
+      <div class="hero__side">
+      <ul class="ev-mini" aria-label={t('home.evidence')}>
+        {evidence.map((e) => (
+          <li>
+            <a class="ev-mini__a" href={`${href(lang, '/projects')}#${e.id}`}>
+              <span class="ev-mini__name">{e.name}</span>
+              <span class="ev-mini__num">{e.value}</span>
+              <span class="ev-mini__metric">{e.metric}</span>
+              <span class="ev-mini__base">vs {e.base}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="hero__tools">
+        <button type="button" class="hero__pause hud" data-hero-pause data-pause={t('hero.pause')} data-play={t('hero.play')} hidden>{t('hero.pause')}</button>
+        <!-- «Ver escena» (2026-12-15): esconde los cuadros; «Mostrar todo» los regresa. Solo con la escena viva. -->
+        <button type="button" class="hero__pause hud" data-scene-view hidden>{t('hero.scene.view')}</button>
+        <button type="button" class="hero__pause hud" data-scene-back hidden>{t('hero.scene.show')}</button>
+        <!-- Controles de la escena (2026-12-13): velocidad del reloj y enfoque de cada planeta. Solo con la escena viva. -->
+        <details class="real ctl" data-hero-ctl hidden>
+          <summary class="hud">{t('hero.ctl.short')}</summary>
+          <div class="real__panel ctl__panel">
+            <!-- Ocultar desde el propio panel (2026-12-15): no hay que buscar el botón que lo abrió. -->
+            <div class="ctl__top">
+              <p class="hud ctl__title">{t('hero.ctl.title')}</p>
+              <button type="button" class="ctl__hide hud" data-ctl-hide>{t('hero.ctl.hide')}<span aria-hidden="true">×</span></button>
+            </div>
+            <div class="ctl__group" role="group" aria-labelledby="ctl-speed-h">
+              <p class="hud ctl__h" id="ctl-speed-h">{t('hero.ctl.speed')}</p>
+              <div class="ctl__row">
+                <button type="button" class="ctl__btn" data-speed="-1" aria-label={t('hero.ctl.slower')}>−</button>
+                <output class="ctl__out" data-speed-out data-fmt={t('hero.ctl.day')} aria-live="polite">{t('hero.ctl.day').replace('{n}', '10').replace('{x}', '1')}</output>
+                <button type="button" class="ctl__btn" data-speed="1" aria-label={t('hero.ctl.faster')}>+</button>
+              </div>
+              <p class="ctl__lim">{t('hero.ctl.limits')}</p>
+              <button type="button" class="ctl__reset hud" data-speed-reset>{t('hero.ctl.reset')}</button>
+            </div>
+            <label class="ctl__group">
+              <span class="hud ctl__h">{t('hero.ctl.focus')}</span>
+              <select class="ctl__sel" data-focus>
+                <option value="">{t('hero.ctl.overview')}</option>
+                <option value="sun">{t('hero.ctl.sun')}</option>
+                {Object.entries(planetNames).map(([k, v]) => <option value={k}>{v}</option>)}
+              </select>
+            </label>
+            <!-- Órbita alrededor del planeta enfocado (2026-12-14): botones como alternativa al arrastre (WCAG 2.5.7). -->
+            <div class="ctl__group" role="group" aria-labelledby="ctl-orbit-h" data-orbit-ctl hidden>
+              <p class="hud ctl__h" id="ctl-orbit-h">{t('hero.ctl.orbit')}</p>
+              <div class="ctl__pad">
+                <button type="button" class="ctl__btn" data-orbit="0,1" aria-label={t('hero.ctl.up')}>↑</button>
+                <button type="button" class="ctl__btn" data-orbit="1,0" aria-label={t('hero.ctl.left')}>←</button>
+                <button type="button" class="ctl__btn" data-orbit="-1,0" aria-label={t('hero.ctl.right')}>→</button>
+                <button type="button" class="ctl__btn" data-orbit="0,-1" aria-label={t('hero.ctl.down')}>↓</button>
+              </div>
+              <p class="ctl__lim">{t('hero.ctl.drag')}</p>
+            </div>
+          </div>
+        </details>
+      </div>
+      </div>
+      <!-- Fila de abajo (2026-12-15): el HUD y «¿Qué es real aquí?», que habla de esos datos. Así la columna de la
+           derecha queda más baja y el Sol se ve completo. -->
+      <div class="hero__base">
       <dl class="hero__hud hud">
-        <div><dt>{t('hero.hud.date')}</dt><dd><b data-r="date">{iso}</b></dd></div>
-        <div><dt>{t('hero.hud.earth')}</dt><dd><b>{earth}°</b></dd></div>
-        <div><dt>{t('hero.hud.stars')}</dt><dd><b>1.7 × 10⁹</b></dd></div>
-        <div class="live"><dt>{t('hero.hud.bodies')}</dt><dd><b data-r="bodies">—</b></dd></div>
-        <div class="live"><dt>{t('hero.hud.nearest')}</dt><dd><b data-r="nearest">—</b></dd></div>
-        <div class="live"><dt>{t('hero.hud.speed')}</dt><dd><b data-r="speed">—</b></dd></div>
-        <div class="live"><dt>{t('hero.hud.event')}</dt><dd><b data-r="event">—</b></dd></div>
-      </dl>
+          <div><dt>{t('hero.hud.date')}</dt><dd><b data-r="date">{iso}</b></dd></div>
+          <div><dt>{t('hero.hud.earth')}</dt><dd><b>{earth}°</b></dd></div>
+          <div><dt>{t('hero.hud.stars')}</dt><dd><b>1.7 × 10⁹</b></dd></div>
+          <!-- Lecturas en vivo: hero-boot.ts las inserta cuando arranca la escena (sin escena, nada de «—»). -->
+          <template data-live-hud>
+            <div class="live"><dt>{t('hero.hud.bodies')}</dt><dd><b data-r="bodies"></b></dd></div>
+            <div class="live"><dt>{t('hero.hud.nearest')}</dt><dd><b data-r="nearest"></b></dd></div>
+            <div class="live"><dt>{t('hero.hud.speed')}</dt><dd><b data-r="speed"></b></dd></div>
+            <div class="live"><dt>{t('hero.hud.event')}</dt><dd><b data-r="event"></b></dd></div>
+          </template>
+        </dl>
+        <div class="hero__tools hero__tools--info">
+          <details class="real">
+            <summary class="hud">{t('hero.real.title')}</summary>
+            <div class="real__panel">
+              <ul>{t('hero.real.items').map((i: string) => <li>{i}</li>)}</ul>
+              <p class="real__off">{t('hero.real.off')}</p>
+            </div>
+          </details>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -197,6 +274,95 @@ const labels = {
   }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text); max-width: 34rem; }
   .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+  /* Franja compacta de evidencia en el hero: 2×2 a la derecha de la placa en escritorio, debajo en móvil. */
+  .ev-mini { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  /* Compactas (2026-12-15): nombre y cifra en una línea, para que la columna no tape el Sol. */
+  .ev-mini__a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px var(--space-3); height: 100%; padding: var(--space-2) var(--space-3); background: var(--color-surface); border: 1px solid var(--color-line); color: inherit; text-decoration: none; }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .ev-mini__a { background: var(--surface-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  }
+  @media (prefers-reduced-transparency: reduce) { .ev-mini__a { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  .ev-mini__a:hover, .ev-mini__a:focus-visible { border-color: var(--color-primary); color: inherit; }
+  .ev-mini__name { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+  .ev-mini__num { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.1; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .ev-mini__metric { grid-column: 1 / -1; font-size: 0.75rem; color: var(--color-text); line-height: 1.3; }
+  .ev-mini__base { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--text-hud); color: var(--color-text-2); }
+  /* Escritorio: 2×2 a la derecha de la placa. Con movimiento reducido la escena congelada (vista de los 8
+     planetas) necesita ese lado libre (zoom.ts, freeArea): la franja baja después del HUD. */
+  @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+    .hero__inner { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); align-items: end; }
+    /* sticky abajo (2026-12-15): en pantallas bajas (1280 × 720) la columna sube hasta quedar sobre el pliegue. */
+    .hero__side { grid-column: 2; justify-self: end; width: min(100%, 30rem); position: sticky; bottom: var(--space-3); }
+    .hero__base { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__side { order: 1; max-width: 40rem; }
+    .hero__tools { justify-content: flex-start; }
+  }
+  .hero__side { display: grid; gap: var(--space-2); }
+  .hero__tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); position: relative; }
+  .hero__pause, .real summary { min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--space-3); background: var(--color-bg); border: 1px solid var(--color-line); color: var(--color-primary); cursor: pointer; }
+  .hero__pause[hidden] { display: none; }
+  /* Modo «Ver escena»: fuera la placa, la evidencia, el HUD y la pausa; los dos botones que quedan, discretos. */
+  .hero.is-scene :is(.hero__plate, .ev-mini, .hero__base, [data-hero-pause]) { display: none; }
+  .hero.is-scene .hero__tools > button, .hero.is-scene .ctl > summary { background: rgb(5 10 20 / 0.45); border-color: transparent; opacity: 0.7; transition: opacity 200ms var(--ease-out); }
+  .hero.is-scene :is(.hero__tools > button, .ctl > summary):is(:hover, :focus-visible), .hero.is-scene .ctl[open] > summary { opacity: 1; border-color: var(--color-line); }
+  .hero__pause:hover, .real summary:hover { border-color: var(--color-primary); }
+  .real summary { list-style: none; }
+  .real summary::-webkit-details-marker { display: none; }
+  .real summary::after { content: '+'; margin-left: var(--space-2); }
+  .real[open] summary::after { content: '−'; }
+  /* El panel se abre hacia arriba, encima de la escena, sin mover el resto del hero. */
+  .real:not([open]) > .real__panel { display: none; }
+  .real[hidden] { display: none; }
+  /* La etiqueta del botón es la corta (2026-12-15): el título largo va dentro del panel y los botones caben en una fila. */
+  /* Escritorio: el panel de controles se abre a la izquierda de los botones (sobre la placa), para que el planeta
+     enfocado, arriba a la derecha, siga a la vista mientras se usa. */
+  @media (min-width: 768px) { .ctl > .ctl__panel { right: calc(100% + var(--space-2)); bottom: 0; } }
+  .ctl__panel { display: grid; gap: var(--space-4); width: min(22rem, calc(100vw - 2rem)); }
+  .ctl__group { display: grid; gap: var(--space-2); }
+  .ctl__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: calc(-1 * var(--space-2)) 0 0; }
+  .ctl__title { margin: 0; color: var(--color-text-2); }
+  .ctl__hide { min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); background: transparent; color: var(--color-primary); border: 1px solid var(--color-line); cursor: pointer; }
+  .ctl__hide span { font-size: 1.25rem; line-height: 1; }
+  .ctl__hide:hover { border-color: var(--color-primary); }
+  .ctl__h { margin: 0; color: var(--color-accent); }
+  .ctl__row { display: flex; align-items: center; gap: var(--space-2); }
+  .ctl__btn { min-width: 44px; min-height: 44px; font-size: 1.25rem; background: var(--color-bg); color: var(--color-primary); border: 1px solid var(--color-line-strong); cursor: pointer; }
+  .ctl__btn:disabled { color: var(--color-text-2); border-color: var(--color-line); cursor: not-allowed; }
+  .ctl__btn:not(:disabled):hover, .ctl__reset:hover { border-color: var(--color-primary); }
+  .ctl__out { flex: 1; text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .ctl__lim { margin: 0; font-size: 0.8125rem; color: var(--color-text-2); }
+  .ctl__reset { justify-self: start; min-height: 44px; padding: 0 var(--space-3); background: transparent; color: var(--color-primary); border: 1px solid var(--color-line); cursor: pointer; }
+  .ctl__group[hidden] { display: none; }
+  .ctl__pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-areas: '. u .' 'l . r' '. d .'; gap: var(--space-1); }
+  .ctl__pad [data-orbit='0,1'] { grid-area: u; }
+  .ctl__pad [data-orbit='1,0'] { grid-area: l; }
+  .ctl__pad [data-orbit='-1,0'] { grid-area: r; }
+  .ctl__pad [data-orbit='0,-1'] { grid-area: d; }
+  /* Con un planeta enfocado, el gesto horizontal del dedo gira la cámara; el vertical sigue siendo scroll. */
+  .hero.is-focused { touch-action: pan-y; }
+  .ctl__sel { min-height: 44px; padding: 0 var(--space-3); background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-line-strong); font: inherit; }
+  .real__panel { position: absolute; right: 0; bottom: calc(100% + var(--space-2)); width: min(32rem, calc(100vw - 2rem)); padding: var(--space-4) var(--space-6); background: var(--color-surface); border: 1px solid var(--color-line-strong); font-size: 0.875rem; color: var(--color-text); z-index: 2; }
+  .real__panel ul { margin: 0; padding-left: var(--space-4); display: grid; gap: var(--space-2); }
+  .real__off { margin: var(--space-3) 0 0; color: var(--color-text-2); }
+  /* Móvil: los controles de la escena van sobre la esquina inferior de la franja del canvas (440 px), donde se ve
+     la escena sin hacer scroll (con scroll empieza el alejamiento y el enfoque se suelta). */
+  @media (max-width: 767px) {
+    /* Pegados a la izquierda (2026-12-15): si no caben en una fila, la segunda no cae sobre el Sol. */
+    .hero__tools:not(.hero__tools--info) { position: absolute; top: var(--space-3); right: var(--space-4); left: var(--space-4); justify-content: flex-start; }
+    /* «Ver escena»: sin cuadros, la capa del texto ocupa el hero para que los botones sigan arriba de la franja. */
+    .hero.is-scene .hero__inner { align-self: stretch; }
+  }
+  @media (max-width: 767px) { .real__panel { right: auto; left: 0; position: fixed; left: 1rem; right: 1rem; width: auto; bottom: 1rem; } }
+  .hero__base { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-2); }
+  .hero__base .hero__hud { flex: 1 1 24rem; min-width: 0; }
+  .hero__tools--info { margin-left: auto; flex: none; }
+  /* Vista congelada: busca sitio a la derecha del texto (zoom.ts, freeArea), así que la fila de abajo no se estira. */
+  @media (prefers-reduced-motion: reduce) {
+    .hero__base { justify-self: start; max-width: 40rem; }
+    .hero__tools--info { margin-left: 0; }
+  }
   .hero__hud { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); background: var(--color-bg); padding: var(--space-2) var(--space-3); justify-self: start; border: 1px solid var(--color-line); }
   .hero__hud div { display: flex; gap: var(--space-2); }
   .hero__hud dd { margin: 0; }
@@ -215,7 +381,8 @@ const labels = {
   /* Franja de evidencia: cifra grande, qué mide y el mejor baseline al lado. */
   .ev-lead { margin: 0; }
   .ev { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
-  @media (min-width: 768px) { .ev { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 768px) { .ev { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ev { grid-template-columns: repeat(4, 1fr); } }
   .ev__a { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); height: 100%; color: inherit; text-decoration: none; }
   .ev__a:hover { color: inherit; }
   .ev__a .hud { color: var(--color-accent); }

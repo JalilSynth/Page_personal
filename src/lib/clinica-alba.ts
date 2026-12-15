@@ -37,14 +37,14 @@ export const specialtyOf = (slug: string) => specialties.find((s) => s.slug === 
 
 /**
  * Espacios de la clínica para el recorrido de la portada. Hoy cada uno es una ilustración hecha por código
- * (`spaceSvg(slug)`); cuando haya fotos propias (sin personas identificables), basta con poner `photo`
+ * (`spaceSvg(slug)`); hoy `photo` es la captura renderizada de su maqueta 3D (tools/blender/clinica-alba.py); con fotos propias (sin personas identificables), basta con cambiar `photo`
  * (ruta absoluta en /public) y `photoAlt` y la página usa un <img> en lugar de la ilustración.
  */
 export interface Space { slug: 'recepcion' | 'consultorio' | 'sala-de-espera'; name: string; caption: string; photo?: string; photoAlt?: string }
 export const spaces: Space[] = [
-  { slug: 'recepcion', name: 'Recepción', caption: 'Un mostrador despejado, luz natural y alguien que te recibe sin prisa para confirmar tu cita.' },
-  { slug: 'consultorio', name: 'Consultorio', caption: 'Un espacio privado y ordenado, con tiempo para platicar y hacer todas tus preguntas.' },
-  { slug: 'sala-de-espera', name: 'Sala de espera', caption: 'Asientos cómodos, plantas y un ambiente tranquilo mientras llega tu turno.' },
+  { slug: 'recepcion', name: 'Recepción', caption: 'Un mostrador despejado, luz natural y alguien que te recibe sin prisa para confirmar tu cita.', photo: '/samples/clinica-alba/v1/recepcion-520.webp', photoAlt: 'Recepción en maqueta 3D: mostrador de madera con cubierta blanca, ventana amplia, banca y plantas.' },
+  { slug: 'consultorio', name: 'Consultorio', caption: 'Un espacio privado y ordenado, con tiempo para platicar y hacer todas tus preguntas.', photo: '/samples/clinica-alba/v1/consultorio-520.webp', photoAlt: 'Consultorio en maqueta 3D: escritorio con dos sillas, camilla, mueble con lavabo y ventana.' },
+  { slug: 'sala-de-espera', name: 'Sala de espera', caption: 'Asientos cómodos, plantas y un ambiente tranquilo mientras llega tu turno.', photo: '/samples/clinica-alba/v1/sala-de-espera-520.webp', photoAlt: 'Sala de espera en maqueta 3D: sillas tapizadas en verde azulado, mesa de centro, cuadros, reloj y plantas.' },
 ];
 
 export const mxn = (n: number) => `$${n.toLocaleString('es-MX')} MXN`;

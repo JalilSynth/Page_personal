@@ -1,7 +1,7 @@
-order: 8
+order: 7
 featured: false
 status: active
-kind: agents
+kind: mcp
 title: Brave Connector
 tagline:
   en: "Open-source MCP server that lets Claude fill job applications in your own browser, with safety locks written in code, not in a prompt."

@@ -5,6 +5,7 @@
  */
 import { clampQty, countText, fillLevel, matches, mxn, orderCount, orderTotal, type Cart } from '../lib/cafecito-riquito-logic';
 import { initCafecito3d } from './cafecito-3d';
+import { initVisorDialog } from './visor3d-dialog';
 
 const live = document.querySelector<HTMLElement>('[data-live]');
 const say = (m: string) => { if (live) live.textContent = m; };
@@ -124,3 +125,6 @@ if (wisps.length && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle('is-on', e.isIntersecting); });
   wisps.forEach((w) => { w.classList.add('is-io'); io.observe(w); });
 }
+
+/* ---- «Ver en 3D»: visor del modelo de Blender de cada producto ---- */
+initVisorDialog();

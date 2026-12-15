@@ -1,0 +1,161 @@
+---
+/**
+ * Explicación interactiva de Lever (plan 2026-12-13-estilo-visual-portafolio), al estilo de los ensayos
+ * interactivos: un DAG con confusor, mediador y colisionador; el visitante elige qué controlar y ve el efecto
+ * estimado contra el real. Las 8 estimaciones se calculan en el build (src/lib/lever-explainer.ts); el script
+ * solo las busca. Sin JS se ve «controlar por todo» con las casillas desactivadas.
+ */
+import { CONTROLS, TRUE_EFFECT, allEstimates, type Control } from '../lib/lever-explainer';
+import { leverText } from '../i18n/lever';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = leverText[lang];
+const est = allEstimates();
+const comma = !(lang === 'en' || lang === 'es');
+const fmt = (v: number) => { const s = v.toFixed(2).replace('-', '−'); return comma ? s.replace('.', ',') : s; };
+const initial: Control[] = ['C', 'M', 'K'];
+const key = (cs: readonly Control[]) => cs.join('') || 'none';
+const verdict = (cs: readonly Control[]) =>
+  cs.includes('K') ? L.verdict.collider : cs.includes('M') ? L.verdict.mediator : cs.includes('C') ? L.verdict.ok : L.verdict.none;
+const v0 = est[key(initial)]!;
+// Recta numérica de −1 a 1.5
+const X0 = 20, X1 = 420, LO = -1, HI = 1.5;
+const sx = (v: number) => X0 + ((Math.min(HI, Math.max(LO, v)) - LO) / (HI - LO)) * (X1 - X0);
+const ticks = [-1, -0.5, 0, 0.5, 1, 1.5];
+const N = { C: [220, 26], T: [70, 110], M: [220, 110], Y: [370, 110], K: [220, 196] } as const;
+const W = 128, H = 30;
+// aristas: de borde a borde (aprox.) para que la punta de flecha quede visible
+const edge = (a: keyof typeof N, b: keyof typeof N) => {
+  const [x1, y1] = N[a], [x2, y2] = N[b];
+  const dx = x2 - x1, dy = y2 - y1;
+  const tA = Math.min(Math.abs((W / 2 + 2) / (dx || 1e-9)), Math.abs((H / 2 + 2) / (dy || 1e-9)));
+  const tB = Math.min(Math.abs((W / 2 + 6) / (dx || 1e-9)), Math.abs((H / 2 + 6) / (dy || 1e-9)));
+  return { x1: x1 + dx * tA, y1: y1 + dy * tA, x2: x2 - dx * tB, y2: y2 - dy * tB };
+};
+const edges = [edge('C', 'T'), edge('C', 'Y'), edge('T', 'M'), edge('M', 'Y'), edge('T', 'K'), edge('Y', 'K')];
+---
+<section class="lx plate" id="lever-explora" aria-labelledby="lx-h" data-lever data-est={JSON.stringify(est)} data-truth={TRUE_EFFECT} data-comma={comma ? '1' : ''}
+  data-verdicts={JSON.stringify(L.verdict)}>
+  <p class="hud lx__eyebrow">{L.eyebrow}</p>
+  <h2 id="lx-h" class="lx__title">{L.title}</h2>
+  <p class="lx__lead">{L.lead}</p>
+  <div class="lx__grid">
+    <svg class="lx__dag" viewBox="0 0 440 220" role="img" aria-label={L.dag}>
+      <defs>
+        <marker id="lx-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="lx__tip" />
+        </marker>
+      </defs>
+      {edges.map((e) => <line class="lx__edge" x1={e.x1.toFixed(1)} y1={e.y1.toFixed(1)} x2={e.x2.toFixed(1)} y2={e.y2.toFixed(1)} marker-end="url(#lx-arrow)" />)}
+      <path class="lx__edge" d={`M ${N.T[0] + 30} ${N.T[1] + 16} Q 220 168 ${N.Y[0] - 34} ${N.Y[1] + 20}`} fill="none" marker-end="url(#lx-arrow)" />
+      {(Object.keys(N) as (keyof typeof N)[]).map((k) => (
+        <g class:list={['lx__node', `lx__node--${k}`, { 'is-ctl': (initial as string[]).includes(k) }]} data-node={k}>
+          <rect x={N[k][0] - W / 2} y={N[k][1] - H / 2} width={W} height={H} />
+          <text x={N[k][0]} y={N[k][1] + 4} text-anchor="middle">{L.nodes[k]}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="lx__ctl">
+      <fieldset disabled data-lx-fields>
+        <legend class="hud">{L.legend}</legend>
+        {CONTROLS.map((c) => (
+          <label class="lx__opt">
+            <input type="checkbox" value={c} checked={initial.includes(c)} />
+            <span><b>{L.nodes[c]}</b> <span class="lx__role">{L.roles[c]}</span></span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="lx__out" aria-live="polite">
+        <p class="lx__nums">
+          <span><span class="hud">{L.est}</span> <b class="lx__est" data-lx-est>{fmt(v0)}</b></span>
+          <span><span class="hud">{L.truth}</span> <b>{fmt(TRUE_EFFECT)}</b></span>
+          <span><span class="hud">{L.err}</span> <b data-lx-err>{fmt(Math.abs(v0 - TRUE_EFFECT))}</b></span>
+        </p>
+        <p class="lx__verdict" data-lx-verdict data-ok={key(initial) === 'C' ? '1' : ''}>{verdict(initial)}</p>
+      </div>
+      <svg class="lx__line" viewBox="0 0 440 48" aria-hidden="true">
+        <line class="lx__axis" x1={X0} x2={X1} y1="20" y2="20" />
+        {ticks.map((t) => <g><line class="lx__axis" x1={sx(t)} x2={sx(t)} y1="16" y2="24" /><text x={sx(t)} y="42" text-anchor="middle">{fmt(t)}</text></g>)}
+        <line class="lx__gap" data-lx-gap x1={sx(TRUE_EFFECT)} x2={sx(v0)} y1="20" y2="20" />
+        <line class="lx__truth" x1={sx(TRUE_EFFECT)} x2={sx(TRUE_EFFECT)} y1="6" y2="34" />
+        <circle class="lx__dot" data-lx-dot cx={sx(v0)} cy="20" r="6" />
+      </svg>
+    </div>
+  </div>
+  <p class="lx__note">{L.note}</p>
+  <p class="lx__bench">{L.bench} <a href="https://github.com/JalilSynth/lever-causal-agent" rel="noopener">{L.repo} <span aria-hidden="true">↗</span></a></p>
+</section>
+
+<script>
+  const X0 = 20, X1 = 420, LO = -1, HI = 1.5;
+  const sx = (v: number) => X0 + ((Math.min(HI, Math.max(LO, v)) - LO) / (HI - LO)) * (X1 - X0);
+  for (const root of document.querySelectorAll<HTMLElement>('[data-lever]')) {
+    const est = JSON.parse(root.dataset.est ?? '{}') as Record<string, number>;
+    const verdicts = JSON.parse(root.dataset.verdicts ?? '{}') as Record<string, string>;
+    const truth = Number(root.dataset.truth);
+    const comma = root.dataset.comma === '1';
+    const fmt = (v: number) => { const s = v.toFixed(2).replace('-', '−'); return comma ? s.replace('.', ',') : s; };
+    const fields = root.querySelector<HTMLFieldSetElement>('[data-lx-fields]')!;
+    const boxes = [...fields.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+    const $ = (s: string) => root.querySelector<SVGElement & HTMLElement>(s)!;
+    const update = () => {
+      const cs = boxes.filter((b) => b.checked).map((b) => b.value);
+      const v = est[cs.join('') || 'none']!;
+      $('[data-lx-est]').textContent = fmt(v);
+      $('[data-lx-err]').textContent = fmt(Math.abs(v - truth));
+      const verdict = cs.includes('K') ? verdicts.collider : cs.includes('M') ? verdicts.mediator : cs.includes('C') ? verdicts.ok : verdicts.none;
+      const vEl = $('[data-lx-verdict]');
+      vEl.textContent = verdict ?? '';
+      vEl.dataset.ok = cs.length === 1 && cs[0] === 'C' ? '1' : '';
+      $('[data-lx-dot]').setAttribute('cx', sx(v).toFixed(1));
+      $('[data-lx-gap]').setAttribute('x2', sx(v).toFixed(1));
+      for (const g of root.querySelectorAll<SVGGElement>('[data-node]')) g.classList.toggle('is-ctl', cs.includes(g.dataset.node!));
+    };
+    fields.disabled = false;
+    fields.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  .lx { padding: var(--space-8) var(--space-6); }
+  @media (min-width: 900px) { .lx { padding: var(--space-12) var(--space-8); } }
+  .lx__eyebrow { margin: 0; color: var(--color-accent); }
+  .lx__title { margin-top: var(--space-2); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); }
+  .lx__lead { margin-top: var(--space-3); max-width: var(--measure); color: var(--color-text-2); }
+  .lx__grid { display: grid; gap: var(--space-8); margin-top: var(--space-8); align-items: start; }
+  @media (min-width: 900px) { .lx__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .lx__dag { width: 100%; height: auto; display: block; }
+  .lx__edge { stroke: var(--color-line-strong); stroke-width: 1.5; }
+  .lx__tip { fill: var(--color-line-strong); }
+  .lx__node rect { fill: var(--color-bg); stroke: var(--color-line-strong); stroke-width: 1.5; transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out); }
+  .lx__node text { fill: var(--color-text); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; }
+  .lx__node--T rect, .lx__node--Y rect { stroke: var(--color-primary); }
+  .lx__node.is-ctl rect { fill: var(--color-surface-2); stroke: var(--color-accent); stroke-dasharray: 4 3; }
+  @media (prefers-reduced-motion: reduce) { .lx__node rect { transition: none; } }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  fieldset[disabled] { opacity: 0.75; }
+  legend { margin-bottom: var(--space-2); padding: 0; }
+  .lx__opt { display: flex; gap: var(--space-3); align-items: flex-start; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); cursor: pointer; }
+  .lx__opt:has(input:checked) { border-color: var(--color-accent); }
+  .lx__opt input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--color-accent); flex: none; }
+  .lx__role { display: block; font-size: 0.8125rem; color: var(--color-text-2); }
+  .lx__out { margin-top: var(--space-6); }
+  .lx__nums { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; align-items: baseline; }
+  .lx__nums .hud { margin-right: var(--space-1); }
+  .lx__nums b { font-family: var(--font-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  .lx__est { color: var(--color-primary); }
+  .lx__verdict { margin: var(--space-3) 0 0; padding-left: var(--space-3); border-left: 2px solid var(--color-error); font-weight: 600; }
+  .lx__verdict[data-ok='1'] { border-left-color: var(--color-success); }
+  .lx__line { width: 100%; height: auto; display: block; margin-top: var(--space-4); overflow: visible; }
+  .lx__line text { fill: var(--color-text-2); font-family: var(--font-mono); font-size: 11px; }
+  .lx__axis { stroke: var(--color-line-strong); stroke-width: 1; }
+  .lx__truth { stroke: var(--color-success); stroke-width: 2; }
+  .lx__gap { stroke: var(--color-primary); stroke-width: 3; opacity: 0.5; }
+  .lx__dot { fill: var(--color-primary); stroke: var(--color-bg); stroke-width: 2; }
+  .lx__note { margin-top: var(--space-8); font-size: 0.875rem; color: var(--color-text-2); }
+  .lx__bench { margin-top: var(--space-2); font-size: 0.875rem; }
+  .lx__bench a { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; margin-left: var(--space-2); }
+</style>

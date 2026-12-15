@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CaseStudy from '../components/CaseStudy.astro';
+import LeverExplainer from '../components/LeverExplainer.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -13,7 +14,7 @@ const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.da
 // Casos de estudio: los que tienen evidencia medida contra un baseline (plan 2026-12-13-portafolio-nivel-2).
 const cases = all.filter((p) => p.data.evidence);
 const rest = all.filter((p) => !p.data.evidence);
-const KINDS = ['agents', 'ml', 'physics', 'web', 'content'] as const;
+const KINDS = ['agents', 'mcp', 'ml', 'physics', 'web', 'content'] as const;
 const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
 ---
 <Base lang={lang} title={t('projects.title')} description={pageDescription(lang, 'projects')}>
@@ -30,6 +31,9 @@ const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
         {cases.map((p, i) => <li><CaseStudy p={p} lang={lang} index={i + 1} /></li>)}
       </ol>
     </section>
+
+    <!-- Explicación interactiva de Lever (plan 2026-12-13-estilo-visual-portafolio). -->
+    <div class="block"><LeverExplainer lang={lang} /></div>
 
     <section class="block" aria-labelledby="more-h">
       <div class="head">

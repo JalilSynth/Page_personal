@@ -3,14 +3,16 @@
  * lo pesado (three.js) es un chunk aparte que solo se pide después de `load` y de un momento ocioso.
  *
  * - Hero: jarrón que sube y gira en el torno con el scroll (canvas encima de la ilustración SVG).
- * - Ficha del jarrón: visor 360° que se gira arrastrando o con las flechas.
+ * - Fichas de cerámica: visor 3D del modelo de Blender (girar, inclinar, acercar y alejar).
  * - «Agregar al carrito»: la miniatura vuela al carrito (FLIP con un clon; transform y opacity).
  * - Textiles: el patrón de telar se dibuja con stroke-dashoffset al entrar en pantalla, una vez.
  *
  * Con prefers-reduced-motion o sin WebGL2 no se pide el chunk 3D y queda la ilustración estática.
  * Sin JS todo se ve en su estado final: nada espera a este archivo para mostrarse.
  */
-import { dragToAngle, heroProgress, keyStep, riseAt, spinAt, toDegrees } from '../lib/tierra-alta-pot';
+import { heroProgress, riseAt, spinAt } from '../lib/tierra-alta-pot';
+import { ORBIT, atZoomLimit, clampOrbit, describe, keyOrbit, pinchFactor, rotateBy, wheelFactor, zoomBy, type Orbit } from '../lib/tierra-alta-orbit';
+import type { Visor } from '../scene/tierra-alta-visor';
 import type { PotScene } from '../scene/tierra-alta-pot';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -90,6 +92,9 @@ function initHero(art: HTMLElement): void {
     };
     const m = await mount(art, { mode: 'hero' }, stop);
     if (!m) return;
+    // Que aparezca ya con la textura del barro (si tarda más de 2.5 s, entra liso y la textura llega después).
+    await Promise.race([m.scene.ready, new Promise((r) => setTimeout(r, 2500))]);
+    if (!m.canvas.isConnected) return; // se desmontó mientras tanto
     const measure = () => { bottom = hero.getBoundingClientRect().bottom + scrollY; };
     const frame = () => {
       raf = 0;
@@ -114,68 +119,148 @@ function initHero(art: HTMLElement): void {
   });
 }
 
-/** Ficha: visor 360° (role=slider). Arrastre con pointer events y flechas del teclado. */
+/** Antes de esto no se arranca la GPU (con GPU por software compite con el primer render; ver cafecito). */
+const GPU_AFTER_MS = 1300;
+/** Equipos con poca memoria o con ahorro de datos: se quedan con la ilustración. */
+const lite = () => {
+  const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  return (n.deviceMemory !== undefined && n.deviceMemory <= 2) || !!n.connection?.saveData;
+};
+
+/**
+ * Ficha de cerámica: visor 3D del modelo de Blender. Arrastrar gira e inclina (en táctil, el arrastre vertical
+ * sigue desplazando la página), rueda o pellizco acercan y alejan, y hay botones y teclado (flechas, + −, Inicio).
+ * No hay movimiento que no pida el usuario, así que también corre con reduced-motion (sin fundidos).
+ */
 function initViewer(art: HTMLElement): void {
+  if (lite()) return;
   const name = art.dataset.name || 'la pieza';
+  const slug = art.dataset.model!;
   afterLoadIdle(async () => {
+    const wait = GPU_AFTER_MS - performance.now();
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    const canvas = document.createElement('canvas');
+    canvas.className = 'visor3d__canvas';
+    const context = webgl2(canvas);
+    if (!context) return;
     const wrap = document.createElement('div');
-    wrap.className = 'spin360';
-    let angle = 0, raf = 0, drag: { id: number; x: number } | null = null;
-    const hint = document.createElement('p');
-    hint.className = 'spin360__hint';
-    hint.textContent = 'Arrastra la pieza o usa las flechas ← → para girarla.';
-    const stop = () => {
-      if (raf) cancelAnimationFrame(raf);
-      wrap.remove();
-      hint.remove();
-      art.classList.remove('is-3d');
-    };
-    art.append(wrap);
-    const m = await mount(wrap, { mode: 'visor', background: art.dataset.bg }, stop);
-    if (!m) { wrap.remove(); return; }
-    const sync = () => {
-      const d = toDegrees(angle);
-      wrap.setAttribute('aria-valuenow', String(d));
-      wrap.setAttribute('aria-valuetext', `Girado ${d} grados`);
-    };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!document.hidden) m.scene.draw(1, angle); }); };
+    wrap.className = 'visor3d';
     wrap.tabIndex = 0;
-    wrap.setAttribute('role', 'slider');
-    wrap.setAttribute('aria-label', `Vista 360° de ${name}: arrastra o usa las flechas izquierda y derecha para girarla`);
-    wrap.setAttribute('aria-valuemin', '0');
-    wrap.setAttribute('aria-valuemax', '359');
-    sync();
+    wrap.setAttribute('role', 'application');
+    wrap.setAttribute('aria-roledescription', 'visor 3D');
+    wrap.setAttribute('aria-label', `Modelo 3D de ${name}`);
+    const help = document.createElement('p');
+    help.className = 'visor3d__hint';
+    help.id = `visor-${slug}-ayuda`;
+    help.textContent = 'Arrastra para girar la pieza; usa la rueda, el pellizco o los botones para acercar y alejar. Con teclado: flechas para girar, + y − para el zoom, Inicio para volver.';
+    wrap.setAttribute('aria-describedby', help.id);
+    const status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('aria-live', 'polite');
+    const bar = document.createElement('div');
+    bar.className = 'visor3d__bar';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', 'Controles del modelo 3D');
+    const button = (label: string, text: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'visor3d__btn';
+      b.setAttribute('aria-label', label);
+      b.textContent = text;
+      bar.append(b);
+      return b;
+    };
+    const bIn = button('Acercar', '+'), bOut = button('Alejar', '−'), bHome = button('Restablecer vista', '⟲');
+    wrap.append(canvas);
+    art.append(wrap, bar);
+
+    let visor: Visor;
+    try {
+      const { createVisor } = await import('../scene/tierra-alta-visor');
+      visor = await createVisor({ canvas, context, slug, dpr: dprCap(), background: art.dataset.bg || '#efe0cb' });
+    } catch {
+      wrap.remove();
+      bar.remove();
+      return;
+    }
+    let orbit: Orbit = { ...ORBIT.home }, raf = 0, said = 0;
+    const draw = () => { raf = 0; if (!document.hidden) visor.draw(orbit); };
+    const set = (o: Orbit, announce = false) => {
+      orbit = clampOrbit(o);
+      if (!raf) raf = requestAnimationFrame(draw);
+      art.dataset.orbit = `${orbit.theta.toFixed(3)},${orbit.phi.toFixed(3)},${orbit.zoom.toFixed(3)}`;
+      if (announce) { clearTimeout(said); said = window.setTimeout(() => { status.textContent = describe(orbit); }, 250); }
+    };
+
+    // arrastre (1 dedo o mouse) y pellizco (2 dedos)
+    const pts = new Map<number, { x: number; y: number }>();
+    let pinch = 0;
+    const gap = () => { const [a, b] = [...pts.values()]; return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0; };
     wrap.addEventListener('pointerdown', (e) => {
-      drag = { id: e.pointerId, x: e.clientX };
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       wrap.setPointerCapture(e.pointerId);
       wrap.classList.add('is-drag');
+      if (pts.size === 2) pinch = gap();
     });
     wrap.addEventListener('pointermove', (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      angle += dragToAngle(e.clientX - drag.x, wrap.clientWidth);
-      drag.x = e.clientX;
-      sync();
-      queue();
+      const p = pts.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX;
+      p.y = e.clientY;
+      if (pts.size >= 2) {
+        const g = gap();
+        if (pinch && g) set(zoomBy(orbit, pinchFactor(pinch, g)), true);
+        pinch = g;
+      } else {
+        // en táctil el arrastre vertical es de la página (touch-action: pan-y): solo se gira
+        set(rotateBy(orbit, dx, e.pointerType === 'touch' ? 0 : dy, wrap.clientWidth, wrap.clientHeight));
+      }
     });
     const end = (e: PointerEvent) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      drag = null;
-      wrap.classList.remove('is-drag');
+      if (!pts.delete(e.pointerId)) return;
+      if (pts.size < 2) pinch = 0;
+      if (!pts.size) { wrap.classList.remove('is-drag'); status.textContent = describe(orbit); }
       if (wrap.hasPointerCapture(e.pointerId)) wrap.releasePointerCapture(e.pointerId);
     };
     wrap.addEventListener('pointerup', end);
     wrap.addEventListener('pointercancel', end);
-    wrap.addEventListener('keydown', (e) => {
-      const step = e.key === 'Home' ? -angle : keyStep(e.key, e.shiftKey);
-      if (!step) return;
+    wrap.addEventListener('wheel', (e) => {
+      const f = wheelFactor(e.deltaY, e.deltaMode);
+      if (atZoomLimit(orbit, f)) return; // en el tope, la rueda vuelve a desplazar la página
       e.preventDefault();
-      angle += step;
-      sync();
-      queue();
+      set(zoomBy(orbit, f), true);
+    }, { passive: false });
+    wrap.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const next = keyOrbit(orbit, e.key, e.shiftKey);
+      if (!next) return;
+      e.preventDefault();
+      set(next, true);
     });
-    new ResizeObserver(() => m.scene.resize()).observe(wrap);
-    m.scene.resize();
-    art.after(hint);
+    bIn.addEventListener('click', () => set(zoomBy(orbit, 1 / ORBIT.keyZoom), true));
+    bOut.addEventListener('click', () => set(zoomBy(orbit, ORBIT.keyZoom), true));
+    bHome.addEventListener('click', () => set({ ...ORBIT.home }, true));
+
+    const ro = new ResizeObserver(() => { visor.resize(); set(orbit); });
+    ro.observe(wrap);
+    const teardown = () => {
+      ro.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      visor.dispose();
+      wrap.remove();
+      bar.remove();
+      help.remove();
+      status.remove();
+      art.classList.remove('is-3d');
+      delete art.dataset.orbit;
+    };
+    addEventListener('pagehide', (e) => { if (!e.persisted) teardown(); }, { once: true });
+    canvas.addEventListener('webglcontextlost', teardown, { once: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) set(orbit); });
+    visor.resize();
+    set(orbit);
+    art.after(help, status);
     requestAnimationFrame(() => art.classList.add('is-3d'));
   });
 }
@@ -187,7 +272,7 @@ function initViewer(art: HTMLElement): void {
  */
 export function fly(btn: HTMLElement): void {
   if (reduce.matches || !('animate' in Element.prototype)) return;
-  const src = btn.closest('article')?.querySelector<SVGElement>('.art svg');
+  const src = btn.closest('article')?.querySelector<HTMLElement>('.art img, .art svg');
   const badge = document.querySelector<HTMLElement>('.ta-cartlink [data-cart-count]');
   if (!src || !badge) return;
   const a = src.getBoundingClientRect(), b = badge.getBoundingClientRect();
@@ -195,7 +280,8 @@ export function fly(btn: HTMLElement): void {
   const el = document.createElement('div');
   el.className = 'ta-fly';
   el.setAttribute('aria-hidden', 'true');
-  const clone = src.cloneNode(true) as SVGElement;
+  const clone = src.cloneNode(true) as HTMLElement;
+  clone.removeAttribute('loading');
   clone.removeAttribute('role');
   clone.removeAttribute('aria-label');
   el.append(clone);
@@ -237,7 +323,7 @@ function initWeave(svg: SVGSVGElement): void {
 export function initMotion(): void {
   const hero = document.querySelector<HTMLElement>('[data-hero-pot]');
   if (hero) initHero(hero);
-  const viewer = document.querySelector<HTMLElement>('[data-spin360]');
+  const viewer = document.querySelector<HTMLElement>('[data-model]');
   if (viewer) initViewer(viewer);
   document.querySelectorAll<SVGSVGElement>('svg.weave').forEach(initWeave);
 }

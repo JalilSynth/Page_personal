@@ -1,0 +1,12 @@
+---
+/** Foto de catálogo de una pieza: render de Blender de su modelo 3D, en AVIF con WebP de respaldo. */
+import { photoUrl, type Product } from '../../lib/tierra-alta';
+interface Props { p: Pick<Product, 'slug' | 'name'>; sizes: string; eager?: boolean }
+const { p, sizes, eager = false } = Astro.props;
+const set = (ext: 'webp' | 'avif') => `${photoUrl(p.slug, 400, ext)} 400w, ${photoUrl(p.slug, 800, ext)} 800w`;
+---
+<picture>
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <img src={photoUrl(p.slug, 800)} srcset={set('webp')} sizes={sizes} width="800" height="800" alt={`Foto de ${p.name}`}
+    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? 'sync' : 'async'} />
+</picture>

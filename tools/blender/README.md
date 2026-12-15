@@ -76,19 +76,9 @@ node tools/blender/stills.mjs --in referencias/ultraviola/v1 --out public/sample
 El provisional (`tools/blender/ultraviola.py`, barridos simples, 18.8k triángulos, 134 KB) se queda como
 referencia; sus archivos `v0` ya no los usa la página.
 
-# Osito de Academia Polar (modelo, pelo y póster hechos por código)
+# Osito de Academia Polar
 
-## Regenerar
-```sh
-# 1) Blender 5.3 sin interfaz: modelo en piezas (cuerpo, brazo, cabeza, ojos, rasgos, bufanda, birrete), texturas de
-#    pelo (numpy), póster y vista previa del saludo con Cycles
-"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P tools/blender/academia-polar-oso.py -- --out referencias/academia-polar/oso-v1 --samples 64
-# 2) Geometría cuantizada sin meshopt (la lee src/lib/glb-mini.ts)
-node tools/gltf/pack-mesh.mjs --in referencias/academia-polar/oso-v1/model.glb --out public/models/academia-polar/v1/oso.glb --meshopt no --qpos 12 --qnor 8 --quv 12
-# 3) Texturas a WebP y póster a AVIF/WebP (400 y 600 px) con la sombra de contacto
-node tools/blender/academia-polar-oso.mjs --in referencias/academia-polar/oso-v1
-```
-Resultado (2026-12-12): ≈11 000 caras, `oso.glb` 242 KB, texturas 59 KB, póster AVIF 9.7/15.2 KB. Vista previa del saludo: `referencias/academia-polar/oso-v1/preview-saludo.png`. Ficha: `docs/features/2026-12-12-academia-polar-oso.md`.
+Desde el 2026-12-13 ya no sale de Blender: el modelo es por código (SDF + surface nets en el navegador, `src/lib/academia-polar-modelo.ts`) y el póster se captura de la misma escena con `tools/academia-polar-oso/capturar.mjs`. El script de Blender anterior está en el historial de git (ficha `docs/features/2026-12-12-academia-polar-oso.md`).
 
 # Cafecito riquito v1 (taza, platón y cuernito)
 
@@ -110,3 +100,26 @@ node tools/blender/cafecito-textures.mjs --in referencias/cafecito/v1 --out publ
   del final, y `preview-cro.png` (primer plano del cuernito).
 - Empaque sin meshopt (`--no-meshopt`): el GLB pesa más pero la página no carga el decodificador (~7.5 KB gz de JS).
   Resultado: GLB 281.7 KB + WebP 72.9 KB (`cup` 17.0, `plate` 22.0, `croissant` 6.4, `croissant-n` 27.5) = 354.6 KB.
+
+# Tierra Alta: las 12 piezas del catálogo (visor 3D de las fichas)
+
+```
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/tierra-alta.py -- --out referencias/tierra-alta/v1
+for s in jarron-ceniza cuenco-maiz plato-sol-bajo jarra-olivo taza-barro-par canasta-palma charola-carrizo \\
+         mantel-surco camino-trama rebozo-alba tapete-rombos funda-aurora; do
+  node tools/gltf/pack-mesh.mjs --in referencias/tierra-alta/v1/$s.glb --out public/models/tierra-alta/v1/$s.glb --qnor 10 --quv 12
+done
+node tools/blender/tierra-alta-textures.mjs --in referencias/tierra-alta/v1 --out public/models/tierra-alta/v1
+```
+
+- Sin Blender instalado sirve el módulo de pip (`pip install bpy==5.3.1`, Python 3.13): `python tools/blender/tierra-alta.py -- --out ...`.
+- Perfiles de torno con grosor real (pie, pared, labio redondeado, interior, fondo), asas barridas (superelipse) y pico de la jarra deformando la boca. 10–16k triángulos por pieza.
+- Texturas con numpy en el espacio UV: color, normales (anillos del torno, bruñido, esgrafiado hundido) y rugosidad (bruñido vs. engobe mate vs. vidriado brillante). `--no-render` omite los renders de revisión (`<slug>-preview.png`, Cycles).
+- Cestería: mismo torno con texturas de rollo en espiral (canasta) y de estacas con tiras (charola).
+- Textiles: simulación de tela (`simulate`, en metros) sobre una mesa o una vara (malla «prop», madera lisa en la web), grosor con solidify y flecos como hilos; tapete y cojín sin simulación. La trama va en un mapa de normales que se repite: el script imprime cuántas veces (`repetir la trama`) y eso va en `LOOK` de `src/lib/tierra-alta-orbit.ts`.
+- Fotos de catálogo: `--no-render --stills` (≈ 1 min por pieza en CPU, 96 muestras con denoise) y `node tools/blender/tierra-alta-fotos.mjs --in referencias/tierra-alta/v1 --out public/samples/tierra-alta/v1`.
+- Resultado (2026-12-13): GLB 35–134 KB con meshopt; texturas 793 KB las 36. ~3 min con 32 muestras de render en CPU.
+
+## Tierra Alta: texturas del jarrón del hero
+`python tools/blender/tierra-alta-hero-tex.py --out public/models/tierra-alta/v1` (solo numpy + Pillow). Deja
+`pot-hero{,-n,-r}.webp` y `wheel-hero.webp`, que usa `src/scene/tierra-alta-pot.ts`.

@@ -18,10 +18,21 @@
  * En escritorio arranca igual que antes (load + visible + ocioso).
  */
 import { drawPoster, posterFailed } from './hero-poster';
+import { BASE_STEP, DAY_STEPS, clampStep, isMax, isMin, speedFactor } from '../lib/time-scale';
+import type { FocusId } from '../scene/hero';
 
 /** Móvil: la escena 3D espera al primer gesto o a esto (ms) más un momento ocioso. */
 export const DEFER_MS = 4000;
 export const DEFER_QUERY = '(pointer: coarse), (max-width: 767px)';
+/** Preferencia de pausa del visitante (botón del HUD, WCAG 2.2.2). */
+export const PAUSE_KEY = 'mrjalil:hero-paused';
+
+interface NavHints { deviceMemory?: number; hardwareConcurrency?: number }
+/** Equipo modesto: poca memoria o pocos núcleos (la escena corre con DPR 1). */
+export const lowTier = (n: NavHints = navigator as NavHints) => (n.deviceMemory ?? 8) <= 4 || (n.hardwareConcurrency ?? 8) <= 4;
+
+const readPaused = () => { try { return localStorage.getItem(PAUSE_KEY) === '1'; } catch { return false; } };
+const writePaused = (v: boolean) => { try { if (v) localStorage.setItem(PAUSE_KEY, '1'); else localStorage.removeItem(PAUSE_KEY); } catch { /* sin almacenamiento */ } };
 interface Labels {
   idle: string;
   waiting: string;
@@ -45,12 +56,14 @@ function trackScroll(host: HTMLElement, onP: (p: number) => void): void {
   const clamp = (x: number) => Math.min(1, Math.max(0, x));
   let raf = 0;
   let last = -1;
-  let box: { on: boolean; top: number; run: number; out: number; y0: number } | null = null;
+  let box: { on: boolean; top: number; fade: [number, number]; run: number; out: number; y0: number } | null = null;
   const layout = () => {
     const on = getComputedStyle(host).getPropertyValue('--hero-on').trim() === '1'; // sin pista con reduced-motion
     const top = header ? header.getBoundingClientRect().height : 0;
     host.style.setProperty('--hdr', `${top}px`);
-    return { on, top, run: host.offsetHeight - stage.offsetHeight, out: inner.offsetTop + inner.offsetHeight, y0: host.getBoundingClientRect().top + scrollY };
+    // Móvil: el texto (con la franja de evidencia) es más alto que la pantalla; se desvanece solo cuando ya pasó.
+    const fade: [number, number] = matchMedia('(max-width: 767px)').matches ? [0.55, 0.95] : [0.15, 0.5];
+    return { on, top, fade, run: host.offsetHeight - stage.offsetHeight, out: inner.offsetTop + inner.offsetHeight, y0: host.getBoundingClientRect().top + scrollY };
   };
   const measure = () => {
     raf = 0;
@@ -59,8 +72,9 @@ function trackScroll(host: HTMLElement, onP: (p: number) => void): void {
     const y = scrollY + box.top - box.y0;
     const p = box.run > 0 ? clamp(y / box.run) : 0;
     const q = clamp(y / box.out);
-    inner.style.opacity = q > 0.15 ? String(1 - clamp((q - 0.15) / 0.35)) : '';
-    host.classList.toggle('is-away', q > 0.5);
+    const [f0, f1] = box.fade;
+    inner.style.opacity = q > f0 ? String(1 - clamp((q - f0) / (f1 - f0))) : '';
+    host.classList.toggle('is-away', q > f1);
     // En reposo el canvas mide solo su marco inicial; al alejarse crece a toda la escena.
     host.classList.toggle('is-far', y > 0);
     // Sin WebGL: el póster pasa a la vista de los 8 planetas con el mismo scroll.
@@ -135,10 +149,69 @@ export function bootHero(): void {
   if (deferred) host.dataset.deferred = '1'; // para las pruebas
   let progress = 0;
   let scene: { setProgress(p: number): void } | null = null;
-  if (!frozen) trackScroll(host, (p) => { progress = p; scene?.setProgress(p); });
+  let viewOnScroll: ((p: number) => void) | null = null;
+  if (!frozen) trackScroll(host, (p) => { progress = p; scene?.setProgress(p); viewOnScroll?.(p); });
 
   const labels = JSON.parse(canvas.dataset.labels ?? '{}') as Labels;
-  const out = Object.fromEntries([...host.querySelectorAll<HTMLElement>('[data-r]')].map((e) => [e.dataset.r!, e]));
+  // Las lecturas en vivo viven en un <template>: sin escena no hay campos «—» en la página.
+  let out: Record<string, HTMLElement> = {};
+  const addLive = () => {
+    const tpl = host.querySelector<HTMLTemplateElement>('template[data-live-hud]');
+    if (tpl) { tpl.replaceWith(tpl.content.cloneNode(true)); }
+    out = Object.fromEntries([...host.querySelectorAll<HTMLElement>('[data-r]')].map((e) => [e.dataset.r!, e]));
+  };
+  const pauseBtn = host.querySelector<HTMLButtonElement>('[data-hero-pause]');
+  // Controles de la escena (2026-12-13): velocidad del reloj por pasos y enfoque de cada planeta.
+  const ctl = host.querySelector<HTMLDetailsElement>('[data-hero-ctl]');
+  const speedOut = host.querySelector<HTMLOutputElement>('[data-speed-out]');
+  const speedBtns = [...host.querySelectorAll<HTMLButtonElement>('[data-speed]')];
+  const focusSel = host.querySelector<HTMLSelectElement>('[data-focus]');
+  const orbitCtl = host.querySelector<HTMLElement>('[data-orbit-ctl]');
+  const showOrbit = () => { if (orbitCtl) orbitCtl.hidden = !focusSel?.value; };
+  // Mismo criterio que el resto del sitio: punto decimal en inglés y español (México), coma en pt/fr/de.
+  const comma = !['en', 'es'].includes((document.documentElement.lang || 'en').slice(0, 2));
+  const numFmt = { format: (v: number) => { const t = String(Math.round(v * 10) / 10); return comma ? t.replace('.', ',') : t; } };
+  let step = BASE_STEP;
+  const showSpeed = () => {
+    if (speedOut) speedOut.textContent = (speedOut.dataset.fmt ?? '{n}').replace('{n}', numFmt.format(DAY_STEPS[step]!)).replace('{x}', numFmt.format(speedFactor(step)));
+    for (const b of speedBtns) b.disabled = Number(b.dataset.speed) < 0 ? isMin(step) : isMax(step);
+    host.dataset.step = String(step);
+  };
+  // Un solo panel abierto a la vez (los dos se abren hacia arriba en el mismo lugar).
+  const pops = [...host.querySelectorAll<HTMLDetailsElement>('details.real')];
+  for (const d of pops) d.addEventListener('toggle', () => { if (d.open) for (const o of pops) if (o !== d) o.open = false; });
+  // «Ver escena» (2026-12-15): esconde todos los cuadros del hero; quedan solo «Mostrar todo» y el menú de la escena.
+  const viewBtn = host.querySelector<HTMLButtonElement>('[data-scene-view]');
+  const backBtn = host.querySelector<HTMLButtonElement>('[data-scene-back]');
+  const setView = (on: boolean, focus = true) => {
+    if (host.classList.contains('is-scene') === on) return;
+    host.classList.toggle('is-scene', on);
+    if (viewBtn) viewBtn.hidden = on;
+    if (backBtn) backBtn.hidden = !on;
+    for (const d of pops) if (d !== ctl) d.open = false;
+    if (focus) (on ? backBtn : viewBtn)?.focus();
+  };
+  viewBtn?.addEventListener('click', () => setView(true));
+  backBtn?.addEventListener('click', () => setView(false));
+  host.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !host.classList.contains('is-scene')) return;
+    if (ctl?.open) { ctl.open = false; ctl.querySelector('summary')?.focus(); } else setView(false);
+  });
+  // Al bajar por la página los cuadros vuelven: el resto del sitio no se queda sin su texto.
+  viewOnScroll = (p) => { if (p > 0.1) setView(false, false); };
+  // «Ocultar controles» dentro del panel (2026-12-15): cierra el menú sin buscar el botón que lo abrió; el foco vuelve a él.
+  host.querySelector('[data-ctl-hide]')?.addEventListener('click', () => {
+    if (!ctl) return;
+    ctl.open = false;
+    ctl.querySelector('summary')?.focus();
+  });
+  let paused = readPaused();
+  const showPause = () => {
+    if (!pauseBtn) return;
+    pauseBtn.textContent = paused ? pauseBtn.dataset.play! : pauseBtn.dataset.pause!;
+    pauseBtn.dataset.state = paused ? 'paused' : 'running';
+    host.classList.toggle('is-paused', paused);
+  };
   const lang = document.documentElement.lang || 'en';
   const nf = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const still = new URLSearchParams(location.search).has('still');
@@ -146,6 +219,7 @@ export function bootHero(): void {
   const go = () => {
     const context = webgl2(canvas);
     if (!context) return; // sin WebGL2: se queda el póster (y su vista de los 8 planetas)
+    addLive();
     import('../scene/hero')
       .then(({ mountHero }) => {
         const hero = mountHero({
@@ -155,10 +229,22 @@ export function bootHero(): void {
           start,
           still: still || frozen,
           frozen,
+          low: lowTier(),
+          paused: paused && !frozen,
           names: labels.planets,
-          onReady: () => host.classList.add('is-live'),
+          onReady: () => {
+            host.classList.add('is-live');
+            if (pauseBtn && !frozen) { showPause(); pauseBtn.hidden = false; }
+            if (ctl && !frozen) { showSpeed(); ctl.hidden = false; }
+            if (viewBtn && !frozen) viewBtn.hidden = false;
+          },
+          onFocusReset: () => { if (focusSel) focusSel.value = ''; showOrbit(); },
           onLost: () => {
             scene = null;
+            if (pauseBtn) pauseBtn.hidden = true;
+            if (ctl) ctl.hidden = true;
+            setView(false, false);
+            if (viewBtn) viewBtn.hidden = true;
             host.classList.remove('is-live');
             hero.destroy();
           },
@@ -172,6 +258,28 @@ export function bootHero(): void {
           },
         });
         scene = hero;
+        for (const b of speedBtns) b.addEventListener('click', () => {
+          step = clampStep(step + Number(b.dataset.speed));
+          hero.setSpeed(speedFactor(step));
+          showSpeed();
+        });
+        host.querySelector('[data-speed-reset]')?.addEventListener('click', () => {
+          step = BASE_STEP;
+          hero.setSpeed(1);
+          showSpeed();
+        });
+        focusSel?.addEventListener('change', () => { hero.setFocus((focusSel.value || null) as FocusId | null); showOrbit(); });
+        // Botones de órbita: un paso de ~20° en azimut o ~14° en elevación.
+        for (const b of host.querySelectorAll<HTMLButtonElement>('[data-orbit]')) b.addEventListener('click', () => {
+          const [y, p] = b.dataset.orbit!.split(',').map(Number) as [number, number];
+          hero.orbitBy(y * 0.35, p * 0.25);
+        });
+        pauseBtn?.addEventListener('click', () => {
+          paused = !paused;
+          writePaused(paused);
+          hero.setPaused(paused);
+          showPause();
+        });
         if (progress > 0) hero.setProgress(progress);
         if (import.meta.env.DEV) (window as unknown as { __hero: typeof hero }).__hero = hero;
       })

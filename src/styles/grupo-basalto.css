@@ -54,7 +54,7 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 /* Portada a sangre */
 .hero { position: relative; background: var(--dark); color: #f1f0ec; overflow: hidden; isolation: isolate; }
 .hero__art { position: absolute; inset: 0; z-index: -1; }
-.hero__art svg { display: block; width: 100%; height: 100%; }
+.hero__art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
 .hero__in { padding-block: clamp(3rem, 8vw, 6.5rem); min-height: min(38rem, 80vh); display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(90deg, rgb(27 27 26 / 0.94) 0 45%, rgb(27 27 26 / 0) 80%); }
 @media (max-width: 760px) { .hero__in { background: linear-gradient(0deg, rgb(27 27 26 / 0.94) 0 70%, rgb(27 27 26 / 0.55)); } }
 .hero h1 { max-width: 9.5em; }
@@ -86,8 +86,8 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 .build__steps li::before { content: counter(b, decimal-leading-zero); font-size: 1rem; color: var(--muted); }
 .build[data-stage='terreno'] li[data-s='terreno'], .build[data-stage='estructura'] li[data-s='estructura'], .build[data-stage='acabados'] li[data-s='acabados'], .build:not([data-stage]) li:last-child { background: var(--yel); }
 .build__fig { position: relative; border: var(--rule); background: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
-.build__fig svg { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
-/* Obra 3D: el canvas se funde sobre el póster SVG (edificio terminado) cuando ya dibujó su primer cuadro. */
+.build__fig img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+/* Obra 3D: el canvas se funde sobre el póster (captura de la misma escena 3D con el edificio terminado) cuando ya dibujó su primer cuadro. */
 .build__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 600ms ease-out; }
 .build__fig.is-3d .build__canvas { opacity: 1; }
 .stats .num { font-variant-numeric: tabular-nums; }
@@ -114,9 +114,10 @@ section { scroll-margin-top: calc(var(--samplebar-h) + 1rem); }
 @media (min-width: 1100px) { .pcards { grid-template-columns: repeat(3, 1fr); } }
 .pcards > li[hidden] { display: none; }
 .pcard { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--paper); border-right: var(--rule); border-bottom: var(--rule); }
-.pcard__art { border-bottom: var(--rule); overflow: hidden; }
-.pcard__art svg { display: block; width: 100%; height: auto; transition: transform 300ms; }
-.pcard:hover .pcard__art svg { transform: scale(1.04); }
+.pcard__art { border-bottom: var(--rule); overflow: hidden; background: linear-gradient(#e6e4df, #d3d0c9); }
+.pcard__art img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; transition: transform 300ms; }
+.pcard:hover .pcard__art img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .pcard__art img { transition: none; } .pcard:hover .pcard__art img { transform: none; } }
 .pcard__body { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
 .pcard h2, .pcard h3 { font-size: 1.625rem; line-height: 1.05; }
 .pcard h2 a, .pcard h3 a { text-decoration: none; }
@@ -188,8 +189,8 @@ blockquote footer { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--muted
 
 /* Ficha de proyecto */
 .fx { display: grid; border: var(--rule); margin-top: 2rem; background: var(--paper); }
-.fx__art { border-bottom: var(--rule); }
-.fx__art svg { display: block; width: 100%; height: auto; }
+.fx__art { border-bottom: var(--rule); background: #dcd9d2; }
+.fx__art img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
 .fx__data { display: grid; }
 .fx__data > div { padding: 1.1rem 1.25rem; border-top: var(--rule); }
 .fx__data > div:first-child { border-top: 0; }

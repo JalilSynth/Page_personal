@@ -1,0 +1,58 @@
+order: 4
+featured: false
+status: active
+kind: ml
+title: qml-bench
+tagline:
+  en: "Quantum, hybrid and classical ML behind one API, benchmarked on the same data, seeds and splits, from noiseless simulators to an IBM device noise model and Amazon Braket."
+  es: "ML cuántico, híbrido y clásico con una sola API, comparados con los mismos datos, semillas y particiones, desde simuladores sin ruido hasta el modelo de ruido de un equipo de IBM y Amazon Braket."
+  pt: "ML quântico, híbrido e clássico com uma única API, comparados com os mesmos dados, sementes e partições, de simuladores sem ruído ao modelo de ruído de um equipamento da IBM e ao Amazon Braket."
+  fr: "ML quantique, hybride et classique derrière une seule API, comparés sur les mêmes données, graines et découpages, des simulateurs sans bruit au modèle de bruit d’une machine IBM et à Amazon Braket."
+  de: "Quanten-, hybrides und klassisches ML hinter einer API, verglichen mit denselben Daten, Seeds und Splits, von rauschfreien Simulatoren bis zum Rauschmodell eines IBM-Geräts und Amazon Braket."
+problem:
+  en: "On small problems, what do quantum kernels, variational quantum classifiers (VQC) and quantum reservoirs actually buy you over classical baselines, what do they cost in qubits, depth and shots, and how fast do they break under noise?"
+  es: "En problemas pequeños, ¿qué ganan de verdad los kernels cuánticos, los clasificadores cuánticos variacionales (VQC) y los reservorios cuánticos frente a los baselines clásicos, cuánto cuestan en qubits, profundidad y shots, y qué tan rápido se rompen con ruido?"
+  pt: "Em problemas pequenos, o que kernels quânticos, classificadores quânticos variacionais (VQC) e reservatórios quânticos ganham de fato sobre os baselines clássicos, quanto custam em qubits, profundidade e shots, e com que rapidez quebram com ruído?"
+  fr: "Sur de petits problèmes, qu’apportent vraiment les noyaux quantiques, les classifieurs quantiques variationnels (VQC) et les réservoirs quantiques face aux baselines classiques, que coûtent-ils en qubits, profondeur et shots, et à quelle vitesse cassent-ils sous le bruit ?"
+  de: "Was bringen Quantenkernel, variationelle Quantenklassifikatoren (VQC) und Quantenreservoirs bei kleinen Problemen wirklich gegenüber klassischen Baselines, was kosten sie an Qubits, Tiefe und Shots, und wie schnell brechen sie unter Rauschen ein?"
+approach:
+  en: "An installable Python library with a CLI: Dataset, Encoder, Model, Backend and Runner share one API, driven by YAML configs with fixed seeds. Classical models (logistic regression, RBF-SVM, PyTorch MLP), quantum-kernel SVMs (angle, IQP), a hybrid VQC (a PennyLane circuit as a PyTorch layer) and quantum reservoir computing, on make_moons, Iris and real daily electricity demand in Spain (ENTSO-E). The same trained weights run on default.qubit, depolarizing noise, Qiskit Aer with IBM FakeManilaV2 noise and the Braket local simulator. 35 tests, CI and Docker."
+  es: "Una librería de Python instalable con CLI: Dataset, Encoder, Model, Backend y Runner comparten una API, con configs YAML y semillas fijas. Modelos clásicos (regresión logística, SVM RBF, MLP en PyTorch), SVM con kernel cuántico (angle e IQP), una VQC híbrida (circuito de PennyLane como capa de PyTorch) y quantum reservoir computing, sobre make_moons, Iris y la demanda eléctrica diaria real de España (ENTSO-E). Los mismos pesos entrenados corren en default.qubit, con ruido despolarizante, en Qiskit Aer con el ruido de FakeManilaV2 de IBM y en el simulador local de Braket. 35 pruebas, CI y Docker."
+  pt: "Uma biblioteca Python instalável com CLI: Dataset, Encoder, Model, Backend e Runner compartilham uma API, com configs YAML e sementes fixas. Modelos clássicos (regressão logística, SVM RBF, MLP em PyTorch), SVM com kernel quântico (angle e IQP), uma VQC híbrida (circuito do PennyLane como camada do PyTorch) e quantum reservoir computing, sobre make_moons, Iris e a demanda elétrica diária real da Espanha (ENTSO-E). Os mesmos pesos treinados rodam em default.qubit, com ruído despolarizante, no Qiskit Aer com o ruído do FakeManilaV2 da IBM e no simulador local do Braket. 35 testes, CI e Docker."
+  fr: "Une bibliothèque Python installable avec CLI : Dataset, Encoder, Model, Backend et Runner partagent une API, pilotée par des configs YAML à graines fixes. Modèles classiques (régression logistique, SVM RBF, MLP PyTorch), SVM à noyau quantique (angle, IQP), une VQC hybride (circuit PennyLane comme couche PyTorch) et du quantum reservoir computing, sur make_moons, Iris et la demande électrique journalière réelle de l’Espagne (ENTSO-E). Les mêmes poids entraînés tournent sur default.qubit, avec bruit dépolarisant, sur Qiskit Aer avec le bruit de FakeManilaV2 d’IBM et sur le simulateur local de Braket. 35 tests, CI et Docker."
+  de: "Eine installierbare Python-Bibliothek mit CLI: Dataset, Encoder, Model, Backend und Runner teilen eine API, gesteuert über YAML-Configs mit festen Seeds. Klassische Modelle (logistische Regression, RBF-SVM, PyTorch-MLP), SVMs mit Quantenkernel (Angle, IQP), ein hybrider VQC (PennyLane-Schaltkreis als PyTorch-Layer) und Quantum Reservoir Computing, auf make_moons, Iris und dem realen täglichen Stromverbrauch Spaniens (ENTSO-E). Dieselben trainierten Gewichte laufen auf default.qubit, mit depolarisierendem Rauschen, auf Qiskit Aer mit dem Rauschen von IBMs FakeManilaV2 und auf dem lokalen Braket-Simulator. 35 Tests, CI und Docker."
+results:
+  en: "On make_moons (3 seeds), a 2-qubit, 24-parameter hybrid VQC reaches 0.950 ± 0.017, tying a tuned RBF-SVM (0.950 ± 0.029); the PyTorch MLP gets 0.961 ± 0.025. No quantum model beats the best classical baseline on any dataset. With the IBM FakeManilaV2 noise model the VQC holds 0.950. The IQP kernel seemed to improve with noise (0.889 → 0.944), but a noiseless bandwidth sweep gives the same 0.944 at b = 0.5: it was the bandwidth, not the hardware."
+  es: "En make_moons (3 semillas), una VQC híbrida de 2 qubits y 24 parámetros llega a 0.950 ± 0.017 y empata con una SVM RBF ajustada (0.950 ± 0.029); el MLP en PyTorch saca 0.961 ± 0.025. Ningún modelo cuántico supera al mejor baseline clásico en ningún dataset. Con el modelo de ruido FakeManilaV2 de IBM la VQC se mantiene en 0.950. El kernel IQP parecía mejorar con ruido (0.889 → 0.944), pero sin ruido y con bandwidth b = 0.5 da el mismo 0.944: era el bandwidth, no el hardware."
+  pt: "No make_moons (3 sementes), uma VQC híbrida de 2 qubits e 24 parâmetros chega a 0,950 ± 0,017 e empata com uma SVM RBF ajustada (0,950 ± 0,029); o MLP em PyTorch tem 0,961 ± 0,025. Nenhum modelo quântico supera o melhor baseline clássico em nenhum dataset. Com o modelo de ruído FakeManilaV2 da IBM a VQC se mantém em 0,950. O kernel IQP parecia melhorar com ruído (0,889 → 0,944), mas sem ruído e com bandwidth b = 0,5 dá os mesmos 0,944: era o bandwidth, não o hardware."
+  fr: "Sur make_moons (3 graines), une VQC hybride à 2 qubits et 24 paramètres atteint 0,950 ± 0,017, à égalité avec un SVM RBF réglé (0,950 ± 0,029) ; le MLP PyTorch obtient 0,961 ± 0,025. Aucun modèle quantique ne bat la meilleure baseline classique, sur aucun jeu de données. Avec le modèle de bruit FakeManilaV2 d’IBM, la VQC reste à 0,950. Le noyau IQP semblait s’améliorer avec le bruit (0,889 → 0,944), mais sans bruit avec une bandwidth b = 0,5 il donne le même 0,944 : c’était la bandwidth, pas le matériel."
+  de: "Auf make_moons (3 Seeds) erreicht ein hybrider VQC mit 2 Qubits und 24 Parametern 0,950 ± 0,017 und liegt gleichauf mit einer abgestimmten RBF-SVM (0,950 ± 0,029); das PyTorch-MLP kommt auf 0,961 ± 0,025. Kein Quantenmodell schlägt auf irgendeinem Datensatz die beste klassische Baseline. Mit dem Rauschmodell FakeManilaV2 von IBM hält der VQC 0,950. Der IQP-Kernel schien sich mit Rauschen zu verbessern (0,889 → 0,944), doch rauschfrei mit Bandbreite b = 0,5 ergibt er dieselben 0,944: Es lag an der Bandbreite, nicht an der Hardware."
+state:
+  en: "Published with green CI. Next: inference on real IBM Quantum hardware on the free Open plan. Paid targets (Braket SV1) stay blocked."
+  es: "Publicado con CI en verde. Sigue la inferencia en hardware real de IBM Quantum con el plan gratuito Open. Los destinos de pago (Braket SV1) siguen bloqueados."
+  pt: "Publicado com CI verde. Em seguida, a inferência em hardware real da IBM Quantum no plano gratuito Open. Os destinos pagos (Braket SV1) seguem bloqueados."
+  fr: "Publié avec une CI au vert. Prochaine étape : l’inférence sur du vrai matériel IBM Quantum avec le plan gratuit Open. Les cibles payantes (Braket SV1) restent bloquées."
+  de: "Veröffentlicht mit grüner CI. Als Nächstes: Inferenz auf echter IBM-Quantum-Hardware im kostenlosen Open-Plan. Kostenpflichtige Ziele (Braket SV1) bleiben gesperrt."
+stack: [Python, PennyLane, PyTorch, Qiskit Aer, Amazon Braket, Docker, GitHub Actions]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/qml-bench' }
+evidence:
+  value: "0.950"
+  metric:
+    en: Test accuracy on make_moons
+    es: Exactitud de prueba en make_moons
+    pt: Acurácia de teste no make_moons
+    fr: Exactitude de test sur make_moons
+    de: Testgenauigkeit auf make_moons
+  bars:
+    - { label: { en: Logistic regression, es: Regresión logística, pt: Regressão logística, fr: Régression logistique, de: Logistische Regression }, value: 0.872 }
+    - { label: { en: "Quantum kernel SVM, IQP", es: "SVM con kernel cuántico IQP", pt: "SVM com kernel quântico IQP", fr: "SVM à noyau quantique IQP", de: "SVM mit Quantenkernel IQP" }, value: 0.889 }
+    - { label: { en: RBF-SVM (tuned), es: SVM RBF (ajustada), pt: SVM RBF (ajustada), fr: SVM RBF (réglé), de: RBF-SVM (abgestimmt) }, value: 0.950 }
+    - { label: { en: "MLP (PyTorch), best", es: "MLP (PyTorch), el mejor", pt: "MLP (PyTorch), o melhor", fr: "MLP (PyTorch), le meilleur", de: "MLP (PyTorch), das beste" }, value: 0.961, base: true }
+    - { label: { en: "Hybrid VQC, 2 qubits", es: "VQC híbrida, 2 qubits", pt: "VQC híbrida, 2 qubits", fr: "VQC hybride, 2 qubits", de: "Hybrider VQC, 2 Qubits" }, value: 0.950, ours: true }
+  source:
+    en: "make_moons, mean test accuracy over 3 seeds, same splits for every model. No quantum model beats the best classical baseline. Repo README."
+    es: "make_moons, exactitud media de prueba con 3 semillas y las mismas particiones para todos. Ningún modelo cuántico supera al mejor baseline clásico. README del repo."
+    pt: "make_moons, acurácia média de teste com 3 sementes e as mesmas partições para todos. Nenhum modelo quântico supera o melhor baseline clássico. README do repo."
+    fr: "make_moons, exactitude moyenne de test sur 3 graines, mêmes découpages pour tous. Aucun modèle quantique ne bat la meilleure baseline classique. README du dépôt."
+    de: "make_moons, mittlere Testgenauigkeit über 3 Seeds, gleiche Splits für alle. Kein Quantenmodell schlägt die beste klassische Baseline. README des Repos."

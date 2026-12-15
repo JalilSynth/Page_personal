@@ -96,3 +96,6 @@ if (quote) {
   });
   quote.hidden = false;
 }
+
+// Fichas de proyecto: visor 3D del modelo de Blender sobre su captura (chunk aparte, solo si hay visor en la página).
+if (document.querySelector('[data-visor3d][data-auto]')) import('./visor3d').then((m) => m.initVisors()).catch(() => {});

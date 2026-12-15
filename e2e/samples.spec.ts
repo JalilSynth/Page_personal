@@ -148,7 +148,7 @@ test.describe('Tierra Alta', () => {
     expect(faq.mainEntity[0]).toMatchObject({ '@type': 'Question', acceptedAnswer: { '@type': 'Answer' } });
     const prod = (await read(`${TA}/producto/rebozo-alba`))[0];
     expect(prod).toMatchObject({ '@type': 'Product', name: 'Rebozo Alba', offers: { '@type': 'Offer', price: '2400', priceCurrency: 'MXN' } });
-    expect((await request.get(new URL(prod.image).pathname)).headers()['content-type']).toContain('image/svg+xml');
+    expect((await request.get(new URL(prod.image).pathname)).headers()['content-type']).toContain('image/webp');
     const llms = await request.get(`${TA}/llms.txt`);
     expect(llms.ok()).toBe(true);
     expect(await llms.text()).toContain('EJEMPLO');
@@ -703,11 +703,11 @@ test.describe('Un cafecito riquito riquito', () => {
   test('reduced-motion: sin animaciones ni transiciones', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(CR);
-    const names = await page.evaluate(() => ['.cr-steam', '.steam i', '.hero__copy > p', '.btn', '.item'].map((s) => { const c = getComputedStyle(document.querySelector(s)!); return [c.animationName, c.transitionDuration]; }));
+    const names = await page.evaluate(() => ['.steam i', '.hero__copy > p', '.btn', '.item'].map((s) => { const c = getComputedStyle(document.querySelector(s)!); return [c.animationName, c.transitionDuration]; }));
     for (const [a, t] of names) { expect(a).toBe('none'); expect(t).toBe('0s'); }
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.reload();
-    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.cr-steam')!).animationName)).toBe('cr-steam');
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.steam i')!).animationName)).toBe('cr-wisp');
   });
 
   for (const w of [390, 320]) {

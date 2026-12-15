@@ -1,0 +1,36 @@
+order: 8
+featured: false
+status: production
+kind: mcp
+title:
+  en: Productivity MCP
+  es: MCP de productividad
+  pt: MCP de produtividade
+  fr: MCP de productivité
+  de: Produktivitäts-MCP
+tagline:
+  en: "Local MCP server so any Claude I talk to, in the app or my Telegram bots, knows what is pending, where my time goes and what comes next across all my projects."
+  es: "Servidor MCP local para que cualquier Claude con el que hablo, en la app o en mis bots de Telegram, sepa qué tengo pendiente, en qué se me va el tiempo y qué sigue, en todos mis proyectos."
+  pt: "Servidor MCP local para que qualquer Claude com quem eu fale, no app ou nos meus bots do Telegram, saiba o que está pendente, para onde vai meu tempo e o que vem a seguir em todos os meus projetos."
+  fr: "Serveur MCP local pour que n’importe quel Claude avec qui je parle, dans l’app ou dans mes bots Telegram, sache ce qui est en attente, où passe mon temps et ce qui vient ensuite, dans tous mes projets."
+  de: "Lokaler MCP-Server, damit jeder Claude, mit dem ich spreche, in der App oder in meinen Telegram-Bots, weiß, was offen ist, wohin meine Zeit geht und was als Nächstes kommt, über alle Projekte hinweg."
+problem:
+  en: Each assistant session started without knowing my tasks, time or context in other projects.
+  es: Cada sesión de un asistente empezaba sin saber mis tareas, mi tiempo ni el contexto de mis otros proyectos.
+  pt: "Cada sessão de assistente começava sem saber minhas tarefas, meu tempo nem o contexto dos meus outros projetos."
+  fr: "Chaque session d’assistant démarrait sans connaître mes tâches, mon temps ni le contexte de mes autres projets."
+  de: "Jede Assistenten-Sitzung begann, ohne meine Aufgaben, meine Zeit oder den Kontext anderer Projekte zu kennen."
+approach:
+  en: "29 tools for projects, tasks, time tracking, habits, summaries, a day plan built around Google Calendar, shared context between chats and a focus mode that frees RAM after showing its plan. Data is readable YAML per project, with a lock so two bots never write at once."
+  es: "29 herramientas para proyectos, tareas, registro de tiempo, hábitos, resúmenes, un plan del día acomodado en Google Calendar, contexto compartido entre chats y un modo enfoque que libera RAM después de mostrar su plan. Los datos son YAML legible por proyecto, con un candado para que dos bots nunca escriban a la vez."
+  pt: "29 ferramentas para projetos, tarefas, registro de tempo, hábitos, resumos, um plano do dia encaixado no Google Calendar, contexto compartilhado entre chats e um modo foco que libera RAM depois de mostrar seu plano. Os dados são YAML legível por projeto, com uma trava para que dois bots nunca escrevam ao mesmo tempo."
+  fr: "29 outils pour les projets, les tâches, le suivi du temps, les habitudes, les bilans, un plan de journée calé sur Google Calendar, un contexte partagé entre conversations et un mode concentration qui libère de la RAM après avoir montré son plan. Les données sont en YAML lisible par projet, avec un verrou pour que deux bots n’écrivent jamais en même temps."
+  de: "29 Werkzeuge für Projekte, Aufgaben, Zeiterfassung, Gewohnheiten, Zusammenfassungen, einen Tagesplan rund um Google Calendar, gemeinsamen Kontext zwischen Chats und einen Fokusmodus, der nach Vorlage seines Plans RAM freigibt. Die Daten sind lesbares YAML pro Projekt, mit einer Sperre, damit nie zwei Bots gleichzeitig schreiben."
+results:
+  en: In daily use from the Claude app and Telegram bots; covered by 94 pytest tests.
+  es: Lo uso a diario desde la app de Claude y mis bots de Telegram; lo cubren 94 pruebas con pytest.
+  pt: "Uso diariamente no app do Claude e nos bots do Telegram; coberto por 94 testes com pytest."
+  fr: "Utilisé au quotidien depuis l’app Claude et mes bots Telegram ; couvert par 94 tests pytest."
+  de: "Täglich im Einsatz über die Claude-App und meine Telegram-Bots; abgedeckt von 94 pytest-Tests."
+stack: [Python, MCP, YAML, Google Calendar, pytest]
+links: []

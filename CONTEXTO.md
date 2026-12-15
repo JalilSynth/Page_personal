@@ -34,6 +34,7 @@ Jalil Muñoz Robles: físico (UAEMex, Facultad de Ciencias) y científico de dat
 - **Jaltus** — canal de YouTube de GTA 6 con pipeline automatizado de clips (repo privado; enlazar al canal).
 
 - **Sentinel** (`sentinel-fraud-detection`), **Lever** (`lever-causal-agent`) y **Footnote** (`footnote-financial-rag`): los tres casos de estudio con cifra contra baseline en Proyectos (2026-12-13).
+- **Servidores MCP** (filtro propio): sentinel-mcp (dentro del repo de Sentinel), Brave Connector y MCP de productividad (`sistema-productividad`, privado: sin enlace).
 - **Redline** (`redline-ple-harness`, harness de agentes para PLE, sin puntajes aún), **Brave Connector** (`brave-connector-mcp`), **Quantum Canary** (en construcción) e **Inmuebles dinámicos** (demo 3D en producción).
 - CV en PDF en los 5 idiomas en `public/cv/` (sin teléfono ni correo; fuente `empleo/web/cv_*.html` en los archivos del proyecto de Claude).
 
@@ -121,6 +122,10 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 
 1. **Halo del Sol aceptado** con límites: la regla «sin bloom» pasa a «sin bloom, excepto el halo del Sol». Radio corto, nunca sobre la placa ni el texto, AA intacto, estático con reduced-motion y reducido en móvil. Detalle en `docs/design/2026-11-26-direccion-unsc.md` («Halo del Sol»).
 
+## Decisiones tomadas (2026-12-13)
+
+1. **Tierra Alta con modelos 3D**: Jalil pidió modelar en Blender cada pieza de la muestra de alfarería y que se pueda girar, acercar y alejar. Las 12 piezas (cerámica, cestería y textiles) salen de `tools/blender/tierra-alta.py` (Blender 5.3, reproducible; telas con simulación) y se ven en un visor propio en cada ficha. Antes de publicar pidió tener todo el catálogo modelado. Ficha `docs/features/2026-12-13-tierra-alta-modelos-3d.md`.
+
 ## Decisiones pendientes
 
 - Fusionar la rama `hero-sol` (Sol animado) a `main` y desplegar, después de que Jalil la vea en `npm run dev`.
@@ -164,3 +169,4 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 - 2026-11-28 (deploy): repo `JalilSynth/Page_personal` creado; `main` con todo hasta `5f09cd3` (gitleaks sin fugas en 13 commits). Secretos puestos (Resend en Secrets Store; `TURNSTILE_SECRET` y `CONTACT_TO` en el Worker). **Sitio en línea** en https://personal.jalilsynth.workers.dev (versión `115e5dbf`). Falta: confirmar hostname de Turnstile y que el bot pruebe el formulario de punta a punta.
 - 2026-11-29: Sol rediseñado (granulación animada, limbo, manchas que giran, llamaradas y halo opaco), luz cálida del Sol y sombreado de 3 tonos en planetas y rocas. Commit `e0ba4f1` en la rama **`hero-sol`**, sin fusionar ni desplegar. Tokens nuevos `--scene-sun-core`, `--scene-corona`, `--scene-sun-light`. El halo rompe la regla «sin bloom ni brillo» de la spec UNSC (es toon por bandas, sin posproceso): actualizar la spec si Jalil lo aprueba. Pendiente la decisión sobre la iluminación de los planetas (ver «Decisiones pendientes»).
 - 2026-11-29 (chat): catálogo `Documents\HERRAMIENTAS_gratuitas` creado (Anatomy y 5 skills de diseño clonados, con licencias); puntero en `CLAUDE.md`. Plan de servicios propuesto en `docs/plans/2026-11-29-servicios.md`. Sin código tocado.
+- 2026-12-13 (proyecto): osito de Academia Polar rehecho según la referencia de Jalil (oso chibi saludando): oso polar original de pie, sin ropa, modelo por código, contorno oscuro y saludo natural. PR #5, sin desplegar.

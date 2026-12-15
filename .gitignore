@@ -18,3 +18,4 @@ playwright-report/
 
 # Assets de taste-skill (37 MB): solo locales; se reponen desde HERRAMIENTAS_gratuitas\_clones
 .claude/skills/taste-skill/assets/
+__pycache__/

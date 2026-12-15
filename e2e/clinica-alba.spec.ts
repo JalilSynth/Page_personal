@@ -110,7 +110,7 @@ test.describe('Clinica Alba dinamica: con movimiento', () => {
     await expect(figuras.nth(0)).toContainText('Recepción');
     await expect(figuras.nth(1)).toContainText('Consultorio');
     await expect(figuras.nth(2)).toContainText('Sala de espera');
-    await expect(page.locator('#espacios .spaces svg[aria-hidden="true"]')).toHaveCount(3);
+    await expect(page.locator('#espacios .spaces img[alt*="maqueta 3D"]')).toHaveCount(3); // capturas del modelo 3D
     await expect(page.locator('#espacios .walk figcaption')).toContainText('Maqueta de ejemplo');
     const r = await new AxeBuilder({ page }).withTags(tags).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
@@ -169,7 +169,7 @@ test.describe('Clinica Alba dinamica: sin JS', () => {
     await expect(page.getByRole('heading', { name: 'Así son nuestros espacios' })).toBeVisible();
     await expect(page.locator('#espacios .space')).toHaveCount(3);
     for (const n of [0, 1, 2]) {
-      await expect(page.locator('#espacios .space').nth(n).locator('svg')).toBeVisible();
+      await expect(page.locator('#espacios .space').nth(n).locator('img')).toBeVisible();
       await expect(page.locator('#espacios .space').nth(n).locator('figcaption')).toBeVisible();
     }
     // recorrido: el póster (estado final) se ve, sin canvas ni clase de 3D
