@@ -64,6 +64,7 @@ def plant(c, x, y, h=1.1, seed=0, r=0.22):
 
 
 def chair(c, x, y, rot=0.0, seat=None, name="silla"):
+    """Silla que mira hacia +Y local (respaldo en −Y): con rot=π queda de espaldas al muro del fondo (+Y)."""
     seat = seat or c["teal_soft"]
     obs = []
     ca, sa = math.cos(rot), math.sin(rot)
@@ -75,7 +76,7 @@ def chair(c, x, y, rot=0.0, seat=None, name="silla"):
         px, py = R(u, v)
         obs.append(M.cyl(f"{name}-pata{u}{v}", 0.015, 0.44, (px, py, 0), c["steel"], segs=8))
     obs.append(M.box(f"{name}-asiento", (0.52, 0.5, 0.08), (*R(0, 0), 0.44), seat, bevel=0.025, rot=rot))
-    obs.append(M.box(f"{name}-respaldo", (0.52, 0.07, 0.42), (*R(0, 0.24), 0.52), seat, bevel=0.025, rot=rot))
+    obs.append(M.box(f"{name}-respaldo", (0.52, 0.07, 0.42), (*R(0, -0.24), 0.52), seat, bevel=0.025, rot=rot))
     return obs
 
 
