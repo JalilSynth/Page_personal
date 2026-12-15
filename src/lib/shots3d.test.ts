@@ -31,7 +31,7 @@ describe('capturas 3D de las muestras', () => {
 
   it('los espacios y la fachada de Clínica Alba son capturas 3D', () => {
     for (const s of spaces) {
-      expect(s.photo).toMatch(/^\/samples\/clinica-alba\/v1\/.+-520\.webp$/);
+      expect(s.photo).toMatch(/^\/samples\/clinica-alba\/v\d+\/.+-520\.webp$/);
       expect(existsSync(pub(s.photo!))).toBe(true);
       expect(existsSync(pub(s.photo!.replace('-520.', '-1040.')))).toBe(true);
     }
