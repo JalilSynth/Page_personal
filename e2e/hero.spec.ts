@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 /**
- * Póster calculado (2026-12-12): en móvil la escena espera al primer gesto (o ~4 s). Las pruebas que
+ * Póster (foto fija desde 2026-12-15): en móvil la escena espera al primer gesto (o ~4 s). Las pruebas que
  * necesitan la escena mandan un gesto que no mueve nada (una tecla) en vez de esperar.
  */
 const wake = (page: Page) => page.keyboard.press('Shift');
@@ -53,35 +53,26 @@ test('la escena 3D arranca sobre el póster y no hay errores', async ({ page }) 
   expect(errors).toEqual([]);
 });
 
-// Póster calculado (2026-12-12): el primer cuadro de la escena en 2D, con la misma cámara y el mismo encuadre.
-test('el póster calculado pone el Sol donde lo pone la escena (centro y radio, ±0.5 px)', async ({ page }) => {
+// Póster (2026-12-15): foto fija de la escena actual (scripts/hero-still.mjs), la de móvil en pantallas < 768 px.
+test('el póster es la foto de la escena y se funde cuando entra el canvas', async ({ page, isMobile }) => {
   await page.goto('/?still=1');
+  const img = page.locator('[data-poster-img]');
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+  const src = await img.evaluate((i: HTMLImageElement) => new URL(i.currentSrc).pathname);
+  expect(src).toMatch(isMobile ? /^\/hero\/v\d+\/scene-m-\d+\.webp$/ : /^\/hero\/v\d+\/scene-\d+\.webp$/);
   await wake(page);
-  const poster = page.locator('[data-poster]');
-  await expect(poster).toHaveClass(/is-painted/, { timeout: 15_000 });
-  const hero = page.locator('[data-hero]');
-  await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
-  await expect(hero).toHaveAttribute('data-sun', /\d/);
-  const a = (await poster.getAttribute('data-sun'))!.split(',').map(Number);
-  const b = (await hero.getAttribute('data-sun'))!.split(',').map(Number);
-  a.forEach((v, i) => expect(Math.abs(v - b[i]!), `data-sun ${a} vs ${b}`).toBeLessThanOrEqual(0.5));
+  await expect(page.locator('[data-hero]')).toHaveClass(/is-live/, { timeout: 15_000 });
+  await expect.poll(() => page.locator('[data-poster]').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
 });
 
-test('si el póster calculado no puede dibujar, vuelve el SVG de siempre', async ({ page }) => {
-  // sin contexto 2D en los lienzos del póster: el SVG sale del <noscript> y baja su imagen
-  await page.addInitScript(() => {
-    const get = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-      if (type === '2d' && this.closest('[data-poster]')) return null;
-      return (get as (...a: unknown[]) => RenderingContext | null).call(this, type, ...rest);
-    } as typeof get;
-  });
-  const img = page.waitForRequest((r) => r.url().endsWith('/sky/v1/poster-1920.webp'));
+test('si la foto del póster no carga, vuelve el SVG de siempre', async ({ page }) => {
+  await page.route('**/hero/v*/*.webp', (r) => r.abort());
+  const svgImg = page.waitForRequest((r) => r.url().endsWith('/sky/v1/poster-1920.webp'));
   await page.goto('/?still=1');
   await expect(page.locator('[data-poster]')).toHaveClass(/is-failed/);
   await expect(page.locator('[data-poster]')).toBeHidden();
   await expect(page.locator('svg[data-poster-svg]')).toBeVisible();
-  await img;
+  await svgImg;
 });
 
 test('móvil: la escena espera al primer gesto (antes, solo el póster); escritorio: arranca sola', async ({ page, isMobile }) => {
@@ -89,7 +80,7 @@ test('móvil: la escena espera al primer gesto (antes, solo el póster); escrito
   page.on('request', (r) => { if (/\/_astro\/hero\.[\w-]+\.js$/.test(r.url())) chunk.push(r.url()); });
   await page.goto('/?still=1');
   const hero = page.locator('[data-hero]');
-  await expect(page.locator('[data-poster]')).toHaveClass(/is-painted/, { timeout: 15_000 });
+  await expect(page.locator('[data-poster]')).toBeVisible();
   if (!isMobile) {
     await expect(hero).not.toHaveAttribute('data-deferred', /./);
     await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });

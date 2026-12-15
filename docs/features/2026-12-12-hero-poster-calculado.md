@@ -1,7 +1,7 @@
 ---
 feature: hero-poster-calculado
 fecha: 2026-12-12
-estado: viable
+estado: obsoleta   # 2026-12-15: reemplazado por la foto fija (2026-12-15-hero-foto-og-v2.md)
 reutilizada: no
 ---
 ## Qué

@@ -11,9 +11,9 @@ const root = process.cwd();
 const font = (pkg: string, subset: string, weight: number): Font =>
   create(readFileSync(join(root, 'node_modules/@fontsource', pkg, 'files', `${pkg}-${subset}-${weight}-normal.woff2`))) as Font;
 
-let cache: { fonts: OgFonts; colors: OgColors } | null = null;
+let cache: { fonts: OgFonts; colors: OgColors; scene: string } | null = null;
 
-export function ogAssets(): { fonts: OgFonts; colors: OgColors } {
+export function ogAssets(): { fonts: OgFonts; colors: OgColors; scene: string } {
   if (cache) return cache;
   const fonts: OgFonts = {
     display: [font('saira-condensed', 'latin', 700), font('saira-condensed', 'latin-ext', 700)],
@@ -22,6 +22,8 @@ export function ogAssets(): { fonts: OgFonts; colors: OgColors } {
   const tokens = readFileSync(join(root, 'src/styles/tokens.css'), 'utf8');
   const tok = (name: string) => tokens.match(new RegExp(`--${name}:\\s*([^;]+);`))![1]!.trim();
   const colors: OgColors = { bg: tok('color-bg'), text: tok('color-text'), text2: tok('color-text-2'), line: tok('color-line'), primary: tok('color-primary'), accent: tok('color-accent'), sun: tok('scene-sun') };
-  cache = { fonts, colors };
+  // Foto de la escena del hero (scripts/hero-still.mjs), fondo de todas las tarjetas.
+  const scene = `data:image/jpeg;base64,${readFileSync(join(root, 'src/assets/og-scene.jpg')).toString('base64')}`;
+  cache = { fonts, colors, scene };
   return cache;
 }
