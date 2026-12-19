@@ -21,6 +21,10 @@ const projects = defineCollection({
         value: z.string(),
         /** Qué mide la cifra, corto (p. ej. «Hit@5 en FinanceBench»). */
         metric: t,
+        /** Lo mismo en una línea para cualquier persona, sin jerga (tarjetas del inicio). */
+        short: t.optional(),
+        /** Qué significa la cifra en lenguaje llano y contra qué se compara (inicio y caso de estudio). */
+        plain: t.optional(),
         /** true si menos es mejor (errores). */
         lowerBetter: z.boolean().default(false),
         /** Barras de la gráfica; `ours` marca la del proyecto y `base` el baseline que se cita en el inicio. */

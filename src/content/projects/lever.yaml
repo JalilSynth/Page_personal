@@ -45,6 +45,18 @@ evidence:
     fr: Erreur sur l’effet vs vérité
     de: Fehler beim Effekt vs. Wahrheit
   lowerBetter: true
+  short:
+    en: "8.7× less error measuring what an action really causes"
+    es: "8.7× menos error al medir qué causa de verdad una acción"
+    pt: "8,7× menos erro ao medir o que uma ação realmente causa"
+    fr: "8,7× moins d’erreur pour mesurer ce qu’une action cause vraiment"
+    de: "8,7× weniger Fehler beim Messen, was eine Maßnahme wirklich bewirkt"
+  plain:
+    en: "How far off it is when estimating the real effect of a business action, like a discount. It misses 8.7 times less than the naive approach of controlling for every column."
+    es: "Qué tanto se equivoca al estimar el efecto real de una acción de negocio, como un descuento. Falla 8.7 veces menos que el método ingenuo de meter todas las columnas."
+    pt: "Quanto erra ao estimar o efeito real de uma ação de negócio, como um desconto. Erra 8,7 vezes menos que o método ingênuo de usar todas as colunas."
+    fr: "L’écart quand il estime l’effet réel d’une action commerciale, comme une remise. Il se trompe 8,7 fois moins que l’approche naïve qui contrôle toutes les colonnes."
+    de: "Wie weit es beim Schätzen der echten Wirkung einer Maßnahme, etwa eines Rabatts, danebenliegt. Es irrt sich 8,7-mal weniger als der naive Ansatz mit allen Spalten."
   bars:
     - { label: { en: Every column, es: Todas las columnas, pt: Todas as colunas, fr: Toutes les colonnes, de: Alle Spalten }, value: 0.862 }
     - { label: { en: No controls, es: Sin controles, pt: Sem controles, fr: Sans contrôle, de: Ohne Kontrollen }, value: 0.464 }

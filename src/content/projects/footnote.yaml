@@ -44,6 +44,18 @@ evidence:
     pt: Hit@5 no FinanceBench
     fr: Hit@5 sur FinanceBench
     de: Hit@5 auf FinanceBench
+  short:
+    en: "Right page in its top 5 for 59% of questions (classic search: 11%)"
+    es: "Página correcta en su top 5 en 59% de las preguntas (búsqueda clásica: 11%)"
+    pt: "Página certa no top 5 em 59% das perguntas (busca clássica: 11%)"
+    fr: "Bonne page dans son top 5 pour 59 % des questions (recherche classique : 11 %)"
+    de: "Richtige Seite in den Top 5 bei 59 % der Fragen (klassische Suche: 11 %)"
+  plain:
+    en: "In 59 of every 100 questions about financial reports, the right page is in its top 5 results. Classic keyword search gets it in 11."
+    es: "En 59 de cada 100 preguntas sobre reportes financieros, la página correcta sale entre sus 5 primeros resultados. La búsqueda clásica por palabras lo logra en 11."
+    pt: "Em 59 de cada 100 perguntas sobre relatórios financeiros, a página certa aparece entre os 5 primeiros resultados. A busca clássica por palavras acerta em 11."
+    fr: "Pour 59 questions sur 100 portant sur des rapports financiers, la bonne page figure dans ses 5 premiers résultats. La recherche classique par mots-clés y arrive 11 fois."
+    de: "Bei 59 von 100 Fragen zu Finanzberichten ist die richtige Seite unter den ersten 5 Treffern. Klassische Stichwortsuche schafft das bei 11."
   bars:
     - { label: { en: "BM25, one index", es: "BM25, un índice", pt: "BM25, um índice", fr: "BM25, un index", de: "BM25, ein Index" }, value: 0.107 }
     - { label: { en: BM25 + router, es: BM25 + router, pt: BM25 + roteador, fr: BM25 + routeur, de: BM25 + Router }, value: 0.187 }

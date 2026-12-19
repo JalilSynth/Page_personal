@@ -22,6 +22,7 @@ const big = lang === 'en' || lang === 'es' ? ev.value : ev.value.replace('.', ',
     <span class={`chip chip--${d.status}`}>{t(`status.${d.status}`)}</span>
     <h3 class="name">{txs(d.title, lang)}</h3>
     <p class="big"><span class="num">{big}</span><span class="metric">{tx(ev.metric, lang)}</span></p>
+    {ev.plain && <p class="plain">{tx(ev.plain, lang)}</p>}
     <EvidenceBars ev={ev} lang={lang} />
   </div>
   <div class="body">
@@ -48,6 +49,7 @@ const big = lang === 'en' || lang === 'es' ? ev.value : ev.value.replace('.', ',
   .big { display: grid; gap: var(--space-1); margin: 0; }
   .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 4.5rem); line-height: 1; color: var(--color-primary); font-variant-numeric: tabular-nums; text-shadow: 0 0 28px rgb(79 195 247 / 0.35); }
   .metric { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-2); }
+  .plain { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--color-text); }
   .tag { font-size: var(--text-lead); color: var(--color-text); margin: 0 0 var(--space-6); }
   dl { display: grid; gap: var(--space-1); margin: 0; }
   dd { margin: 0 0 var(--space-4); color: var(--color-text-2); }
