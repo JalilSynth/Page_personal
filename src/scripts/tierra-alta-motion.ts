@@ -304,6 +304,9 @@ export function fly(btn: HTMLElement): void {
   };
   anim.addEventListener('finish', done, { once: true });
   anim.addEventListener('cancel', () => el.remove(), { once: true });
+  // Red de seguridad: si el hilo principal va cargado (visor 3D, CI) y `finish` no llega a tiempo,
+  // el clon no se queda flotando sobre la página.
+  setTimeout(() => el.remove(), 1_200);
 }
 
 /** Patrón de telar: se dibuja una vez al entrar en pantalla. Sin JS o con reduced-motion ya está completo. */
