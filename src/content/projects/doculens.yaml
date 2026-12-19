@@ -44,6 +44,18 @@ evidence:
     pt: Macro F1 em faturas digitalizadas
     fr: Macro F1 sur factures scannées
     de: Makro-F1 bei gescannten Rechnungen
+  short:
+    en: "Reads scanned invoices with a 0.903 score out of 1 (digital PDFs: perfect)"
+    es: "Lee facturas escaneadas con 0.903 de 1 (en PDF digital: perfecto)"
+    pt: "Lê faturas digitalizadas com 0,903 de 1 (em PDF digital: perfeito)"
+    fr: "Lit les factures scannées avec 0,903 sur 1 (PDF numérique : parfait)"
+    de: "Liest gescannte Rechnungen mit 0,903 von 1 (digitale PDFs: perfekt)"
+  plain:
+    en: "How accurately it pulls the fields out of scanned invoices, on a 0-to-1 scale (1 = perfect). On digital PDFs it reaches 1.000; it beats fixed rules (0.886)."
+    es: "Qué tan bien extrae los datos de facturas escaneadas, en escala de 0 a 1 (1 = perfecto). En PDF digital llega a 1.000; supera a las reglas fijas (0.886)."
+    pt: "Quão bem extrai os dados de faturas digitalizadas, numa escala de 0 a 1 (1 = perfeito). Em PDF digital chega a 1,000; supera as regras fixas (0,886)."
+    fr: "La justesse avec laquelle il extrait les champs de factures scannées, sur une échelle de 0 à 1 (1 = parfait). En PDF numérique il atteint 1,000 ; il bat les règles fixes (0,886)."
+    de: "Wie genau es die Felder aus gescannten Rechnungen ausliest, auf einer Skala von 0 bis 1 (1 = perfekt). Bei digitalen PDFs erreicht es 1,000 und schlägt feste Regeln (0,886)."
   bars:
     - { label: { en: spaCy NER only, es: Solo NER de spaCy, pt: Só NER do spaCy, fr: NER spaCy seul, de: Nur spaCy-NER }, value: 0.790 }
     - { label: { en: Regex + validation, es: Regex + validación, pt: Regex + validação, fr: Regex + validation, de: Regex + Validierung }, value: 0.886, base: true }
