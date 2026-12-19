@@ -115,3 +115,4 @@
 - 2026-12-15 · proyectos · DocuLens como caso de estudio (5 idiomas, cifras del README) e Interlock (fase 1, sin enlace: repo privado); Brave Connector y qml-bench al día con sus repos; franja Evidencia a 5 columnas. Ficha `docs/features/2026-12-15-proyectos-doculens-interlock.md`.
 - 2026-12-15 · hero · «¿Qué es real aquí?» con botón rojo de cerrar dentro del panel (mismo estilo que «Ocultar controles»; `data-pop-close`). Ficha `docs/features/2026-12-15-hero-foto-og-v2.md`.
 - 2026-12-15 · muestras · Clínica Alba: las sillas de recepción, consultorio y sala de espera miraban a la pared en los renders de Blender (respaldo del lado equivocado); corregido y renders nuevos en `public/samples/clinica-alba/v2/`.
+- 2026-12-19 · diseño · Botones 3D rediseñados como placa mecanizada (bisel, reflejo, franja de energía, barrido, sombra de contacto) y teclas 3D en el HUD del hero. Ficha `docs/features/2026-12-19-botones-placa-3d.md`.
