@@ -44,6 +44,18 @@ evidence:
     pt: Acurácia de teste no make_moons
     fr: Exactitude de test sur make_moons
     de: Testgenauigkeit auf make_moons
+  short:
+    en: "95% correct with 2 qubits: ties classical models, doesn’t beat the best"
+    es: "95% de aciertos con 2 qubits: empata con lo clásico, no le gana al mejor"
+    pt: "95% de acertos com 2 qubits: empata com o clássico, não supera o melhor"
+    fr: "95 % de réussite avec 2 qubits : égale le classique sans battre le meilleur"
+    de: "95 % richtig mit 2 Qubits: gleichauf mit klassischen Modellen, aber nicht besser als das beste"
+  plain:
+    en: "A 2-qubit quantum circuit gets 95 of every 100 test cases right. It ties a tuned classical SVM but does not beat the best classical model (96.1)."
+    es: "Un circuito cuántico de 2 qubits acierta 95 de cada 100 casos de prueba. Empata con una SVM clásica ajustada, pero no le gana al mejor modelo clásico (96.1)."
+    pt: "Um circuito quântico de 2 qubits acerta 95 de cada 100 casos de teste. Empata com uma SVM clássica ajustada, mas não supera o melhor modelo clássico (96,1)."
+    fr: "Un circuit quantique à 2 qubits réussit 95 cas de test sur 100. Il égale une SVM classique réglée, sans battre le meilleur modèle classique (96,1)."
+    de: "Ein Quantenschaltkreis mit 2 Qubits löst 95 von 100 Testfällen richtig. Er zieht mit einer abgestimmten klassischen SVM gleich, schlägt aber das beste klassische Modell (96,1) nicht."
   bars:
     - { label: { en: Logistic regression, es: Regresión logística, pt: Regressão logística, fr: Régression logistique, de: Logistische Regression }, value: 0.872 }
     - { label: { en: "Quantum kernel SVM, IQP", es: "SVM con kernel cuántico IQP", pt: "SVM com kernel quântico IQP", fr: "SVM à noyau quantique IQP", de: "SVM mit Quantenkernel IQP" }, value: 0.889 }

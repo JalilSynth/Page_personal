@@ -26,7 +26,7 @@ const evidence = (await getCollection('projects')).filter((p) => p.data.evidence
   // El baseline de referencia: el marcado con base: true o, si no hay, el primero.
   const base = others.find((b) => b.base) ?? others[0]!;
   const loc = (v: string) => (lang === 'en' || lang === 'es' ? v : v.replace('.', ','));
-  return { id: p.id, name: txs(p.data.title, lang), value: loc(ev.value), metric: tx(ev.metric, lang) + (ev.lowerBetter ? ` (${t('projects.lower')})` : ''), base: `${txs(base.label, lang)}: ${loc(base.value.toFixed(3))}`, ours: ours.value, max: Math.max(...ev.bars.map((b) => b.value)), baseV: base.value };
+  return { id: p.id, name: txs(p.data.title, lang), value: loc(ev.value), metric: tx(ev.metric, lang) + (ev.lowerBetter ? ` (${t('projects.lower')})` : ''), short: ev.short ? tx(ev.short, lang) : null, plain: ev.plain ? tx(ev.plain, lang) : null, base: `${txs(base.label, lang)}: ${loc(base.value.toFixed(3))}`, ours: ours.value, max: Math.max(...ev.bars.map((b) => b.value)), baseV: base.value };
 });
 const now = t('now.items').slice(0, 3);
 const planetNames = Object.fromEntries((['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'] as const).map((k) => [k, t(`planet.${k}`)]));
@@ -70,8 +70,9 @@ const labels = {
             <a class="ev-mini__a" href={`${href(lang, '/projects')}#${e.id}`}>
               <span class="ev-mini__name">{e.name}</span>
               <span class="ev-mini__num">{e.value}</span>
-              <span class="ev-mini__metric">{e.metric}</span>
-              <span class="ev-mini__base">vs {e.base}</span>
+              <!-- Frase llana primero (2026-12-19: «¿a qué se refieren esos números?»); la métrica técnica abajo, en chico. -->
+              {e.short ? <span class="ev-mini__metric">{e.short}</span> : <span class="ev-mini__metric">{e.metric}</span>}
+              <span class="ev-mini__base">{e.short ? e.metric : `vs ${e.base}`}</span>
             </a>
           </li>
         ))}
@@ -168,6 +169,7 @@ const labels = {
             <span class="hud">{e.name}</span>
             <span class="ev__num">{e.value}</span>
             <span class="ev__metric">{e.metric}</span>
+            {e.plain && <span class="ev__plain">{e.plain}</span>}
             <svg class="ev__bars" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
               <rect class="ev__bar ev__bar--ours" width={((e.ours / e.max) * 100).toFixed(1)} height="6" />
               <rect class="ev__bar" y="10" width={((e.baseV / e.max) * 100).toFixed(1)} height="6" />
@@ -285,7 +287,7 @@ const labels = {
   .ev-mini__name { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
   .ev-mini__num { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.1; color: var(--color-primary); font-variant-numeric: tabular-nums; }
   .ev-mini__metric { grid-column: 1 / -1; font-size: 0.75rem; color: var(--color-text); line-height: 1.3; }
-  .ev-mini__base { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--text-hud); color: var(--color-text-2); }
+  .ev-mini__base { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--text-hud); color: var(--color-text-2); opacity: 0.8; }
   /* Escritorio: 2×2 a la derecha de la placa. Con movimiento reducido la escena congelada (vista de los 8
      planetas) necesita ese lado libre (zoom.ts, freeArea): la franja baja después del HUD. */
   @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
@@ -391,6 +393,7 @@ const labels = {
   .ev__a .hud { color: var(--color-accent); }
   .ev__num { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.75rem, 2rem + 3vw, 3.75rem); line-height: 1; color: var(--color-primary); font-variant-numeric: tabular-nums; text-shadow: 0 0 24px rgb(79 195 247 / 0.3); }
   .ev__metric { font-size: 0.9375rem; color: var(--color-text); }
+  .ev__plain { font-size: 0.875rem; line-height: 1.45; color: var(--color-text-2); }
   .ev__bars { display: block; width: 100%; height: 16px; margin-top: var(--space-2); overflow: visible; }
   .ev__bar { fill: var(--color-line-strong); }
   .ev__bar--ours { fill: var(--color-primary); filter: drop-shadow(0 0 4px rgb(79 195 247 / 0.6)); }

@@ -44,6 +44,18 @@ evidence:
     pt: PR-AUC em fraude de cartão (IEEE-CIS)
     fr: PR-AUC sur la fraude carte (IEEE-CIS)
     de: PR-AUC bei Kartenbetrug (IEEE-CIS)
+  short:
+    en: "Finds fraud 3.5× better than a standard model"
+    es: "Encuentra fraude 3.5× mejor que un modelo estándar"
+    pt: "Encontra fraude 3,5× melhor que um modelo padrão"
+    fr: "Repère la fraude 3,5× mieux qu’un modèle standard"
+    de: "Findet Betrug 3,5× besser als ein Standardmodell"
+  plain:
+    en: "How well it finds fraud hidden among normal card payments, on a 0-to-1 scale. It scores 3.5 times a standard model and 16 times random guessing."
+    es: "Qué tan bien encuentra fraudes escondidos entre pagos normales con tarjeta, en escala de 0 a 1. Saca 3.5 veces lo de un modelo estándar y 16 veces lo de adivinar al azar."
+    pt: "Quão bem encontra fraudes escondidas entre pagamentos normais com cartão, numa escala de 0 a 1. Marca 3,5 vezes um modelo padrão e 16 vezes um chute aleatório."
+    fr: "Sa capacité à repérer la fraude cachée parmi des paiements par carte normaux, sur une échelle de 0 à 1. Il obtient 3,5 fois un modèle standard et 16 fois le hasard."
+    de: "Wie gut es Betrug zwischen normalen Kartenzahlungen findet, auf einer Skala von 0 bis 1. Es erreicht das 3,5-Fache eines Standardmodells und das 16-Fache von Raten."
   bars:
     - { label: { en: Random ranking, es: Orden al azar, pt: Ordem aleatória, fr: Classement aléatoire, de: Zufällige Reihung }, value: 0.035 }
     - { label: { en: Logistic baseline, es: Baseline logístico, pt: Baseline logístico, fr: Baseline logistique, de: Logistische Baseline }, value: 0.160, base: true }
