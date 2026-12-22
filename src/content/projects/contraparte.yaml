@@ -1,0 +1,54 @@
+order: 22
+featured: false
+status: active
+kind: agents
+title: Contraparte
+tagline:
+  en: "Due-diligence (KYB) agent that checks Mexican suppliers and clients against public lists (SAT 69-B, 69-B Bis and 69, OFAC SDN and UN) and returns a red, amber or green light with the evidence."
+  es: "Agente de debida diligencia (KYB) que revisa proveedores y clientes mexicanos contra listas públicas (SAT 69-B, 69-B Bis y 69, OFAC SDN y ONU) y da un semáforo rojo, amarillo o verde con la evidencia."
+  pt: "Agente de due diligence (KYB) que verifica fornecedores e clientes mexicanos em listas públicas (SAT 69-B, 69-B Bis e 69, OFAC SDN e ONU) e dá um semáforo vermelho, amarelo ou verde com a evidência."
+  fr: "Agent de due diligence (KYB) qui vérifie fournisseurs et clients mexicains dans des listes publiques (SAT 69-B, 69-B Bis et 69, OFAC SDN et ONU) et rend un feu rouge, orange ou vert avec les preuves."
+  de: "Due-Diligence-Agent (KYB), der mexikanische Lieferanten und Kunden gegen öffentliche Listen prüft (SAT 69-B, 69-B Bis und 69, OFAC SDN und UN) und eine rote, gelbe oder grüne Ampel samt Belegen liefert."
+problem:
+  en: "Doing business with a company on the SAT's fake-invoice lists or on a sanctions list carries tax and legal consequences. Names are written in many ways (accents, abbreviations, S.A. de C.V.), so an exact search misses most matches."
+  es: "Hacer negocios con una empresa en las listas del SAT de facturas falsas o en una lista de sanciones trae consecuencias fiscales y legales. Los nombres se escriben de muchas formas (acentos, abreviaturas, S.A. de C.V.), así que una búsqueda exacta pierde la mayoría de las coincidencias."
+  pt: "Fazer negócios com uma empresa nas listas do SAT de notas falsas ou numa lista de sanções traz consequências fiscais e legais. Os nomes são escritos de muitas formas (acentos, abreviações, S.A. de C.V.), então uma busca exata perde a maioria das coincidências."
+  fr: "Commercer avec une entreprise inscrite sur les listes de fausses factures du SAT ou sur une liste de sanctions a des conséquences fiscales et juridiques. Les noms s’écrivent de mille façons (accents, abréviations, S.A. de C.V.), donc une recherche exacte rate la plupart des correspondances."
+  de: "Geschäfte mit einem Unternehmen auf den Scheinrechnungs-Listen des SAT oder einer Sanktionsliste haben steuerliche und rechtliche Folgen. Namen werden auf viele Arten geschrieben (Akzente, Abkürzungen, S.A. de C.V.), daher verpasst eine exakte Suche die meisten Treffer."
+approach:
+  en: "Spanish name normalization, a phonetic index and an IDF-weighted Dice score. It runs as a Python library, CLI and MCP server with a LangGraph agent that pauses for human review (interrupt), and as a static web page that checks in the browser without sending data to any server (the engine ported to JavaScript). Also a 2-agent Neuro SAN network, and Ollama (qwen3:1.7b) in CI."
+  es: "Normalización de nombres en español, índice fonético y puntaje Dice con IDF. Corre como librería de Python, CLI y servidor MCP con un agente en LangGraph que se detiene para revisión humana (interrupt), y como página web estática que revisa en el navegador sin mandar datos a ningún servidor (el motor portado a JavaScript). También una red de 2 agentes en Neuro SAN, y Ollama (qwen3:1.7b) en CI."
+  pt: "Normalização de nomes em espanhol, índice fonético e pontuação Dice com IDF. Roda como biblioteca Python, CLI e servidor MCP com um agente em LangGraph que para para revisão humana (interrupt), e como página web estática que verifica no navegador sem enviar dados a nenhum servidor (o motor portado para JavaScript). Também uma rede de 2 agentes no Neuro SAN, e Ollama (qwen3:1.7b) na CI."
+  fr: "Normalisation des noms en espagnol, index phonétique et score de Dice pondéré par IDF. Fonctionne comme bibliothèque Python, CLI et serveur MCP avec un agent LangGraph qui s’arrête pour une revue humaine (interrupt), et comme page web statique qui vérifie dans le navigateur sans envoyer de données à aucun serveur (moteur porté en JavaScript). Aussi un réseau de 2 agents Neuro SAN, et Ollama (qwen3:1.7b) en CI."
+  de: "Spanische Namensnormalisierung, phonetischer Index und IDF-gewichteter Dice-Score. Läuft als Python-Bibliothek, CLI und MCP-Server mit einem LangGraph-Agenten, der für menschliche Prüfung anhält (interrupt), und als statische Webseite, die im Browser prüft, ohne Daten an einen Server zu senden (Engine nach JavaScript portiert). Dazu ein Neuro-SAN-Netz aus 2 Agenten und Ollama (qwen3:1.7b) in der CI."
+results:
+  en: "Benchmark on 351,011 real entities from the lists with 3,392 test queries: recall 0.848 with 1.9 % false alerts (precision 0.972), against 0.365 for RapidFuzz WRatio and 0.170 for exact match. At the review threshold: recall 0.953 with 14.8 % false alerts. The browser JavaScript engine matches Python in 300 of 300 cases. 16 agent evaluation cases in CI (gate: 0 unsafe dismissals). Passes the conformance test of the Cognizant Open Agentic Web Challenge (Stage 1)."
+  es: "Benchmark sobre 351,011 entidades reales de las listas con 3,392 consultas de prueba: recall de 0.848 con 1.9 % de falsas alertas (precisión 0.972), contra 0.365 de RapidFuzz WRatio y 0.170 de la coincidencia exacta. En el umbral de revisión: recall de 0.953 con 14.8 % de falsas alertas. El motor en JavaScript del navegador da lo mismo que el de Python en 300 de 300 casos. 16 casos de evaluación del agente en CI (compuerta: 0 descartes inseguros). Pasa la prueba de conformidad del Cognizant Open Agentic Web Challenge (Stage 1)."
+  pt: "Benchmark sobre 351.011 entidades reais das listas com 3.392 consultas de teste: recall de 0,848 com 1,9 % de falsos alertas (precisão 0,972), contra 0,365 do RapidFuzz WRatio e 0,170 da coincidência exata. No limiar de revisão: recall de 0,953 com 14,8 % de falsos alertas. O motor em JavaScript do navegador dá o mesmo que o de Python em 300 de 300 casos. 16 casos de avaliação do agente na CI (portão: 0 descartes inseguros). Passa no teste de conformidade do Cognizant Open Agentic Web Challenge (Stage 1)."
+  fr: "Benchmark sur 351 011 entités réelles des listes avec 3 392 requêtes de test : rappel de 0,848 avec 1,9 % de fausses alertes (précision 0,972), contre 0,365 pour RapidFuzz WRatio et 0,170 pour la correspondance exacte. Au seuil de revue : rappel de 0,953 avec 14,8 % de fausses alertes. Le moteur JavaScript du navigateur donne le même résultat que celui en Python dans 300 cas sur 300. 16 cas d’évaluation de l’agent en CI (seuil bloquant : 0 rejet dangereux). Réussit le test de conformité du Cognizant Open Agentic Web Challenge (Stage 1)."
+  de: "Benchmark auf 351.011 echten Einträgen der Listen mit 3.392 Testabfragen: Recall 0,848 bei 1,9 % Fehlalarmen (Präzision 0,972), gegenüber 0,365 für RapidFuzz WRatio und 0,170 für exakte Übereinstimmung. An der Prüfschwelle: Recall 0,953 bei 14,8 % Fehlalarmen. Die JavaScript-Engine im Browser stimmt in 300 von 300 Fällen mit Python überein. 16 Evaluationsfälle des Agenten in der CI (Schranke: 0 unsichere Verwerfungen). Besteht den Konformitätstest der Cognizant Open Agentic Web Challenge (Stage 1)."
+state:
+  en: "The repository is private for now; it will open with its web demo for the challenge, which closes on January 11, 2027."
+  es: "Por ahora el repo es privado; se abrirá con su demo web para el concurso, que cierra el 11 de enero de 2027."
+  pt: "Por enquanto o repositório é privado; será aberto com a demo web para o desafio, que fecha em 11 de janeiro de 2027."
+  fr: "Le dépôt est privé pour l’instant ; il sera ouvert avec sa démo web pour le concours, qui se termine le 11 janvier 2027."
+  de: "Das Repository ist vorerst privat; es wird mit seiner Web-Demo für die Challenge geöffnet, die am 11. Januar 2027 endet."
+stack: [Python, LangGraph, MCP, JavaScript, Neuro SAN, Ollama, GitHub Actions, GitHub Pages]
+evidence:
+  value: "0.848"
+  metric:
+    en: Recall finding listed companies
+    es: Recall al encontrar empresas en listas
+    pt: Recall ao encontrar empresas nas listas
+    fr: Rappel pour trouver les entreprises listées
+    de: Recall beim Finden gelisteter Firmen
+  bars:
+    - { label: { en: Exact match, es: Coincidencia exacta, pt: Coincidência exata, fr: Correspondance exacte, de: Exakte Übereinstimmung }, value: 0.170 }
+    - { label: RapidFuzz WRatio, value: 0.365, base: true }
+    - { label: Contraparte, value: 0.848, ours: true }
+  source:
+    en: "3,392 test queries over 351,011 real entities from SAT, OFAC and UN lists, with 1.9 % false alerts. results/benchmark.json and the repo README."
+    es: "3,392 consultas de prueba sobre 351,011 entidades reales de las listas del SAT, OFAC y ONU, con 1.9 % de falsas alertas. results/benchmark.json y README del repo."
+    pt: "3.392 consultas de teste sobre 351.011 entidades reais das listas do SAT, OFAC e ONU, com 1,9 % de falsos alertas. results/benchmark.json e README do repo."
+    fr: "3 392 requêtes de test sur 351 011 entités réelles des listes du SAT, de l’OFAC et de l’ONU, avec 1,9 % de fausses alertes. results/benchmark.json et README du dépôt."
+    de: "3.392 Testabfragen über 351.011 echte Einträge der Listen von SAT, OFAC und UN, bei 1,9 % Fehlalarmen. results/benchmark.json und README des Repos."

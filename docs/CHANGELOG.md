@@ -116,3 +116,4 @@
 - 2026-12-15 · hero · «¿Qué es real aquí?» con botón rojo de cerrar dentro del panel (mismo estilo que «Ocultar controles»; `data-pop-close`). Ficha `docs/features/2026-12-15-hero-foto-og-v2.md`.
 - 2026-12-15 · muestras · Clínica Alba: las sillas de recepción, consultorio y sala de espera miraban a la pared en los renders de Blender (respaldo del lado equivocado); corregido y renders nuevos en `public/samples/clinica-alba/v2/`.
 - 2026-12-19 · diseño · Botones 3D rediseñados como placa mecanizada (bisel, reflejo, franja de energía, barrido, sombra de contacto) y teclas 3D en el HUD del hero. Ficha `docs/features/2026-12-19-botones-placa-3d.md`.
+- 2026-12-22 · proyectos · rekey, FleetPulse, Mostrador, RiskLens y Contraparte en Proyectos (5 idiomas); RiskLens y Contraparte como casos de estudio; Contraparte sin enlace (repo privado). Ficha `docs/features/2026-12-22-proyectos-rekey-fleetpulse-mostrador-risklens-contraparte.md`.

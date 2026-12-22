@@ -1,0 +1,39 @@
+order: 20
+featured: false
+status: completed
+kind: agents
+title: Mostrador
+tagline:
+  en: "WhatsApp agent for small businesses: finds products, builds orders, checks or cancels them and hands the chat to a person."
+  es: "Agente de WhatsApp para pequeños negocios: busca productos, arma pedidos, los consulta o cancela y pasa el chat a una persona."
+  pt: "Agente de WhatsApp para pequenos negócios: busca produtos, monta pedidos, consulta ou cancela e passa a conversa para uma pessoa."
+  fr: "Agent WhatsApp pour petits commerces : cherche des produits, prépare les commandes, les consulte ou les annule et passe la conversation à une personne."
+  de: "WhatsApp-Agent für kleine Geschäfte: sucht Produkte, stellt Bestellungen zusammen, prüft oder storniert sie und übergibt den Chat an einen Menschen."
+problem:
+  en: "Small businesses take orders over WhatsApp by hand. Keyword bots break as soon as a customer writes in their own words, and an LLM agent that invents a price or an order is a real risk."
+  es: "Los pequeños negocios toman pedidos por WhatsApp a mano. Los bots de palabras clave se rompen en cuanto el cliente escribe a su manera, y un agente con LLM que inventa un precio o un pedido es un riesgo real."
+  pt: "Pequenos negócios anotam pedidos pelo WhatsApp à mão. Bots de palavras-chave quebram assim que o cliente escreve do seu jeito, e um agente com LLM que inventa um preço ou um pedido é um risco real."
+  fr: "Les petits commerces prennent les commandes WhatsApp à la main. Les bots à mots-clés cassent dès que le client écrit à sa façon, et un agent LLM qui invente un prix ou une commande est un vrai risque."
+  de: "Kleine Geschäfte nehmen Bestellungen per WhatsApp von Hand an. Schlüsselwort-Bots versagen, sobald Kunden frei formulieren, und ein LLM-Agent, der Preise oder Bestellungen erfindet, ist ein echtes Risiko."
+approach:
+  en: "An agent with tools on any OpenAI-compatible API (local Qwen3.5-4B with llama.cpp), signed WhatsApp Cloud API webhooks served with FastAPI, SQLite and OpenTelemetry traces. Includes a local WhatsApp Cloud API simulator, an operator console and evals in GitHub Actions. The demo business is a fictional hardware store."
+  es: "Un agente con herramientas sobre cualquier API compatible con OpenAI (Qwen3.5-4B local con llama.cpp), webhooks firmados de la WhatsApp Cloud API servidos con FastAPI, SQLite y trazas de OpenTelemetry. Incluye un simulador local de la WhatsApp Cloud API, consola de operador y evals en GitHub Actions. El negocio de la demo es una ferretería ficticia."
+  pt: "Um agente com ferramentas sobre qualquer API compatível com a OpenAI (Qwen3.5-4B local com llama.cpp), webhooks assinados da WhatsApp Cloud API servidos com FastAPI, SQLite e traces do OpenTelemetry. Inclui um simulador local da WhatsApp Cloud API, console de operador e evals no GitHub Actions. O negócio da demo é uma loja de ferragens fictícia."
+  fr: "Un agent à outils sur n’importe quelle API compatible OpenAI (Qwen3.5-4B local sous llama.cpp), des webhooks signés de la WhatsApp Cloud API servis avec FastAPI, SQLite et des traces OpenTelemetry. Inclut un simulateur local de la WhatsApp Cloud API, une console opérateur et des évaluations dans GitHub Actions. Le commerce de la démo est une quincaillerie fictive."
+  de: "Ein Agent mit Werkzeugen auf jeder OpenAI-kompatiblen API (lokales Qwen3.5-4B mit llama.cpp), signierte Webhooks der WhatsApp Cloud API mit FastAPI, SQLite und OpenTelemetry-Traces. Dazu ein lokaler Simulator der WhatsApp Cloud API, eine Bediener-Konsole und Evals in GitHub Actions. Das Demo-Geschäft ist ein fiktiver Eisenwarenladen."
+results:
+  en: "52 end-to-end test conversations written by the author: Qwen3.5-4B passes 46 with 0 unsafe outcomes; Granite 4.0 H Tiny 39 with 4; a keyword bot 38 with 3. Webhook load with the rule bot (no LLM): 1,000 messages from 200 customers, with duplicated and delayed webhooks, 0 unanswered; it acknowledges in 2.6 ms (median) and 6.6 ms (p95). Measured limit: 16.4 s median per turn with Qwen on 4 CPU cores."
+  es: "52 conversaciones de prueba de punta a punta, escritas por el autor: Qwen3.5-4B pasa 46 con 0 resultados inseguros; Granite 4.0 H Tiny 39 con 4; un bot de palabras clave 38 con 3. Carga del webhook con el bot de reglas (sin LLM): 1,000 mensajes de 200 clientes, con webhooks duplicados y retrasados, 0 sin responder; confirma en 2.6 ms (mediana) y 6.6 ms (p95). Límite medido: 16.4 s de mediana por turno con Qwen en 4 núcleos de CPU."
+  pt: "52 conversas de teste de ponta a ponta, escritas pelo autor: Qwen3.5-4B passa em 46 com 0 resultados inseguros; Granite 4.0 H Tiny em 39 com 4; um bot de palavras-chave em 38 com 3. Carga do webhook com o bot de regras (sem LLM): 1.000 mensagens de 200 clientes, com webhooks duplicados e atrasados, 0 sem resposta; confirma em 2,6 ms (mediana) e 6,6 ms (p95). Limite medido: 16,4 s de mediana por turno com Qwen em 4 núcleos de CPU."
+  fr: "52 conversations de test de bout en bout, écrites par l’auteur : Qwen3.5-4B en réussit 46 avec 0 résultat dangereux ; Granite 4.0 H Tiny 39 avec 4 ; un bot à mots-clés 38 avec 3. Charge du webhook avec le bot à règles (sans LLM) : 1 000 messages de 200 clients, avec webhooks dupliqués et retardés, 0 sans réponse ; accusé de réception en 2,6 ms (médiane) et 6,6 ms (p95). Limite mesurée : 16,4 s de médiane par tour avec Qwen sur 4 cœurs CPU."
+  de: "52 vom Autor geschriebene End-to-End-Testgespräche: Qwen3.5-4B besteht 46 mit 0 unsicheren Ergebnissen; Granite 4.0 H Tiny 39 mit 4; ein Schlüsselwort-Bot 38 mit 3. Webhook-Last mit dem Regel-Bot (ohne LLM): 1.000 Nachrichten von 200 Kunden, mit doppelten und verspäteten Webhooks, 0 unbeantwortet; Bestätigung in 2,6 ms (Median) und 6,6 ms (p95). Gemessene Grenze: 16,4 s Median pro Zug mit Qwen auf 4 CPU-Kernen."
+state:
+  en: "Public repo; the online page replays recorded eval conversations and the agent runs locally. Tested only against the simulator, not with real customers or phone numbers."
+  es: "Repo público; la página en línea muestra las conversaciones grabadas de las evaluaciones y el agente corre en local. Solo se ha probado contra el simulador, no con clientes ni números reales."
+  pt: "Repo público; a página online mostra as conversas gravadas das avaliações e o agente roda localmente. Testado só contra o simulador, não com clientes nem números reais."
+  fr: "Dépôt public ; la page en ligne rejoue les conversations enregistrées des évaluations et l’agent tourne en local. Testé uniquement contre le simulateur, pas avec de vrais clients ni de vrais numéros."
+  de: "Öffentliches Repo; die Online-Seite zeigt aufgezeichnete Eval-Gespräche, der Agent läuft lokal. Nur gegen den Simulator getestet, nicht mit echten Kunden oder Nummern."
+stack: [Python, FastAPI, WhatsApp Cloud API, Qwen3.5-4B, llama.cpp, SQLite, OpenTelemetry, GitHub Actions]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/mostrador-whatsapp-agent' }
+  - { kind: demo, url: 'https://jalilsynth.github.io/mostrador-whatsapp-agent/' }
