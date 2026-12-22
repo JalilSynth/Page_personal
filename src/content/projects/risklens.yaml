@@ -1,0 +1,55 @@
+order: 21
+featured: false
+status: active
+kind: ml
+title: RiskLens
+tagline:
+  en: "Credit scoring on Hadoop/Hive: a classic WoE/IV scorecard against LightGBM, plus a local LLM assistant that explains each credit decision and is evaluated before it is trusted."
+  es: "Scoring de crédito sobre Hadoop/Hive: un scorecard clásico WoE/IV contra LightGBM, más un asistente LLM local que explica cada decisión de crédito y se evalúa antes de confiar en él."
+  pt: "Scoring de crédito sobre Hadoop/Hive: um scorecard clássico WoE/IV contra o LightGBM, mais um assistente LLM local que explica cada decisão de crédito e é avaliado antes de ganhar confiança."
+  fr: "Scoring de crédit sur Hadoop/Hive : une scorecard classique WoE/IV face à LightGBM, plus un assistant LLM local qui explique chaque décision de crédit et qui est évalué avant qu’on s’y fie."
+  de: "Kredit-Scoring auf Hadoop/Hive: eine klassische WoE/IV-Scorecard gegen LightGBM, dazu ein lokaler LLM-Assistent, der jede Kreditentscheidung erklärt und geprüft wird, bevor man ihm vertraut."
+problem:
+  en: "Lenders need models that predict default and that they can explain to a customer and a regulator. A stronger black box is not enough, and an assistant that explains with made-up numbers is a liability."
+  es: "Quien presta necesita modelos que predigan el impago y que pueda explicar a un cliente y a un regulador. Una caja negra más fuerte no basta, y un asistente que explica con cifras inventadas es un riesgo."
+  pt: "Quem empresta precisa de modelos que prevejam a inadimplência e que possa explicar a um cliente e a um regulador. Uma caixa-preta mais forte não basta, e um assistente que explica com números inventados é um risco."
+  fr: "Un prêteur a besoin de modèles qui prédisent le défaut et qu’il peut expliquer au client comme au régulateur. Une boîte noire plus performante ne suffit pas, et un assistant qui explique avec des chiffres inventés est un risque."
+  de: "Kreditgeber brauchen Modelle, die Ausfälle vorhersagen und sich Kunden wie Aufsicht erklären lassen. Eine stärkere Blackbox reicht nicht, und ein Assistent, der mit erfundenen Zahlen erklärt, ist ein Risiko."
+approach:
+  en: "Public Home Credit Default Risk data (307,511 applicants, 5 tables) loaded into HDFS and Hive 4 in Docker (partitioned ORC, Tez). A WoE/IV scorecard with logistic regression is compared with LightGBM explained with SHAP. A local Qwen3-4B assistant with llama.cpp and hybrid RAG (BM25 + EmbeddingGemma) explains each decision, and a Gemma 4 12B judge checks it. Streamlit demo."
+  es: "Datos públicos de Home Credit Default Risk (307,511 solicitantes, 5 tablas) cargados en HDFS y Hive 4 en Docker (ORC particionado, Tez). Un scorecard WoE/IV con regresión logística se compara con LightGBM explicado con SHAP. Un asistente Qwen3-4B local con llama.cpp y RAG híbrido (BM25 + EmbeddingGemma) explica cada decisión, y un juez Gemma 4 12B la revisa. Demo en Streamlit."
+  pt: "Dados públicos do Home Credit Default Risk (307.511 solicitantes, 5 tabelas) carregados no HDFS e no Hive 4 em Docker (ORC particionado, Tez). Um scorecard WoE/IV com regressão logística é comparado com o LightGBM explicado com SHAP. Um assistente Qwen3-4B local com llama.cpp e RAG híbrido (BM25 + EmbeddingGemma) explica cada decisão, e um juiz Gemma 4 12B a revisa. Demo em Streamlit."
+  fr: "Données publiques Home Credit Default Risk (307 511 demandeurs, 5 tables) chargées dans HDFS et Hive 4 sous Docker (ORC partitionné, Tez). Une scorecard WoE/IV à régression logistique est comparée à LightGBM expliqué par SHAP. Un assistant Qwen3-4B local sous llama.cpp avec RAG hybride (BM25 + EmbeddingGemma) explique chaque décision, et un juge Gemma 4 12B la vérifie. Démo Streamlit."
+  de: "Öffentliche Home-Credit-Default-Risk-Daten (307.511 Antragsteller, 5 Tabellen) in HDFS und Hive 4 unter Docker (partitioniertes ORC, Tez). Eine WoE/IV-Scorecard mit logistischer Regression wird mit LightGBM samt SHAP-Erklärungen verglichen. Ein lokaler Qwen3-4B-Assistent mit llama.cpp und hybridem RAG (BM25 + EmbeddingGemma) erklärt jede Entscheidung, ein Gemma-4-12B-Richter prüft sie. Demo in Streamlit."
+results:
+  en: "Hive pipeline end to end in 8 min 30 s; 44.6 M curated rows; 1.7 GB of CSV become 338 MB of ORC; the 12-month delinquency query reads only 26 % of bureau_balance thanks to partition pruning. On a test set of 92,254 applicants: scorecard AUC 0.746 (95 % CI 0.739-0.751), Gini 0.491, KS 0.371 with 15 variables; LightGBM AUC 0.777 (CI 0.772-0.783), Gini 0.554, KS 0.419; AUC difference +0.032 (CI +0.029 to +0.035). LLM assistant on 50 cases: 100 % valid JSON, 100 % correct risk band, 0 unsupported numbers, with and without RAG; top-3 coverage 100 % with RAG vs 95.3 % without. Measured limit: 10 of 50 RAG answers cite a real figure from the wrong variable. The judge catches 20 of 20 injected errors."
+  es: "Pipeline de Hive de punta a punta en 8 min 30 s; 44.6 M filas curadas; 1.7 GB de CSV quedan en 338 MB de ORC; la consulta de morosidad a 12 meses lee solo el 26 % de bureau_balance gracias a la poda de particiones. En un test de 92,254 solicitantes: scorecard con AUC 0.746 (IC 95 % 0.739-0.751), Gini 0.491 y KS 0.371 con 15 variables; LightGBM con AUC 0.777 (IC 0.772-0.783), Gini 0.554 y KS 0.419; diferencia de AUC +0.032 (IC +0.029 a +0.035). Asistente LLM en 50 casos: 100 % JSON válido, 100 % banda de riesgo correcta y 0 números no soportados, con y sin RAG; cobertura top-3 de 100 % con RAG contra 95.3 % sin RAG. Límite medido: 10 de 50 respuestas con RAG citan una cifra real pero de otra variable. El juez detecta 20 de 20 errores inyectados."
+  pt: "Pipeline do Hive de ponta a ponta em 8 min 30 s; 44,6 M linhas curadas; 1,7 GB de CSV viram 338 MB de ORC; a consulta de inadimplência em 12 meses lê só 26 % de bureau_balance graças à poda de partições. Num teste de 92.254 solicitantes: scorecard com AUC 0,746 (IC 95 % 0,739-0,751), Gini 0,491 e KS 0,371 com 15 variáveis; LightGBM com AUC 0,777 (IC 0,772-0,783), Gini 0,554 e KS 0,419; diferença de AUC +0,032 (IC +0,029 a +0,035). Assistente LLM em 50 casos: 100 % JSON válido, 100 % faixa de risco correta e 0 números sem suporte, com e sem RAG; cobertura top-3 de 100 % com RAG contra 95,3 % sem RAG. Limite medido: 10 de 50 respostas com RAG citam um número real, mas de outra variável. O juiz detecta 20 de 20 erros injetados."
+  fr: "Pipeline Hive de bout en bout en 8 min 30 s ; 44,6 M de lignes nettoyées ; 1,7 Go de CSV deviennent 338 Mo d’ORC ; la requête de défaut à 12 mois ne lit que 26 % de bureau_balance grâce à l’élagage des partitions. Sur un test de 92 254 demandeurs : scorecard avec AUC 0,746 (IC 95 % 0,739-0,751), Gini 0,491 et KS 0,371 avec 15 variables ; LightGBM avec AUC 0,777 (IC 0,772-0,783), Gini 0,554 et KS 0,419 ; écart d’AUC +0,032 (IC +0,029 à +0,035). Assistant LLM sur 50 cas : 100 % de JSON valide, 100 % de bandes de risque correctes et 0 chiffre non étayé, avec et sans RAG ; couverture top-3 de 100 % avec RAG contre 95,3 % sans. Limite mesurée : 10 réponses RAG sur 50 citent un vrai chiffre mais d’une autre variable. Le juge détecte 20 erreurs injectées sur 20."
+  de: "Hive-Pipeline durchgängig in 8 min 30 s; 44,6 Mio. bereinigte Zeilen; aus 1,7 GB CSV werden 338 MB ORC; die 12-Monats-Verzugsabfrage liest dank Partition Pruning nur 26 % von bureau_balance. Auf einem Test mit 92.254 Antragstellern: Scorecard mit AUC 0,746 (95-%-KI 0,739-0,751), Gini 0,491 und KS 0,371 mit 15 Variablen; LightGBM mit AUC 0,777 (KI 0,772-0,783), Gini 0,554 und KS 0,419; AUC-Differenz +0,032 (KI +0,029 bis +0,035). LLM-Assistent auf 50 Fällen: 100 % gültiges JSON, 100 % richtige Risikoklasse und 0 unbelegte Zahlen, mit und ohne RAG; Top-3-Abdeckung 100 % mit RAG gegenüber 95,3 % ohne. Gemessene Grenze: 10 von 50 RAG-Antworten zitieren eine echte Zahl, aber von der falschen Variable. Der Richter erkennt 20 von 20 eingespielten Fehlern."
+state:
+  en: "Public repo; the Streamlit demo runs locally. Still to come: the SAS replica and human grading of the explanations."
+  es: "Repo público; la demo de Streamlit corre en local. Faltan la réplica en SAS y la calificación humana de las explicaciones."
+  pt: "Repo público; a demo em Streamlit roda localmente. Faltam a réplica em SAS e a avaliação humana das explicações."
+  fr: "Dépôt public ; la démo Streamlit tourne en local. Restent à faire : la réplique en SAS et la notation humaine des explications."
+  de: "Öffentliches Repo; die Streamlit-Demo läuft lokal. Noch offen: die SAS-Replik und die menschliche Bewertung der Erklärungen."
+stack: [HDFS, Hive, Docker, Python, LightGBM, SHAP, Qwen3-4B, llama.cpp, EmbeddingGemma, Streamlit]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/risklens-credit-scoring' }
+evidence:
+  value: "0.777"
+  metric:
+    en: AUC predicting default (LightGBM)
+    es: AUC al predecir impago (LightGBM)
+    pt: AUC ao prever inadimplência (LightGBM)
+    fr: AUC de prédiction du défaut (LightGBM)
+    de: AUC bei der Ausfallprognose (LightGBM)
+  bars:
+    - { label: { en: WoE/IV scorecard, es: Scorecard WoE/IV, pt: Scorecard WoE/IV, fr: Scorecard WoE/IV, de: WoE/IV-Scorecard }, value: 0.746, base: true }
+    - { label: LightGBM, value: 0.777, ours: true }
+  source:
+    en: "Test set of 92,254 Home Credit applicants. Difference +0.032 (95 % CI +0.029 to +0.035). demo/metrics.json in the repo."
+    es: "Test de 92,254 solicitantes de Home Credit. Diferencia +0.032 (IC 95 % +0.029 a +0.035). demo/metrics.json del repo."
+    pt: "Teste com 92.254 solicitantes do Home Credit. Diferença +0,032 (IC 95 % +0,029 a +0,035). demo/metrics.json do repo."
+    fr: "Test sur 92 254 demandeurs Home Credit. Écart +0,032 (IC 95 % +0,029 à +0,035). demo/metrics.json du dépôt."
+    de: "Test mit 92.254 Home-Credit-Antragstellern. Differenz +0,032 (95-%-KI +0,029 bis +0,035). demo/metrics.json im Repo."

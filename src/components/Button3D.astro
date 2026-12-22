@@ -20,11 +20,13 @@ const { href, type = 'button', variant = 'primary', external = false } = Astro.p
     href={href}
     {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
   >
+    <span class="b3d__shadow" aria-hidden="true"></span>
     <span class="b3d__edge" aria-hidden="true"></span>
     <span class="b3d__face"><slot /></span>
   </a>
 ) : (
   <button class={`b3d b3d--${variant}`} type={type}>
+    <span class="b3d__shadow" aria-hidden="true"></span>
     <span class="b3d__edge" aria-hidden="true"></span>
     <span class="b3d__face"><slot /></span>
   </button>
@@ -36,13 +38,20 @@ const { href, type = 'button', variant = 'primary', external = false } = Astro.p
 </script>
 
 <style>
+  /* Placa mecanizada (2026-12-19): bisel real en los cuatro lados y en los chaflanes,
+     superficie con luz de arriba (la del Sol del hero), brillo especular que sigue al
+     cursor, una franja de energía abajo y una sombra de contacto que crece al subir.
+     Solo transform/opacity animados; el resto son degradados estáticos. */
   .b3d {
     --c: var(--color-primary);
     --ink: var(--color-primary-ink);
+    --glow: color-mix(in oklab, var(--c) 55%, white);
     --lift: var(--btn-lift-rest);
     --rx: 0deg; --ry: 0deg;
-    --near: 0; --lx: 50%; --ly: 50%; --nx: 0; --ny: 0; --edge-a: 180deg;
+    --near: 0; --lx: 50%; --ly: 30%; --nx: 0; --ny: 0; --edge-a: 180deg;
+    --bevel: 2px;
     position: relative;
+    isolation: isolate;
     display: inline-grid;
     min-height: 48px;
     padding-bottom: var(--btn-depth);
@@ -59,45 +68,130 @@ const { href, type = 'button', variant = 'primary', external = false } = Astro.p
     border: 0; background: none; color: inherit; cursor: pointer; text-align: inherit;
   }
   .b3d--accent { --c: var(--color-accent); --ink: var(--color-accent-ink); }
-  .b3d--outline { --c: var(--color-surface-2); --ink: var(--color-text); }
+  .b3d--outline { --c: var(--color-surface-2); --ink: var(--color-text); --glow: var(--color-primary); }
 
+  .b3d__shadow,
+  .b3d__edge,
+  .b3d__face { grid-area: 1 / 1; }
   .b3d__edge,
   .b3d__face {
-    grid-area: 1 / 1;
     clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
   }
-  /* Canto: el color del botón mezclado con el fondo; el lado que mira al cursor se aclara */
+
+  /* Sombra de contacto: difusa cuando la placa sube, apretada cuando se hunde. */
+  .b3d__shadow {
+    z-index: -2;
+    margin: 0 6%;
+    background: rgb(0 0 0 / 0.75);
+    filter: blur(10px);
+    transform: translateY(calc(var(--btn-depth) + 6px)) scaleY(0.7);
+    opacity: 0.55;
+    transition: transform var(--dur-mid) var(--ease-out), opacity var(--dur-mid) var(--ease-out);
+  }
+
+  /* Canto: pared lateral más oscura abajo, con un filo claro en la junta y el lado
+     que mira al cursor iluminado. */
   .b3d__edge {
+    z-index: -1;
     transform: translateY(var(--btn-depth));
     background:
       linear-gradient(var(--edge-a), color-mix(in oklab, white calc(var(--near) * 22%), transparent), transparent 60%),
-      color-mix(in oklab, var(--c) 45%, var(--color-bg));
+      linear-gradient(180deg,
+        color-mix(in oklab, var(--c) 72%, var(--color-bg)) 0%,
+        color-mix(in oklab, var(--c) 48%, var(--color-bg)) 65%,
+        color-mix(in oklab, var(--c) 30%, black) 100%);
   }
+
+  /* Cara exterior = bisel: claro arriba-izquierda, oscuro abajo-derecha. */
   .b3d__face {
     position: relative;
+    z-index: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
     padding: var(--space-3) var(--space-6);
     color: var(--ink);
-    background:
-      radial-gradient(circle 70px at var(--lx) var(--ly), color-mix(in oklab, white calc(var(--near) * 38%), transparent), transparent),
-      var(--c);
-    /* Filo iluminado del lado del cursor */
-    box-shadow: inset calc(var(--nx) * -2px) calc(var(--ny) * -2px) 0 color-mix(in oklab, white calc(var(--near) * 70%), transparent);
+    text-shadow: 0 1px 0 color-mix(in oklab, white 22%, transparent);
+    background: linear-gradient(160deg,
+      color-mix(in oklab, var(--c) 45%, white) 0%,
+      color-mix(in oklab, var(--c) 85%, white) 35%,
+      color-mix(in oklab, var(--c) 70%, black) 100%);
     transform: translateY(var(--lift));
     transition: transform var(--dur-fast) var(--ease-out);
   }
-  .b3d--outline .b3d__face { outline: 1px solid var(--color-line-strong); outline-offset: -1px; }
-  .b3d--outline .b3d__edge { background: var(--color-line); }
+  /* Superficie: luz cenital, reflejo especular del cursor, franja de energía y un
+     rayado fino de metal mecanizado. */
+  .b3d__face::before {
+    content: '';
+    position: absolute;
+    inset: var(--bevel);
+    z-index: -1;
+    clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, 100% calc(100% - var(--cut) + 1px), calc(100% - var(--cut) + 1px) 100%, 0 100%, 0 calc(var(--cut) - 1px));
+    background:
+      radial-gradient(circle 80px at var(--lx) var(--ly), color-mix(in oklab, white calc(12% + var(--near) * 40%), transparent), transparent),
+      linear-gradient(90deg, transparent 12%, color-mix(in oklab, var(--glow) calc(45% + var(--near) * 55%), transparent) 50%, transparent 88%) bottom 3px left 0 / 100% 2px no-repeat,
+      repeating-linear-gradient(0deg, color-mix(in oklab, white 4%, transparent) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg,
+        color-mix(in oklab, var(--c) 82%, white) 0%,
+        var(--c) 48%,
+        color-mix(in oklab, var(--c) 84%, black) 100%);
+  }
+  /* Destello que barre la placa una vez al pasar el cursor. */
+  .b3d__face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, color-mix(in oklab, white 45%, transparent) 50%, transparent 65%);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  .b3d:hover .b3d__face::after,
+  .b3d:focus-visible .b3d__face::after {
+    transform: translateX(110%);
+    transition: transform 650ms var(--ease-out);
+  }
+
+  /* Secundario: placa de vidrio oscuro con filo cian, no un rectángulo plano. */
+  .b3d--outline .b3d__face {
+    text-shadow: none;
+    background: linear-gradient(160deg,
+      color-mix(in oklab, var(--color-primary) 70%, white) 0%,
+      color-mix(in oklab, var(--color-primary) 45%, var(--color-surface-2)) 40%,
+      var(--color-line) 100%);
+  }
+  .b3d--outline .b3d__face::before {
+    background:
+      radial-gradient(circle 80px at var(--lx) var(--ly), color-mix(in oklab, var(--color-primary) calc(8% + var(--near) * 22%), transparent), transparent),
+      linear-gradient(90deg, transparent 12%, color-mix(in oklab, var(--glow) calc(35% + var(--near) * 65%), transparent) 50%, transparent 88%) bottom 3px left 0 / 100% 2px no-repeat,
+      repeating-linear-gradient(0deg, color-mix(in oklab, white 3%, transparent) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, var(--color-surface-2) 0%, var(--color-surface) 60%, var(--color-bg) 100%);
+  }
+  .b3d--outline .b3d__face::after {
+    background: linear-gradient(105deg, transparent 35%, color-mix(in oklab, var(--color-primary) 30%, transparent) 50%, transparent 65%);
+  }
+  .b3d--outline .b3d__edge {
+    background:
+      linear-gradient(var(--edge-a), color-mix(in oklab, var(--color-primary) calc(var(--near) * 30%), transparent), transparent 60%),
+      linear-gradient(180deg, var(--color-line) 0%, color-mix(in oklab, var(--color-line) 50%, black) 100%);
+  }
 
   .b3d:hover, .b3d:focus-visible { --lift: var(--btn-lift-hover); }
+  .b3d:hover .b3d__shadow, .b3d:focus-visible .b3d__shadow {
+    transform: translateY(calc(var(--btn-depth) + 10px)) scale(1.04, 0.85);
+    opacity: 0.7;
+  }
   .b3d:focus-visible { --near: 1; outline: 2px solid var(--color-focus); outline-offset: 4px; }
   .b3d:active { --lift: var(--btn-lift-press); --near: calc(var(--near) * 0.4); }
+  .b3d:active .b3d__shadow {
+    transform: translateY(calc(var(--btn-depth) + 1px)) scaleY(0.5);
+    opacity: 0.45;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .b3d { transform: none; transition: none; }
-    .b3d__face { transition: none; }
+    .b3d__face, .b3d__shadow { transition: none; }
+    .b3d:hover .b3d__face::after, .b3d:focus-visible .b3d__face::after { transform: translateX(-110%); transition: none; }
   }
 </style>
