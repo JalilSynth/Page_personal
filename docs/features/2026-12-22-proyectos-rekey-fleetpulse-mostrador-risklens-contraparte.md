@@ -21,3 +21,7 @@ Jalil pidió subir los proyectos que el chat de proyectos dejó listos.
 - src/content/projects/{rekey,fleetpulse,mostrador,risklens,contraparte}.yaml
 ## Cómo probarla
 `npm test` y `npm run build`; abrir `/es/projects/#risklens` y `/es/projects/#contraparte`.
+## Actualización (2026-12-22, segunda tanda)
+- Validador (validación independiente de IA generativa estilo SR 26-2) agregado como tarjeta.
+- Contraparte ya es público: repo y demo enlazados. RiskLens y Contraparte mencionan en Estado
+  los hallazgos del Validador (corrección probada allá, aún no aplicada en sus repos).

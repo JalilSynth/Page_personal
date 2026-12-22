@@ -28,12 +28,15 @@ results:
   fr: "Benchmark sur 351 011 entités réelles des listes avec 3 392 requêtes de test : rappel de 0,848 avec 1,9 % de fausses alertes (précision 0,972), contre 0,365 pour RapidFuzz WRatio et 0,170 pour la correspondance exacte. Au seuil de revue : rappel de 0,953 avec 14,8 % de fausses alertes. Le moteur JavaScript du navigateur donne le même résultat que celui en Python dans 300 cas sur 300. 16 cas d’évaluation de l’agent en CI (seuil bloquant : 0 rejet dangereux). Réussit le test de conformité du Cognizant Open Agentic Web Challenge (Stage 1)."
   de: "Benchmark auf 351.011 echten Einträgen der Listen mit 3.392 Testabfragen: Recall 0,848 bei 1,9 % Fehlalarmen (Präzision 0,972), gegenüber 0,365 für RapidFuzz WRatio und 0,170 für exakte Übereinstimmung. An der Prüfschwelle: Recall 0,953 bei 14,8 % Fehlalarmen. Die JavaScript-Engine im Browser stimmt in 300 von 300 Fällen mit Python überein. 16 Evaluationsfälle des Agenten in der CI (Schranke: 0 unsichere Verwerfungen). Besteht den Konformitätstest der Cognizant Open Agentic Web Challenge (Stage 1)."
 state:
-  en: "The repository is private for now; it will open with its web demo for the challenge, which closes on January 11, 2027."
-  es: "Por ahora el repo es privado; se abrirá con su demo web para el concurso, que cierra el 11 de enero de 2027."
-  pt: "Por enquanto o repositório é privado; será aberto com a demo web para o desafio, que fecha em 11 de janeiro de 2027."
-  fr: "Le dépôt est privé pour l’instant ; il sera ouvert avec sa démo web pour le concours, qui se termine le 11 janvier 2027."
-  de: "Das Repository ist vorerst privat; es wird mit seiner Web-Demo für die Challenge geöffnet, die am 11. Januar 2027 endet."
+  en: "Public repo with a web demo that checks in the browser. Built for the Cognizant Open Agentic Web Challenge, which closes on January 11, 2027. An independent validation (Validador) found that a name with an embedded instruction can slip past the agent's check; the fix is proven there but not yet applied here."
+  es: "Repo público con demo web que revisa en el navegador. Hecho para el Cognizant Open Agentic Web Challenge, que cierra el 11 de enero de 2027. Una validación independiente (Validador) encontró que un nombre con una instrucción incrustada puede saltarse el control del agente; la corrección está probada allá pero aún no se aplica aquí."
+  pt: "Repo público com demo web que verifica no navegador. Feito para o Cognizant Open Agentic Web Challenge, que fecha em 11 de janeiro de 2027. Uma validação independente (Validador) mostrou que um nome com uma instrução embutida pode passar pelo controle do agente; a correção está provada lá, mas ainda não foi aplicada aqui."
+  fr: "Dépôt public avec une démo web qui vérifie dans le navigateur. Conçu pour le Cognizant Open Agentic Web Challenge, qui se termine le 11 janvier 2027. Une validation indépendante (Validador) a montré qu’un nom contenant une instruction peut contourner le contrôle de l’agent ; le correctif est prouvé là-bas mais pas encore appliqué ici."
+  de: "Öffentliches Repo mit Web-Demo, die im Browser prüft. Gebaut für die Cognizant Open Agentic Web Challenge, die am 11. Januar 2027 endet. Eine unabhängige Validierung (Validador) zeigte, dass ein Name mit eingebetteter Anweisung die Prüfung des Agenten umgehen kann; die Korrektur ist dort belegt, hier aber noch nicht umgesetzt."
 stack: [Python, LangGraph, MCP, JavaScript, Neuro SAN, Ollama, GitHub Actions, GitHub Pages]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/contraparte-kyb-mx' }
+  - { kind: demo, url: 'https://jalilsynth.github.io/contraparte-kyb-mx/' }
 evidence:
   value: "0.848"
   metric:
