@@ -43,6 +43,10 @@ Los créditos de los sitios de muestra van aparte, en `/samples/credits` (`src/l
 | Tailwind CSS | Tailwind Labs | MIT | estilos |
 | Saira, Saira Condensed (Fontsource) | Omnibus-Type | SIL OFL 1.1 | tipografía |
 | three.js addons (GLTFLoader, PointerLockControls, OrbitControls, RoomEnvironment, decodificador meshopt) | three.js authors / Arseny Kapoulkine | MIT | visor de Inmuebles dinámicos |
+| Tiptap, ProseMirror y demás bibliotecas de `public/inkeleon/v1/app.js` | Tiptap GmbH, Marijn Haverbeke y otros | MIT (lista completa en `public/inkeleon/v1/THIRD_PARTY_NOTICES.txt`) | demo de Inkeleon |
+| KaTeX | KaTeX | MIT | ecuaciones de la demo de Inkeleon |
+| Bricolage Grotesque, Source Serif 4, Atkinson Hyperlegible | sus autores, Adobe, Braille Institute | SIL OFL 1.1 | fuentes de la demo de Inkeleon |
+| Mammoth, markdown-it | Michael Williamson; Vitaly Puzrin y Alex Kocharin | BSD-2-Clause; MIT | importar archivos en la demo de Inkeleon |
 | Elementos orbitales medios | E. M. Standish, NASA/JPL | NASA/JPL | posiciones de los planetas |
 
 ## Herramientas fuera de línea (no se distribuyen)

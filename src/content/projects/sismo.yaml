@@ -1,0 +1,43 @@
+order: 25
+featured: false
+status: research
+kind: physics
+title:
+  en: "Sismo · earthquake forecasting"
+  es: "Sismo · pronóstico de réplicas"
+  pt: "Sismo · previsão de réplicas"
+  fr: "Sismo · prévision de répliques"
+  de: "Sismo · Nachbebenprognose"
+tagline:
+  en: "Probabilistic earthquake and aftershock forecasts for Mexico's Pacific subduction zone, scored against what happened in a period the models never saw. It does not predict earthquakes: nobody can."
+  es: "Pronósticos probabilísticos de sismos y réplicas en la zona de subducción del Pacífico mexicano, calificados contra lo que pasó en un periodo que los modelos nunca vieron. No predice sismos: nadie puede."
+  pt: "Previsões probabilísticas de sismos e réplicas na zona de subducção do Pacífico mexicano, avaliadas contra o que aconteceu em um período que os modelos nunca viram. Não prediz sismos: ninguém consegue."
+  fr: "Prévisions probabilistes de séismes et de répliques dans la zone de subduction du Pacifique mexicain, évaluées sur une période que les modèles n’ont jamais vue. Il ne prédit pas les séismes : personne ne le peut."
+  de: "Probabilistische Prognosen für Erdbeben und Nachbeben in der mexikanischen Pazifik-Subduktionszone, geprüft an einem Zeitraum, den die Modelle nie gesehen haben. Erdbeben sagt es nicht voraus: Das kann niemand."
+problem:
+  en: "After a large earthquake, the useful question is how many aftershocks to expect and with what probability. A forecast only means something if it is tested against real sequences."
+  es: "Después de un sismo grande, la pregunta útil es cuántas réplicas esperar y con qué probabilidad. Un pronóstico solo dice algo si se prueba contra secuencias reales."
+  pt: "Depois de um sismo grande, a pergunta útil é quantas réplicas esperar e com que probabilidade. Uma previsão só diz algo se for testada contra sequências reais."
+  fr: "Après un grand séisme, la question utile est de savoir combien de répliques attendre et avec quelle probabilité. Une prévision n’a de sens que si elle est testée sur des séquences réelles."
+  de: "Nach einem starken Erdbeben lautet die nützliche Frage, wie viele Nachbeben mit welcher Wahrscheinlichkeit zu erwarten sind. Eine Prognose sagt nur etwas aus, wenn sie an echten Sequenzen geprüft wird."
+approach:
+  en: "Gutenberg-Richter, the ETAS model and neural point processes on 18,351 earthquakes from the USGS catalog (1973 to 2026), split only by time. Aftershocks are simulated with ETAS and scored with the CSEP number test. An agent writes bulletins in Spanish in which every number cites a tool output, and a verifier rejects the ones it cannot find."
+  es: "Gutenberg-Richter, el modelo ETAS y procesos puntuales neuronales sobre 18,351 sismos del catálogo del USGS (1973 a 2026), con cortes solo por tiempo. Las réplicas se simulan con ETAS y se califican con la prueba de número de CSEP. Un agente redacta boletines en español donde cada cifra cita la salida de una herramienta, y un verificador rechaza las que no encuentra."
+  pt: "Gutenberg-Richter, o modelo ETAS e processos pontuais neurais sobre 18.351 sismos do catálogo do USGS (1973 a 2026), com cortes só por tempo. As réplicas são simuladas com ETAS e avaliadas com o teste de número do CSEP. Um agente escreve boletins em espanhol em que cada número cita a saída de uma ferramenta, e um verificador rejeita os que não encontra."
+  fr: "Gutenberg-Richter, le modèle ETAS et des processus ponctuels neuronaux sur 18 351 séismes du catalogue de l’USGS (1973 à 2026), séparés uniquement par le temps. Les répliques sont simulées avec ETAS et évaluées avec le test de nombre du CSEP. Un agent rédige des bulletins en espagnol où chaque chiffre cite la sortie d’un outil, et un vérificateur rejette ceux qu’il ne trouve pas."
+  de: "Gutenberg-Richter, das ETAS-Modell und neuronale Punktprozesse auf 18.351 Erdbeben aus dem USGS-Katalog (1973 bis 2026), nur nach Zeit getrennt. Nachbeben werden mit ETAS simuliert und mit dem CSEP-Anzahltest bewertet. Ein Agent schreibt Bulletins auf Spanisch, in denen jede Zahl eine Werkzeugausgabe zitiert, und ein Prüfer verwirft die, die er nicht findet."
+results:
+  en: "Blind test 2017 to 2026, 12 mainshocks of M 6.5 or more: updated with the first 24 hours of aftershocks, ETAS passes the number test in 11 of 12, against 9 of 12 for generic ETAS. The neural network ties with ETAS (-1.522 against -1.539 log-likelihood per event, p = 0.69)."
+  es: "Prueba ciega de 2017 a 2026 con 12 sismos principales de M 6.5 o más: ajustado con las réplicas de las primeras 24 horas, ETAS pasa la prueba de número en 11 de 12, contra 9 de 12 del ETAS genérico. La red neuronal empata con ETAS (-1.522 contra -1.539 de log-verosimilitud por evento, p = 0.69)."
+  pt: "Teste cego de 2017 a 2026 com 12 sismos principais de M 6,5 ou mais: ajustado com as réplicas das primeiras 24 horas, o ETAS passa no teste de número em 11 de 12, contra 9 de 12 do ETAS genérico. A rede neural empata com o ETAS (-1,522 contra -1,539 de log-verossimilhança por evento, p = 0,69)."
+  fr: "Test à l’aveugle de 2017 à 2026 sur 12 séismes principaux de M 6,5 ou plus : ajusté avec les répliques des premières 24 heures, ETAS réussit le test de nombre dans 11 cas sur 12, contre 9 sur 12 pour l’ETAS générique. Le réseau de neurones fait jeu égal avec ETAS (-1,522 contre -1,539 de log-vraisemblance par événement, p = 0,69)."
+  de: "Blindtest 2017 bis 2026 mit 12 Hauptbeben ab M 6,5: Mit den Nachbeben der ersten 24 Stunden aktualisiert, besteht ETAS den Anzahltest in 11 von 12 Fällen, generisches ETAS in 9 von 12. Das neuronale Netz liegt gleichauf mit ETAS (-1,522 gegenüber -1,539 Log-Likelihood pro Ereignis, p = 0,69)."
+state:
+  en: "Public repo. Experimental and unofficial: in Mexico the authority is the Servicio Sismológico Nacional. Twelve mainshocks are a small sample, and the forecasts cover the whole area, not a map."
+  es: "Repo público. Experimental y no oficial: en México la autoridad es el Servicio Sismológico Nacional. Doce sismos principales son una muestra chica, y el pronóstico es para toda la zona, no un mapa."
+  pt: "Repo público. Experimental e não oficial: no México a autoridade é o Servicio Sismológico Nacional. Doze sismos principais são uma amostra pequena, e a previsão vale para toda a área, não é um mapa."
+  fr: "Dépôt public. Expérimental et non officiel : au Mexique, l’autorité est le Servicio Sismológico Nacional. Douze séismes principaux forment un petit échantillon, et la prévision couvre toute la zone, ce n’est pas une carte."
+  de: "Öffentliches Repo. Experimentell und inoffiziell: In Mexiko ist der Servicio Sismológico Nacional zuständig. Zwölf Hauptbeben sind eine kleine Stichprobe, und die Prognose gilt für das ganze Gebiet, nicht als Karte."
+stack: [Python, PyTorch, ETAS, pyCSEP, USGS ComCat, Ollama, GitHub Actions]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/sismo-forecast-mx' }

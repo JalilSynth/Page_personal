@@ -1,0 +1,27 @@
+---
+/**
+ * Inkeleon tal cual (editor original, en inglés) para los marcos de /demos/inkeleon o en su propia pestaña.
+ * El <body> y los archivos los trae scripts/inkeleon-sync.mjs; el servidor corre en src/scripts/inkeleon-local.ts.
+ * Los scripts diferidos corren en orden: primero el servidor local y luego app.js.
+ */
+import body from '../../../inkeleon/body.html?raw';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inkeleon</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/inkeleon/v1/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/inkeleon/v1/style.css" />
+    <script is:inline src="/inkeleon/v1/prefs.js"></script>
+  </head>
+  <body>
+    <Fragment set:html={body} />
+    <script>
+      import '../../../scripts/inkeleon-local';
+    </script>
+    <script is:inline defer src="/inkeleon/v1/app.js"></script>
+  </body>
+</html>
