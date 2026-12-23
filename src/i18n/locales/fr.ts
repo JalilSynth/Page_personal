@@ -263,7 +263,7 @@ export const fr: LocaleBundle = {
     "aov": "Panier moyen",
     "newCust": "Nouveaux clients",
     "trendTitle": "Chiffre d’affaires hebdomadaire",
-    "trendLead": "Trait plein : la période sélectionnée. Trait pointillé : la période précédente de même durée, alignée par semaine.",
+    "trendLead": "La ligne remplie est la période choisie. La ligne pointillée est la période précédente de même durée, alignée par semaine.",
     "cur": "Cette période",
     "prev": "Période précédente",
     "inspect": "Inspecter la semaine",
@@ -300,7 +300,11 @@ export const fr: LocaleBundle = {
       ]
     ],
     "summary": "Affichage : {period}, {channels}. Chiffre d’affaires {revenue}, {revDir} {revPct} par rapport à la période précédente. CAC {cac}. ROAS {roas}. Rétention au mois 3 {ret3}.",
-    "allChannels": "tous les canaux"
+    "allChannels": "tous les canaux",
+    "sliceTitle": "D’où viennent les ventes",
+    "sliceHint": "Touchez un quartier pour ne voir que ce canal.",
+    "sliceAll": "Revenir à tous les canaux",
+    "spark": "12 derniers mois"
   },
   "fc": {
     "title": "Laboratoire de prévision",
@@ -329,9 +333,9 @@ export const fr: LocaleBundle = {
     "calShort": "Certaines fenêtres n’ont que {n} erreurs de validation, trop peu pour la garantie à 95 % : on utilise la plus large. Déplacez l’origine plus tard.",
     "months": "mois",
     "originHint": "Dernier mois que le modèle peut voir.",
-    "windowsHint": "Origines consécutives qui se terminent à celle ci-dessus.",
+    "windowsHint": "Origines consécutives qui se terminent à celle choisie.",
     "chartTitle": "Demande et prévision",
-    "chartLead": "Le modèle ne voit que le trait plein. Le trait pointillé gris montre ce qui s’est réellement passé ensuite.",
+    "chartLead": "Le modèle ne voit que la ligne de gauche. Les points clairs montrent ce qui s’est passé ensuite : pleins si l’intervalle les a captés, creux s’ils lui ont échappé.",
     "seen": "Vu par le modèle",
     "happened": "Ce qui s’est passé",
     "forecast": "Prévision",
@@ -389,7 +393,16 @@ export const fr: LocaleBundle = {
         "Holt-Winters ici",
         "Une recherche grossière sur grille des paramètres de lissage, et non un modèle de production réglé. Cela suffit pour montrer pourquoi une référence compte."
       ]
-    ]
+    ],
+    "future": "Ce qu’il ne voit pas encore",
+    "dragHint": "Faites glisser la ligne du graphique pour déplacer le présent.",
+    "play": "Parcourir le temps",
+    "pause": "Mettre en pause",
+    "foldsTitle": "Fenêtre par fenêtre",
+    "foldsLead": "La même prévision répétée depuis {w} origines consécutives. Le pourcentage est le WAPE de chaque fenêtre.",
+    "foldBetter": "bat la référence",
+    "foldWorse": "perd face à la référence",
+    "foldSame": "est la référence"
   },
   "anatomy": {
     "label": "Machine de prévision",

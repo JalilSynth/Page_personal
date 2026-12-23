@@ -4,64 +4,70 @@ import '../../styles/demo-kpi.css';
 import { kpiT, locale, shellT } from '../../i18n/demos';
 import type { Lang } from '../../i18n/ui';
 import { CHANNELS, generateKpiData, type Filters } from '../../lib/kpi-data';
-import { makeFmt, renderChannels, renderCohorts, renderLedger, renderSummary, renderTrend, renderWeekTable } from '../../lib/kpi-view';
+import { makeFmt, renderChannels, renderCohorts, renderLedger, renderSlice, renderSummary, renderTrend, renderWeekTable } from '../../lib/kpi-view';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = kpiT(lang);
 const fmt = makeFmt(locale(lang));
 const data = generateKpiData();
 const f: Filters = { period: '6m', channels: [...CHANNELS] };
-const trend = renderTrend(data, f, L, fmt, 720, 10_000);
+const trend = renderTrend(data, f, L, fmt, 760, 10_000);
 const serviceTitle = lang === 'es' ? 'Dashboards y KPI' : 'Dashboards and KPIs';
 const synthLabel = shellT(lang).synthetic;
 const noJs = shellT(lang).noJs;
 ---
 <Demo lang={lang} title={L.title} description={L.metaDescription} demo="kpi" service={{ slug: 'dashboards-kpi', title: serviceTitle }}>
-  <div class="wrap kpi" data-kpi data-locale={locale(lang)} data-labels={JSON.stringify(L)}>
-    <header class="head">
-      <h1>{L.title}</h1>
-      <p class="head__lead">{L.lead}</p>
-      <p class="synth"><strong>{synthLabel}</strong> {L.synth}</p>
+  <div class="kpi" data-kpi data-locale={locale(lang)} data-labels={JSON.stringify(L)}>
+    <header class="top">
+      <div class="wrap top__in">
+        <h1>{L.title}</h1>
+        <div class="top__text">
+          <p>{L.lead}</p>
+          <p class="synth"><strong>{synthLabel}.</strong> {L.synth}</p>
+        </div>
+      </div>
     </header>
 
-    <div class="layout">
-      <div class="rail">
+    <div class="filters">
+      <div class="wrap filters__in">
         <fieldset class="field">
-          <legend>{L.period}</legend>
-          {(['3m', '6m', '12m'] as const).map((p) => (
-            <label class="opt"><input type="radio" name="period" value={p} checked={p === f.period} /><span>{L[`p${p}`]}</span></label>
-          ))}
+          <legend class="sr-only">{L.period}</legend>
+          <div class="seg">
+            {(['3m', '6m', '12m'] as const).map((p) => (
+              <label><input type="radio" name="period" value={p} checked={p === f.period} /><span>{L[`p${p}`]}</span></label>
+            ))}
+          </div>
         </fieldset>
-        <fieldset class="field">
-          <legend>{L.channels}</legend>
-          {CHANNELS.map((c) => (
-            <label class="opt"><input type="checkbox" name="channel" value={c} checked /><span>{L[c]}</span></label>
-          ))}
-          <p class="field__hint">{L.chanHint}</p>
+        <fieldset class="field" aria-describedby="k-hint">
+          <legend class="sr-only">{L.channels}</legend>
+          <div class="chips">
+            {CHANNELS.map((c) => (
+              <label class="chip"><input type="checkbox" name="channel" value={c} checked /><span><i class={`dot dot--${c}`}></i>{L[c]}</span></label>
+            ))}
+          </div>
+          <p class="sr-only" id="k-hint">{L.chanHint}</p>
         </fieldset>
       </div>
+    </div>
 
-      <div class="board">
-        <p class="sr-only" role="status" data-out="summary">{renderSummary(data, f, L, fmt)}</p>
-        <noscript><p class="noscript">{noJs}</p></noscript>
+    <div class="wrap board">
+      <p class="sr-only" role="status" data-out="summary">{renderSummary(data, f, L, fmt)}</p>
+      <noscript><p class="noscript">{noJs}</p></noscript>
 
-        <section aria-labelledby="k-figs">
-          <h2 id="k-figs" class="sr-only">{L.figsTitle}</h2>
-          <div data-out="ledger" set:html={renderLedger(data, f, L, fmt)} />
-        </section>
+      <section aria-labelledby="k-figs">
+        <h2 id="k-figs" class="sr-only">{L.figsTitle}</h2>
+        <div data-out="ledger" set:html={renderLedger(data, f, L, fmt)} />
+      </section>
 
-        <section class="block" aria-labelledby="k-trend">
+      <div class="pair">
+        <section class="card" aria-labelledby="k-trend">
           <h2 id="k-trend">{L.trendTitle}</h2>
-          <p class="block__lead">{L.trendLead}</p>
-          <ul class="legend" aria-hidden="true">
-            <li><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-cur" x1="0" x2="28" y1="4" y2="4" /></svg>{L.cur}</li>
-            <li><svg width="28" height="8" viewBox="0 0 28 8"><line class="ch-prev" x1="0" x2="28" y1="4" y2="4" /></svg>{L.prev}</li>
-          </ul>
+          <p class="card__lead">{L.trendLead}</p>
+          <p class="readout" data-out="readout" set:html={trend.readout} />
           <div class="trend" data-out="trend" set:html={trend.svg} />
           <div class="inspect">
             <label for="k-inspect">{L.inspect}</label>
             <input id="k-inspect" type="range" min="0" max={trend.weeks - 1} value={trend.weeks - 1} step="1" data-inspect />
-            <p class="inspect__out" data-out="readout" set:html={renderTrend(data, f, L, fmt, 720, trend.weeks - 1).readout} />
           </div>
           <details class="alt">
             <summary>{L.tableToggle}</summary>
@@ -69,26 +75,33 @@ const noJs = shellT(lang).noJs;
           </details>
         </section>
 
-        <section class="block" aria-labelledby="k-chan">
-          <h2 id="k-chan">{L.chanTitle}</h2>
-          <div data-out="channels" set:html={renderChannels(data, f, L, fmt)} />
-        </section>
-
-        <section class="block" aria-labelledby="k-coh">
-          <h2 id="k-coh">{L.cohortTitle}</h2>
-          <p class="block__lead">{L.cohortLead}</p>
-          <div data-out="cohorts" set:html={renderCohorts(data, f, L, fmt)} />
-        </section>
-
-        <section class="block" aria-labelledby="k-defs">
-          <details class="alt" open>
-            <summary id="k-defs">{L.defsTitle}</summary>
-            <dl class="defs">
-              {L.defs.map(([term, def]) => (<div><dt>{term}</dt><dd>{def}</dd></div>))}
-            </dl>
-          </details>
+        <section class="card card--slice" aria-labelledby="k-slice">
+          <h2 id="k-slice">{L.sliceTitle}</h2>
+          <p class="card__lead">{L.sliceHint}</p>
+          <div data-out="slice" set:html={renderSlice(data, f, L, fmt)} />
+          <button type="button" class="back" data-all hidden>{L.sliceAll}</button>
         </section>
       </div>
+
+      <section class="block" aria-labelledby="k-chan">
+        <h2 id="k-chan">{L.chanTitle}</h2>
+        <div data-out="channels" set:html={renderChannels(data, f, L, fmt)} />
+      </section>
+
+      <section class="block block--coh" aria-labelledby="k-coh">
+        <div class="block__head">
+          <h2 id="k-coh">{L.cohortTitle}</h2>
+          <p>{L.cohortLead}</p>
+        </div>
+        <div data-out="cohorts" set:html={renderCohorts(data, f, L, fmt)} />
+      </section>
+
+      <section class="block" aria-labelledby="k-defs">
+        <h2 id="k-defs">{L.defsTitle}</h2>
+        <dl class="defs">
+          {L.defs.map(([term, def]) => (<div><dt>{term}</dt><dd>{def}</dd></div>))}
+        </dl>
+      </section>
     </div>
   </div>
 </Demo>

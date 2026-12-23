@@ -148,6 +148,46 @@ test.describe('forecast-lab interactivo', () => {
   });
 });
 
+test.describe('gestos de las demos', () => {
+  test('arrastrar la gráfica mueve el origen del pronóstico', async ({ page }) => {
+    await page.goto('/demos/forecast-lab');
+    const origin = page.locator('#f-o');
+    const chart = page.locator('[data-out="chart"]');
+    await chart.scrollIntoViewIfNeeded();
+    const box = (await chart.boundingBox())!;
+    const before = Number(await origin.inputValue());
+    await page.mouse.move(box.x + box.width * 0.72, box.y + 150);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.5, box.y + 150, { steps: 6 });
+    await page.mouse.up();
+    expect(Number(await origin.inputValue())).toBeLessThan(before);
+    await expect(page.locator('.fold')).toHaveCount(6);
+  });
+
+  test('«Run through time» avanza mes a mes y se puede pausar', async ({ page }) => {
+    await page.goto('/demos/forecast-lab');
+    const origin = page.locator('#f-o');
+    await origin.fill('40');
+    await page.getByRole('button', { name: 'Run through time' }).click();
+    await expect.poll(async () => Number(await origin.inputValue())).toBeGreaterThan(41);
+    await page.getByRole('button', { name: 'Pause' }).click();
+    const at = await origin.inputValue();
+    await page.waitForTimeout(1200);
+    expect(await origin.inputValue()).toBe(at);
+  });
+
+  test('tocar un gajo deja solo ese canal y el botón los devuelve', async ({ page }) => {
+    await page.goto('/demos/kpi-dashboard');
+    await expect(page.locator('.gajo')).toHaveCount(4);
+    await page.locator('.gajo--search .seg-fill').click();
+    await expect(page.locator('.gajo')).toHaveCount(1);
+    await expect(page.getByLabel('Organic')).not.toBeChecked();
+    await expect(page.getByLabel('Paid search')).toBeChecked();
+    await page.getByRole('button', { name: 'Back to all channels' }).click();
+    await expect(page.locator('.gajo')).toHaveCount(4);
+  });
+});
+
 test('las fichas dashboards-kpi y forecasting enlazan a su demo', async ({ page }) => {
   for (const [path, href] of [
     ['/services/dashboards-kpi', '/demos/kpi-dashboard'],

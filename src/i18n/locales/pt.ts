@@ -262,7 +262,7 @@ export const pt: LocaleBundle = {
     "aov": "Pedido médio",
     "newCust": "Novos clientes",
     "trendTitle": "Receita semanal",
-    "trendLead": "Linha contínua: o período selecionado. Linha tracejada: o período anterior de mesma duração, alinhado por semana.",
+    "trendLead": "A linha preenchida é o período escolhido. A tracejada é o período anterior de mesma duração, alinhado por semana.",
     "cur": "Este período",
     "prev": "Período anterior",
     "inspect": "Ver semana",
@@ -299,7 +299,11 @@ export const pt: LocaleBundle = {
       ]
     ],
     "summary": "Mostrando {period}, {channels}. Receita {revenue}, {revDir} {revPct} em relação ao período anterior. CAC {cac}. ROAS {roas}. Retenção no mês 3: {ret3}.",
-    "allChannels": "todos os canais"
+    "allChannels": "todos os canais",
+    "sliceTitle": "De onde vêm as vendas",
+    "sliceHint": "Toque em um gomo para ver só esse canal.",
+    "sliceAll": "Voltar a todos os canais",
+    "spark": "Últimos 12 meses"
   },
   "fc": {
     "title": "Laboratório de previsão",
@@ -328,9 +332,9 @@ export const pt: LocaleBundle = {
     "calShort": "Algumas janelas têm apenas {n} erros de validação, poucos para a garantia de 95 %: usa-se o mais largo. Mova a origem para mais tarde.",
     "months": "meses",
     "originHint": "Último mês que o modelo pode ver.",
-    "windowsHint": "Origens consecutivas que terminam na de cima.",
+    "windowsHint": "Origens consecutivas que terminam na escolhida.",
     "chartTitle": "Demanda e previsão",
-    "chartLead": "O modelo só vê a linha contínua. A linha cinza tracejada é o que de fato aconteceu depois.",
+    "chartLead": "O modelo só vê a linha da esquerda. Os pontos claros são o que aconteceu depois: preenchidos se o intervalo os capturou, vazados se escaparam.",
     "seen": "Visto pelo modelo",
     "happened": "O que aconteceu",
     "forecast": "Previsão",
@@ -388,7 +392,16 @@ export const pt: LocaleBundle = {
         "Holt-Winters aqui",
         "Uma busca em grade grosseira sobre os parâmetros de suavização, não um modelo de produção ajustado. Basta para mostrar por que um baseline importa."
       ]
-    ]
+    ],
+    "future": "O que ele ainda não vê",
+    "dragHint": "Arraste a linha do gráfico para mover o presente.",
+    "play": "Percorrer o tempo",
+    "pause": "Pausar",
+    "foldsTitle": "Janela por janela",
+    "foldsLead": "A mesma previsão repetida a partir de {w} origens consecutivas. A porcentagem é o WAPE de cada janela.",
+    "foldBetter": "supera a baseline",
+    "foldWorse": "perde para a baseline",
+    "foldSame": "é a baseline"
   },
   "anatomy": {
     "label": "Máquina de previsão",
