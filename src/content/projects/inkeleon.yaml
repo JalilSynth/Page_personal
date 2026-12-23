@@ -37,3 +37,4 @@ stack: [Python, FastAPI, SQLAlchemy, SQLite, Postgres, Tiptap, JavaScript, KaTeX
 links:
   - { kind: demo, url: 'https://mrjalil.com/demos/inkeleon/' }
   - { kind: repo, url: 'https://github.com/JalilSynth/inkeleon' }
+  - { kind: video, url: 'https://youtu.be/SZoczVH_cPo' }

@@ -29,7 +29,7 @@ export interface PageInfo {
   image?: string;
 }
 
-export const sameAs = (): string[] => [links.linkedin, links.github, links.jaltus, links.workana].filter((u): u is string => !!u);
+export const sameAs = (): string[] => [links.linkedin, links.github, links.youtube, links.jaltus, links.workana].filter((u): u is string => !!u);
 
 export function person(p: Pick<PageInfo, 'jobTitle' | 'personDescription'>) {
   return {

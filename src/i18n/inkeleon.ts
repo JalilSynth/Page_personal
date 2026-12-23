@@ -5,9 +5,15 @@
 import type { Lang } from './ui';
 
 export const INKELEON_DEMO = '/demos/inkeleon';
+export const INKELEON_VIDEO = 'SZoczVH_cPo';
+export const INKELEON_VIDEO_ORIGIN = 'https://www.youtube-nocookie.com';
 export const INKELEON_REPO = 'https://github.com/JalilSynth/inkeleon';
 
 const es = {
+  videoTitle: 'Míralo en video',
+  videoPlay: 'Ver el video',
+  videoFrame: 'Video de Inkeleon en YouTube',
+  videoNote: 'El video está en YouTube y solo se carga si lo pulsas.',
   metaTitle: 'Inkeleon: editor de documentos en equipo',
   metaDescription: 'Prueba Inkeleon en tu navegador: dos personas escriben en el mismo documento y ninguna pierde su texto. Con ecuaciones en LaTeX, comentarios e historial.',
   eyebrow: 'Proyecto · Pruébalo aquí',
@@ -52,6 +58,10 @@ const es = {
 type Texts = typeof es;
 
 const en: Texts = {
+  videoTitle: 'Watch it on video',
+  videoPlay: 'Watch the video',
+  videoFrame: 'Inkeleon video on YouTube',
+  videoNote: 'The video is on YouTube and only loads if you press it.',
   metaTitle: 'Inkeleon: a document editor for teams',
   metaDescription: 'Try Inkeleon in your browser: two people write in the same document and neither loses their text. With LaTeX equations, comments and version history.',
   eyebrow: 'Project · Try it here',
@@ -95,6 +105,10 @@ const en: Texts = {
 };
 
 const pt: Texts = {
+  videoTitle: 'Veja em vídeo',
+  videoPlay: 'Ver o vídeo',
+  videoFrame: 'Vídeo do Inkeleon no YouTube',
+  videoNote: 'O vídeo está no YouTube e só carrega se você clicar nele.',
   metaTitle: 'Inkeleon: editor de documentos em equipe',
   metaDescription: 'Teste o Inkeleon no navegador: duas pessoas escrevem no mesmo documento e nenhuma perde o texto. Com equações em LaTeX, comentários e histórico.',
   eyebrow: 'Projeto · Teste aqui',
@@ -138,6 +152,10 @@ const pt: Texts = {
 };
 
 const fr: Texts = {
+  videoTitle: 'À voir en vidéo',
+  videoPlay: 'Voir la vidéo',
+  videoFrame: 'Vidéo d’Inkeleon sur YouTube',
+  videoNote: 'La vidéo est sur YouTube et ne se charge que si vous cliquez dessus.',
   metaTitle: 'Inkeleon : éditeur de documents en équipe',
   metaDescription: 'Essayez Inkeleon dans votre navigateur : deux personnes écrivent dans le même document sans rien perdre. Équations LaTeX, commentaires et historique.',
   eyebrow: 'Projet · À essayer ici',
@@ -181,6 +199,10 @@ const fr: Texts = {
 };
 
 const de: Texts = {
+  videoTitle: 'Im Video ansehen',
+  videoPlay: 'Video ansehen',
+  videoFrame: 'Inkeleon-Video auf YouTube',
+  videoNote: 'Das Video liegt auf YouTube und wird erst nach einem Klick geladen.',
   metaTitle: 'Inkeleon: Dokumenteditor für Teams',
   metaDescription: 'Inkeleon im Browser testen: Zwei Personen schreiben im selben Dokument und keine verliert ihren Text. Mit LaTeX-Formeln, Kommentaren und Versionsverlauf.',
   eyebrow: 'Projekt · Hier testen',

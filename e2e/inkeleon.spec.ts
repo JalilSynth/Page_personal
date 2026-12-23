@@ -92,3 +92,20 @@ for (const [path, cta] of [['/projects/', 'Try Inkeleon'], ['/es/projects/', 'Pr
     await expect(page.locator('h1')).toHaveText('Inkeleon');
   });
 }
+
+test('el video no pide nada a YouTube hasta que se pulsa', async ({ page }) => {
+  const asked: string[] = [];
+  const blocked: string[] = [];
+  page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) blocked.push(m.text()); });
+  await page.route(/youtube|ytimg/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'text/html', body: '<title>video</title>' }); });
+  await page.goto('/es/demos/inkeleon/');
+  const play = page.getByRole('link', { name: 'Ver el video' });
+  await play.scrollIntoViewIfNeeded();
+  await expect(play).toHaveAttribute('href', 'https://www.youtube.com/watch?v=SZoczVH_cPo');
+  expect(asked).toEqual([]);
+  await play.click();
+  await expect(page.getByTitle('Video de Inkeleon en YouTube')).toBeVisible();
+  await expect.poll(() => asked.length).toBeGreaterThan(0);
+  expect(asked[0]).toContain('https://www.youtube-nocookie.com/embed/SZoczVH_cPo');
+  expect(blocked).toEqual([]);
+});

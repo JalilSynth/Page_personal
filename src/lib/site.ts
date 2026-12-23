@@ -2,6 +2,8 @@
 export const links = {
   github: 'https://github.com/JalilSynth',
   linkedin: 'https://www.linkedin.com/in/jalil-munoz-robles' as string | null,
+  /** Canal de sus proyectos de GitHub (Jaltus es el de GTA 6). */
+  youtube: 'https://www.youtube.com/@JalilSynth' as string | null,
   jaltus: 'https://www.youtube.com/@jaltus' as string | null,
   /** Perfil de Workana: pendiente de que Jalil pase el URL. */
   workana: null as string | null,

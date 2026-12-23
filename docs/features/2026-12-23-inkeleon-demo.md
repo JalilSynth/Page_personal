@@ -36,3 +36,7 @@ Si cambian las reglas del servidor en Python, hay que portarlas a mano a `server
 - `npx vitest run src/lib/inkeleon` (incluye que la exportación a Markdown coincida con la del original en Python).
 - `npx playwright test e2e/inkeleon.spec.ts`.
 - A mano: «Que escriban a la vez» y luego «Combine both» en el panel de Ben.
+
+## Video (2026-12-23)
+`src/components/InkeleonVideo.astro`: video de Jalil en YouTube (`SZoczVH_cPo`) dentro de la demo y como enlace en la ficha.
+La portada es la del video, servida desde el sitio; el reproductor (youtube-nocookie) se carga solo al pulsar, y la CSP de esa página es la única que lo permite.

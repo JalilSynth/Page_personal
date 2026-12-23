@@ -5,13 +5,15 @@
  */
 import Base from '../../layouts/Base.astro';
 import Button3D from '../../components/Button3D.astro';
+import InkeleonVideo from '../../components/InkeleonVideo.astro';
 import { href } from '../../i18n/utils';
-import { inkeleon, INKELEON_REPO } from '../../i18n/inkeleon';
+import { inkeleon, INKELEON_REPO, INKELEON_VIDEO_ORIGIN } from '../../i18n/inkeleon';
 import type { Lang } from '../../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = inkeleon[lang];
+Astro.csp?.insertDirective(`frame-src 'self' ${INKELEON_VIDEO_ORIGIN}`);
 const people = [{ id: 'ana', name: 'Ana' }, { id: 'ben', name: 'Ben' }];
 const says = { running: T.running, conflict: T.conflict, solve: T.solve, failed: T.failed, restarted: T.restarted, noStore: T.noStore, lineAna: T.lineAna, lineBen: T.lineBen };
 ---
@@ -42,6 +44,8 @@ const says = { running: T.running, conflict: T.conflict, solve: T.solve, failed:
       ))}
     </div>
 
+    <InkeleonVideo lang={lang} />
+
     <div class="wrap notes">
       <section aria-labelledby="ink-inside">
         <h2 id="ink-inside">{T.insideTitle}</h2>
@@ -70,7 +74,7 @@ const says = { running: T.running, conflict: T.conflict, solve: T.solve, failed:
   .say { max-width: var(--measure); min-height: 3lh; }
   .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); width: min(100% - 2 * var(--space-6), 110rem); margin: var(--space-2) auto 0; }
   .pane__name { margin: 0; padding: var(--space-2) var(--space-3); color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-line); border-bottom: 0; }
-  iframe { display: block; width: 100%; height: clamp(30rem, 82svh, 60rem); border: 1px solid var(--color-line); background: var(--color-surface); }
+  .pane iframe { display: block; width: 100%; height: clamp(30rem, 82svh, 60rem); border: 1px solid var(--color-line); background: var(--color-surface); }
   .pick { display: none; }
   .notes { display: grid; gap: var(--space-8); margin-top: var(--space-16); }
   .notes h2 { margin-bottom: var(--space-4); }

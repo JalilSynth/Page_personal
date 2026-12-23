@@ -13,6 +13,7 @@ const year = new Date().getFullYear();
     <ul>
       <li><a href={links.github} rel="me noopener">GitHub</a></li>
       {links.linkedin && <li><a href={links.linkedin} rel="me noopener">LinkedIn</a></li>}
+      {links.youtube && <li><a href={links.youtube} rel="me noopener">YouTube</a></li>}
       {links.jaltus && <li><a href={links.jaltus} rel="me noopener">Jaltus</a></li>}
       <li><a href={href(Astro.props.lang, '/credits')}>{t('footer.credits')}</a></li>
     </ul>
@@ -21,6 +22,6 @@ const year = new Date().getFullYear();
 <style>
   .foot { border-top: 1px solid var(--color-line); margin-top: var(--space-24); padding-block: var(--space-8); }
   .row { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; align-items: center; }
-  ul { display: flex; gap: var(--space-4); list-style: none; padding: 0; margin: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); list-style: none; padding: 0; margin: 0; }
   a { display: inline-flex; min-height: 44px; align-items: center; }
 </style>
