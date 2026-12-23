@@ -9,13 +9,24 @@
     { "pattern": "www.mrjalil.com", "custom_domain": true }
   ],
   "workers_dev": true,
-  // El Worker corre primero en todas las rutas: redirige www y workers.dev al dominio canónico,
-  // el atajo /muestras y /api/*; lo demás lo pasa a los assets.
+  // El Worker corre primero solo en las rutas de esta lista (páginas, /api, /muestras, CV y textos):
+  // redirige www y workers.dev al dominio canónico, el atajo /muestras, /api/* y la 404 por idioma.
+  // Todo lo demás (/_astro, /models, /sky, /og…) sale directo de los assets: gratis, sin límite y sin
+  // contar contra las 100,000 peticiones diarias del plan gratis. Si el archivo no existe, la petición
+  // cae al Worker y responde la 404 por idioma. Las reglas con «!» ganan: sacan las imágenes que viven
+  // dentro de carpetas de páginas (/samples, /es/muestras).
+  // Página nueva en la raíz de src/pages → agregarla aquí (lo exige src/lib/worker-routes.test.ts).
   "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": [
+      "/", "/es", "/es/*", "/pt", "/pt/*", "/fr", "/fr/*", "/de", "/de/*",
+      "/about*", "/contact*", "/credits*", "/demos*", "/now*", "/projects*", "/samples*", "/services*",
+      "/muestras*", "/api/*", "/cv/*", "/*.txt", "/*.xml",
+      "!/samples/*.webp", "!/samples/*.avif", "!/samples/*.jpg", "!/samples/*.png", "!/samples/*.svg", "!/samples/*.glb",
+      "!/es/*.webp", "!/es/*.svg"
+    ]
   },
   // Límite de tasa del formulario: 5 envíos por minuto por IP.
   "ratelimits": [

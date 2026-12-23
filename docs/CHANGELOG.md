@@ -121,3 +121,4 @@
 - 2026-12-23 · proyectos · Inkeleon funcionando dentro del sitio (`/demos/inkeleon`, dos personas en el mismo documento, todo en el navegador) y fichas de Inkeleon, sismo-forecast-mx y pausas-activas en 5 idiomas. Ficha `docs/features/2026-12-23-inkeleon-demo.md`.
 - 2026-12-23 · proyectos · Video de Inkeleon en su demo y enlace en su ficha; YouTube se carga solo al pulsar. Canal `@JalilSynth` enlazado en pie, Contacto, `sameAs` y llms.txt. Ficha `docs/features/2026-12-23-inkeleon-demo.md`.
 - 2026-12-23 · proyectos · Replicador (auditoría independiente de Claude Conjectures) en Proyectos, 5 idiomas, con enlace al repo. Ficha `docs/features/2026-12-23-replicador.md`.
+- 2026-12-23 · infraestructura · Los archivos salen directo de los assets sin invocar el Worker (`run_worker_first` pasa a lista de páginas): la portada gasta 1 petición de la cuota diaria en vez de 45. Ficha `docs/features/2026-12-23-archivos-sin-worker.md`.
