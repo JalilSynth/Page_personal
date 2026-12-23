@@ -1,6 +1,6 @@
 /**
- * Worker del sitio. Corre antes que los assets en todas las rutas (run_worker_first: true en
- * wrangler.jsonc) para:
+ * Worker del sitio. Corre antes que los assets en las páginas (lista run_worker_first de
+ * wrangler.jsonc; imágenes, modelos, JS y demás archivos salen directo, sin invocarlo) para:
  *   - mandar www.mrjalil.com y personal.jalilsynth.workers.dev al dominio canónico
  *     https://mrjalil.com (misma ruta y query): 301 en GET/HEAD, 308 en los demás métodos
  *     (p. ej. POST /api/contact) para que el navegador repita el método y el cuerpo;
