@@ -36,7 +36,7 @@ Jalil Muñoz Robles: físico (UAEMex, Facultad de Ciencias) y científico de dat
 - **Sentinel** (`sentinel-fraud-detection`), **Lever** (`lever-causal-agent`) y **Footnote** (`footnote-financial-rag`): los tres casos de estudio con cifra contra baseline en Proyectos (2026-12-13).
 - **Servidores MCP** (filtro propio): sentinel-mcp (dentro del repo de Sentinel), Brave Connector y MCP de productividad (`sistema-productividad`, privado: sin enlace).
 - **Redline** (`redline-ple-harness`, harness de agentes para PLE, sin puntajes aún), **Brave Connector** (`brave-connector-mcp`), **Quantum Canary** (en construcción) e **Inmuebles dinámicos** (demo 3D en producción).
-- **Inkeleon** (`inkeleon`): editor para equipos pequeños; corre completo dentro del sitio en `/demos/inkeleon` (2026-12-23). También **sismo-forecast-mx**, **Escriba** (`escriba`) y **pausas-activas**, con tarjeta.
+- **Inkeleon** (`inkeleon`): editor para equipos pequeños; corre completo dentro del sitio en `/demos/inkeleon` (2026-12-23). También **sismo-forecast-mx** y **pausas-activas**, con tarjeta.
 - CV en PDF en los 5 idiomas en `public/cv/` (sin teléfono ni correo; fuente `empleo/web/cv_*.html` en los archivos del proyecto de Claude).
 
 ### GridForecast
@@ -171,4 +171,4 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
 - 2026-11-29: Sol rediseñado (granulación animada, limbo, manchas que giran, llamaradas y halo opaco), luz cálida del Sol y sombreado de 3 tonos en planetas y rocas. Commit `e0ba4f1` en la rama **`hero-sol`**, sin fusionar ni desplegar. Tokens nuevos `--scene-sun-core`, `--scene-corona`, `--scene-sun-light`. El halo rompe la regla «sin bloom ni brillo» de la spec UNSC (es toon por bandas, sin posproceso): actualizar la spec si Jalil lo aprueba. Pendiente la decisión sobre la iluminación de los planetas (ver «Decisiones pendientes»).
 - 2026-11-29 (chat): catálogo `Documents\HERRAMIENTAS_gratuitas` creado (Anatomy y 5 skills de diseño clonados, con licencias); puntero en `CLAUDE.md`. Plan de servicios propuesto en `docs/plans/2026-11-29-servicios.md`. Sin código tocado.
 - 2026-12-13 (proyecto): osito de Academia Polar rehecho según la referencia de Jalil (oso chibi saludando): oso polar original de pie, sin ropa, modelo por código, contorno oscuro y saludo natural. PR #5, sin desplegar.
-- 2026-12-23 (proyecto): Inkeleon incorporado como demo en el navegador y 4 tarjetas nuevas en Proyectos. Plan `docs/plans/2026-12-23-inkeleon-en-el-sitio.md`, ficha `docs/features/2026-12-23-inkeleon-demo.md`. Se publica al fusionar el PR.
+- 2026-12-23 (proyecto): Inkeleon incorporado como demo en el navegador y 3 tarjetas nuevas en Proyectos. Plan `docs/plans/2026-12-23-inkeleon-en-el-sitio.md`, ficha `docs/features/2026-12-23-inkeleon-demo.md`. Se publica al fusionar el PR.

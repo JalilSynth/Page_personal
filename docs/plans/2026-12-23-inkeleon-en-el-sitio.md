@@ -14,7 +14,7 @@ servidor (Python) se reescribieron en TypeScript y guardan en IndexedDB.
 ## Alcance
 1. Demo con Ana y Ben lado a lado (en celular, uno a la vez), botón que provoca el choque y botón para empezar de nuevo.
 2. Tarjeta destacada en Proyectos y ficha en los 5 idiomas.
-3. Fichas de sismo-forecast-mx, Escriba y pausas-activas.
+3. Fichas de sismo-forecast-mx y pausas-activas.
 
 ## Fuera de alcance
 - Repos privados (replicador-conjectures, gpu-media-pipeline): los decide Jalil.

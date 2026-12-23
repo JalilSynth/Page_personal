@@ -6,7 +6,7 @@ reutilizada: no
 ---
 ## Qué
 Inkeleon funcionando dentro del sitio (`/demos/inkeleon`), con dos personas en el mismo documento, y fichas en Proyectos de
-Inkeleon, sismo-forecast-mx, Escriba y pausas-activas (5 idiomas).
+Inkeleon, sismo-forecast-mx y pausas-activas (5 idiomas).
 
 ## Por qué
 Jalil pidió subir sus repos nuevos e incorporar Inkeleon a la página. Plan: `docs/plans/2026-12-23-inkeleon-en-el-sitio.md`.
@@ -29,7 +29,7 @@ Si cambian las reglas del servidor en Python, hay que portarlas a mano a `server
 - src/lib/inkeleon/, src/scripts/inkeleon-{local,demo}.ts, src/inkeleon/, public/inkeleon/v1/
 - src/views/demos/InkeleonDemo.astro, src/components/InkeleonFeature.astro, src/i18n/inkeleon.ts
 - src/pages/{,es/,[lang]/}demos/inkeleon/
-- src/content/projects/{inkeleon,sismo,escriba,pausas-activas}.yaml
+- src/content/projects/{inkeleon,sismo,pausas-activas}.yaml
 - package.json: `mammoth` y `markdown-it`; `overrides` de css-select, css-what y domutils por avisos de `npm audit`
 
 ## Cómo probarla
