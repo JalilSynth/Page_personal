@@ -1,0 +1,54 @@
+[
+ {
+  "html": "<p>This document belongs to <strong>Ana</strong> and is shared with <strong>Ben</strong>. Try the main ideas in about 3 minutes.</p><ol><li><p><strong>Write something here.</strong> It saves by itself, look for <em>Saved</em> at the top.</p></li><li><p><strong>Be two people.</strong> Use the two panels of the demo, or open this page in a second tab and choose Ben there.</p></li><li><p><strong>Write as both almost at the same time,</strong> one person in the first paragraph and the other below the table. Nothing is lost: the second person is asked what to do, and can combine both texts.</p></li><li><p><strong>Insert, Equation:</strong> write it in LaTeX. Click this one to edit it: <span data-formula=\"i\\hbar\\frac{\\partial}{\\partial t}\\Psi=\\hat{H}\\Psi\"></span></p></li><li><p><strong>Review:</strong> select some words and add a comment. The other person sees it in a few seconds.</p></li><li><p><strong>File, Version history:</strong> open an earlier version, and restore it if you want.</p></li><li><p><strong>Share</strong> with Chloe as <em>Can view</em> (only Ana can do it), then look as Chloe.</p></li><li><p><strong>View:</strong> dark theme, larger text and other reading options, only for you.</p></li></ol><h2>Who can do what</h2><table><tbody><tr><th><p>Role</p></th><th><p>Read</p></th><th><p>Edit and comment</p></th><th><p>Share, rename and delete</p></th></tr><tr><td><p>Owner</p></td><td><p>Yes</p></td><td><p>Yes</p></td><td><p>Yes</p></td></tr><tr><td><p>Can edit</p></td><td><p>Yes</p></td><td><p>Yes</p></td><td><p>No</p></td></tr><tr><td><p>Can view</p></td><td><p>Yes</p></td><td><p>No</p></td><td><p>No</p></td></tr></tbody></table><p></p>",
+  "markdown": "This document belongs to **Ana** and is shared with **Ben**. Try the main ideas in about 3 minutes.\n\n1. **Write something here.** It saves by itself, look for *Saved* at the top.\n2. **Be two people.** Use the two panels of the demo, or open this page in a second tab and choose Ben there.\n3. **Write as both almost at the same time,** one person in the first paragraph and the other below the table. Nothing is lost: the second person is asked what to do, and can combine both texts.\n4. **Insert, Equation:** write it in LaTeX. Click this one to edit it: $i\\hbar\\frac{\\partial}{\\partial t}\\Psi=\\hat{H}\\Psi$\n5. **Review:** select some words and add a comment. The other person sees it in a few seconds.\n6. **File, Version history:** open an earlier version, and restore it if you want.\n7. **Share** with Chloe as *Can view* (only Ana can do it), then look as Chloe.\n8. **View:** dark theme, larger text and other reading options, only for you.\n\n## Who can do what\n\n| Role | Read | Edit and comment | Share, rename and delete |\n| --- | --- | --- | --- |\n| Owner | Yes | Yes | Yes |\n| Can edit | Yes | Yes | No |\n| Can view | Yes | No | No |\n"
+ },
+ {
+  "html": "<p><strong>Date:</strong> </p><p><strong>People:</strong> </p><h2>Agenda</h2><ol><li><p>First topic</p></li><li><p>Second topic</p></li></ol><h2>Decisions</h2><ul><li><p>What we decided, and why</p></li></ul><h2>Next steps</h2><table><tbody><tr><th><p>Task</p></th><th><p>Who</p></th><th><p>When</p></th></tr><tr><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p></p></td><td><p></p></td><td><p></p></td></tr></tbody></table><p></p>",
+  "markdown": "**Date:**\n\n**People:**\n\n## Agenda\n\n1. First topic\n2. Second topic\n\n## Decisions\n\n- What we decided, and why\n\n## Next steps\n\n| Task | Who | When |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n"
+ },
+ {
+  "html": "<h2>Problem</h2><p>Who has it, and what it costs them today.</p><h2>Goal</h2><p>What will be different when this is done, and how we will know.</p><h2>Scope</h2><ul><li><p><strong>Included:</strong> </p></li><li><p><strong>Left out:</strong> </p></li></ul><h2>Risks</h2><ul><li><p>What could go wrong, and what we would do</p></li></ul><h2>Dates</h2><p>Start, first version and end.</p>",
+  "markdown": "## Problem\n\nWho has it, and what it costs them today.\n\n## Goal\n\nWhat will be different when this is done, and how we will know.\n\n## Scope\n\n- **Included:**\n- **Left out:**\n\n## Risks\n\n- What could go wrong, and what we would do\n\n## Dates\n\nStart, first version and end.\n"
+ },
+ {
+  "html": "<p><strong>Week of:</strong> </p><h2>Highlights</h2><ul><li><p>The most important result first</p></li></ul><h2>Numbers</h2><table><tbody><tr><th><p>Measure</p></th><th><p>Last week</p></th><th><p>This week</p></th></tr><tr><td><p></p></td><td><p></p></td><td><p></p></td></tr></tbody></table><h2>Problems</h2><p>What is blocked, and what help is needed.</p><h2>Next week</h2><ol><li><p>First priority</p></li></ol>",
+  "markdown": "**Week of:**\n\n## Highlights\n\n- The most important result first\n\n## Numbers\n\n| Measure | Last week | This week |\n| --- | --- | --- |\n|  |  |  |\n\n## Problems\n\nWhat is blocked, and what help is needed.\n\n## Next week\n\n1. First priority\n"
+ },
+ {
+  "html": "<p>a * b _c_ [x] 1. no &lt;b&gt; &amp; ~ |</p><p>1. uno</p><p># no</p><p>- x</p>",
+  "markdown": "a \\* b \\_c\\_ \\[x\\] 1. no \\<b\\> & \\~ \\|\n\n1\\. uno\n\n\\# no\n\n\\- x\n"
+ },
+ {
+  "html": "<ol start=\"3\"><li><p>tres</p><ul><li><p>sub</p><p>más</p></li></ul></li><li><p>cuatro</p></li></ol><p>fin</p>",
+  "markdown": "3. tres\n    - sub\n\n        más\n\n4. cuatro\n\nfin\n"
+ },
+ {
+  "html": "<blockquote><p>cita</p><blockquote><p>dentro</p></blockquote></blockquote><hr data-break=\"page\"><hr>",
+  "markdown": "> cita\n\n> > dentro\n\n---\n\n---\n"
+ },
+ {
+  "html": "<pre><code>a ``` b\n&lt;x&gt;\n</code></pre><p>usa <code>a`b</code> y <code>c | d</code></p>",
+  "markdown": "````\na ``` b\n<x>\n````\n\nusa `` a`b `` y `c | d`\n"
+ },
+ {
+  "html": "<p>mira! <a href=\"https://x.mx/a b(ñ)?q=1&amp;r='2'\">en*lace</a> y wow!<a href=\"/r\">r</a></p>",
+  "markdown": "mira! [en\\*lace](https://x.mx/a%20b%28%C3%B1%29?q=1&r=%272%27) y wow\\![r](/r)\n"
+ },
+ {
+  "html": "<p><img data-image=\"4\" alt=\"foto [1]\" data-width=\"small\">x</p><p>l1<br>l2 <s>t</s><u>u</u></p>",
+  "markdown": "*(image: foto \\[1\\])*\n\nx\n\nl1\\\nl2 ~~t~~u\n"
+ },
+ {
+  "html": "<table><tbody><tr><th><p>A|B</p></th><th><p><strong>n</strong></p><p>2</p></th></tr><tr><td><p><code>x|y</code> <span data-formula=\"|a|\\|b\"></span></p></td></tr></tbody></table>",
+  "markdown": "| A\\|B | **n** 2 |\n| --- | --- |\n| `x\\|y` $\\vert a\\vert \\Vert b$ |  |\n"
+ },
+ {
+  "html": "<p><span data-formula=\"a&lt;b $5 [x](y) `q` \\\\\" data-display=\"block\"></span> t <span data-formula=\"  \"></span></p>",
+  "markdown": "$$a\\lt b \\$5 [x] (y) 'q'$$ t\n"
+ },
+ {
+  "html": "<h1>T</h1><h3><em>e</em></h3><ul><li><p></p></li><li><p>v</p></li></ul>",
+  "markdown": "# T\n\n### *e*\n\n- v\n"
+ }
+]

@@ -14,11 +14,11 @@ type L = Record<Lang, string>;
 const T = {
   title: { en: 'Credits and licenses', es: 'Créditos y licencias', pt: 'Créditos e licenças', fr: 'Crédits et licences', de: 'Danksagungen und Lizenzen' },
   lead: {
-    en: 'The data, code and fonts this site uses, with their authors and licenses. Everything is served from this site; nothing loads from third parties.',
-    es: 'Los datos, el código y las fuentes que usa este sitio, con sus autores y licencias. Todo se sirve desde este mismo sitio; nada se carga de terceros.',
-    pt: 'Os dados, o código e as fontes que este site usa, com seus autores e licenças. Tudo é servido por este próprio site; nada é carregado de terceiros.',
-    fr: 'Les données, le code et les polices utilisés par ce site, avec leurs auteurs et leurs licences. Tout est servi par ce site ; rien n’est chargé depuis des tiers.',
-    de: 'Die Daten, der Code und die Schriften dieser Website mit ihren Urhebern und Lizenzen. Alles wird von dieser Website ausgeliefert; nichts wird von Dritten geladen.',
+    en: 'The data, code and fonts this site uses, with their authors and licenses. Everything is served from this site; the only exception is the Inkeleon video, which loads from YouTube if you press it.',
+    es: 'Los datos, el código y las fuentes que usa este sitio, con sus autores y licencias. Todo se sirve desde este mismo sitio; la única excepción es el video de Inkeleon, que se carga de YouTube si lo pulsas.',
+    pt: 'Os dados, o código e as fontes que este site usa, com seus autores e licenças. Tudo é servido por este próprio site; a única exceção é o vídeo do Inkeleon, que carrega do YouTube se você clicar nele.',
+    fr: 'Les données, le code et les polices utilisés par ce site, avec leurs auteurs et leurs licences. Tout est servi par ce site ; seule exception : la vidéo d’Inkeleon, chargée depuis YouTube si vous cliquez dessus.',
+    de: 'Die Daten, der Code und die Schriften dieser Website mit ihren Urhebern und Lizenzen. Alles wird von dieser Website ausgeliefert; einzige Ausnahme ist das Inkeleon-Video, das nach einem Klick von YouTube geladen wird.',
   },
   sky: { en: 'Background sky', es: 'Cielo de fondo', pt: 'Céu de fundo', fr: 'Ciel d’arrière-plan', de: 'Sternhimmel im Hintergrund' },
   skyBody: {
@@ -107,6 +107,22 @@ const rows: { name: L; author: string; license: string; url: string }[] = [
   {
     name: { en: 'Furniture, textures and sky in the Inmuebles dinámicos demo', es: 'Muebles, texturas y cielo de la demo de Inmuebles dinámicos', pt: 'Móveis, texturas e céu da demo de Inmuebles dinámicos', fr: 'Mobilier, textures et ciel de la démo d’Inmuebles dinámicos', de: 'Möbel, Texturen und Himmel der Demo von Inmuebles dinámicos' },
     author: 'Poly Haven', license: 'CC0', url: 'https://polyhaven.com/',
+  },
+  {
+    name: { en: 'Editor inside the Inkeleon demo', es: 'Editor dentro de la demo de Inkeleon', pt: 'Editor dentro da demo do Inkeleon', fr: 'Éditeur dans la démo d’Inkeleon', de: 'Editor in der Inkeleon-Demo' },
+    author: 'Tiptap GmbH, ProseMirror (Marijn Haverbeke)', license: 'MIT', url: 'https://mrjalil.com/inkeleon/v1/THIRD_PARTY_NOTICES.txt',
+  },
+  {
+    name: { en: 'Equations in the Inkeleon demo', es: 'Ecuaciones de la demo de Inkeleon', pt: 'Equações da demo do Inkeleon', fr: 'Équations de la démo d’Inkeleon', de: 'Formeln in der Inkeleon-Demo' },
+    author: 'KaTeX', license: 'MIT', url: 'https://github.com/KaTeX/KaTeX',
+  },
+  {
+    name: { en: 'Fonts in the Inkeleon demo', es: 'Fuentes de la demo de Inkeleon', pt: 'Fontes da demo do Inkeleon', fr: 'Polices de la démo d’Inkeleon', de: 'Schriften der Inkeleon-Demo' },
+    author: 'Bricolage Grotesque, Source Serif 4 (Adobe), Atkinson Hyperlegible (Braille Institute)', license: 'SIL OFL 1.1', url: 'https://mrjalil.com/inkeleon/v1/THIRD_PARTY_NOTICES.txt',
+  },
+  {
+    name: { en: 'File import in the Inkeleon demo', es: 'Importar archivos en la demo de Inkeleon', pt: 'Importar arquivos na demo do Inkeleon', fr: 'Import de fichiers dans la démo d’Inkeleon', de: 'Dateiimport in der Inkeleon-Demo' },
+    author: 'Mammoth (BSD-2-Clause), markdown-it (MIT)', license: 'BSD-2-Clause, MIT', url: 'https://github.com/mwilliamson/mammoth.js',
   },
   {
     name: { en: 'Site framework', es: 'Framework del sitio', pt: 'Framework do site', fr: 'Framework du site', de: 'Website-Framework' },

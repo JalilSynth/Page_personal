@@ -1,0 +1,33 @@
+---
+/** Tarjeta de la demo de Inkeleon en Proyectos: captura del choque entre dos personas y botón para probarla. */
+import { Picture } from 'astro:assets';
+import Button3D from './Button3D.astro';
+import { href } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { inkeleon, INKELEON_DEMO } from '../i18n/inkeleon';
+import shot from '../assets/inkeleon/choque.png';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = inkeleon[lang];
+---
+<section class="ink plate" aria-labelledby="ink-h" data-light>
+  <a class="ink__shot" href={href(lang, INKELEON_DEMO)} tabindex="-1" aria-hidden="true">
+    <Picture src={shot} formats={['avif']} fallbackFormat="webp" widths={[480, 720, 1200]} sizes="(min-width: 900px) 620px, 92vw" alt="" loading="lazy" />
+  </a>
+  <div class="ink__body">
+    <p class="hud ink__badge">{T.badge}</p>
+    <h2 id="ink-h">Inkeleon</h2>
+    <p class="ink__text">{T.cardBody}</p>
+    <div class="ink__cta"><Button3D href={href(lang, INKELEON_DEMO)} variant="accent">{T.cardTry}</Button3D></div>
+  </div>
+</section>
+<style>
+  .ink { display: grid; gap: var(--space-6); padding: var(--space-6); }
+  @media (min-width: 900px) { .ink { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
+  .ink__shot { display: block; overflow: hidden; border: 1px solid var(--color-line); }
+  .ink__shot :global(img) { display: block; width: 100%; height: auto; }
+  .ink__body { display: grid; gap: var(--space-3); }
+  .ink__badge { margin: 0; color: var(--color-accent); }
+  .ink__text { color: var(--color-text-2); }
+  .ink__cta { margin-top: var(--space-2); }
+</style>

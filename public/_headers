@@ -9,6 +9,11 @@
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
+# Inkeleon dentro de su demo: es la única página que se puede poner en un marco, y solo desde este sitio.
+/demos/inkeleon/app/*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -25,6 +30,8 @@
   Cache-Control: public, max-age=31536000, immutable
 # Foto fija de la escena del hero (placeholder, scripts/hero-still.mjs).
 /hero/v1/*
+  Cache-Control: public, max-age=31536000, immutable
+/inkeleon/v1/*
   Cache-Control: public, max-age=31536000, immutable
 /samples/umbral-nori/v1/*
 /samples/tierra-alta/v1/*

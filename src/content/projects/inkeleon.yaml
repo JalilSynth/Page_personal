@@ -1,0 +1,40 @@
+order: 24
+featured: false
+status: active
+kind: web
+title: Inkeleon
+tagline:
+  en: "Document editor for small teams, with LaTeX equations. When two people change the same document, nobody's work is overwritten silently."
+  es: "Editor de documentos para equipos pequeños, con ecuaciones en LaTeX. Cuando dos personas cambian el mismo documento, el trabajo de nadie se pisa en silencio."
+  pt: "Editor de documentos para equipes pequenas, com equações em LaTeX. Quando duas pessoas mudam o mesmo documento, o trabalho de ninguém é sobrescrito em silêncio."
+  fr: "Éditeur de documents pour petites équipes, avec équations LaTeX. Quand deux personnes modifient le même document, le travail de personne n’est écrasé en silence."
+  de: "Dokumenteditor für kleine Teams, mit LaTeX-Formeln. Ändern zwei Personen dasselbe Dokument, wird niemandes Arbeit stillschweigend überschrieben."
+problem:
+  en: "In a shared document, the last person to save can erase what someone else just wrote, and nobody notices."
+  es: "En un documento compartido, quien guarda al último puede borrar lo que otra persona acaba de escribir, y nadie se entera."
+  pt: "Em um documento compartilhado, quem salva por último pode apagar o que outra pessoa acabou de escrever, e ninguém percebe."
+  fr: "Dans un document partagé, la dernière personne qui enregistre peut effacer ce qu’une autre vient d’écrire, sans que personne ne le remarque."
+  de: "In einem geteilten Dokument kann die letzte Speicherung löschen, was jemand anderes gerade geschrieben hat, und niemand merkt es."
+approach:
+  en: "Each document has a version number, and one SQL statement compares and writes, so only one of two simultaneous saves wins. The other person keeps their text and can combine both changes after seeing a preview. The server decides who may read, edit or manage, and cleans all the HTML it stores. I built it by directing AI agents, mainly Claude Code: I decided what to build, used the app and chose between options."
+  es: "Cada documento tiene un número de versión, y una sola instrucción SQL compara y escribe, así que de dos guardados simultáneos solo gana uno. La otra persona conserva su texto y puede juntar los dos cambios después de ver una vista previa. El servidor decide quién puede leer, editar o administrar, y limpia todo el HTML que guarda. Lo hice dirigiendo agentes de IA, sobre todo Claude Code: yo decidí qué construir, usé la app y elegí entre opciones."
+  pt: "Cada documento tem um número de versão, e uma única instrução SQL compara e grava, então de dois salvamentos simultâneos só um vence. A outra pessoa mantém seu texto e pode juntar as duas mudanças depois de ver uma prévia. O servidor decide quem pode ler, editar ou administrar, e limpa todo o HTML que guarda. Fiz dirigindo agentes de IA, principalmente o Claude Code: eu decidi o que construir, usei o app e escolhi entre opções."
+  fr: "Chaque document a un numéro de version, et une seule instruction SQL compare et écrit : de deux enregistrements simultanés, un seul gagne. L’autre personne garde son texte et peut réunir les deux modifications après un aperçu. Le serveur décide qui peut lire, modifier ou administrer, et nettoie tout le HTML qu’il stocke. Je l’ai construit en dirigeant des agents d’IA, surtout Claude Code : j’ai décidé quoi construire, utilisé l’application et choisi entre les options."
+  de: "Jedes Dokument hat eine Versionsnummer, und eine einzige SQL-Anweisung vergleicht und schreibt, sodass von zwei gleichzeitigen Speicherungen nur eine gewinnt. Die andere Person behält ihren Text und kann nach einer Vorschau beide Änderungen zusammenführen. Der Server entscheidet, wer lesen, bearbeiten oder verwalten darf, und bereinigt alles gespeicherte HTML. Gebaut habe ich es, indem ich KI-Agenten anleitete, vor allem Claude Code: Ich entschied, was gebaut wird, nutzte die App und wählte zwischen Optionen."
+results:
+  en: "169 server tests and 39 browser tests. One of them sends 20 saves at once and expects a single winner."
+  es: "169 pruebas del servidor y 39 del navegador. Una de ellas manda 20 guardados a la vez y espera un solo ganador."
+  pt: "169 testes do servidor e 39 do navegador. Um deles envia 20 salvamentos de uma vez e espera um único vencedor."
+  fr: "169 tests côté serveur et 39 côté navigateur. L’un d’eux envoie 20 enregistrements à la fois et attend un seul gagnant."
+  de: "169 Server-Tests und 39 Browser-Tests. Einer davon sendet 20 Speicherungen gleichzeitig und erwartet genau einen Gewinner."
+state:
+  en: "Public repo, and a demo on this site that runs entirely in your browser. It is a demo with three invented users and no passwords, not a service for real data. Accounts come next."
+  es: "Repo público y una demo en este sitio que corre completa en tu navegador. Es una demo con tres usuarios inventados y sin contraseñas, no un servicio para datos reales. Lo siguiente son las cuentas."
+  pt: "Repo público e uma demo neste site que roda inteira no seu navegador. É uma demo com três usuários inventados e sem senhas, não um serviço para dados reais. O próximo passo são as contas."
+  fr: "Dépôt public, et une démo sur ce site qui tourne entièrement dans votre navigateur. C’est une démo avec trois utilisateurs inventés et sans mots de passe, pas un service pour de vraies données. Prochaine étape : les comptes."
+  de: "Öffentliches Repo und eine Demo auf dieser Website, die vollständig im Browser läuft. Es ist eine Demo mit drei erfundenen Personen und ohne Passwörter, kein Dienst für echte Daten. Als Nächstes kommen Konten."
+stack: [Python, FastAPI, SQLAlchemy, SQLite, Postgres, Tiptap, JavaScript, KaTeX]
+links:
+  - { kind: demo, url: 'https://mrjalil.com/demos/inkeleon/' }
+  - { kind: repo, url: 'https://github.com/JalilSynth/inkeleon' }
+  - { kind: video, url: 'https://youtu.be/SZoczVH_cPo' }

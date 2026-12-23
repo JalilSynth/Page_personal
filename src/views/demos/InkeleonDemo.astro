@@ -1,0 +1,97 @@
+---
+/**
+ * Demo de Inkeleon (/demos/inkeleon): el editor dos veces, como Ana y como Ben, sobre el mismo documento.
+ * Cada marco es /demos/inkeleon/app/?as=…; en pantallas angostas se ve uno a la vez. Lo anima src/scripts/inkeleon-demo.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import Button3D from '../../components/Button3D.astro';
+import InkeleonVideo from '../../components/InkeleonVideo.astro';
+import { href } from '../../i18n/utils';
+import { inkeleon, INKELEON_REPO, INKELEON_VIDEO_ORIGIN } from '../../i18n/inkeleon';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = inkeleon[lang];
+Astro.csp?.insertDirective(`frame-src 'self' ${INKELEON_VIDEO_ORIGIN}`);
+const people = [{ id: 'ana', name: 'Ana' }, { id: 'ben', name: 'Ben' }];
+const says = { running: T.running, conflict: T.conflict, solve: T.solve, failed: T.failed, restarted: T.restarted, noStore: T.noStore, lineAna: T.lineAna, lineBen: T.lineBen };
+---
+<Base lang={lang} title={T.metaTitle} description={T.metaDescription} image={{ path: '/og/inkeleon.png', alt: T.ogAlt }}>
+  <div class="page" data-inkeleon data-shown="ana" data-says={JSON.stringify(says)}>
+    <header class="wrap intro">
+      <p class="eyebrow">{T.eyebrow}</p>
+      <h1>Inkeleon</h1>
+      <p class="lead prose-ui">{T.lead}</p>
+      <div class="ctas" data-light>
+        <span data-both><Button3D variant="accent">{T.both}</Button3D></span>
+        <span data-reset><Button3D variant="outline">{T.reset}</Button3D></span>
+        <a class="tab" href="/demos/inkeleon/app/" target="_blank" rel="noopener">{T.tab} <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="say" role="status" data-say>{T.hint}</p>
+      <noscript><p class="say">{T.noscript}</p></noscript>
+    </header>
+
+    <div class="pick" role="group" aria-label={T.people}>
+      {people.map((p, i) => <button type="button" data-show={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>{p.name}</button>)}
+    </div>
+    <div class="panes">
+      {people.map((p) => (
+        <section class="pane" data-pane={p.id} aria-label={`${T.panel} ${p.name}`}>
+          <p class="hud pane__name" aria-hidden="true">{p.name}</p>
+          <iframe src={`/demos/inkeleon/app/?as=${p.id}#/document/1`} title={`${T.frame} ${p.name}`}></iframe>
+        </section>
+      ))}
+    </div>
+
+    <InkeleonVideo lang={lang} />
+
+    <div class="wrap notes">
+      <section aria-labelledby="ink-inside">
+        <h2 id="ink-inside">{T.insideTitle}</h2>
+        {T.inside.map((x) => <p>{x}</p>)}
+      </section>
+      <section aria-labelledby="ink-try">
+        <h2 id="ink-try">{T.tryTitle}</h2>
+        <ul>{T.tries.map((x) => <li>{x}</li>)}</ul>
+      </section>
+      <p class="more">
+        <a href={INKELEON_REPO} rel="noopener">{T.code} <span aria-hidden="true">↗</span></a>
+        <a href={href(lang, '/projects')}>{T.projects} <span aria-hidden="true">→</span></a>
+      </p>
+    </div>
+  </div>
+</Base>
+<script>
+  import '../../scripts/inkeleon-demo';
+</script>
+<style>
+  .page { padding-top: var(--space-12); }
+  .intro > * + * { margin-top: var(--space-4); }
+  .lead { font-size: var(--text-lead); color: var(--color-text-2); }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding-top: var(--space-2); }
+  .tab, .more a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+  .say { max-width: var(--measure); min-height: 3lh; }
+  .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); width: min(100% - 2 * var(--space-6), 110rem); margin: var(--space-2) auto 0; }
+  .pane__name { margin: 0; padding: var(--space-2) var(--space-3); color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-line); border-bottom: 0; }
+  .pane iframe { display: block; width: 100%; height: clamp(30rem, 82svh, 60rem); border: 1px solid var(--color-line); background: var(--color-surface); }
+  .pick { display: none; }
+  .notes { display: grid; gap: var(--space-8); margin-top: var(--space-16); }
+  .notes h2 { margin-bottom: var(--space-4); }
+  .notes section > p + p, .notes li + li { margin-top: var(--space-3); }
+  .notes ul { padding-left: 1.2em; list-style: square; }
+  .more { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+  @media (min-width: 900px) {
+    .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .more { grid-column: 1 / -1; }
+  }
+  @media (max-width: 899px) {
+    .page { padding-top: var(--space-8); }
+    .pick { display: flex; width: calc(100% - 2 * var(--space-3)); margin: var(--space-2) auto 0; }
+    .pick button { flex: 1; min-height: 44px; font-family: var(--font-mono); color: var(--color-text-2); background: var(--color-surface); border: 1px solid var(--color-line-strong); cursor: pointer; }
+    .pick button[aria-pressed='true'] { color: var(--color-primary-ink); background: var(--color-primary); border-color: var(--color-primary); }
+    .panes { grid-template-columns: minmax(0, 1fr); width: calc(100% - 2 * var(--space-3)); margin-top: 0; }
+    .pane__name { display: none; }
+    [data-shown='ana'] [data-pane='ben'], [data-shown='ben'] [data-pane='ana'] { display: none; }
+  }
+</style>

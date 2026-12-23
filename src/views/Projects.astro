@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import LeverExplainer from '../components/LeverExplainer.astro';
+import InkeleonFeature from '../components/InkeleonFeature.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -34,6 +35,9 @@ const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
 
     <!-- Explicación interactiva de Lever (plan 2026-12-13-estilo-visual-portafolio). -->
     <div class="block"><LeverExplainer lang={lang} /></div>
+
+    <!-- Inkeleon se usa dentro del sitio (plan 2026-12-23-inkeleon-en-el-sitio). -->
+    <div class="block"><InkeleonFeature lang={lang} /></div>
 
     <section class="block" aria-labelledby="more-h">
       <div class="head">

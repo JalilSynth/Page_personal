@@ -1,0 +1,37 @@
+order: 27
+featured: false
+status: active
+kind: content
+title:
+  en: "Pausas activas · active breaks"
+  es: "Pausas activas"
+  pt: "Pausas activas · pausas ativas"
+  fr: "Pausas activas · pauses actives"
+  de: "Pausas activas · aktive Pausen"
+tagline:
+  en: "Windows timer that tells you to get up every 30 minutes and what to do: a short round of exercise, or the full-body workout of the day in 15 minutes or less."
+  es: "Cronómetro para Windows que cada 30 minutos te avisa que te levantes y te dice qué hacer: una vuelta corta de ejercicio o el entrenamiento del día, de cuerpo completo y 15 minutos o menos."
+  pt: "Cronômetro para Windows que a cada 30 minutos avisa para você se levantar e diz o que fazer: uma volta curta de exercício ou o treino do dia, de corpo inteiro e 15 minutos ou menos."
+  fr: "Minuteur Windows qui, toutes les 30 minutes, vous dit de vous lever et quoi faire : un petit tour d’exercices ou l’entraînement du jour, corps entier, en 15 minutes ou moins."
+  de: "Windows-Timer, der alle 30 Minuten zum Aufstehen auffordert und sagt, was zu tun ist: eine kurze Übungsrunde oder das Ganzkörpertraining des Tages in höchstens 15 Minuten."
+problem:
+  en: "Working at a computer makes it easy to spend hours sitting without noticing."
+  es: "Trabajando en la computadora es fácil pasar horas sentado sin darse cuenta."
+  pt: "Trabalhando no computador é fácil passar horas sentado sem perceber."
+  fr: "En travaillant à l’ordinateur, on passe facilement des heures assis sans s’en rendre compte."
+  de: "Bei der Arbeit am Computer sitzt man leicht stundenlang, ohne es zu merken."
+approach:
+  en: "Python with tkinter and nothing else to install. It waits while another app uses the microphone, starts over if the computer was locked, adjusts repetitions to what you really did and keeps the history on your computer. The README cites the studies behind the 30 minutes and says how small they are."
+  es: "Python con tkinter, sin nada más que instalar. Espera mientras otra app usa el micrófono, vuelve a empezar si la computadora estuvo bloqueada, ajusta las repeticiones a las que hiciste de verdad y guarda el historial en tu equipo. El README cita los estudios detrás de los 30 minutos y aclara qué tan chicos son."
+  pt: "Python com tkinter, sem mais nada para instalar. Espera enquanto outro app usa o microfone, recomeça se o computador ficou bloqueado, ajusta as repetições às que você fez de verdade e guarda o histórico no seu computador. O README cita os estudos por trás dos 30 minutos e diz como são pequenos."
+  fr: "Python avec tkinter, sans rien d’autre à installer. Il attend tant qu’une autre application utilise le micro, repart de zéro si l’ordinateur était verrouillé, ajuste les répétitions à celles vraiment faites et garde l’historique sur votre machine. Le README cite les études derrière les 30 minutes et précise combien elles sont petites."
+  de: "Python mit tkinter, sonst nichts zu installieren. Er wartet, solange eine andere App das Mikrofon nutzt, beginnt neu, wenn der Computer gesperrt war, passt Wiederholungen an die tatsächlich geschafften an und speichert den Verlauf lokal. Das README nennt die Studien hinter den 30 Minuten und wie klein sie sind."
+state:
+  en: "Working, public repo with an MIT license."
+  es: "Funciona, repo público con licencia MIT."
+  pt: "Funciona, repo público com licença MIT."
+  fr: "Fonctionnel, dépôt public sous licence MIT."
+  de: "Einsatzbereit, öffentliches Repo mit MIT-Lizenz."
+stack: [Python, tkinter, Windows]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/pausas-activas' }
