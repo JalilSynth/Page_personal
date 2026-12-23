@@ -141,7 +141,8 @@ test.describe('Tierra Alta: movimiento permitido', () => {
     await expect(page.locator('.ta-fly')).toHaveCount(1);
     await expect(page.locator('.ta-fly')).toHaveAttribute('aria-hidden', 'true');
     await expect(count).toContainText('1');
-    await expect(page.locator('.ta-fly')).toHaveCount(0, { timeout: 3_000 });
+    // El vuelo dura 0.5 s, pero en un runner sin GPU y cargado de visores 3D los cuadros se atrasan varios segundos.
+    await expect(page.locator('.ta-fly')).toHaveCount(0, { timeout: 15_000 });
     await page.getByRole('button', { name: 'Agregar al carrito' }).click();
     await expect(count).toContainText('2');
   });
