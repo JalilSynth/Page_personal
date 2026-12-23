@@ -262,7 +262,7 @@ export const de: LocaleBundle = {
     "aov": "Ø Bestellwert",
     "newCust": "Neukunden",
     "trendTitle": "Wöchentlicher Umsatz",
-    "trendLead": "Durchgezogene Linie: der gewählte Zeitraum. Gestrichelte Linie: der vorherige Zeitraum gleicher Länge, nach Wochen ausgerichtet.",
+    "trendLead": "Die gefüllte Linie ist der gewählte Zeitraum. Die gestrichelte ist der vorherige Zeitraum gleicher Länge, wochenweise ausgerichtet.",
     "cur": "Dieser Zeitraum",
     "prev": "Vorheriger Zeitraum",
     "inspect": "Woche ansehen",
@@ -299,7 +299,11 @@ export const de: LocaleBundle = {
       ]
     ],
     "summary": "Angezeigt: {period}, {channels}. Umsatz {revenue}, {revDir} {revPct} gegenüber dem Vorzeitraum. CAC {cac}. ROAS {roas}. Retention nach 3 Monaten {ret3}.",
-    "allChannels": "alle Kanäle"
+    "allChannels": "alle Kanäle",
+    "sliceTitle": "Woher die Verkäufe kommen",
+    "sliceHint": "Tippen Sie auf ein Segment, um nur diesen Kanal zu sehen.",
+    "sliceAll": "Zurück zu allen Kanälen",
+    "spark": "Letzte 12 Monate"
   },
   "fc": {
     "title": "Prognoselabor",
@@ -328,9 +332,9 @@ export const de: LocaleBundle = {
     "calShort": "Manche Fenster haben nur {n} Validierungsfehler, zu wenige für die 95-%-Garantie: Es wird das breiteste Intervall verwendet. Verschieben Sie den Ursprung nach hinten.",
     "months": "Monate",
     "originHint": "Der letzte Monat, den das Modell sehen darf.",
-    "windowsHint": "Aufeinanderfolgende Ursprünge, die beim obigen enden.",
+    "windowsHint": "Aufeinanderfolgende Ursprünge, die beim gewählten enden.",
     "chartTitle": "Nachfrage und Prognose",
-    "chartLead": "Das Modell sieht nur die durchgezogene Linie. Die graue gestrichelte Linie zeigt, was danach tatsächlich geschah.",
+    "chartLead": "Das Modell sieht nur die Linie links. Die hellen Punkte zeigen, was danach geschah: gefüllt, wenn das Intervall sie erfasst hat, hohl, wenn nicht.",
     "seen": "Vom Modell gesehen",
     "happened": "Was geschah",
     "forecast": "Prognose",
@@ -388,7 +392,16 @@ export const de: LocaleBundle = {
         "Holt-Winters hier",
         "Eine grobe Gittersuche über Glättungsparameter, kein abgestimmtes Produktionsmodell. Sie genügt, um zu zeigen, warum eine Baseline wichtig ist."
       ]
-    ]
+    ],
+    "future": "Was es noch nicht sieht",
+    "dragHint": "Ziehen Sie die Linie im Diagramm, um die Gegenwart zu verschieben.",
+    "play": "Zeit durchlaufen",
+    "pause": "Anhalten",
+    "foldsTitle": "Fenster für Fenster",
+    "foldsLead": "Dieselbe Prognose, wiederholt ab {w} aufeinanderfolgenden Ursprüngen. Der Prozentwert ist der WAPE des jeweiligen Fensters.",
+    "foldBetter": "schlägt die Baseline",
+    "foldWorse": "verliert gegen die Baseline",
+    "foldSame": "ist die Baseline"
   },
   "anatomy": {
     "label": "Prognosemaschine",

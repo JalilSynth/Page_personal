@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHANNELS, MONTHS, byChannel, cohortMatrix, generateKpiData, monthRange, retentionAt, select, totals, weeklyRevenue, type Filters } from './kpi-data';
+import { CHANNELS, MONTHS, byChannel, cohortMatrix, generateKpiData, monthRange, monthlySeries, retentionAt, select, totals, weeklyRevenue, type Filters } from './kpi-data';
 
 const data = generateKpiData();
 const all: Filters = { period: '6m', channels: [...CHANNELS] };
@@ -93,5 +93,19 @@ describe('cohortes', () => {
     const one = cohortMatrix(data, { period: '3m', channels: ['email'] });
     const all4 = cohortMatrix(data, { period: '3m', channels: [...CHANNELS] });
     expect(all4[0]!.size).toBeGreaterThan(one[0]!.size);
+  });
+});
+
+describe('serie mensual de las minigráficas', () => {
+  it('los últimos 6 meses suman los ingresos del periodo', () => {
+    const sum = monthlySeries(data, [...CHANNELS], 6).reduce((s, m) => s + m.revenue, 0);
+    expect(sum).toBe(totals(select(data, all, 'cur')).revenue);
+  });
+  it('sin gasto no hay CAC ni ROAS, y las cohortes recientes no tienen mes 3', () => {
+    const s = monthlySeries(data, ['organic']);
+    expect(s).toHaveLength(12);
+    expect(s.every((m) => m.cac === null && m.roas === null)).toBe(true);
+    expect(s.slice(-3).every((m) => m.ret3 === null)).toBe(true);
+    expect(s[0]!.ret3).toBeGreaterThan(0);
   });
 });

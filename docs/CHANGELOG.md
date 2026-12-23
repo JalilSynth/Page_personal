@@ -122,3 +122,4 @@
 - 2026-12-23 · proyectos · Video de Inkeleon en su demo y enlace en su ficha; YouTube se carga solo al pulsar. Canal `@JalilSynth` enlazado en pie, Contacto, `sameAs` y llms.txt. Ficha `docs/features/2026-12-23-inkeleon-demo.md`.
 - 2026-12-23 · proyectos · Replicador (auditoría independiente de Claude Conjectures) en Proyectos, 5 idiomas, con enlace al repo. Ficha `docs/features/2026-12-23-replicador.md`.
 - 2026-12-23 · infraestructura · Los archivos salen directo de los assets sin invocar el Worker (`run_worker_first` pasa a lista de páginas): la portada gasta 1 petición de la cuota diaria en vez de 45. Ficha `docs/features/2026-12-23-archivos-sin-worker.md`.
+- 2026-12-23 · demos · Laboratorio de pronóstico y panel de Casa Pomelo rediseñados (origen arrastrable, «Recorrer el tiempo», ventana por ventana; pomelo por canales, minigráficas); Tierra Alta y Clínica Alba a todo el ancho. Ficha `docs/features/2026-12-23-demos-datos-v2.md`.

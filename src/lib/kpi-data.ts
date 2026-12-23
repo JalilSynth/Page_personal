@@ -231,3 +231,23 @@ export function retentionAt(data: KpiData, f: Filters, k: number, which: Which):
   }
   return size > 0 ? kept / size : null;
 }
+
+export interface MonthPoint {
+  month: number;
+  revenue: number;
+  cac: number | null;
+  roas: number | null;
+  /** Retención al mes 3 de la cohorte de ese mes; null si aún no se observa. */
+  ret3: number | null;
+}
+
+/** Serie mensual de los últimos `n` meses para las minigráficas. */
+export function monthlySeries(data: KpiData, channels: Channel[], n = 12): MonthPoint[] {
+  return Array.from({ length: n }, (_, i) => {
+    const month = MONTHS - n + i;
+    const t = totals(data.rows.filter((r) => r.month === month && channels.includes(r.channel)));
+    const c = sumCohorts(data, channels, month);
+    const kept = c.retained[3];
+    return { month, revenue: t.revenue, cac: t.cac, roas: t.roas, ret3: kept === null || kept === undefined || c.size === 0 ? null : kept / c.size };
+  });
+}

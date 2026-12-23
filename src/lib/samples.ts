@@ -285,6 +285,22 @@ export const credits: Credit[] = [
     use: { es: 'Profesores de Academia Polar; no son fotos de personas reales', en: 'Academia Polar teachers; not photos of real people' },
   },
   {
+    resource: { es: 'Schibsted Grotesk (400, 600 y 800), subconjunto latino', en: 'Schibsted Grotesk (400, 600 and 800), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'The Schibsted Grotesk Project Authors',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/schibsted/schibsted-grotesk',
+    use: { es: 'Laboratorio de pronóstico, vía @fontsource/schibsted-grotesk', en: 'Forecast lab, via @fontsource/schibsted-grotesk' },
+  },
+  {
+    resource: { es: 'Bricolage Grotesque (400, 600 y 800), subconjunto latino', en: 'Bricolage Grotesque (400, 600 and 800), Latin subset' },
+    type: { es: 'Fuente tipográfica', en: 'Typeface' },
+    author: 'The Bricolage Grotesque Project Authors',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/ateliertriay/bricolage',
+    use: { es: 'Panel de Casa Pomelo, vía @fontsource/bricolage-grotesque', en: 'Casa Pomelo panel, via @fontsource/bricolage-grotesque' },
+  },
+  {
     resource: { es: 'Gloock (400), subconjunto latino', en: 'Gloock (400), Latin subset' },
     type: { es: 'Fuente tipográfica', en: 'Typeface' },
     author: 'The Gloock Project Authors',

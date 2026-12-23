@@ -9,6 +9,10 @@ import SampleBar from '../components/SampleBar.astro';
 import { href, stripLang, pageUrl } from '../i18n/utils';
 import { shellT } from '../i18n/demos';
 import { LANGS, type Lang } from '../i18n/ui';
+import fc400 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2?url';
+import fc800 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-800-normal.woff2?url';
+import kp400 from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-400-normal.woff2?url';
+import kp800 from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2?url';
 import { htmlLang, ogLocale } from '../i18n/bundle';
 
 interface Props {
@@ -24,7 +28,8 @@ const path = stripLang(Astro.url.pathname);
 const site = Astro.site!;
 const canonical = pageUrl(href(lang, path), site);
 const fullTitle = `${title} · Jalil Muñoz Robles`;
-const bg = demo === 'kpi' ? '#eef2ef' : '#e9eef6';
+const bg = demo === 'kpi' ? '#123b2c' : '#2b0d1a';
+const fonts = demo === 'kpi' ? [kp400, kp800] : [fc400, fc800];
 ---
 <!doctype html>
 <html lang={htmlLang[lang]}>
@@ -42,6 +47,7 @@ const bg = demo === 'kpi' ? '#eef2ef' : '#e9eef6';
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale[lang]} />
+    {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body class={`demo demo--${demo}`}>
