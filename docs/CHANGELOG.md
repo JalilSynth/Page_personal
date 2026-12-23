@@ -120,3 +120,4 @@
 - 2026-12-22 · proyectos · Validador en Proyectos (5 idiomas); Contraparte con repo y demo (ya público); RiskLens y Contraparte citan los hallazgos del Validador.
 - 2026-12-23 · proyectos · Inkeleon funcionando dentro del sitio (`/demos/inkeleon`, dos personas en el mismo documento, todo en el navegador) y fichas de Inkeleon, sismo-forecast-mx y pausas-activas en 5 idiomas. Ficha `docs/features/2026-12-23-inkeleon-demo.md`.
 - 2026-12-23 · proyectos · Video de Inkeleon en su demo y enlace en su ficha; YouTube se carga solo al pulsar. Canal `@JalilSynth` enlazado en pie, Contacto, `sameAs` y llms.txt. Ficha `docs/features/2026-12-23-inkeleon-demo.md`.
+- 2026-12-23 · proyectos · Replicador (auditoría independiente de Claude Conjectures) en Proyectos, 5 idiomas, con enlace al repo. Ficha `docs/features/2026-12-23-replicador.md`.
