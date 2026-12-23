@@ -39,6 +39,7 @@ test('lo escrito sobrevive a recargar y no sale del navegador', async ({ page })
   page.on('request', (r) => { if (r.method() !== 'GET' || new URL(r.url()).pathname.startsWith('/api')) sent.push(`${r.method()} ${r.url()}`); });
   await page.goto('/demos/inkeleon/app/');
   await page.getByRole('button', { name: 'Ana Torres' }).click();
+  await expect(page.locator('#import-button')).toBeVisible(); // ya entró: antes de eso el campo existe, pero oculto y sin persona
   await page.locator('#import-input').setInputFiles({ name: 'Notas.md', mimeType: 'text/markdown', buffer: Buffer.from('# Uno\n\n- **a**\n- [x](javascript:alert(1))\n\n<img src=x onerror=alert(1)>') });
   await expect(page.locator('#title')).toHaveValue('Notas');
   await expect(page.locator('#editor strong')).toHaveText('a');
