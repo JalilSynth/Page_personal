@@ -28,9 +28,11 @@ results:
   fr: "Neuf conjectures auditées : quatre se reproduisent entièrement ou dans leur partie principale (dont une exactement : 33 copies du motif dans la protéine citée), trois sont partielles ou mitigées, une n’est pas vérifiable avec des profils publics et une reste non concluante. Dans six cas sur neuf, la méthode publiée ne suffit pas pour la réimplémenter. Le plus grand recensement couvre 1 834 génomes bactériens."
   de: "Neun Vermutungen geprüft: Vier lassen sich ganz oder im Kern reproduzieren (eine exakt: 33 Kopien des Motivs im zitierten Protein), drei teilweise oder gemischt, eine ist mit öffentlichen Profilen nicht prüfbar und eine bleibt ohne klares Ergebnis. Bei sechs der neun reicht die veröffentlichte Methode nicht aus, um sie nachzubauen. Die größte Zählung umfasst 1.834 Bakteriengenome."
 state:
-  en: "Report finished and a manuscript written, not yet submitted. A negative here says the claim could not be reproduced from what was published, not that it is false. The repository is private for now."
-  es: "Informe terminado y manuscrito escrito, aún sin enviar. Un negativo aquí dice que no se pudo reproducir con lo publicado, no que la conjetura sea falsa. Por ahora el repo es privado."
-  pt: "Relatório concluído e manuscrito escrito, ainda não enviado. Um negativo aqui diz que não foi possível reproduzir com o que foi publicado, não que a conjectura seja falsa. Por enquanto o repositório é privado."
-  fr: "Rapport terminé et manuscrit rédigé, pas encore soumis. Un résultat négatif signifie ici que l’affirmation n’a pas pu être reproduite avec ce qui est publié, pas qu’elle est fausse. Le dépôt est privé pour l’instant."
-  de: "Bericht fertig und Manuskript geschrieben, noch nicht eingereicht. Ein negatives Ergebnis heißt hier, dass sich die Aussage mit dem Veröffentlichten nicht reproduzieren ließ, nicht dass sie falsch ist. Das Repository ist vorerst privat."
+  en: "Report finished and a manuscript written, not yet submitted. A negative here says the claim could not be reproduced from what was published, not that it is false."
+  es: "Informe terminado y manuscrito escrito, aún sin enviar. Un negativo aquí dice que no se pudo reproducir con lo publicado, no que la conjetura sea falsa."
+  pt: "Relatório concluído e manuscrito escrito, ainda não enviado. Um negativo aqui diz que não foi possível reproduzir com o que foi publicado, não que a conjectura seja falsa."
+  fr: "Rapport terminé et manuscrit rédigé, pas encore soumis. Un résultat négatif signifie ici que l’affirmation n’a pas pu être reproduite avec ce qui est publié, pas qu’elle est fausse."
+  de: "Bericht fertig und Manuskript geschrieben, noch nicht eingereicht. Ein negatives Ergebnis heißt hier, dass sich die Aussage mit dem Veröffentlichten nicht reproduzieren ließ, nicht dass sie falsch ist."
 stack: [Python, Prodigal (pyrodigal), HMMER (pyhmmer), Pfam, tRNAscan-SE, NCBI Datasets, Git]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/replicador-conjectures' }
