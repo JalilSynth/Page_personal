@@ -1,0 +1,55 @@
+order: 2
+featured: false
+status: completed
+kind: ml
+title: qml-preflight
+tagline:
+  en: "Reads a quantum circuit and says, before any QPU is paid for, whether it can be trained, whether a laptop already simulates it and what it would cost."
+  es: "Lee un circuito cuántico y dice, antes de pagar una QPU, si se puede entrenar, si una laptop ya lo simula y cuánto costaría."
+  pt: "Lê um circuito quântico e diz, antes de pagar uma QPU, se dá para treiná-lo, se um laptop já o simula e quanto custaria."
+  fr: "Lit un circuit quantique et dit, avant de payer un QPU, s’il est entraînable, si un ordinateur portable le simule déjà et combien il coûterait."
+  de: "Liest einen Quantenschaltkreis und sagt, bevor eine QPU bezahlt wird, ob er trainierbar ist, ob ein Laptop ihn schon simuliert und was er kosten würde."
+results:
+  en: "In 35 of 36 test cases, its gradient prediction matched the exact value within two standard errors. In the 30 qubit example it found that a laptop computes exactly what would cost about $73,500 on a QPU."
+  es: "En 35 de 36 casos de prueba, su predicción del gradiente coincidió con el valor exacto dentro de dos errores estándar. En el ejemplo de 30 qubits encontró que una laptop calcula exactamente lo que costaría unos $73,500 USD en una QPU."
+  pt: "Em 35 de 36 casos de teste, sua previsão do gradiente coincidiu com o valor exato dentro de dois erros padrão. No exemplo de 30 qubits, mostrou que um laptop calcula exatamente o que custaria cerca de US$ 73.500 em uma QPU."
+  fr: "Dans 35 cas de test sur 36, sa prédiction du gradient correspond à la valeur exacte à deux erreurs types près. Dans l’exemple à 30 qubits, elle montre qu’un ordinateur portable calcule exactement ce qui coûterait environ 73 500 $ sur un QPU."
+  de: "In 35 von 36 Testfällen stimmte die vorhergesagte Gradientengröße innerhalb von zwei Standardfehlern mit dem exakten Wert überein. Im Beispiel mit 30 Qubits berechnet ein Laptop exakt, was auf einer QPU rund 73.500 $ kosten würde."
+stack: [Amazon Braket, Python, NumPy, OpenQASM 3, Docker, GitHub Actions]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/qml-preflight' }
+quantum:
+  group: qml
+  question:
+    en: "Before paying for a QPU: can this circuit be trained, or does a laptop already simulate it?"
+    es: "Antes de pagar una QPU: ¿este circuito se puede entrenar, o una laptop ya lo simula?"
+    pt: "Antes de pagar uma QPU: dá para treinar este circuito, ou um laptop já o simula?"
+    fr: "Avant de payer un QPU : ce circuit est-il entraînable, ou un ordinateur portable le simule-t-il déjà ?"
+    de: "Bevor eine QPU bezahlt wird: Ist dieser Schaltkreis trainierbar, oder simuliert ihn schon ein Laptop?"
+  value: "35 / 36"
+  metric:
+    en: "gradient predictions that match the exact value within two standard errors"
+    es: "predicciones del gradiente que coinciden con el valor exacto dentro de dos errores estándar"
+    pt: "previsões do gradiente que coincidem com o valor exato dentro de dois erros padrão"
+    fr: "prédictions du gradient conformes à la valeur exacte à deux erreurs types près"
+    de: "Gradientenvorhersagen, die innerhalb von zwei Standardfehlern mit dem exakten Wert übereinstimmen"
+  result:
+    en: "It works from the circuit alone, without simulating quantum states, so it also runs at 100 qubits. In the 30 qubit example it found that a laptop computes exactly what would cost about $73,500 on a QPU. With the shots it recommends, 10 qubit circuits kept 96% to 100% of their noise free training progress."
+    es: "Trabaja solo con el circuito, sin simular estados cuánticos, así que también corre con 100 qubits. En el ejemplo de 30 qubits encontró que una laptop calcula exactamente lo que costaría unos $73,500 USD en una QPU. Con las mediciones que recomienda, los circuitos de 10 qubits conservaron de 96% a 100% del avance del entrenamiento sin ruido."
+    pt: "Trabalha só com o circuito, sem simular estados quânticos, então também roda com 100 qubits. No exemplo de 30 qubits, mostrou que um laptop calcula exatamente o que custaria cerca de US$ 73.500 em uma QPU. Com as medições que recomenda, os circuitos de 10 qubits mantiveram de 96% a 100% do avanço do treinamento sem ruído."
+    fr: "Il travaille à partir du circuit seul, sans simuler d’états quantiques, et fonctionne donc aussi à 100 qubits. Dans l’exemple à 30 qubits, il montre qu’un ordinateur portable calcule exactement ce qui coûterait environ 73 500 $ sur un QPU. Avec le nombre de mesures conseillé, les circuits de 10 qubits gardent 96 % à 100 % des progrès d’un entraînement sans bruit."
+    de: "Es arbeitet nur mit dem Schaltkreis, ohne Quantenzustände zu simulieren, und läuft daher auch bei 100 Qubits. Im Beispiel mit 30 Qubits berechnet ein Laptop exakt, was auf einer QPU rund 73.500 $ kosten würde. Mit der empfohlenen Zahl an Messungen behielten Schaltkreise mit 10 Qubits 96 % bis 100 % des rauschfreien Trainingsfortschritts."
+  limits:
+    en: "The averages are over random starting angles: they say how training begins, not how it ends. A circuit that passes may still be easy to simulate with methods it does not try. No QPU was used."
+    es: "Los promedios son sobre ángulos iniciales al azar: dicen cómo empieza el entrenamiento, no cómo termina. Un circuito que pasa la revisión todavía puede ser fácil de simular con métodos que no prueba. No se usó ninguna QPU."
+    pt: "As médias são sobre ângulos iniciais aleatórios: dizem como o treinamento começa, não como termina. Um circuito aprovado ainda pode ser fácil de simular com métodos que ela não testa. Nenhuma QPU foi usada."
+    fr: "Les moyennes portent sur des angles initiaux aléatoires : elles disent comment l’entraînement commence, pas comment il finit. Un circuit retenu peut rester facile à simuler avec des méthodes non testées. Aucun QPU n’a été utilisé."
+    de: "Die Mittelwerte gelten für zufällige Startwinkel: Sie zeigen, wie das Training beginnt, nicht, wie es endet. Ein Schaltkreis, der besteht, kann mit nicht getesteten Methoden trotzdem leicht simulierbar sein. Es wurde keine QPU benutzt."
+  figures:
+    - src: ../../assets/quantum/qml-preflight-accuracy.png
+      alt:
+        en: "Two charts of predicted against exact values: the average squared gradient, for circuits of 4 to 10 qubits, and the error of a truncated simulator. The points follow the diagonal in both."
+        es: "Dos gráficas de lo predicho contra lo exacto: el promedio del gradiente al cuadrado, en circuitos de 4 a 10 qubits, y el error de un simulador truncado. En las dos los puntos siguen la diagonal."
+        pt: "Dois gráficos do previsto contra o exato: a média do gradiente ao quadrado, em circuitos de 4 a 10 qubits, e o erro de um simulador truncado. Nos dois os pontos seguem a diagonal."
+        fr: "Deux graphiques du prédit contre l’exact : la moyenne du gradient au carré, pour des circuits de 4 à 10 qubits, et l’erreur d’un simulateur tronqué. Dans les deux, les points suivent la diagonale."
+        de: "Zwei Diagramme, vorhergesagt gegen exakt: das mittlere Gradientenquadrat für Schaltkreise mit 4 bis 10 Qubits und der Fehler eines gekürzten Simulators. In beiden folgen die Punkte der Diagonale."
