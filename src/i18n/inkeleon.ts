@@ -6,7 +6,6 @@ import type { Lang } from './ui';
 
 export const INKELEON_DEMO = '/demos/inkeleon';
 export const INKELEON_VIDEO = 'SZoczVH_cPo';
-export const INKELEON_VIDEO_ORIGIN = 'https://www.youtube-nocookie.com';
 export const INKELEON_REPO = 'https://github.com/JalilSynth/inkeleon';
 
 const es = {

@@ -1,50 +1,22 @@
 ---
-/**
- * Video de Inkeleon: su portada (servida desde el sitio) y, al pulsar, el reproductor de YouTube sin cookies (youtube-nocookie).
- * Antes del clic no se pide nada a YouTube. Sin JavaScript, la portada es un enlace al video.
- * La página que lo use debe permitir el marco en su CSP (INKELEON_VIDEO_ORIGIN).
- */
-import { Picture } from 'astro:assets';
+/** Video de Inkeleon en su demo. El reproductor es YouTubeBox: nada de YouTube hasta que se pulsa. */
+import YouTubeBox from './YouTubeBox.astro';
 import type { Lang } from '../i18n/ui';
-import { inkeleon, INKELEON_VIDEO, INKELEON_VIDEO_ORIGIN } from '../i18n/inkeleon';
+import { inkeleon, INKELEON_VIDEO } from '../i18n/inkeleon';
 import shot from '../assets/inkeleon/video.jpg';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = inkeleon[lang];
-const src = `${INKELEON_VIDEO_ORIGIN}/embed/${INKELEON_VIDEO}?autoplay=1&rel=0&hl=${lang}`;
 ---
 <section class="wrap video" aria-labelledby="ink-video">
   <h2 id="ink-video">{T.videoTitle}</h2>
-  <div class="video__box" data-video={src} data-video-title={T.videoFrame}>
-    <a class="video__play" href={`https://www.youtube.com/watch?v=${INKELEON_VIDEO}`} rel="noopener">
-      <Picture src={shot} formats={['avif']} fallbackFormat="webp" widths={[480, 720, 1200]} sizes="(min-width: 1100px) 960px, 92vw" alt="" loading="lazy" />
-      <span class="video__cta"><span aria-hidden="true">▶</span> {T.videoPlay}</span>
-    </a>
+  <div class="video__frame">
+    <YouTubeBox lang={lang} id={INKELEON_VIDEO} cover={shot} play={T.videoPlay} title={T.videoFrame} sizes="(min-width: 1100px) 960px, 92vw" />
   </div>
   <p class="video__note">{T.videoNote}</p>
 </section>
-<script>
-  for (const box of document.querySelectorAll<HTMLElement>('[data-video]')) {
-    box.querySelector('a')!.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      const frame = document.createElement('iframe');
-      frame.src = box.dataset.video!;
-      frame.title = box.dataset.videoTitle!;
-      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      box.replaceChildren(frame);
-      frame.focus();
-    });
-  }
-</script>
 <style>
   .video { margin-top: var(--space-16); }
-  .video__box { max-width: 60rem; margin-top: var(--space-4); aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface); }
-  .video__box :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
-  .video__play { position: relative; display: block; height: 100%; }
-  .video__play :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .video__cta { position: absolute; left: var(--space-4); bottom: var(--space-4); display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); font-family: var(--font-mono); color: var(--color-primary-ink); background: var(--color-primary); }
-  .video__play:focus-visible { outline-offset: -4px; }
+  .video__frame { max-width: 60rem; margin-top: var(--space-4); }
   .video__note { margin-top: var(--space-3); color: var(--color-text-2); }
 </style>

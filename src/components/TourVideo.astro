@@ -1,0 +1,28 @@
+---
+/** Recorrido en video por el sitio, en el inicio: justo después de la presentación. El video está en inglés. */
+import YouTubeBox from './YouTubeBox.astro';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { TOUR_VIDEO } from '../lib/youtube';
+import { links } from '../lib/site';
+import cover from '../assets/recorrido.jpg';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<div class="tour" data-feature="tour">
+  <div class="tour__text">
+    <h2 id="home-tour">{t('home.tour')}</h2>
+    <p class="tour__lead">{t('home.tourLead')}</p>
+    <p class="tour__note">{t('home.tourNote')}</p>
+    {links.youtube && <a class="tour__channel" href={links.youtube} rel="me noopener">{t('home.tourChannel')} <span aria-hidden="true">↗</span></a>}
+  </div>
+  <YouTubeBox lang={lang} id={TOUR_VIDEO} cover={cover} play={t('home.tourPlay')} title={t('home.tourFrame')} sizes="(min-width: 1100px) 700px, 92vw" />
+</div>
+<style>
+  .tour { display: grid; gap: var(--space-6); }
+  .tour__lead { margin: var(--space-3) 0 0; font-size: var(--text-lead); }
+  .tour__note { margin: var(--space-3) 0 0; color: var(--color-text-2); }
+  .tour__channel { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; margin-top: var(--space-2); }
+  @media (min-width: 900px) { .tour { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-12); align-items: center; } }
+</style>

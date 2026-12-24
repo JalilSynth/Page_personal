@@ -4,18 +4,21 @@ import Base from '../layouts/Base.astro';
 import HeroPoster from '../components/HeroPoster.astro';
 import Button3D from '../components/Button3D.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import TourVideo from '../components/TourVideo.astro';
 import QuantumFeature from '../components/QuantumFeature.astro';
 import InmueblesFeature from '../components/InmueblesFeature.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { meanLongitude } from '../lib/sky';
 import { links } from '../lib/site';
+import { YOUTUBE_ORIGIN } from '../lib/youtube';
 import { tx, txs } from '../lib/services-schema';
 import { projectPage, quantumFirst } from '../lib/quantum';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+Astro.csp?.insertDirective(`frame-src ${YOUTUBE_ORIGIN}`); // el recorrido en video (TourVideo)
 const date = new Date();
 const iso = date.toISOString().slice(0, 10);
 const earth = meanLongitude('earth', date).toFixed(1);
@@ -67,6 +70,7 @@ const labels = {
           <span class="profiles">
             <a href={links.github} rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>
             {links.linkedin && <a href={links.linkedin} rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>}
+            {links.youtube && <a href={links.youtube} rel="me noopener">YouTube <span aria-hidden="true">↗</span></a>}
             <a href={`/cv/Jalil_Munoz_Robles_CV_${lang.toUpperCase()}.pdf`} download>CV <span aria-hidden="true">↓</span></a>
           </span>
         </p>
@@ -164,6 +168,8 @@ const labels = {
       </div>
     </div>
   </section>
+
+  <section class="wrap block" aria-labelledby="home-tour"><TourVideo lang={lang} /></section>
 
   <section class="wrap block"><QuantumFeature lang={lang} /></section>
 
