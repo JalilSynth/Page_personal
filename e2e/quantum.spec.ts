@@ -10,10 +10,10 @@ for (const lang of LANGS) {
     await expect(page.locator('h1')).toHaveText(ui[lang]['quantum.title']);
     await expect(page.locator('[data-group] h2')).toHaveText([ui[lang]['quantum.group.pqc'], ui[lang]['quantum.group.qml']]);
     const cards = page.locator('.qcard');
-    expect(await cards.evaluateAll((c) => c.map((e) => e.id))).toEqual(['proofgap-mlkem', 'rekey', 'quantum-canary', 'qml-bench']);
+    expect(await cards.evaluateAll((c) => c.map((e) => e.id))).toEqual(['proofgap-mlkem', 'rekey', 'quantum-canary', 'vouchsafe', 'iqp-spoof-audit', 'qml-bench']);
     // cada tarjeta trae su línea de límites y su repo
-    await expect(cards.locator('.qcard__limits')).toHaveCount(4);
-    await expect(cards.locator('.qcard__links a[href^="https://github.com/JalilSynth/"]')).toHaveCount(4);
+    await expect(cards.locator('.qcard__limits')).toHaveCount(6);
+    await expect(cards.locator('.qcard__links a[href^="https://github.com/JalilSynth/"]')).toHaveCount(6);
     await expect(page.locator('header nav a[aria-current="page"]')).toHaveText(ui[lang]['nav.quantum']);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
