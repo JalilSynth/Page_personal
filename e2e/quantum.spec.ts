@@ -26,10 +26,10 @@ test('Quantum Canary no muestra cifra: sus datos son sintéticos', async ({ page
   await expect(card.locator('.qcard__limits')).toContainText('datos sintéticos');
 });
 
-test('inicio: Quantum + AI, ingeniería de IA y luego datos y riesgo', async ({ page }) => {
+test('inicio: recorrido, Quantum + AI, ingeniería de IA y luego datos y riesgo', async ({ page }) => {
   await page.goto('/es/');
   const h = await page.locator('main h2').allTextContents();
-  expect(h.slice(0, 3)).toEqual([ui.es['quantum.title'], ui.es['home.ai'], ui.es['home.data']]);
+  expect(h.slice(0, 4)).toEqual([ui.es['home.tour'], ui.es['quantum.title'], ui.es['home.ai'], ui.es['home.data']]);
 });
 
 test('Proyectos no duplica las tarjetas y conserva las anclas viejas', async ({ page }) => {

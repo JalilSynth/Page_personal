@@ -7,13 +7,14 @@ import Base from '../../layouts/Base.astro';
 import Button3D from '../../components/Button3D.astro';
 import InkeleonVideo from '../../components/InkeleonVideo.astro';
 import { href } from '../../i18n/utils';
-import { inkeleon, INKELEON_REPO, INKELEON_VIDEO_ORIGIN } from '../../i18n/inkeleon';
+import { inkeleon, INKELEON_REPO } from '../../i18n/inkeleon';
+import { YOUTUBE_ORIGIN } from '../../lib/youtube';
 import type { Lang } from '../../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = inkeleon[lang];
-Astro.csp?.insertDirective(`frame-src 'self' ${INKELEON_VIDEO_ORIGIN}`);
+Astro.csp?.insertDirective(`frame-src 'self' ${YOUTUBE_ORIGIN}`);
 const people = [{ id: 'ana', name: 'Ana' }, { id: 'ben', name: 'Ben' }];
 const says = { running: T.running, conflict: T.conflict, solve: T.solve, failed: T.failed, restarted: T.restarted, noStore: T.noStore, lineAna: T.lineAna, lineBen: T.lineBen };
 ---
