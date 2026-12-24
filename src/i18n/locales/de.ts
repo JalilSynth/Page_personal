@@ -9,7 +9,7 @@ export const de: LocaleBundle = {
   "ui": {
     "meta.title": "Jalil Muñoz · Physiker und KI-Ingenieur | Quantum Machine Learning und Post-Quanten-Sicherheit",
     "meta.role": "Physiker und KI-Ingenieur",
-    "meta.description": "Jalil Muñoz Robles (mrjalil), ausgebildet in Physik, KI-Ingenieur in Mexiko-Stadt. Quantenmodelle im Vergleich mit klassischen Alternativen und Werkzeuge für die Migration zu Post-Quanten-Kryptografie.",
+    "meta.description": "Jalil Muñoz Robles (mrjalil), Physiker und KI-Ingenieur in Mexiko-Stadt. Quantenmodelle im Vergleich mit klassischen Alternativen und Werkzeuge für die Migration zu Post-Quanten-Kryptografie.",
     "nav.label": "Hauptmenü",
     "nav.home": "Start",
     "nav.quantum": "Quantum + AI",
@@ -23,7 +23,7 @@ export const de: LocaleBundle = {
     "lang.label": "Sprache",
     "home.subtitle": "Physiker und KI-Ingenieur | Quantum Machine Learning und Post-Quanten-Sicherheit",
     "home.title": "Jalil Muñoz",
-    "home.lead": `Ich habe Physik studiert und arbeite als KI-Ingenieur, mit ${pythonYears} Jahren Python. Ich baue und bewerte Quantenmodelle sowie Werkzeuge für die Migration zu Post-Quanten-Kryptografie. Ich vergleiche alles mit klassischen Alternativen und veröffentliche Code, Ergebnisse und Grenzen.`,
+    "home.lead": `Ich bin Physiker und KI-Ingenieur, mit ${pythonYears} Jahren Python. Ich baue und bewerte Quantenmodelle sowie Werkzeuge für die Migration zu Post-Quanten-Kryptografie. Ich vergleiche alles mit klassischen Alternativen und veröffentliche Code, Ergebnisse und Grenzen.`,
     "home.cta.quantum": "Zu Quantum + AI",
     "home.quantumAll": "Zum ganzen Bereich",
     "home.ai": "KI-Engineering",
@@ -97,7 +97,7 @@ export const de: LocaleBundle = {
     "about.title": "Über mich",
     "about.photo": "Jalil Muñoz Robles mit seiner Carta de pasante in Physik vor dem Brunnen der Naturwissenschaftlichen Fakultät",
     "about.roles": "Physikstudium, KI-Ingenieur · Quantum Machine Learning und Post-Quanten-Sicherheit",
-    "about.intro": `Ich bin Jalil Muñoz Robles (mrjalil), habe Physik studiert und arbeite als KI-Ingenieur in Mexiko-Stadt, mit ${pythonYears} Jahren Python. Mein Schwerpunkt ist Quantum AI: Quantum Machine Learning und Post-Quanten-Sicherheit. Die Studienleistungen in Physik an der Universidad Autónoma del Estado de México (UAEMex) sind abgeschlossen, der Abschluss steht noch aus. 2026 habe ich das Machine-Learning-Zertifikat (Diplomado) der UAEMex abgeschlossen, und ich studiere den Master „Máster en IA Aplicada y Optimización de Procesos Productivos“ (Visual Business School; Abschluss der UTAMED).`,
+    "about.intro": `Ich bin Jalil Muñoz Robles (mrjalil), Physiker und KI-Ingenieur in Mexiko-Stadt, mit ${pythonYears} Jahren Python. Mein Schwerpunkt ist Quantum AI: Quantum Machine Learning und Post-Quanten-Sicherheit. Die Studienleistungen in Physik an der Universidad Autónoma del Estado de México (UAEMex) sind abgeschlossen, der Abschluss steht noch aus. 2026 habe ich das Machine-Learning-Zertifikat (Diplomado) der UAEMex abgeschlossen, und ich studiere den Master „Máster en IA Aplicada y Optimización de Procesos Productivos“ (Visual Business School; Abschluss der UTAMED).`,
     "about.lead": "Ich baue und bewerte Quantenmodelle sowie Werkzeuge für die Migration zu Post-Quanten-Kryptografie. Ich vergleiche alles mit klassischen Alternativen und veröffentliche Code, Ergebnisse und Grenzen.",
     "about.why": "Warum mich einstellen",
     "about.why.items": [

@@ -3,7 +3,7 @@
 > **Instrucción para Claude, lo primero al terminar de leer este archivo:**
 > no programes todavía. Lee `CUENTAS_Y_ACCESOS.md`, hazle a Jalil las preguntas de «Decisiones pendientes» (máximo 4 a la vez, con opciones) y después pide al agente `arquitecto` el design doc y el plan de la fase 0. Nada se construye sin plan aprobado.
 
-Jalil Muñoz Robles: físico de formación (UAEMex, materias concluidas, título pendiente) e ingeniero de IA, en Ciudad de México. Enfoque desde 2026-12-24: seguridad post-cuántica y Quantum Machine Learning, con la ingeniería de IA y los datos como respaldo (ver «Cómo se presenta»). Estudia el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School, título de UTAMED); terminó el Diplomado en ML de la UAEMex (2026). Háblale en español mexicano, directo y sin relleno; muchas veces escribe desde el celular. Quiere rapidez, herramientas gratuitas y automatización, y le molesta la mala planeación.
+Jalil Muñoz Robles: físico (UAEMex, materias concluidas, título pendiente) e ingeniero de IA, en Ciudad de México. Enfoque desde 2026-12-24: seguridad post-cuántica y Quantum Machine Learning, con la ingeniería de IA y los datos como respaldo (ver «Cómo se presenta»). Estudia el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School, título de UTAMED); terminó el Diplomado en ML de la UAEMex (2026). Háblale en español mexicano, directo y sin relleno; muchas veces escribe desde el celular. Quiere rapidez, herramientas gratuitas y automatización, y le molesta la mala planeación.
 
 ## Cómo se presenta (2026-12-24)
 
@@ -11,6 +11,7 @@ Jalil Muñoz Robles: físico de formación (UAEMex, materias concluidas, título
 - **Orden del inicio:** titular y bio, Quantum + AI, ingeniería de IA, ciencia de datos y riesgo.
 - **Quantum + AI** (`/quantum-ai`): primero seguridad post-cuántica, luego QML. Para sumar un proyecto: `docs/features/2026-12-24-quantum-ai.md`.
 - **Tono:** directo, con una cifra o un enlace detrás de cada afirmación; las cifras salen del README de cada repo. Sin «experto», «pionero», «revolucionario» ni «apasionado».
+- **Cómo nombrarlo:** «físico» / «Physicist» a secas, sin calificarlo (Jalil, 2026-12-24).
 - **No decir:** que tiene el título de Física; años de experiencia en cuántica (los de Python se calculan en `src/lib/experience.ts`); ventaja cuántica; experiencia en hardware cuántico (todo corre en simuladores).
 
 ## Para qué es el sitio

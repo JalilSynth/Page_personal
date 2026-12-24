@@ -10,7 +10,7 @@ export const fr: LocaleBundle = {
   "ui": {
     "meta.title": "Jalil Muñoz · Physicien et ingénieur IA | Quantum Machine Learning et sécurité post-quantique",
     "meta.role": "Physicien et ingénieur IA",
-    "meta.description": "Jalil Muñoz Robles (mrjalil), physicien de formation et ingénieur IA à Mexico. Modèles quantiques mesurés face à des alternatives classiques et outils pour migrer vers la cryptographie post-quantique.",
+    "meta.description": "Jalil Muñoz Robles (mrjalil), physicien et ingénieur IA à Mexico. Modèles quantiques mesurés face à des alternatives classiques et outils pour migrer vers la cryptographie post-quantique.",
     "nav.label": "Principale",
     "nav.home": "Accueil",
     "nav.quantum": "Quantum + AI",
@@ -24,7 +24,7 @@ export const fr: LocaleBundle = {
     "lang.label": "Langue",
     "home.subtitle": "Physicien et ingénieur IA | Quantum Machine Learning et sécurité post-quantique",
     "home.title": "Jalil Muñoz",
-    "home.lead": `Je suis physicien de formation et ingénieur IA, avec ${pythonYears} ans de Python. Je construis et j’évalue des modèles quantiques, ainsi que des outils pour migrer vers la cryptographie post-quantique. Je compare tout à des alternatives classiques et je publie le code, les résultats et leurs limites.`,
+    "home.lead": `Je suis physicien et ingénieur IA, avec ${pythonYears} ans de Python. Je construis et j’évalue des modèles quantiques, ainsi que des outils pour migrer vers la cryptographie post-quantique. Je compare tout à des alternatives classiques et je publie le code, les résultats et leurs limites.`,
     "home.cta.quantum": "Voir Quantum + AI",
     "home.quantumAll": "Voir toute la section",
     "home.ai": "Ingénierie IA",
@@ -97,8 +97,8 @@ export const fr: LocaleBundle = {
     "hero.alt": "Illustration : le système solaire interne vu depuis la ceinture d’astéroïdes, avec les planètes placées à leur longitude moyenne réelle pour la date indiquée.",
     "about.title": "À propos",
     "about.photo": "Jalil Muñoz Robles avec sa carta de pasante en physique devant la fontaine de la Faculté des sciences",
-    "about.roles": "Physicien de formation et ingénieur IA · Quantum Machine Learning et sécurité post-quantique",
-    "about.intro": `Je suis Jalil Muñoz Robles (mrjalil), physicien de formation et ingénieur IA à Mexico, avec ${pythonYears} ans de Python. Je me consacre à la Quantum AI : Quantum Machine Learning et sécurité post-quantique. J’ai terminé les cours de physique à l’Universidad Autónoma del Estado de México (UAEMex ; diplôme en attente), j’ai terminé le Diplomado en Machine Learning de l’UAEMex en 2026 et je suis le Master en IA appliquée et optimisation des processus de production (Visual Business School ; diplôme délivré par UTAMED).`,
+    "about.roles": "Physicien et ingénieur IA · Quantum Machine Learning et sécurité post-quantique",
+    "about.intro": `Je suis Jalil Muñoz Robles (mrjalil), physicien et ingénieur IA à Mexico, avec ${pythonYears} ans de Python. Je me consacre à la Quantum AI : Quantum Machine Learning et sécurité post-quantique. J’ai terminé les cours de physique à l’Universidad Autónoma del Estado de México (UAEMex ; diplôme en attente), j’ai terminé le Diplomado en Machine Learning de l’UAEMex en 2026 et je suis le Master en IA appliquée et optimisation des processus de production (Visual Business School ; diplôme délivré par UTAMED).`,
     "about.lead": "Je construis et j’évalue des modèles quantiques, et des outils pour migrer vers la cryptographie post-quantique. Je compare tout à des alternatives classiques et je publie code, résultats et limites.",
     "about.why": "Pourquoi me recruter",
     "about.why.items": [
