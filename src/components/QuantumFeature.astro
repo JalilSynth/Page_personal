@@ -1,0 +1,51 @@
+---
+/** Quantum + AI en el inicio: la sección destacada, con la pregunta y la cifra de cada proyecto. */
+import { getCollection } from 'astro:content';
+import Button3D from './Button3D.astro';
+import { href, useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { tx, txs } from '../lib/services-schema';
+import { quantumFirst } from '../lib/quantum';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const page = href(lang, '/quantum-ai');
+const items = (await getCollection('projects')).filter((p) => p.data.quantum).sort(quantumFirst);
+const loc = (v: string) => (lang === 'en' || lang === 'es' ? v : v.replace('.', ','));
+---
+<div class="qf plate" data-feature="quantum-ai">
+  <div class="qf__head">
+    <div>
+      <h2>{t('quantum.title')}</h2>
+      <p class="qf__lead">{t('quantum.lead')}</p>
+    </div>
+    <Button3D href={page}>{t('home.quantumAll')}</Button3D>
+  </div>
+  <ul>
+    {items.map(({ id, data: d }) => (
+      <li>
+        <a href={`${page}#${id}`}>
+          <span class="qf__name">{txs(d.title, lang)}</span>
+          <span class="qf__q">{tx(d.quantum!.question, lang)}</span>
+          {d.quantum!.value
+            ? <><span class="qf__num">{loc(d.quantum!.value)}</span><span class="qf__metric">{tx(d.quantum!.metric!, lang)}</span></>
+            : <span class="qf__metric">{t(`status.${d.status}`)}. {tx(d.quantum!.limits, lang)}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .qf { padding: var(--space-8) var(--space-6); border-color: var(--color-accent); }
+  .qf__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-6); }
+  .qf__lead { margin: var(--space-3) 0 0; max-width: 40rem; font-size: var(--text-lead); }
+  ul { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; gap: var(--space-6) var(--space-8); }
+  @media (min-width: 700px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  li a { display: grid; gap: var(--space-2); align-content: start; height: 100%; padding-top: var(--space-4); border-top: 1px solid var(--color-line); color: var(--color-text); text-decoration: none; }
+  li a:hover { border-color: var(--color-primary); }
+  .qf__name { font-family: var(--font-mono); font-size: 0.875rem; color: var(--color-accent); }
+  .qf__q { font-weight: 600; font-size: 1.125rem; line-height: 1.35; }
+  li a:hover .qf__q { color: var(--color-primary); }
+  .qf__num { margin-top: var(--space-2); font-family: var(--font-display); font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .qf__metric { font-size: 0.9375rem; color: var(--color-text-2); }
+</style>

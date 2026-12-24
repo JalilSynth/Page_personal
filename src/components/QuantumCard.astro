@@ -1,0 +1,78 @@
+---
+/**
+ * Tarjeta de Quantum + AI: pregunta, cifra, resultado, límites, tecnologías, gráficas y repo.
+ * Todo sale del bloque `quantum` del YAML del proyecto (src/content.config.ts).
+ */
+import { getImage, Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { tx, txs } from '../lib/services-schema';
+
+interface Props { p: CollectionEntry<'projects'>; lang: Lang }
+const { p, lang } = Astro.props;
+const d = p.data;
+const q = d.quantum!;
+const t = useT(lang);
+const value = q.value && (lang === 'en' || lang === 'es' ? q.value : q.value.replace('.', ','));
+const figures = await Promise.all(q.figures.map(async (f) => ({ ...f, full: (await getImage({ src: f.src, format: 'webp', quality: 90 })).src })));
+---
+<article class:list={['qcard plate', { 'qcard--plain': !figures.length }]} id={p.id}>
+  <div class="qcard__text">
+    <header>
+      <p class="qcard__top"><span class="qcard__name">{txs(d.title, lang)}</span><span class={`chip chip--${d.status}`}>{t(`status.${d.status}`)}</span></p>
+      <h3>{tx(q.question, lang)}</h3>
+    </header>
+    {value && <p class="qcard__big"><span class="qcard__num">{value}</span><span class="qcard__metric">{tx(q.metric!, lang)}</span></p>}
+    <p>{tx(q.result, lang)}</p>
+    <p class="qcard__limits"><b>{t('quantum.limits')}:</b> {tx(q.limits, lang)}</p>
+    <ul class="qcard__stack" aria-label={t('projects.stack')}>{d.stack.map((s) => <li>{s}</li>)}</ul>
+    {(d.problem || d.approach) && (
+      <details>
+        <summary>{t('projects.details')}</summary>
+        {d.problem && <p>{tx(d.problem, lang)}</p>}
+        {d.approach && <p>{tx(d.approach, lang)}</p>}
+      </details>
+    )}
+    <p class="qcard__links">
+      {d.links.map((l) => <a href={l.url} rel="noopener" aria-label={`${t(`link.${l.kind}`)}: ${txs(d.title, lang)}`}>{t(`link.${l.kind}`)} <span aria-hidden="true">↗</span></a>)}
+    </p>
+  </div>
+  {figures.length > 0 && (
+    <div class="qcard__figs">
+      {figures.map((f) => (
+        <a href={f.full} title={t('quantum.zoom')}>
+          <Picture src={f.src} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(min-width: 1000px) 560px, 88vw" alt={tx(f.alt, lang)} loading="lazy" />
+        </a>
+      ))}
+    </div>
+  )}
+</article>
+<style>
+  .qcard { display: grid; gap: var(--space-8); padding: var(--space-6); scroll-margin-top: 6rem; }
+  @media (min-width: 1000px) { .qcard:not(.qcard--plain) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: var(--space-8); gap: var(--space-12); } }
+  .qcard--plain .qcard__text { max-width: var(--measure); }
+  .qcard__text { display: flex; flex-direction: column; gap: var(--space-4); }
+  .qcard__text p { margin: 0; }
+  .qcard__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .qcard__name { font-family: var(--font-mono); font-size: 0.9375rem; color: var(--color-accent); }
+  h3 { margin-top: var(--space-3); font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); line-height: 1.2; text-wrap: balance; }
+  .qcard__big { display: grid; gap: var(--space-1); }
+  .qcard__num { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.75rem, 2rem + 3vw, 4rem); line-height: 1; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .qcard__metric { color: var(--color-text-2); font-size: 0.9375rem; }
+  .qcard__text .qcard__limits { padding: var(--space-3) var(--space-4); background: var(--color-surface-2); color: var(--color-text-2); font-size: 0.9375rem; }
+  .qcard__limits b { color: var(--color-text); }
+  .chip { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border: 1px solid currentColor; color: var(--color-primary); }
+  .chip--completed { color: var(--color-success); }
+  .qcard__stack { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+  .qcard__stack li { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-2); background: var(--color-surface-2); padding: 2px 8px; }
+  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-primary); }
+  details p { color: var(--color-text-2); }
+  details p + p { margin-top: var(--space-3); }
+  .qcard__links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .qcard__links a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .qcard__figs { display: grid; gap: var(--space-4); align-content: start; }
+  .qcard__figs a { display: block; border: 1px solid var(--color-line); }
+  .qcard__figs a:hover { border-color: var(--color-primary); }
+  .qcard__figs :global(img) { display: block; width: 100%; height: auto; }
+</style>

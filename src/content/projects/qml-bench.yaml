@@ -56,3 +56,45 @@ evidence:
     pt: "make_moons, acurácia média de teste com 3 sementes e as mesmas partições para todos. Nenhum modelo quântico supera o melhor baseline clássico. README do repo."
     fr: "make_moons, exactitude moyenne de test sur 3 graines, mêmes découpages pour tous. Aucun modèle quantique ne bat la meilleure baseline classique. README du dépôt."
     de: "make_moons, mittlere Testgenauigkeit über 3 Seeds, gleiche Splits für alle. Kein Quantenmodell schlägt die beste klassische Baseline. README des Repos."
+quantum:
+  group: qml
+  question:
+    en: "What do quantum models add over classical ones on small problems?"
+    es: "¿Qué aportan los modelos cuánticos frente a los clásicos en problemas pequeños?"
+    pt: "O que os modelos quânticos acrescentam aos clássicos em problemas pequenos?"
+    fr: "Qu’apportent les modèles quantiques face aux classiques sur de petits problèmes ?"
+    de: "Was bringen Quantenmodelle gegenüber klassischen bei kleinen Problemen?"
+  value: "0.950"
+  metric:
+    en: "accuracy of the hybrid classifier; best classical: 0.961"
+    es: "de exactitud del clasificador híbrido; mejor clásico: 0.961"
+    pt: "de acurácia do classificador híbrido; melhor clássico: 0,961"
+    fr: "d’exactitude pour le classifieur hybride ; meilleur classique : 0,961"
+    de: "Genauigkeit des hybriden Klassifikators; bestes klassisches Modell: 0,961"
+  result:
+    en: "On the moons dataset, a hybrid classifier with 2 qubits and 24 parameters tied with a tuned SVM (0.950 accuracy). The best classical model reached 0.961. No quantum model beat the best classical one."
+    es: "En el dataset moons, un clasificador híbrido de 2 qubits y 24 parámetros empató con un SVM ajustado (0.950 de exactitud). El mejor clásico llegó a 0.961. Ningún modelo cuántico superó al mejor clásico."
+    pt: "No dataset moons, um classificador híbrido de 2 qubits e 24 parâmetros empatou com um SVM ajustado (0,950 de acurácia). O melhor clássico chegou a 0,961. Nenhum modelo quântico superou o melhor clássico."
+    fr: "Sur le jeu de données moons, un classifieur hybride à 2 qubits et 24 paramètres fait jeu égal avec un SVM réglé (exactitude de 0,950). Le meilleur modèle classique atteint 0,961. Aucun modèle quantique ne bat le meilleur classique."
+    de: "Auf dem Datensatz moons liegt ein hybrider Klassifikator mit 2 Qubits und 24 Parametern gleichauf mit einer abgestimmten SVM (Genauigkeit 0,950). Das beste klassische Modell erreicht 0,961. Kein Quantenmodell schlägt das beste klassische."
+  limits:
+    en: "Simulators only, including one with the noise of an IBM device: there are no results on real hardware. The data is small (2 features in classification) and the circuits use 2 to 7 qubits."
+    es: "Solo simuladores, incluido uno con el ruido de un equipo de IBM: no hay resultados en hardware real. Los datos son pequeños (2 variables en clasificación) y los circuitos usan de 2 a 7 qubits."
+    pt: "Só simuladores, incluindo um com o ruído de um equipamento da IBM: não há resultados em hardware real. Os dados são pequenos (2 variáveis na classificação) e os circuitos usam de 2 a 7 qubits."
+    fr: "Simulateurs uniquement, dont un avec le bruit d’une machine IBM : aucun résultat sur du vrai matériel. Les données sont petites (2 variables en classification) et les circuits utilisent de 2 à 7 qubits."
+    de: "Nur Simulatoren, darunter einer mit dem Rauschen eines IBM-Geräts: Ergebnisse auf echter Hardware gibt es nicht. Die Daten sind klein (2 Merkmale bei der Klassifikation), und die Schaltkreise nutzen 2 bis 7 Qubits."
+  figures:
+    - src: ../../assets/quantum/qml-bench-accuracy.png
+      alt:
+        en: "Bar chart: test accuracy of classical, quantum and hybrid models on Iris and moons, mean of 3 seeds. A classical MLP leads on moons."
+        es: "Gráfica de barras: exactitud de prueba de modelos clásicos, cuánticos e híbridos en Iris y moons, media de 3 semillas. En moons va primero un MLP clásico."
+        pt: "Gráfico de barras: acurácia de teste de modelos clássicos, quânticos e híbridos em Iris e moons, média de 3 sementes. Em moons, um MLP clássico fica em primeiro."
+        fr: "Graphique à barres : exactitude de test des modèles classiques, quantiques et hybrides sur Iris et moons, moyenne de 3 graines. Sur moons, un MLP classique arrive en tête."
+        de: "Balkendiagramm: Testgenauigkeit klassischer, quantenbasierter und hybrider Modelle auf Iris und moons, Mittel über 3 Seeds. Auf moons führt ein klassisches MLP."
+    - src: ../../assets/quantum/qml-bench-noise.png
+      alt:
+        en: "Line chart: accuracy of four quantum models as gate noise grows. The hybrid classifiers collapse between 0.02 and 0.1."
+        es: "Gráfica de líneas: exactitud de cuatro modelos cuánticos conforme sube el ruido por compuerta. Los clasificadores híbridos se desploman entre 0.02 y 0.1."
+        pt: "Gráfico de linhas: acurácia de quatro modelos quânticos conforme aumenta o ruído por porta. Os classificadores híbridos despencam entre 0,02 e 0,1."
+        fr: "Courbes : exactitude de quatre modèles quantiques quand le bruit par porte augmente. Les classifieurs hybrides s’effondrent entre 0,02 et 0,1."
+        de: "Liniendiagramm: Genauigkeit von vier Quantenmodellen bei wachsendem Gatterrauschen. Die hybriden Klassifikatoren brechen zwischen 0,02 und 0,1 ein."

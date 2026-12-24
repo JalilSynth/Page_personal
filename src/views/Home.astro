@@ -4,12 +4,14 @@ import Base from '../layouts/Base.astro';
 import HeroPoster from '../components/HeroPoster.astro';
 import Button3D from '../components/Button3D.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import QuantumFeature from '../components/QuantumFeature.astro';
 import InmueblesFeature from '../components/InmueblesFeature.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { meanLongitude } from '../lib/sky';
 import { links } from '../lib/site';
 import { tx, txs } from '../lib/services-schema';
+import { projectPage, quantumFirst } from '../lib/quantum';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -17,16 +19,23 @@ const t = useT(lang);
 const date = new Date();
 const iso = date.toISOString().slice(0, 10);
 const earth = meanLongitude('earth', date).toFixed(1);
-const projects = (await getCollection('projects')).filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
+const featured = (await getCollection('projects')).filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
+// Orden del inicio (2026-12-24): Quantum + AI, ingeniería de IA, ciencia de datos y riesgo.
+const tracks = [
+  { id: 'ai', title: t('home.ai'), lead: t('home.aiLead'), items: featured.filter((p) => p.data.home === 'ai') },
+  { id: 'data', title: t('home.data'), lead: t('home.dataLead'), items: featured.filter((p) => p.data.home === 'data') },
+];
 // Franja de evidencia: los casos con cifra medida contra un baseline (plan 2026-12-13-portafolio-nivel-2).
-const evidence = (await getCollection('projects')).filter((p) => p.data.evidence).sort((a, b) => a.data.order - b.data.order).map((p) => {
+const evidence = (await getCollection('projects')).filter((p) => p.data.evidence).sort(quantumFirst).map((p) => {
   const ev = p.data.evidence!;
   const ours = ev.bars.find((b) => b.ours)!;
   const others = ev.bars.filter((b) => !b.ours);
   // El baseline de referencia: el marcado con base: true o, si no hay, el primero.
   const base = others.find((b) => b.base) ?? others[0]!;
   const loc = (v: string) => (lang === 'en' || lang === 'es' ? v : v.replace('.', ','));
-  return { id: p.id, name: txs(p.data.title, lang), value: loc(ev.value), metric: tx(ev.metric, lang) + (ev.lowerBetter ? ` (${t('projects.lower')})` : ''), base: `${txs(base.label, lang)}: ${loc(base.value.toFixed(3))}`, ours: ours.value, max: Math.max(...ev.bars.map((b) => b.value)), baseV: base.value };
+  // El baseline, con los mismos decimales que la cifra del README.
+  const dec = ev.value.split('.')[1]?.length ?? 3;
+  return { url: `${href(lang, projectPage(p))}#${p.id}`, name: txs(p.data.title, lang), value: loc(ev.value), metric: tx(ev.metric, lang) + (ev.lowerBetter ? ` (${t('projects.lower')})` : ''), base: `${txs(base.label, lang)}: ${loc(base.value.toFixed(dec))}`, ours: ours.value, max: Math.max(...ev.bars.map((b) => b.value)), baseV: base.value };
 });
 const now = t('now.items').slice(0, 3);
 const planetNames = Object.fromEntries((['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'] as const).map((k) => [k, t(`planet.${k}`)]));
@@ -49,7 +58,7 @@ const labels = {
         <p class="subtitle">{t('home.subtitle')}</p>
         <p class="lead">{t('home.lead')}</p>
         <div class="ctas">
-          <Button3D href={href(lang, '/projects')}>{t('home.cta.projects')}</Button3D>
+          <Button3D href={href(lang, '/quantum-ai')}>{t('home.cta.quantum')}</Button3D>
           <Button3D href={href(lang, '/contact')} variant="outline">{t('home.cta.contact')}</Button3D>
         </div>
         <!-- Disponibilidad y perfiles dentro de la placa: lo primero que ve un reclutador (plan 2026-12-12-mejoras-venta). -->
@@ -67,7 +76,7 @@ const labels = {
       <ul class="ev-mini" aria-label={t('home.evidence')}>
         {evidence.slice(0, 4).map((e) => (
           <li>
-            <a class="ev-mini__a" href={`${href(lang, '/projects')}#${e.id}`}>
+            <a class="ev-mini__a" href={e.url}>
               <span class="ev-mini__name">{e.name}</span>
               <span class="ev-mini__num">{e.value}</span>
               <span class="ev-mini__metric">{e.metric}</span>
@@ -156,6 +165,23 @@ const labels = {
     </div>
   </section>
 
+  <section class="wrap block"><QuantumFeature lang={lang} /></section>
+
+  {tracks.map((k) => (
+    <section class="wrap block" aria-labelledby={`home-${k.id}`} data-track={k.id}>
+      <div class="head">
+        <div>
+          <h2 id={`home-${k.id}`}>{k.title}</h2>
+          <p class="track-lead">{k.lead}</p>
+        </div>
+        <a href={href(lang, '/projects')}>{t('home.allProjects')} →</a>
+      </div>
+      <ul class="grid">
+        {k.items.map((p) => <li><ProjectCard p={p} lang={lang} /></li>)}
+      </ul>
+    </section>
+  ))}
+
   <section class="wrap block" aria-labelledby="ev-h">
     <div class="head">
       <h2 id="ev-h">{t('home.evidence')}</h2>
@@ -164,7 +190,7 @@ const labels = {
     <ul class="ev">
       {evidence.map((e) => (
         <li class="plate glow reveal" data-glow>
-          <a class="ev__a" href={`${href(lang, '/projects')}#${e.id}`}>
+          <a class="ev__a" href={e.url}>
             <span class="hud">{e.name}</span>
             <span class="ev__num">{e.value}</span>
             <span class="ev__metric">{e.metric}</span>
@@ -176,16 +202,6 @@ const labels = {
           </a>
         </li>
       ))}
-    </ul>
-  </section>
-
-  <section class="wrap block">
-    <div class="head">
-      <h2>{t('home.featured')}</h2>
-      <a href={href(lang, '/projects')}>{t('home.allProjects')} →</a>
-    </div>
-    <ul class="grid">
-      {projects.map((p) => <li><ProjectCard p={p} lang={lang} /></li>)}
     </ul>
   </section>
 
@@ -415,12 +431,13 @@ const labels = {
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
   .head a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; min-height: 44px; display: inline-flex; align-items: center; }
   .grid { display: grid; gap: var(--space-6); list-style: none; padding: 0; margin: 0; }
-  @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .track-lead { margin: var(--space-1) 0 0; color: var(--color-text-2); }
   /* Franja de evidencia: cifra grande, qué mide y el mejor baseline al lado. */
   .ev-lead { margin: 0; }
   .ev { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
   @media (min-width: 768px) { .ev { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .ev { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 1100px) { .ev { grid-template-columns: repeat(4, 1fr); } }
   .ev__a { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); height: 100%; color: inherit; text-decoration: none; }
   .ev__a:hover { color: inherit; }
   .ev__a .hud { color: var(--color-accent); }

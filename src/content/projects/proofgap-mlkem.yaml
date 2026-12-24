@@ -1,0 +1,55 @@
+order: 29
+featured: false
+status: completed
+kind: ml
+title: proofgap-mlkem
+tagline:
+  en: "Measures which mistakes the proofs of three “verified” post-quantum libraries really reject."
+  es: "Mide qué errores rechazan de verdad las demostraciones de tres bibliotecas post-cuánticas «verificadas»."
+  pt: "Mede quais erros as provas de três bibliotecas pós-quânticas «verificadas» realmente rejeitam."
+  fr: "Mesure quelles erreurs les preuves de trois bibliothèques post-quantiques « vérifiées » rejettent vraiment."
+  de: "Misst, welche Fehler die Beweise dreier „verifizierter“ Post-Quanten-Bibliotheken wirklich ablehnen."
+results:
+  en: "I planted the same 18 bugs in three ML-KEM libraries. Their proofs rejected 18, 1 and 0. The difference is in what each proof promises: the full standard, safety plus field arithmetic, or memory safety only."
+  es: "Puse los mismos 18 errores en tres bibliotecas de ML-KEM. Sus demostraciones rechazaron 18, 1 y 0. La diferencia está en lo que promete cada demostración: el estándar completo, seguridad y aritmética de campo, o solo seguridad de memoria."
+  pt: "Coloquei os mesmos 18 erros em três bibliotecas de ML-KEM. Suas provas rejeitaram 18, 1 e 0. A diferença está no que cada prova promete: o padrão completo, segurança e aritmética de corpo, ou só segurança de memória."
+  fr: "J’ai introduit les mêmes 18 erreurs dans trois bibliothèques ML-KEM. Leurs preuves en ont rejeté 18, 1 et 0. La différence tient à ce que promet chaque preuve : la norme complète, la sûreté et l’arithmétique de corps, ou la seule sûreté mémoire."
+  de: "Ich habe dieselben 18 Fehler in drei ML-KEM-Bibliotheken eingebaut. Ihre Beweise lehnten 18, 1 und 0 ab. Der Unterschied liegt darin, was jeder Beweis zusichert: den ganzen Standard, Sicherheit plus Körperarithmetik oder nur Speichersicherheit."
+stack: [Rattle, ML-KEM (FIPS 203), Bazel, Python]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/proofgap-mlkem' }
+quantum:
+  group: pqc
+  question:
+    en: "Do the mathematical proofs of a “verified” library catch real mistakes?"
+    es: "¿Las demostraciones matemáticas de una biblioteca «verificada» detectan errores reales?"
+    pt: "As provas matemáticas de uma biblioteca «verificada» detectam erros reais?"
+    fr: "Les preuves mathématiques d’une bibliothèque « vérifiée » détectent-elles de vraies erreurs ?"
+    de: "Erkennen die mathematischen Beweise einer „verifizierten“ Bibliothek echte Fehler?"
+  value: "18 · 1 · 0"
+  metric:
+    en: "bugs rejected by each library’s proofs, out of 18"
+    es: "errores rechazados por las demostraciones de cada biblioteca, de 18"
+    pt: "erros rejeitados pelas provas de cada biblioteca, de 18"
+    fr: "erreurs rejetées par les preuves de chaque bibliothèque, sur 18"
+    de: "von den Beweisen jeder Bibliothek abgelehnte Fehler, von 18"
+  result:
+    en: "I planted the same 18 bugs in three ML-KEM libraries. Their proofs rejected 18, 1 and 0. The difference is in what each proof promises: the full standard, safety plus field arithmetic, or memory safety only."
+    es: "Puse los mismos 18 errores en tres bibliotecas de ML-KEM. Sus demostraciones rechazaron 18, 1 y 0. La diferencia está en lo que promete cada demostración: el estándar completo, seguridad y aritmética de campo, o solo seguridad de memoria."
+    pt: "Coloquei os mesmos 18 erros em três bibliotecas de ML-KEM. Suas provas rejeitaram 18, 1 e 0. A diferença está no que cada prova promete: o padrão completo, segurança e aritmética de corpo, ou só segurança de memória."
+    fr: "J’ai introduit les mêmes 18 erreurs dans trois bibliothèques ML-KEM. Leurs preuves en ont rejeté 18, 1 et 0. La différence tient à ce que promet chaque preuve : la norme complète, la sûreté et l’arithmétique de corps, ou la seule sûreté mémoire."
+    de: "Ich habe dieselben 18 Fehler in drei ML-KEM-Bibliotheken eingebaut. Ihre Beweise lehnten 18, 1 und 0 ab. Der Unterschied liegt darin, was jeder Beweis zusichert: den ganzen Standard, Sicherheit plus Körperarithmetik oder nur Speichersicherheit."
+  limits:
+    en: "I planted the bugs: they are not flaws in those libraries. They are 18 bugs that I chose, so the count compares what each proof covers and is not a detection rate."
+    es: "Los errores los puse yo: no son fallas de esas bibliotecas. Son 18 errores que elegí, así que la cuenta compara lo que cubre cada demostración y no es una tasa de detección."
+    pt: "Os erros foram colocados por mim: não são falhas dessas bibliotecas. São 18 erros que escolhi, então a contagem compara o que cada prova cobre e não é uma taxa de detecção."
+    fr: "C’est moi qui ai introduit les erreurs : ce ne sont pas des failles de ces bibliothèques. Ce sont 18 erreurs que j’ai choisies ; le compte compare ce que couvre chaque preuve et n’est pas un taux de détection."
+    de: "Die Fehler habe ich eingebaut: Es sind keine Schwachstellen dieser Bibliotheken. Es sind 18 von mir gewählte Fehler; die Zahl vergleicht, was jeder Beweis abdeckt, und ist keine Erkennungsrate."
+  figures:
+    - src: ../../assets/quantum/proofgap-matrix.png
+      alt:
+        en: "Table of the 18 planted bugs and whether the proofs and the tests of each library catch them. Proofs: 18, 1 and 0. Tests: 18, 16 and 18."
+        es: "Tabla con los 18 errores puestos y si los detectan las demostraciones y las pruebas de cada biblioteca. Demostraciones: 18, 1 y 0. Pruebas: 18, 16 y 18."
+        pt: "Tabela com os 18 erros colocados e se as provas e os testes de cada biblioteca os detectam. Provas: 18, 1 e 0. Testes: 18, 16 e 18."
+        fr: "Tableau des 18 erreurs introduites, détectées ou non par les preuves et les tests de chaque bibliothèque. Preuves : 18, 1 et 0. Tests : 18, 16 et 18."
+        de: "Tabelle der 18 eingebauten Fehler und ob Beweise und Tests jeder Bibliothek sie erkennen. Beweise: 18, 1 und 0. Tests: 18, 16 und 18."

@@ -23,8 +23,8 @@ const local = (u: string) => (own(u) ? href(lang, '/' + u.slice(SITE.length).rep
   </header>
   {full && !fold && (
     <dl>
-      <dt class="eyebrow">{t('projects.problem')}</dt><dd>{tx(d.problem, lang)}</dd>
-      <dt class="eyebrow">{t('projects.approach')}</dt><dd>{tx(d.approach, lang)}</dd>
+      {d.problem && <><dt class="eyebrow">{t('projects.problem')}</dt><dd>{tx(d.problem, lang)}</dd></>}
+      {d.approach && <><dt class="eyebrow">{t('projects.approach')}</dt><dd>{tx(d.approach, lang)}</dd></>}
       {d.role && <><dt class="eyebrow">{t('projects.role')}</dt><dd>{tx(d.role, lang)}</dd></>}
       {d.results && <><dt class="eyebrow">{t('projects.results')}</dt><dd class="res">{tx(d.results, lang)}</dd></>}
       {d.state && <><dt class="eyebrow">{t('projects.state')}</dt><dd>{tx(d.state, lang)}</dd></>}
@@ -37,14 +37,14 @@ const local = (u: string) => (own(u) ? href(lang, '/' + u.slice(SITE.length).rep
       <details class="more">
         <summary>{t('projects.details')}</summary>
         <dl>
-          <dt class="eyebrow">{t('projects.problem')}</dt><dd>{tx(d.problem, lang)}</dd>
-          <dt class="eyebrow">{t('projects.approach')}</dt><dd>{tx(d.approach, lang)}</dd>
+          {d.problem && <><dt class="eyebrow">{t('projects.problem')}</dt><dd>{tx(d.problem, lang)}</dd></>}
+          {d.approach && <><dt class="eyebrow">{t('projects.approach')}</dt><dd>{tx(d.approach, lang)}</dd></>}
           {d.role && <><dt class="eyebrow">{t('projects.role')}</dt><dd>{tx(d.role, lang)}</dd></>}
         </dl>
       </details>
     </>
   )}
-  {!full && d.results && <p class="res res--short" data-results>{tx(d.results, lang)}</p>}
+  {!full && d.results && <p class="res res--short" data-results>{tx(d.short ?? d.results, lang)}</p>}
   <ul class="stack" aria-label={t('projects.stack')}>
     {d.stack.map((s) => <li>{s}</li>)}
   </ul>

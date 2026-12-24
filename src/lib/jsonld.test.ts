@@ -9,10 +9,10 @@ const page = (kind: PageInfo['kind'], url = 'https://mrjalil.com/'): PageInfo =>
   url,
   inLanguage: 'es',
   name: 'Jalil Muñoz Robles (mrjalil) · Físico',
-  description: 'Físico, científico de datos e ingeniero de ML/IA en Toluca, México.',
+  description: 'Físico, científico de datos e ingeniero de ML/IA en Ciudad de México.',
   jobTitle: 'Físico, científico de datos e ingeniero de ML/IA',
-  personDescription: 'Físico en Toluca.',
-  image: 'https://mrjalil.com/og/v2/es.jpg',
+  personDescription: 'Físico de formación en Ciudad de México.',
+  image: 'https://mrjalil.com/og/v3/es.jpg',
 });
 
 type Node = Record<string, unknown> & { '@type'?: string; '@id'?: string };
@@ -62,15 +62,15 @@ describe('JSON-LD del sitio', () => {
     expect(wp.about).toBeUndefined();
   });
 
-  it('la persona: nombres, rol en el idioma, Toluca, UAEMex, temas, idiomas y perfiles', () => {
+  it('la persona: nombres, rol en el idioma, Ciudad de México, UAEMex, temas, idiomas y perfiles', () => {
     const p = graph(page('home'))['@graph'][0] as Node;
     expect(p.name).toBe('Jalil Muñoz Robles');
     expect(p.alternateName).toEqual(['Jalil', 'mrjalil', 'Jalil Muñoz', 'Mr Jalil']);
     expect(p.jobTitle).toBe('Físico, científico de datos e ingeniero de ML/IA');
-    expect(p.address).toMatchObject({ addressLocality: 'Toluca', addressRegion: 'Estado de México', addressCountry: 'MX' });
+    expect(p.address).toMatchObject({ addressLocality: 'Ciudad de México', addressCountry: 'MX' });
     expect(p.alumniOf).toMatchObject({ name: 'Universidad Autónoma del Estado de México', alternateName: 'UAEMex' });
-    expect(p.hasCredential).toMatchObject({ name: 'Licenciatura en Física' });
-    expect(p.knowsAbout).toEqual(['Machine Learning', 'AI Engineering', 'LLMs', 'Forecasting', 'Data Engineering', 'Physics']);
+    expect(p.hasCredential).toBeUndefined(); // título de Física pendiente (2026-12-24)
+    expect(p.knowsAbout).toEqual(['Quantum Machine Learning', 'Post-Quantum Cryptography', 'Quantum Computing', 'Machine Learning', 'AI Engineering', 'LLMs', 'Forecasting', 'Data Engineering', 'Physics']);
     expect(p.knowsLanguage).toEqual(['es', 'en', 'de']);
     expect(p.sameAs).toEqual(sameAs());
     expect(p.sameAs).toContain(links.github);
@@ -99,10 +99,10 @@ describe('llms.txt', () => {
   it('título, resumen y enlaces a Sobre mí, Proyectos, Servicios y Contacto en en y es', () => {
     const s = llmsTxt();
     expect(s.startsWith('# Jalil Muñoz Robles (mrjalil)\n\n> ')).toBe(true);
-    for (const u of ['/about', '/projects', '/services', '/contact', '/es/about', '/es/projects', '/es/services', '/es/contact'])
+    for (const u of ['/about', '/quantum-ai', '/projects', '/services', '/contact', '/es/about', '/es/projects', '/es/services', '/es/contact'])
       expect(s).toContain(`(https://mrjalil.com${u})`);
     expect(s).toContain('https://mrjalil.com/llms-full.txt');
-    expect(s).toContain('Toluca');
+    expect(s).toContain('Mexico City');
   });
 
   it('llms-full.txt lista proyectos y servicios en los dos idiomas', () => {

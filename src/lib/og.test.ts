@@ -10,13 +10,13 @@ const featured = Object.fromEntries(LANGS.map((l) => [l, ['GridForecast', 'Senti
 const cards = ogCards(featured);
 
 describe('tarjetas OG: qué hay', () => {
-  it('inicio y 5 páginas en los 5 idiomas, más una por cada sitio de muestra', () => {
+  it('inicio y 6 páginas en los 5 idiomas, más una por cada sitio de muestra', () => {
     const keys = [...LANGS.flatMap((l) => [l, ...OG_PAGES.map((p) => `${l}/${p}`)]), ...samples.map((s) => ogSampleKey(s.slug))];
     expect(Object.keys(cards).sort()).toEqual(keys.sort());
-    expect(Object.keys(cards)).toHaveLength(LANGS.length * 6 + samples.length);
+    expect(Object.keys(cards)).toHaveLength(LANGS.length * 7 + samples.length);
   });
-  it('el inicio conserva el texto alternativo de siempre (nombre · rol)', () => {
-    for (const l of LANGS) expect(cards[l]!.alt).toBe(`Jalil Muñoz Robles · ${ui[l]['meta.role']}`);
+  it('el inicio conserva el texto alternativo de siempre (nombre · titular)', () => {
+    for (const l of LANGS) expect(cards[l]!.alt).toBe(`Jalil Muñoz Robles · ${ui[l]['home.subtitle']}`);
   });
   it('cada tarjeta trae etiqueta, título, subtítulo, pie y alt', () => {
     for (const [k, c] of Object.entries(cards)) {
@@ -42,6 +42,7 @@ describe('ogKey', () => {
     ['es', '/es/', 'es'],
     ['en', '/about', 'en/about'],
     ['de', '/de/projects/', 'de/projects'],
+    ['es', '/es/quantum-ai/', 'es/quantum-ai'],
     ['pt', '/pt/services/forecasting', 'pt/services'],
     ['es', '/es/contact', 'es/contact'],
     ['es', '/es/muestras', 'es/samples'],
@@ -52,7 +53,7 @@ describe('ogKey', () => {
     expect(ogKey(lang, path)).toBe(key);
     expect(cards[ogKey(lang, path)]).toBeDefined();
   });
-  it('URL pública', () => expect(ogUrl('es/samples/tierra-alta')).toBe('/og/v2/es/samples/tierra-alta.jpg'));
+  it('URL pública', () => expect(ogUrl('es/samples/tierra-alta')).toBe('/og/v3/es/samples/tierra-alta.jpg'));
 });
 
 describe('dibujo', () => {

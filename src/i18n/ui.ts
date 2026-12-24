@@ -1,6 +1,7 @@
 import { pt } from './locales/pt';
 import { fr } from './locales/fr';
 import { de } from './locales/de';
+import { pythonYears } from '../lib/experience';
 
 /** Cada idioma en su propio nombre (selector de idioma). El orden es el del selector. */
 export const languages = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch' } as const;
@@ -11,12 +12,12 @@ export const LANGS = Object.keys(languages) as Lang[];
 export const EXTRA_LANGS = ['pt', 'fr', 'de'] as const satisfies readonly Lang[];
 
 const en = {
-    'meta.title': 'Jalil Muñoz Robles (mrjalil) · Physicist, data scientist & ML/AI engineer',
-    'meta.role': 'Physicist, data scientist & ML/AI engineer',
-    'meta.description':
-      'Agentic data scientist in Toluca, Mexico: classical ML, graphs, causal inference and LLM agents, with rigorous evaluation and a human in the loop. Fraud detection, causal analysis and forecasting.',
+    'meta.title': "Jalil Muñoz · Physicist & AI Engineer | Quantum Machine Learning & Post-Quantum Security",
+    'meta.role': "Physicist & AI Engineer",
+    'meta.description': "Jalil Muñoz Robles (mrjalil), physicist by training and AI engineer in Mexico City. Quantum models measured against classical baselines, and tools for migrating to post-quantum cryptography.",
     'nav.label': 'Main',
     'nav.home': 'Home',
+    'nav.quantum': "Quantum + AI",
     'nav.about': 'About',
     'nav.projects': 'Projects',
     'nav.services': 'Services',
@@ -26,14 +27,17 @@ const en = {
     'nav.skip': 'Skip to content',
     'lang.label': 'Language',
 
-    'home.subtitle': 'Agentic data scientist with a human in the loop.',
-    'home.title': 'Jalil Muñoz Robles',
-    'home.lead':
-      'Classical ML, graphs, causal inference and LLM agents. Sentinel: fraud detection with a GNN and agents, PR-AUC 0.726 on AMLworld. Lever: causal effects with 0.10 error, versus 0.86 adjusting for every column.',
-    'home.cta.projects': 'See projects',
+    'home.subtitle': "Physicist & AI Engineer | Quantum Machine Learning & Post-Quantum Security",
+    'home.title': "Jalil Muñoz",
+    'home.lead': `I trained as a physicist and work as an AI engineer, with ${pythonYears} years of Python. I build and evaluate quantum models, and tools for migrating to post-quantum cryptography. I compare everything against classical baselines and publish the code, the results and their limits.`,
+    'home.cta.quantum': "See Quantum + AI",
+    'home.quantumAll': "See the whole section",
+    'home.ai': "AI engineering",
+    'home.aiLead': "Agents, RAG and evaluation.",
+    'home.data': "Data science and risk",
+    'home.dataLead': "Credit, fraud and earthquakes.",
     'home.cta.contact': 'Get in touch',
-    'home.open': 'Open to data science, ML and AI engineering roles · Remote, Toluca or Mexico City · EN / ES / DE',
-    'home.featured': 'Featured projects',
+    'home.open': "Open to Quantum ML, quantum software, post-quantum security and AI engineering roles · Remote or Mexico City · EN / ES / DE",
     'home.allProjects': 'All projects',
     'home.now': 'Right now',
     'home.servicesLine': 'Looking for a website or a model for your business?',
@@ -101,18 +105,21 @@ const en = {
 
     'about.title': 'About',
     'about.photo': 'Jalil Muñoz Robles holding his physics internship letter (carta de pasante) by the fountain of the Faculty of Sciences',
-    'about.roles': 'Physicist · Data scientist · ML/AI engineer',
-    'about.intro':
-      'I’m Jalil Muñoz Robles (mrjalil), a physicist, data scientist and ML/AI engineer based in Toluca, State of Mexico, Mexico. I work as an agentic data scientist: classical ML, graphs, causal inference and LLM agents, with rigorous evaluation and a human in the loop, in projects such as Sentinel (fraud detection), Lever (causal analysis) and GridForecast (probabilistic forecasting). I hold a B.Sc. in Physics from the Universidad Autónoma del Estado de México (UAEMex, class of 2025), completed the UAEMex Machine Learning diploma in 2026 and am studying a Master’s in Applied AI and Optimization of Productive Processes (Visual Business School; degree issued by UTAMED).',
-    'about.lead':
-      'Physicist by training, agentic data scientist by trade: I combine classical ML, graphs, causal inference and LLM agents, with rigorous evaluation and a human in the loop.',
+    'about.roles': "Physicist by training and AI engineer · Quantum Machine Learning & Post-Quantum Security",
+    'about.intro': `I’m Jalil Muñoz Robles (mrjalil), a physicist by training and AI engineer in Mexico City, with ${pythonYears} years of Python. I focus on Quantum AI: Quantum Machine Learning and post-quantum security. I finished the Physics coursework at the Universidad Autónoma del Estado de México (UAEMex; degree pending), completed the UAEMex Machine Learning diploma in 2026 and am studying a Master’s in Applied AI and Optimization of Productive Processes (Visual Business School; degree issued by UTAMED).`,
+    'about.lead': "I build and evaluate quantum models, and tools for migrating to post-quantum cryptography. I compare everything against classical baselines and publish the code, the results and their limits.",
+    'about.why': "Why hire me",
+    'about.why.items': [
+      "Physics background: I understand the models, not just the libraries. I co-developed a physics-informed neural network at Greenfluidics.",
+      "End-to-end AI engineering: agents, evaluation, tests, CI and Docker. qml-bench, for example, has 35 tests, CI and Docker.",
+      "Rigor: I compare against classical methods and say when quantum doesn’t win. In qml-bench the best classical model reached 0.961 and the best hybrid quantum model 0.950.",
+    ],
     'about.education': 'Education',
-    'about.education.body':
-      'Master’s in Applied AI and Optimization of Productive Processes (Máster en IA Aplicada y Optimización de Procesos Productivos), Visual Business School (VBS), 2nd edition, university degree issued by UTAMED, in progress. Machine Learning diploma, UAEMex, completed 2026. B.Sc. in Physics, Faculty of Sciences, Universidad Autónoma del Estado de México (UAEMex), class of 2025.',
+    'about.education.body': "Master’s in Applied AI and Optimization of Productive Processes (Máster en IA Aplicada y Optimización de Procesos Productivos), Visual Business School (VBS), 2nd edition, university degree issued by UTAMED, in progress. Machine Learning diploma, UAEMex, completed 2026. Physics, Faculty of Sciences, Universidad Autónoma del Estado de México (UAEMex): coursework completed, degree pending.",
     'about.experience': 'What I work on',
-    'about.experience.body':
-      'Anti-money-laundering and financial-risk modeling; data platforms on Snowflake (medallion architecture, dynamic data masking, role-based access); distributed processing with PySpark; Azure Machine Learning, AI Foundry and OpenAI Service.',
+    'about.experience.body': "Quantum and hybrid models on simulators (PennyLane, Qiskit Aer, the Amazon Braket local simulator); cryptographic inventory and migration to ML-KEM and ML-DSA; LLM agents and RAG with their evaluation. Also anti-money-laundering and financial-risk modeling; data platforms on Snowflake (medallion architecture, dynamic data masking, role-based access); distributed processing with PySpark; Azure Machine Learning, AI Foundry and OpenAI Service.",
     'about.stack': 'Stack',
+    'about.stack.quantum': "Quantum and post-quantum",
     'about.stack.data': 'Data & ML',
     'about.stack.platforms': 'Platforms',
     'about.stack.engineering': 'Engineering',
@@ -121,7 +128,7 @@ const en = {
     'about.cv': 'Download my CV (PDF)',
 
     'projects.title': 'Projects',
-    'projects.lead': 'Agentic data scientist: classical ML, graphs, causal inference and LLM agents, with rigorous evaluation and a human in the loop. Problem, approach, results and code for each project.',
+    'projects.lead': "AI engineering, data science and risk: problem, approach, results and code for each project. The quantum computing and post-quantum security work has its own section.",
     'projects.problem': 'Problem',
     'projects.approach': 'Approach',
     'projects.role': 'My role',
@@ -136,6 +143,13 @@ const en = {
     'projects.details': "Problem and approach",
     'projects.source': "Source",
     'projects.vs': "Baseline comparison",
+    'quantum.title': "Quantum + AI",
+    'quantum.lead': "Physicist working where quantum computing meets AI. I measure what works, and I publish what doesn’t.",
+    'quantum.group.qml': "Quantum Machine Learning",
+    'quantum.group.pqc': "Post-quantum security",
+    'quantum.group.research': "Research",
+    'quantum.limits': "Limits",
+    'quantum.zoom': "Open the chart at full size",
     'projects.higher': "higher is better",
     'projects.lower': "lower is better",
     'kind.agents': "AI agents",
@@ -163,7 +177,8 @@ const en = {
     'now.lead': 'What I am working on and learning at the moment.',
     'now.updated': 'Updated',
     'now.items': [
-      'Looking for data science, machine learning and AI engineering roles (AI Engineer, ML Engineer and similar), in Mexico or remote.',
+      "Looking for Quantum ML, quantum software, post-quantum security and AI engineering roles, in Mexico City or remote.",
+      "Quantum AI: measuring quantum models against classical ones, and building tools for the move to post-quantum cryptography.",
       'Studying the Master’s in Applied AI and Optimization of Productive Processes (Visual Business School, VBS; university degree issued by UTAMED).',
       'GridForecast: probabilistic electricity-demand and renewables forecasting with a team of three. I run data, infrastructure and modeling.',
       'Physics-informed neural networks for atmospheric water harvesting (UAEMex research seedbed grant, 2026).',
@@ -247,12 +262,12 @@ export type UIKey = keyof typeof en;
 export type UIDict = { readonly [K in UIKey]: (typeof en)[K] extends readonly string[] ? readonly string[] : string };
 
 const es: UIDict = {
-    'meta.title': 'Jalil Muñoz Robles (mrjalil) · Físico, científico de datos e ingeniero de ML/IA',
-    'meta.role': 'Físico, científico de datos e ingeniero de ML/IA',
-    'meta.description':
-      'Data scientist agéntico en Toluca, México: ML clásico, grafos, inferencia causal y agentes de LLM, con evaluación rigurosa y humano en el ciclo. Detección de fraude, análisis causal y pronóstico.',
+    'meta.title': "Jalil Muñoz · Físico e ingeniero de IA | Quantum Machine Learning y seguridad post-cuántica",
+    'meta.role': "Físico e ingeniero de IA",
+    'meta.description': "Jalil Muñoz Robles (mrjalil), físico de formación e ingeniero de IA en Ciudad de México. Modelos cuánticos medidos contra alternativas clásicas y herramientas para migrar a criptografía post-cuántica.",
     'nav.label': 'Principal',
     'nav.home': 'Inicio',
+    'nav.quantum': "Quantum + AI",
     'nav.about': 'Sobre mí',
     'nav.projects': 'Proyectos',
     'nav.services': 'Servicios',
@@ -262,14 +277,17 @@ const es: UIDict = {
     'nav.skip': 'Saltar al contenido',
     'lang.label': 'Idioma',
 
-    'home.subtitle': 'Data scientist agéntico, con un humano en el ciclo.',
-    'home.title': 'Jalil Muñoz Robles',
-    'home.lead':
-      'ML clásico, grafos, inferencia causal y agentes de LLM. Sentinel: detección de fraude con una GNN y agentes, PR-AUC de 0.726 en AMLworld. Lever: efectos causales con un error de 0.10, contra 0.86 de ajustar por todas las columnas.',
-    'home.cta.projects': 'Ver proyectos',
+    'home.subtitle': "Físico e ingeniero de IA | Quantum Machine Learning y seguridad post-cuántica",
+    'home.title': "Jalil Muñoz",
+    'home.lead': `Soy físico de formación e ingeniero de IA, con ${pythonYears} años de Python. Construyo y evalúo modelos cuánticos, y herramientas para migrar a criptografía post-cuántica. Comparo todo contra alternativas clásicas y publico el código, los resultados y sus límites.`,
+    'home.cta.quantum': "Ver Quantum + AI",
+    'home.quantumAll': "Ver la sección completa",
+    'home.ai': "Ingeniería de IA",
+    'home.aiLead': "Agentes, RAG y evaluación.",
+    'home.data': "Ciencia de datos y riesgo",
+    'home.dataLead': "Crédito, fraude y sismos.",
     'home.cta.contact': 'Contacto',
-    'home.open': 'Busco roles de ciencia de datos, ML e ingeniería de IA · Remoto, Toluca o CDMX · ES / EN / DE',
-    'home.featured': 'Proyectos destacados',
+    'home.open': "Busco roles de Quantum ML, software cuántico, seguridad post-cuántica e ingeniería de IA · Remoto o CDMX · ES / EN / DE",
     'home.allProjects': 'Todos los proyectos',
     'home.now': 'Ahora mismo',
     'home.servicesLine': '¿Buscas un sitio o un modelo para tu negocio?',
@@ -337,18 +355,21 @@ const es: UIDict = {
 
     'about.title': 'Sobre mí',
     'about.photo': 'Jalil Muñoz Robles con su carta de pasante de Física frente a la fuente de la Facultad de Ciencias',
-    'about.roles': 'Físico · Científico de datos · Ingeniero de ML/IA',
-    'about.intro':
-      'Soy Jalil Muñoz Robles (mrjalil), físico, científico de datos e ingeniero de ML/IA en Toluca, Estado de México, México. Trabajo como data scientist agéntico: ML clásico, grafos, inferencia causal y agentes de LLM, con evaluación rigurosa y humano en el ciclo, en proyectos como Sentinel (detección de fraude), Lever (análisis causal) y GridForecast (pronóstico probabilístico). Soy licenciado en Física por la Universidad Autónoma del Estado de México (UAEMex, generación 2025), concluí el Diplomado en Machine Learning de la UAEMex en 2026 y estudio el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School; título de UTAMED).',
-    'about.lead':
-      'Físico de formación y data scientist agéntico de oficio: combino ML clásico, grafos, inferencia causal y agentes de LLM, con evaluación rigurosa y un humano en el ciclo.',
+    'about.roles': "Físico de formación e ingeniero de IA · Quantum Machine Learning y seguridad post-cuántica",
+    'about.intro': `Soy Jalil Muñoz Robles (mrjalil), físico de formación e ingeniero de IA en Ciudad de México, con ${pythonYears} años de Python. Me dedico a Quantum AI: Quantum Machine Learning y seguridad post-cuántica. Concluí las materias de Física en la Universidad Autónoma del Estado de México (UAEMex; título pendiente), terminé el Diplomado en Machine Learning de la UAEMex en 2026 y estudio el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School; título de UTAMED).`,
+    'about.lead': "Construyo y evalúo modelos cuánticos, y herramientas para migrar a criptografía post-cuántica. Comparo todo contra alternativas clásicas y publico el código, los resultados y sus límites.",
+    'about.why': "Por qué contratarme",
+    'about.why.items': [
+      "Base en física: entiendo los modelos, no solo las bibliotecas. Co-desarrollé una red neuronal informada por la física en Greenfluidics.",
+      "Ingeniería de IA completa: agentes, evaluación, pruebas, CI y Docker. qml-bench, por ejemplo, tiene 35 pruebas, CI y Docker.",
+      "Rigor: comparo contra métodos clásicos y digo cuándo lo cuántico no gana. En qml-bench el mejor modelo clásico llegó a 0.961 y el mejor híbrido cuántico a 0.950.",
+    ],
     'about.education': 'Formación',
-    'about.education.body':
-      'Máster en IA Aplicada y Optimización de Procesos Productivos, Visual Business School (VBS), 2ª edición, título universitario emitido por UTAMED, en curso. Diplomado en Machine Learning, UAEMex, concluido en 2026. Licenciatura en Física, Facultad de Ciencias, Universidad Autónoma del Estado de México (UAEMex), generación 2025.',
+    'about.education.body': "Máster en IA Aplicada y Optimización de Procesos Productivos, Visual Business School (VBS), 2ª edición, título universitario emitido por UTAMED, en curso. Diplomado en Machine Learning, UAEMex, concluido en 2026. Física, Facultad de Ciencias, Universidad Autónoma del Estado de México (UAEMex): materias concluidas, título pendiente.",
     'about.experience': 'En qué trabajo',
-    'about.experience.body':
-      'Modelado de prevención de lavado de dinero (AML) y riesgo financiero; plataformas de datos en Snowflake (arquitectura medallion, enmascaramiento dinámico, acceso por roles); procesamiento distribuido con PySpark; Azure Machine Learning, AI Foundry y OpenAI Service.',
+    'about.experience.body': "Modelos cuánticos e híbridos en simuladores (PennyLane, Qiskit Aer, simulador local de Amazon Braket); inventario de criptografía y migración a ML-KEM y ML-DSA; agentes de LLM y RAG con su evaluación. También modelado de prevención de lavado de dinero (AML) y riesgo financiero; plataformas de datos en Snowflake (arquitectura medallion, enmascaramiento dinámico, acceso por roles); procesamiento distribuido con PySpark; Azure Machine Learning, AI Foundry y OpenAI Service.",
     'about.stack': 'Stack',
+    'about.stack.quantum': "Cuántica y post-cuántica",
     'about.stack.data': 'Datos y ML',
     'about.stack.platforms': 'Plataformas',
     'about.stack.engineering': 'Ingeniería',
@@ -357,7 +378,7 @@ const es: UIDict = {
     'about.cv': 'Descarga mi CV (PDF)',
 
     'projects.title': 'Proyectos',
-    'projects.lead': 'Data scientist agéntico: ML clásico, grafos, inferencia causal y agentes de LLM, con evaluación rigurosa y humano en el ciclo. Problema, enfoque, resultados y código de cada proyecto.',
+    'projects.lead': "Ingeniería de IA, ciencia de datos y riesgo: problema, enfoque, resultados y código de cada proyecto. Los de cómputo cuántico y seguridad post-cuántica tienen su propia sección.",
     'projects.problem': 'Problema',
     'projects.approach': 'Enfoque',
     'projects.role': 'Mi rol',
@@ -372,6 +393,13 @@ const es: UIDict = {
     'projects.details': "Problema y enfoque",
     'projects.source': "Fuente",
     'projects.vs': "Comparación con baseline",
+    'quantum.title': "Quantum + AI",
+    'quantum.lead': "Físico que trabaja donde se cruzan el cómputo cuántico y la IA. Mido qué funciona y también publico lo que no.",
+    'quantum.group.qml': "Quantum Machine Learning",
+    'quantum.group.pqc': "Seguridad post-cuántica",
+    'quantum.group.research': "Investigación",
+    'quantum.limits': "Límites",
+    'quantum.zoom': "Abrir la gráfica en grande",
     'projects.higher': "más es mejor",
     'projects.lower': "menos es mejor",
     'kind.agents': "Agentes de IA",
@@ -399,7 +427,8 @@ const es: UIDict = {
     'now.lead': 'En qué estoy trabajando y qué estoy aprendiendo en este momento.',
     'now.updated': 'Actualizado',
     'now.items': [
-      'Busco roles de ciencia de datos, machine learning e ingeniería de IA (AI Engineer, ML Engineer y similares), en México o remotos.',
+      "Busco roles de Quantum ML, software cuántico, seguridad post-cuántica e ingeniería de IA, en Ciudad de México o remotos.",
+      "Quantum AI: mido modelos cuánticos contra clásicos y construyo herramientas para pasar a criptografía post-cuántica.",
       'Estudio el Máster en IA Aplicada y Optimización de Procesos Productivos (Visual Business School, VBS; título universitario emitido por UTAMED).',
       'GridForecast: pronóstico probabilístico de demanda eléctrica y renovables con un equipo de tres. Llevo datos, infraestructura y modelado.',
       'Redes neuronales informadas por física para captación de agua atmosférica (Beca Semillero de Investigación UAEMex, 2026).',

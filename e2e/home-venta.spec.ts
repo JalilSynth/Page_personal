@@ -1,6 +1,6 @@
 /**
  * Lo que un reclutador ve sin hacer scroll (plan docs/plans/2026-12-12-mejoras-venta.md):
- * los dos botones (proyectos y contacto) caben en la primera pantalla en móvil y escritorio,
+ * los dos botones (Quantum + AI y contacto) caben en la primera pantalla en móvil y escritorio,
  * la disponibilidad y los perfiles viven dentro de la placa del hero, y cada página fija
  * tiene su propia meta description.
  */
@@ -11,12 +11,12 @@ import { pageDescription, type FixedPage } from '../src/lib/meta';
 const pre = (l: Lang) => (l === 'en' ? '' : `/${l}`);
 
 for (const lang of LANGS) {
-  test(`${lang}: los botones de proyectos y contacto quedan en la primera pantalla`, async ({ page }) => {
+  test(`${lang}: los botones de Quantum + AI y contacto quedan en la primera pantalla`, async ({ page }) => {
     await page.goto(`${pre(lang)}/`);
     const vh = page.viewportSize()!.height;
     const ctas = page.locator('.hero__plate .ctas a');
     await expect(ctas).toHaveCount(2);
-    await expect(ctas.nth(0)).toHaveAttribute('href', lang === 'en' ? '/projects' : `/${lang}/projects`);
+    await expect(ctas.nth(0)).toHaveAttribute('href', lang === 'en' ? '/quantum-ai' : `/${lang}/quantum-ai`);
     await expect(ctas.nth(1)).toHaveAttribute('href', lang === 'en' ? '/contact' : `/${lang}/contact`);
     for (const a of await ctas.all()) {
       const b = (await a.boundingBox())!;

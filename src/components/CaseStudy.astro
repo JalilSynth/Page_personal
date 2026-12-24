@@ -27,8 +27,8 @@ const big = lang === 'en' || lang === 'es' ? ev.value : ev.value.replace('.', ',
   <div class="body">
     <p class="tag">{tx(d.tagline, lang)}</p>
     <dl>
-      <dt class="eyebrow">{t('projects.problem')}</dt><dd>{tx(d.problem, lang)}</dd>
-      <dt class="eyebrow">{t('projects.approach')}</dt><dd>{tx(d.approach, lang)}</dd>
+      {d.problem && <><dt class="eyebrow">{t('projects.problem')}</dt><dd>{tx(d.problem, lang)}</dd></>}
+      {d.approach && <><dt class="eyebrow">{t('projects.approach')}</dt><dd>{tx(d.approach, lang)}</dd></>}
       {d.results && <><dt class="eyebrow">{t('projects.results')}</dt><dd class="res">{tx(d.results, lang)}</dd></>}
       {d.state && <><dt class="eyebrow">{t('projects.state')}</dt><dd>{tx(d.state, lang)}</dd></>}
     </dl>
