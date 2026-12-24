@@ -1,5 +1,6 @@
 order: 21
-featured: false
+featured: true
+home: data
 status: active
 kind: ml
 title: RiskLens
@@ -33,6 +34,12 @@ state:
   pt: "Repo público; a demo em Streamlit roda localmente. Faltam a réplica em SAS e a avaliação humana das explicações. Uma validação independente (Validador) mostrou que o assistente pode ser desviado por instruções escondidas no texto do solicitante; a correção está provada lá, mas ainda não foi aplicada aqui."
   fr: "Dépôt public ; la démo Streamlit tourne en local. Restent à faire : la réplique en SAS et la notation humaine des explications. Une validation indépendante (Validador) a montré que l’assistant peut être détourné par des instructions cachées dans le texte du demandeur ; le correctif est prouvé là-bas mais pas encore appliqué ici."
   de: "Öffentliches Repo; die Streamlit-Demo läuft lokal. Noch offen: die SAS-Replik und die menschliche Bewertung der Erklärungen. Eine unabhängige Validierung (Validador) zeigte, dass sich der Assistent durch im Antragstext versteckte Anweisungen ablenken lässt; die Korrektur ist dort belegt, hier aber noch nicht umgesetzt."
+short:
+  en: "On 92,254 applicants: LightGBM with AUC 0.777, against 0.746 for the classic scorecard."
+  es: "En 92,254 solicitantes: LightGBM con AUC de 0.777, contra 0.746 del scorecard clásico."
+  pt: "Em 92.254 solicitantes: LightGBM com AUC de 0,777, contra 0,746 do scorecard clássico."
+  fr: "Sur 92 254 demandeurs : LightGBM avec une AUC de 0,777, contre 0,746 pour le scorecard classique."
+  de: "Bei 92.254 Antragstellern: LightGBM mit AUC 0,777 gegenüber 0,746 für die klassische Scorecard."
 stack: [HDFS, Hive, Docker, Python, LightGBM, SHAP, Qwen3-4B, llama.cpp, EmbeddingGemma, Streamlit]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/risklens-credit-scoring' }

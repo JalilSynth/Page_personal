@@ -1,31 +1,34 @@
-order: 10
+order: 31
 featured: false
-status: building
+status: active
 kind: agents
 title: Quantum Canary
 tagline:
-  en: "Quantum risk on blockchain: how much Bitcoin is exposed to a future attack with quantum computing."
-  es: "Riesgo cuántico en blockchain: cuánto Bitcoin está expuesto a un futuro ataque con computación cuántica."
-  pt: "Risco quântico em blockchain: quanto Bitcoin está exposto a um futuro ataque com computação quântica."
-  fr: "Risque quantique sur la blockchain : quelle part du Bitcoin est exposée à une future attaque par ordinateur quantique."
-  de: "Quantenrisiko in der Blockchain: wie viel Bitcoin einem künftigen Angriff mit Quantencomputern ausgesetzt ist."
-problem:
-  en: Some funds, such as those whose public key is already visible on the chain, would be exposed to a future quantum attack; that is about 6.5M BTC. The real risk is Shor's algorithm, not P being equal to NP.
-  es: Algunos fondos, como los que ya tienen su llave pública visible en la cadena, quedarían expuestos a un futuro ataque cuántico; son unos 6.5M de BTC. El riesgo real es el algoritmo de Shor, no que P sea igual a NP.
-  pt: "Alguns fundos, como os que já têm a chave pública visível na cadeia, ficariam expostos a um futuro ataque quântico; são cerca de 6,5M de BTC. O risco real é o algoritmo de Shor, não P ser igual a NP."
-  fr: "Certains fonds, comme ceux dont la clé publique est déjà visible sur la chaîne, seraient exposés à une future attaque quantique ; cela représente environ 6,5 M de BTC. Le vrai risque est l’algorithme de Shor, pas l’égalité P = NP."
-  de: "Manche Guthaben, etwa solche, deren öffentlicher Schlüssel schon auf der Chain sichtbar ist, wären einem künftigen Quantenangriff ausgesetzt; das sind rund 6,5 Mio. BTC. Das echte Risiko ist der Shor-Algorithmus, nicht P = NP."
-approach:
-  en: A reproducible pipeline on public chain data, a live anomaly detector, a simulator for migrating to post-quantum signatures and an agent that explains the risk, including myth versus reality.
-  es: Un pipeline reproducible con datos públicos de la cadena, un detector de anomalías en vivo, un simulador de migración a firmas post-cuánticas y un agente que explica el riesgo, incluido el mito contra la realidad.
-  pt: "Um pipeline reprodutível com dados públicos da cadeia, um detector de anomalias ao vivo, um simulador de migração para assinaturas pós-quânticas e um agente que explica o risco, incluindo mito versus realidade."
-  fr: "Un pipeline reproductible sur les données publiques de la chaîne, un détecteur d’anomalies en direct, un simulateur de migration vers des signatures post-quantiques et un agent qui explique le risque, mythe contre réalité compris."
-  de: "Eine reproduzierbare Pipeline mit öffentlichen Chain-Daten, ein Live-Anomaliedetektor, ein Simulator für die Migration zu Post-Quanten-Signaturen und ein Agent, der das Risiko erklärt, inklusive Mythos und Wirklichkeit."
-state:
-  en: The first version is in development.
-  es: La primera versión está en desarrollo.
-  pt: "A primeira versão está em desenvolvimento."
-  fr: "La première version est en cours de développement."
-  de: "Die erste Version ist in Entwicklung."
-stack: [Python, BigQuery, AI agents, Anomaly detection]
-links: []
+  en: "Quantum risk in Bitcoin: which coins would be exposed, how long a migration would take and whether anyone would notice an attack. v0.1, on synthetic data."
+  es: "Riesgo cuántico en Bitcoin: qué monedas quedarían expuestas, cuánto tardaría una migración y si alguien notaría un ataque. v0.1, con datos sintéticos."
+  pt: "Risco quântico no Bitcoin: quais moedas ficariam expostas, quanto demoraria uma migração e se alguém notaria um ataque. v0.1, com dados sintéticos."
+  fr: "Risque quantique sur Bitcoin : quelles pièces seraient exposées, combien de temps prendrait une migration et si quelqu’un remarquerait une attaque. v0.1, sur données synthétiques."
+  de: "Quantenrisiko bei Bitcoin: welche Coins ausgesetzt wären, wie lange eine Migration dauern würde und ob jemand einen Angriff bemerken würde. v0.1, mit synthetischen Daten."
+stack: [Python, SQL (BigQuery), LangGraph, MCP, Streamlit]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/quantum-canary' }
+quantum:
+  group: pqc
+  question:
+    en: "How much bitcoin would be exposed to a quantum computer, and how would you spot suspicious movements?"
+    es: "¿Cuánto bitcoin quedaría expuesto a una computadora cuántica y cómo detectar movimientos sospechosos?"
+    pt: "Quanto bitcoin ficaria exposto a um computador quântico, e como detectar movimentos suspeitos?"
+    fr: "Quelle part du bitcoin serait exposée à un ordinateur quantique, et comment repérer des mouvements suspects ?"
+    de: "Wie viel Bitcoin wäre einem Quantencomputer ausgesetzt, und wie erkennt man verdächtige Bewegungen?"
+  result:
+    en: "Version 0.1 has the exposure rules by address type, a migration simulator, a detector for unusual movements of old coins and an agent that only quotes numbers it can trace to a tool."
+    es: "La versión 0.1 ya tiene las reglas de exposición por tipo de dirección, un simulador de migración, un detector de movimientos raros de monedas viejas y un agente que solo cita cifras que puede rastrear hasta una herramienta."
+    pt: "A versão 0.1 já tem as regras de exposição por tipo de endereço, um simulador de migração, um detector de movimentos incomuns de moedas antigas e um agente que só cita números que consegue rastrear até uma ferramenta."
+    fr: "La version 0.1 comprend les règles d’exposition par type d’adresse, un simulateur de migration, un détecteur de mouvements inhabituels de pièces anciennes et un agent qui ne cite que des chiffres traçables jusqu’à un outil."
+    de: "Version 0.1 enthält die Expositionsregeln nach Adresstyp, einen Migrationssimulator, einen Detektor für ungewöhnliche Bewegungen alter Coins und einen Agenten, der nur Zahlen nennt, die er auf ein Werkzeug zurückführen kann."
+  limits:
+    en: "For now it uses synthetic data, so its figures say nothing about the real network and are not shown here."
+    es: "Por ahora usa datos sintéticos, así que sus cifras no dicen nada de la red real y no se muestran aquí."
+    pt: "Por enquanto usa dados sintéticos, então seus números não dizem nada sobre a rede real e não são mostrados aqui."
+    fr: "Pour l’instant, il utilise des données synthétiques : ses chiffres ne disent rien du réseau réel et ne sont pas affichés ici."
+    de: "Derzeit nutzt es synthetische Daten; seine Zahlen sagen nichts über das echte Netzwerk aus und werden hier nicht gezeigt."

@@ -11,7 +11,7 @@ const KEYS: Array<[UIKey, string]> = [
   ['meta.title', 'Título del sitio (pestaña, buscadores)'],
   ['meta.description', 'Meta description'],
   ['home.open', 'Inicio · disponibilidad'],
-  ['home.cta.projects', 'Inicio · botón 1'],
+  ['home.cta.quantum', 'Inicio · botón 1'],
   ['home.cta.contact', 'Inicio · botón 2'],
   ['about.roles', 'Sobre mí · roles'],
   ['about.intro', 'Sobre mí · datos (quién, dónde, formación; lo leen buscadores y LLMs)'],

@@ -1,5 +1,6 @@
 order: 25
-featured: false
+featured: true
+home: data
 status: research
 kind: physics
 title:
@@ -38,6 +39,12 @@ state:
   pt: "Repo público. Experimental e não oficial: no México a autoridade é o Servicio Sismológico Nacional. Doze sismos principais são uma amostra pequena, e a previsão vale para toda a área, não é um mapa."
   fr: "Dépôt public. Expérimental et non officiel : au Mexique, l’autorité est le Servicio Sismológico Nacional. Douze séismes principaux forment un petit échantillon, et la prévision couvre toute la zone, ce n’est pas une carte."
   de: "Öffentliches Repo. Experimentell und inoffiziell: In Mexiko ist der Servicio Sismológico Nacional zuständig. Zwölf Hauptbeben sind eine kleine Stichprobe, und die Prognose gilt für das ganze Gebiet, nicht als Karte."
+short:
+  en: "Blind test 2017 to 2026: with the first 24 hours of aftershocks, ETAS passes the number test in 11 of 12 mainshocks, against 9 of 12 for generic ETAS."
+  es: "Prueba ciega de 2017 a 2026: con las réplicas de las primeras 24 horas, ETAS pasa la prueba de número en 11 de 12 sismos, contra 9 de 12 del ETAS genérico."
+  pt: "Teste cego de 2017 a 2026: com as réplicas das primeiras 24 horas, o ETAS passa no teste de número em 11 de 12 sismos, contra 9 de 12 do ETAS genérico."
+  fr: "Test à l’aveugle de 2017 à 2026 : avec les répliques des premières 24 heures, ETAS réussit le test de nombre pour 11 séismes sur 12, contre 9 sur 12 pour l’ETAS générique."
+  de: "Blindtest 2017 bis 2026: Mit den Nachbeben der ersten 24 Stunden besteht ETAS den Anzahltest bei 11 von 12 Beben, generisches ETAS bei 9 von 12."
 stack: [Python, PyTorch, ETAS, pyCSEP, USGS ComCat, Ollama, GitHub Actions]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/sismo-forecast-mx' }

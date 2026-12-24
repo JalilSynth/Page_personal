@@ -30,6 +30,7 @@ const pages = (lang: L) => {
   return [
     head,
     `- [${t['about.title']}](${url(lang, '/about')}): ${t['about.roles']}`,
+    `- [${t['quantum.title']}](${url(lang, '/quantum-ai')}): ${t['quantum.lead']}`,
     `- [${t['projects.title']}](${url(lang, '/projects')}): ${t['projects.lead']}`,
     `- [${t['services.title']}](${url(lang, '/services')}): ${t['services.lead']}`,
     `- [${t['contact.title']}](${url(lang, '/contact')}): ${t['contact.lead']}`,

@@ -119,8 +119,8 @@ test('clic o toque en el Sol: una reacción, con cooldown; la placa del texto no
   const [sx, sy, pr] = (await hero.getAttribute('data-sun'))!.split(',').map(Number) as [number, number, number];
   const c = (await page.locator('[data-hero-canvas]').boundingBox())!;
   // la placa y sus botones tienen prioridad
-  const plate = (await page.locator('.hero__plate').boundingBox())!;
-  await page.mouse.click(plate.x + plate.width / 2, plate.y + plate.height * 0.3);
+  const title = (await page.locator('.hero__plate h1').boundingBox())!; // el texto, no un botón: navegaría
+  await page.mouse.click(title.x + title.width / 2, title.y + title.height / 2);
   await expect(hero).not.toHaveAttribute('data-sun-reaction', /./);
   // fuera del disco no pasa nada
   await page.mouse.click(c.x + sx + pr * 2.2, c.y + sy);

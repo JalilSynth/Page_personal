@@ -43,20 +43,14 @@ export function person(p: Pick<PageInfo, 'jobTitle' | 'personDescription'>) {
     ...(portrait ? { image: { '@type': 'ImageObject', url: `${ORIGIN}${portrait.src}`, width: portrait.width, height: portrait.height, caption: 'Jalil Muñoz Robles' } } : {}),
     jobTitle: p.jobTitle,
     description: p.personDescription,
-    address: { '@type': 'PostalAddress', addressLocality: 'Toluca', addressRegion: 'Estado de México', addressCountry: 'MX' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Ciudad de México', addressCountry: 'MX' },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Universidad Autónoma del Estado de México',
       alternateName: 'UAEMex',
       url: 'https://www.uaemex.mx/',
     },
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      name: 'Licenciatura en Física',
-      credentialCategory: 'degree',
-      recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Universidad Autónoma del Estado de México' },
-    },
-    knowsAbout: ['Machine Learning', 'AI Engineering', 'LLMs', 'Forecasting', 'Data Engineering', 'Physics'],
+    knowsAbout: ['Quantum Machine Learning', 'Post-Quantum Cryptography', 'Quantum Computing', 'Machine Learning', 'AI Engineering', 'LLMs', 'Forecasting', 'Data Engineering', 'Physics'],
     knowsLanguage: ['es', 'en', 'de'],
     sameAs: sameAs(),
   };

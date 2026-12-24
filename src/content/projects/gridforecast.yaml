@@ -1,5 +1,5 @@
 order: 5
-featured: true
+featured: false
 status: active
 kind: ml
 title: GridForecast

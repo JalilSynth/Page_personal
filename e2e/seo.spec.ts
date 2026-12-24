@@ -8,6 +8,7 @@ import { htmlLang } from '../src/i18n/bundle';
 import { LANGS, ui, type Lang } from '../src/i18n/ui';
 import { samples } from '../src/lib/samples';
 
+const CITY: Record<Lang, string> = { en: 'Mexico City', es: 'Ciudad de México', pt: 'Cidade do México', fr: 'Mexico', de: 'Mexiko-Stadt' };
 const pre = (l: Lang) => (l === 'en' ? '' : `/${l}`);
 type Node = { '@type': string; '@id': string; [k: string]: unknown };
 const graphOf = async (page: Page) => {
@@ -18,9 +19,9 @@ const graphOf = async (page: Page) => {
 const meta = (page: Page, sel: string) => page.locator(sel).getAttribute('content');
 
 for (const lang of LANGS) {
-  test(`${lang}: inicio con nombre, alias y rol en el título; JSON-LD de la persona`, async ({ page, request }) => {
+  test(`${lang}: inicio con nombre y titular en el título; JSON-LD de la persona`, async ({ page, request }) => {
     await page.goto(`${pre(lang)}/`);
-    await expect(page).toHaveTitle(`Jalil Muñoz Robles (mrjalil) · ${ui[lang]['meta.role']}`);
+    await expect(page).toHaveTitle(ui[lang]['meta.title']);
     const g = await graphOf(page);
     expect(g.map((n) => n['@type'])).toEqual(['Person', 'WebSite', 'WebPage']);
     const [person, site, web] = g as [Node, Node, Node];
@@ -33,10 +34,10 @@ for (const lang of LANGS) {
 
     // tarjeta para redes: propia del idioma, 1200×630, JPEG servido (v2, foto de la escena)
     const img = await meta(page, 'meta[property="og:image"]');
-    expect(img).toBe(`https://mrjalil.com/og/v2/${lang}.jpg`);
+    expect(img).toBe(`https://mrjalil.com/og/v3/${lang}.jpg`);
     expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
     expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
-    expect(await meta(page, 'meta[property="og:image:alt"]')).toBe(`Jalil Muñoz Robles · ${ui[lang]['meta.role']}`);
+    expect(await meta(page, 'meta[property="og:image:alt"]')).toBe(`Jalil Muñoz Robles · ${ui[lang]['home.subtitle']}`);
     expect(await jpgSize(request, img!)).toEqual([1200, 630]);
     expect(await meta(page, 'meta[property="og:image:type"]')).toBe('image/jpeg');
   });
@@ -44,7 +45,7 @@ for (const lang of LANGS) {
   test(`${lang}: Sobre mí es ProfilePage, con el nombre en el H1 y los datos en texto plano`, async ({ page }) => {
     await page.goto(`${pre(lang)}/about`);
     await expect(page.locator('h1')).toHaveText('Jalil Muñoz Robles');
-    await expect(page.locator('main p').filter({ hasText: 'UAEMex' }).first()).toContainText('Toluca');
+    await expect(page.locator('main p').filter({ hasText: 'UAEMex' }).first()).toContainText(CITY[lang]);
     const web = (await graphOf(page))[2]!;
     expect(web['@type']).toBe('ProfilePage');
     expect(web.mainEntity).toEqual({ '@id': 'https://mrjalil.com/#person' });
@@ -71,6 +72,7 @@ for (const lang of LANGS) {
   test(`${lang}: cada página fija lleva su propia tarjeta OG`, async ({ page, request }) => {
     const pages: [string, string][] = [
       ['/about', 'about'],
+      ['/quantum-ai', 'quantum-ai'],
       ['/projects', 'projects'],
       ['/services', 'services'],
       ['/services/forecasting', 'services'],
@@ -81,14 +83,14 @@ for (const lang of LANGS) {
     for (const [path, card] of pages) {
       await page.goto(`${pre(lang)}${path}`);
       const img = await meta(page, 'meta[property="og:image"]');
-      expect(img).toBe(`https://mrjalil.com/og/v2/${lang}/${card}.jpg`);
+      expect(img).toBe(`https://mrjalil.com/og/v3/${lang}/${card}.jpg`);
       expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
       expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
       expect((await meta(page, 'meta[property="og:image:alt"]'))?.length).toBeGreaterThan(10);
       if (!seen.has(img!)) expect(await jpgSize(request, img!)).toEqual([1200, 630]);
       seen.add(img!);
     }
-    expect(seen.size).toBe(5);
+    expect(seen.size).toBe(6);
   });
 }
 
@@ -96,14 +98,14 @@ test('cada sitio de muestra lleva su tarjeta OG en todas sus páginas', async ({
   for (const s of samples) {
     await page.goto(s.url);
     const img = await meta(page, 'meta[property="og:image"]');
-    expect(img).toBe(`https://mrjalil.com/og/v2/es/samples/${s.slug}.jpg`);
+    expect(img).toBe(`https://mrjalil.com/og/v3/es/samples/${s.slug}.jpg`);
     expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
     expect(await meta(page, 'meta[property="og:image:alt"]')).toContain(s.name);
     expect(await jpgSize(request, img!)).toEqual([1200, 630]);
   }
   // una subpágina usa la misma tarjeta que la portada de su muestra
   await page.goto('/es/muestras/tierra-alta/carrito');
-  expect(await meta(page, 'meta[property="og:image"]')).toBe('https://mrjalil.com/og/v2/es/samples/tierra-alta.jpg');
+  expect(await meta(page, 'meta[property="og:image"]')).toBe('https://mrjalil.com/og/v3/es/samples/tierra-alta.jpg');
 });
 
 test('las demás páginas tienen su WebPage sin apuntar a la persona', async ({ page }) => {

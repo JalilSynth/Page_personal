@@ -19,7 +19,7 @@ for (const lang of LANGS) {
     await page.goto(`${pre(lang)}/`);
     const items = page.locator('.hero .ev-mini a');
     await expect(items).toHaveCount(4);
-    await expect(items.first()).toHaveAttribute('href', new RegExp(`${lang === 'en' ? '' : `/${lang}`}/projects#`));
+    await expect(items.first()).toHaveAttribute('href', new RegExp(`${lang === 'en' ? '' : `/${lang}`}/quantum-ai#rekey$`));
     if (info.project.name === 'desktop') {
       const vh = page.viewportSize()!.height;
       // la cifra de cada tarjeta (lo que importa) queda sobre el pliegue, también en 1280 × 720

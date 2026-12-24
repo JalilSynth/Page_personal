@@ -1,5 +1,6 @@
 order: 23
-featured: false
+featured: true
+home: ai
 status: completed
 kind: agents
 title: Validador
@@ -33,6 +34,12 @@ state:
   pt: "Repo público; sem demo online. O relatório completo está em reports/validation_report.md."
   fr: "Dépôt public ; pas de démo en ligne. Le rapport complet est dans reports/validation_report.md."
   de: "Öffentliches Repo; keine Online-Demo. Der vollständige Bericht liegt in reports/validation_report.md."
+short:
+  en: "22 of 25 instruction-injection attacks fooled the RiskLens assistant. With the proposed fix, 0 of 25."
+  es: "22 de 25 ataques de inyección de instrucciones engañaron al asistente de RiskLens. Con la corrección propuesta, 0 de 25."
+  pt: "22 de 25 ataques de injeção de instruções enganaram o assistente do RiskLens. Com a correção proposta, 0 de 25."
+  fr: "22 attaques par injection d’instructions sur 25 ont trompé l’assistant de RiskLens. Avec la correction proposée, 0 sur 25."
+  de: "22 von 25 Angriffen per Prompt-Injection täuschten den RiskLens-Assistenten. Mit der vorgeschlagenen Korrektur 0 von 25."
 stack: [Python, Qwen3-4B, llama.cpp, LangGraph, OWASP Top 10 for LLM, NIST AI 600-1, GitHub Actions]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/validador-genai-mrm' }

@@ -2,7 +2,7 @@
  * Tarjetas para redes (og:image / twitter:image) por página: qué dice cada una y en qué URL vive.
  * Solo textos que ya están en el sitio (diccionarios, colecciones y catálogo de muestras): nada
  * de afirmaciones nuevas. Las dibuja src/lib/og-render.ts y las sirve, ya en PNG, el endpoint
- * estático src/pages/og/v2/[...card].jpg.ts en el build. Plan: docs/plans/2026-12-12-mejoras-venta.md.
+ * estático src/pages/og/v3/[...card].jpg.ts en el build. Plan: docs/plans/2026-12-12-mejoras-venta.md.
  */
 import { ui, LANGS, type Lang } from '../i18n/ui';
 import { stripLang, href, samplesPath } from '../i18n/utils';
@@ -23,7 +23,7 @@ export interface OgCard {
 }
 
 /** Páginas con tarjeta propia en los 5 idiomas. El inicio usa la clave del idioma (`en`, `es`…). */
-export const OG_PAGES = ['about', 'projects', 'services', 'contact', 'samples'] as const;
+export const OG_PAGES = ['about', 'quantum-ai', 'projects', 'services', 'contact', 'samples'] as const;
 export type OgPage = (typeof OG_PAGES)[number];
 
 const NAME = 'Jalil Muñoz Robles';
@@ -31,10 +31,10 @@ const NAME_LINES = ['Jalil', 'Muñoz Robles'];
 const domain = (path: string) => `mrjalil.com${path === '/' ? '' : path}`;
 
 /**
- * URL pública (ruta) de la tarjeta con esa clave. La carpeta es la versión (v2 desde 2026-12-15, foto
- * de la escena): las redes guardan la imagen por URL, así que un diseño nuevo va en carpeta nueva.
+ * URL pública (ruta) de la tarjeta con esa clave. La carpeta es la versión (v3 desde 2026-12-24, titular
+ * de Quantum ML y seguridad post-cuántica): las redes guardan la imagen por URL, así que un diseño nuevo va en carpeta nueva.
  */
-export const ogUrl = (key: string): string => `/og/v2/${key}.jpg`;
+export const ogUrl = (key: string): string => `/og/v3/${key}.jpg`;
 
 /** Tipo MIME de una imagen OG por su extensión (las tarjetas son JPEG; una página puede pasar su PNG). */
 export const ogType = (path: string): string => (/\.png$/i.test(path) ? 'image/png' : 'image/jpeg');
@@ -48,7 +48,7 @@ export const ogSampleKey = (slug: SampleSlug): string => `es/samples/${slug}`;
  */
 export function ogKey(lang: Lang, pathname: string): string {
   const p = stripLang(pathname).replace(/\/+$/, '') || '/';
-  if (p === '/about' || p === '/projects' || p === '/contact') return `${lang}${p}`;
+  if (p === '/about' || p === '/quantum-ai' || p === '/projects' || p === '/contact') return `${lang}${p}`;
   if (p === '/services' || p.startsWith('/services/')) return `${lang}/services`;
   if (p === '/samples' || (lang === 'es' && p === '/muestras')) return `${lang}/samples`;
   return lang;
@@ -66,9 +66,9 @@ export function ogCards(featured: Record<Lang, string[]>): Record<string, OgCard
   for (const lang of LANGS) {
     const t = ui[lang];
     const url = (p: string) => domain(href(lang, p));
-    const role = t['meta.role'];
-    cards[lang] = { eyebrow: 'mrjalil', title: NAME_LINES, subtitle: role, footer: 'mrjalil.com', alt: `${NAME} · ${role}` };
+    cards[lang] = { eyebrow: 'mrjalil', title: NAME_LINES, subtitle: t['home.subtitle'], footer: 'mrjalil.com', alt: `${NAME} · ${t['home.subtitle']}` };
     cards[`${lang}/about`] = { eyebrow: t['nav.about'], title: NAME_LINES, subtitle: t['about.roles'], footer: url('/about'), alt: `${t['nav.about']} · ${NAME} · ${t['about.roles']}` };
+    cards[`${lang}/quantum-ai`] = { eyebrow: NAME, title: t['quantum.title'], subtitle: t['quantum.lead'], footer: url('/quantum-ai'), alt: `${t['quantum.title']} · ${NAME}: ${t['quantum.lead']}` };
     const list = featured[lang].join(' · ');
     cards[`${lang}/projects`] = { eyebrow: NAME, title: t['nav.projects'], subtitle: list, footer: url('/projects'), alt: `${t['nav.projects']} · ${NAME}: ${list}` };
     const divs = `${t['services.div.data-ai']} · ${t['services.div.web']}`;

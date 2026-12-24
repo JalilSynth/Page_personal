@@ -1,4 +1,4 @@
-order: 18
+order: 30
 featured: false
 status: completed
 kind: agents
@@ -33,6 +33,67 @@ state:
   pt: "Repo público com CI. É diferente do Quantum Canary, que mede o risco quântico no Bitcoin."
   fr: "Dépôt public avec CI. Distinct de Quantum Canary, qui mesure le risque quantique sur Bitcoin."
   de: "Öffentliches Repo mit CI. Nicht zu verwechseln mit Quantum Canary, das das Quantenrisiko bei Bitcoin misst."
-stack: [Python, LangGraph, llama.cpp, gpt-oss-20b, Qwen3-4B, ML-KEM, ML-DSA, CycloneDX, Go, GitHub Actions]
+stack: [LangGraph, Python, Go, CycloneDX, NIST IR 8547, ML-KEM, ML-DSA, llama.cpp, gpt-oss-20b]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/rekey-pqc-migration' }
+evidence:
+  value: "0.94"
+  metric:
+    en: "F1 finding vulnerable cryptography"
+    es: "F1 al encontrar criptografía vulnerable"
+    pt: "F1 ao encontrar criptografia vulnerável"
+    fr: "F1 pour repérer la cryptographie vulnérable"
+    de: "F1 beim Finden anfälliger Kryptografie"
+  bars:
+    - { label: { en: Regex baseline, es: Baseline con regex, pt: Baseline com regex, fr: Baseline regex, de: Regex-Baseline }, value: 0.34 }
+    - { label: CryptoScan (CSNP), value: 0.56 }
+    - { label: { en: Torvon (Java only), es: Torvon (solo Java), pt: Torvon (só Java), fr: Torvon (Java seul), de: Torvon (nur Java) }, value: 0.65, base: true }
+    - { label: rekey, value: 0.94, ours: true }
+  source:
+    en: "Held-out half of the public groundtruth-pqc benchmark (Python, Java and Go). Repo README."
+    es: "Mitad reservada del benchmark público groundtruth-pqc (Python, Java y Go). README del repo."
+    pt: "Metade reservada do benchmark público groundtruth-pqc (Python, Java e Go). README do repo."
+    fr: "Moitié réservée du benchmark public groundtruth-pqc (Python, Java et Go). README du dépôt."
+    de: "Zurückgehaltene Hälfte des öffentlichen Benchmarks groundtruth-pqc (Python, Java und Go). README des Repos."
+quantum:
+  group: pqc
+  question:
+    en: "What cryptography would a quantum computer break, and how do you migrate it without breaking what already works?"
+    es: "¿Qué criptografía rompería una computadora cuántica y cómo se migra sin romper lo que ya funciona?"
+    pt: "Que criptografia um computador quântico quebraria, e como migrá-la sem quebrar o que já funciona?"
+    fr: "Quelle cryptographie un ordinateur quantique casserait-il, et comment la migrer sans casser ce qui fonctionne déjà ?"
+    de: "Welche Kryptografie würde ein Quantencomputer brechen, und wie migriert man sie, ohne Funktionierendes zu zerstören?"
+  value: "0.94"
+  metric:
+    en: "F1 of the scanner on the held-out half of the benchmark"
+    es: "F1 del escáner en la mitad reservada del benchmark"
+    pt: "F1 do scanner na metade reservada do benchmark"
+    fr: "F1 du scanner sur la moitié réservée du benchmark"
+    de: "F1 des Scanners auf der zurückgehaltenen Hälfte des Benchmarks"
+  result:
+    en: "The scanner reached an F1 of 0.94 on the held-out half of a public benchmark. In 10 real applications it found 38 of 47 vulnerable items. The gate stopped 24 of 24 faulty migrations, written by me. With gpt-oss-20b, the AI agent got 20 of 20 migrations accepted."
+    es: "El escáner logró un F1 de 0.94 en la mitad reservada de un benchmark público. En 10 aplicaciones reales encontró 38 de 47 elementos vulnerables. El control detuvo 24 de 24 migraciones defectuosas, escritas por mí. Con gpt-oss-20b, al agente de IA le aceptaron 20 de 20 migraciones."
+    pt: "O scanner alcançou F1 de 0,94 na metade reservada de um benchmark público. Em 10 aplicações reais encontrou 38 de 47 itens vulneráveis. O controle barrou 24 de 24 migrações defeituosas, escritas por mim. Com gpt-oss-20b, o agente de IA teve 20 de 20 migrações aceitas."
+    fr: "Le scanner atteint un F1 de 0,94 sur la moitié réservée d’un benchmark public. Dans 10 applications réelles, il trouve 38 éléments vulnérables sur 47. Le contrôle bloque 24 migrations défectueuses sur 24, écrites par moi. Avec gpt-oss-20b, l’agent IA obtient 20 migrations acceptées sur 20."
+    de: "Der Scanner erreicht F1 0,94 auf der zurückgehaltenen Hälfte eines öffentlichen Benchmarks. In 10 echten Anwendungen fand er 38 von 47 anfälligen Stellen. Die Prüfung stoppte 24 von 24 fehlerhaften Migrationen, die ich selbst geschrieben habe. Mit gpt-oss-20b wurden 20 von 20 Migrationen des KI-Agenten angenommen."
+  limits:
+    en: "The agent was measured on four small Python modules. “Accepted” means it passed this gate, not a security audit."
+    es: "El agente se midió en cuatro módulos pequeños de Python. «Aceptada» quiere decir que pasó este control, no equivale a una auditoría de seguridad."
+    pt: "O agente foi medido em quatro módulos pequenos de Python. «Aceita» quer dizer que passou neste controle, não equivale a uma auditoria de segurança."
+    fr: "L’agent a été mesuré sur quatre petits modules Python. « Acceptée » veut dire qu’elle a passé ce contrôle, pas un audit de sécurité."
+    de: "Der Agent wurde an vier kleinen Python-Modulen gemessen. „Angenommen“ heißt, dass die Migration diese Prüfung bestanden hat; ein Sicherheitsaudit ist das nicht."
+  figures:
+    - src: ../../assets/quantum/rekey-f1.png
+      alt:
+        en: "Bar chart: F1 of ten scanners on the held-out half of groundtruth-pqc. rekey 0.94, the next one 0.65."
+        es: "Gráfica de barras: F1 de diez escáneres en la mitad reservada de groundtruth-pqc. rekey 0.94, el siguiente 0.65."
+        pt: "Gráfico de barras: F1 de dez scanners na metade reservada do groundtruth-pqc. rekey 0,94, o seguinte 0,65."
+        fr: "Graphique à barres : F1 de dix scanners sur la moitié réservée de groundtruth-pqc. rekey 0,94, le suivant 0,65."
+        de: "Balkendiagramm: F1 von zehn Scannern auf der zurückgehaltenen Hälfte von groundtruth-pqc. rekey 0,94, der nächste 0,65."
+    - src: ../../assets/quantum/rekey-plan.png
+      alt:
+        en: "Migration plan that rekey generates for an example service: findings by priority, with file, use and replacement."
+        es: "Plan de migración que rekey genera para un servicio de ejemplo: hallazgos por prioridad, con archivo, uso y reemplazo."
+        pt: "Plano de migração que o rekey gera para um serviço de exemplo: achados por prioridade, com arquivo, uso e substituição."
+        fr: "Plan de migration que rekey génère pour un service d’exemple : constats par priorité, avec fichier, usage et remplacement."
+        de: "Migrationsplan, den rekey für einen Beispieldienst erzeugt: Funde nach Priorität, mit Datei, Verwendung und Ersatz."

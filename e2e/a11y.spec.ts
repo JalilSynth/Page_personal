@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/about', '/projects', '/now', '/contact', '/contact/sent', '/contact/error', '/es', '/es/about', '/es/projects', '/es/now', '/es/contact', '/es/contact/sent', '/es/contact/error'];
+const pages = ['/', '/about', '/projects', '/quantum-ai', '/now', '/contact', '/contact/sent', '/contact/error', '/es', '/es/about', '/es/projects', '/es/quantum-ai', '/es/now', '/es/contact', '/es/contact/sent', '/es/contact/error'];
 
 for (const path of pages) {
   test(`axe sin violaciones AA en ${path}`, async ({ page }) => {

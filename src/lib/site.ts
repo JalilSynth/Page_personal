@@ -16,7 +16,7 @@ export const links = {
 export const portrait = { src: '/retrato/v1/jalil-facultad-960.jpg', width: 960, height: 1280 } as { src: string; width: number; height: number } | null;
 
 /** Fecha de la última revisión de la página /now (AAAA-MM-DD). */
-export const nowUpdated = '2026-12-04';
+export const nowUpdated = '2026-12-24';
 
 /**
  * Clave pública de Turnstile (se puede ver en el HTML; la secreta vive en el Worker).

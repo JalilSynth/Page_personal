@@ -42,7 +42,7 @@ const path = stripLang(Astro.url.pathname);
 const site = Astro.site!;
 const canonical = pageUrl(paths?.[lang] ?? href(lang, path), site);
 // Tarjeta para redes (1200×630), una por página y por idioma, generada en el build
-// (src/lib/og.ts y src/pages/og/v2/[...card].jpg.ts). Sin tarjeta propia, la del inicio del idioma.
+// (src/lib/og.ts y src/pages/og/v3/[...card].jpg.ts). Sin tarjeta propia, la del inicio del idioma.
 // Una página puede pasar la suya en `image` (Inmuebles dinámicos usa el render de la demo).
 const og = ogKey(lang, Astro.url.pathname);
 const ogImage = new URL(image?.path ?? ogUrl(og), site).href;

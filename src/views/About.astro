@@ -4,10 +4,12 @@ import Base from '../layouts/Base.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { portrait } from '../lib/site';
+import { href } from '../i18n/utils';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const stack = [
+  [t('about.stack.quantum'), ['PennyLane', 'Qiskit Aer', 'PyTorch', 'ML-KEM / ML-DSA', 'CycloneDX']],
   [t('about.stack.data'), ['Python', 'pandas', 'scikit-learn', 'Prophet', 'PySpark', 'SQL']],
   [t('about.stack.platforms'), ['Snowflake', 'Azure Machine Learning', 'Azure AI Foundry', 'Azure OpenAI', 'AWS']],
   [t('about.stack.engineering'), ['Git / GitHub', 'C++', 'LaTeX', 'Astro / TypeScript']],
@@ -31,6 +33,11 @@ const stack = [
     <p class="facts prose-ui">{t('about.intro')}</p>
     <p class="lead prose-ui">{t('about.lead')}</p>
 
+    <section>
+      <h2>{t('about.why')}</h2>
+      <ol class="why prose-ui">{t('about.why.items').map((i) => <li>{i}</li>)}</ol>
+      <p class="cv"><a href={href(lang, '/quantum-ai')}>{t('home.cta.quantum')} <span aria-hidden="true">→</span></a></p>
+    </section>
     <section>
       <h2>{t('about.experience')}</h2>
       <p class="prose-ui">{t('about.experience.body')}</p>
@@ -71,7 +78,10 @@ const stack = [
   .cv a:hover { background: var(--color-primary); color: var(--color-primary-ink); }
   section h2 { margin-bottom: var(--space-4); }
   .stack { display: grid; gap: var(--space-4); }
-  @media (min-width: 768px) { .stack { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 768px) { .stack { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .stack { grid-template-columns: repeat(4, 1fr); } }
+  .why { margin: 0; list-style: decimal; padding-left: var(--space-6); display: grid; gap: var(--space-3); }
+  .why li::marker { color: var(--color-accent); font-family: var(--font-mono); }
   .stack > div { padding: var(--space-6); }
   .stack dd { margin: var(--space-3) 0 0; }
   .stack ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-1); font-family: var(--font-mono); font-size: 0.875rem; }

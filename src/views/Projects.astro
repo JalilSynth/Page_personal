@@ -6,12 +6,17 @@ import ProjectCard from '../components/ProjectCard.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import LeverExplainer from '../components/LeverExplainer.astro';
 import InkeleonFeature from '../components/InkeleonFeature.astro';
-import { useT } from '../i18n/utils';
+import { useT, href } from '../i18n/utils';
+import { txs } from '../lib/services-schema';
+import { quantumFirst } from '../lib/quantum';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const everything = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Los de Quantum + AI viven en su sección: aquí solo se enlazan (con su ancla de siempre, por los enlaces ya compartidos).
+const quantum = everything.filter((p) => p.data.quantum).sort(quantumFirst);
+const all = everything.filter((p) => !p.data.quantum);
 // Casos de estudio: los que tienen evidencia medida contra un baseline (plan 2026-12-13-portafolio-nivel-2).
 const cases = all.filter((p) => p.data.evidence);
 const rest = all.filter((p) => !p.data.evidence);
@@ -22,6 +27,11 @@ const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
   <div class="wrap page">
     <h1>{t('projects.title')}</h1>
     <p class="lead prose-ui">{t('projects.lead')}</p>
+
+    <nav class="qlink plate" aria-label={t('quantum.title')}>
+      <a class="qlink__all" href={href(lang, '/quantum-ai')}>{t('quantum.title')} <span aria-hidden="true">→</span></a>
+      <ul>{quantum.map((p) => <li id={p.id}><a href={`${href(lang, '/quantum-ai')}#${p.id}`}>{txs(p.data.title, lang)}</a></li>)}</ul>
+    </nav>
 
     <section class="block" aria-labelledby="cases-h">
       <div class="head">
@@ -78,6 +88,10 @@ const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
   .block { margin-top: var(--space-16); }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
   .head .hud { margin: 0; }
+  .qlink { margin-top: var(--space-8); padding: var(--space-3) var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-8); }
+  .qlink ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  .qlink a { display: inline-flex; align-items: center; min-height: 44px; }
+  .qlink__all { gap: var(--space-2); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; text-transform: uppercase; }
   .cases { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-8); }
   .list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-6); }
   @media (min-width: 768px) { .list { grid-template-columns: repeat(2, 1fr); } }
