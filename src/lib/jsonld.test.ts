@@ -11,7 +11,7 @@ const page = (kind: PageInfo['kind'], url = 'https://mrjalil.com/'): PageInfo =>
   name: 'Jalil Muñoz Robles (mrjalil) · Físico',
   description: 'Físico, científico de datos e ingeniero de ML/IA en Ciudad de México.',
   jobTitle: 'Físico, científico de datos e ingeniero de ML/IA',
-  personDescription: 'Físico de formación en Ciudad de México.',
+  personDescription: 'Físico en Ciudad de México.',
   image: 'https://mrjalil.com/og/v3/es.jpg',
 });
 
