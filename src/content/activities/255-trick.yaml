@@ -1,0 +1,23 @@
+order: 2
+folder: ai/02-the-255-trick
+question:
+  en: If a machine proves that code keeps its promise, is the code right?
+  es: Si una máquina demuestra que el código cumple su promesa, ¿el código está bien?
+  pt: Se uma máquina prova que o código cumpre sua promessa, o código está certo?
+  fr: Si une machine prouve que le code tient sa promesse, le code est-il juste ?
+  de: Wenn eine Maschine beweist, dass Code sein Versprechen hält, ist der Code dann richtig?
+summary:
+  en: A contract is a short promise about what the code returns. Here useless code keeps it every time, so the promise is what needs fixing.
+  es: Un contrato es una promesa corta sobre lo que devuelve el código. Aquí un código inútil la cumple siempre, así que lo que hay que corregir es la promesa.
+  pt: Um contrato é uma promessa curta sobre o que o código devolve. Aqui um código inútil a cumpre sempre, então o que precisa ser corrigido é a promessa.
+  fr: "Un contrat est une courte promesse sur ce que renvoie le code. Ici, un code inutile la tient à chaque fois : c’est donc la promesse qu’il faut corriger."
+  de: Ein Vertrag ist ein kurzes Versprechen darüber, was der Code zurückgibt. Hier hält nutzloser Code es jedes Mal ein, also muss das Versprechen korrigiert werden.
+ready: true
+name: The 255 trick
+minutes: 10–15
+task:
+  en: You write a contract that only the right answer can keep, then do it again for sorting a list.
+  es: Escribes un contrato que solo la respuesta correcta puede cumplir y luego otro para ordenar una lista.
+  pt: Você escreve um contrato que só a resposta certa pode cumprir e depois outro para ordenar uma lista.
+  fr: Vous écrivez un contrat que seule la bonne réponse peut tenir, puis un autre pour trier une liste.
+  de: Sie schreiben einen Vertrag, den nur die richtige Antwort erfüllen kann, und danach einen für das Sortieren einer Liste.
