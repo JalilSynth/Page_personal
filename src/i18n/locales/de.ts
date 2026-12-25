@@ -151,6 +151,7 @@ export const de: LocaleBundle = {
     "activities.title": "Übungen zu den Reels",
     "activities.lead": "Jedes Lern-Reel auf meinem Kanal bekommt eine eigene Übung: Die Kernidee wird in Code umgesetzt und auf die Probe gestellt.",
     "activities.series.quantum": "Quantencomputing",
+    "activities.series.ai": "KI und Programmierung",
     "activities.series.machine-learning": "Machine Learning",
     "activities.reel": "Reel",
     "activities.play": "Reel ansehen",

@@ -127,3 +127,4 @@
 - 2026-12-24 · contenido · «Físico» a secas en los 5 idiomas, metadatos, tarjetas y CV (antes «físico de formación»). Educación sigue con «título pendiente».
 - 2026-12-24 · inicio · Recorrido en video por el sitio entre la presentación y Quantum + AI, en los 5 idiomas; YouTube solo se carga al pulsar. Canal @JalilSynth enlazado junto al video y en el hero. El reproductor (`YouTubeBox.astro`) lo comparte con el video de Inkeleon. Ficha `docs/features/2026-12-24-recorrido-video.md`.
 - 2026-12-25 · actividades · Sección `/activities` (5 idiomas) con las actividades en código de los reels educativos; un YAML por actividad y nada enlazado hasta que su cuaderno exista. Enlace en el inicio y menú más compacto. Ficha `docs/features/2026-12-25-actividades.md`.
+- 2026-12-25 · actividades · «The 255 trick» (contratos y verificación) y serie «IA y programación».

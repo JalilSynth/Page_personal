@@ -152,6 +152,7 @@ export const fr: LocaleBundle = {
     "activities.title": "Activités des reels",
     "activities.lead": "Chaque reel éducatif de ma chaîne aura sa propre activité : vous reprenez l’idée centrale avec du code et vous la mettez à l’épreuve.",
     "activities.series.quantum": "Calcul quantique",
+    "activities.series.ai": "IA et programmation",
     "activities.series.machine-learning": "Machine Learning",
     "activities.reel": "Reel",
     "activities.play": "Voir le reel",
