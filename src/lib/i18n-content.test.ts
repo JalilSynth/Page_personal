@@ -1,5 +1,5 @@
 /**
- * Todo lo publicado tiene los 5 idiomas: servicios no borrador y todos los proyectos. Recorre el YAML
+ * Todo lo publicado tiene los 5 idiomas: servicios no borrador, todas las actividades y todos los proyectos. Recorre el YAML
  * y, en cada objeto de texto multilingüe (tiene `en` y `es`), exige `pt`, `fr` y `de` no vacíos y,
  * en listas, con el mismo número de elementos que el inglés.
  */
@@ -34,6 +34,13 @@ const load = (dir: string) =>
 describe('contenido traducido (pt, fr, de)', () => {
   for (const { file, data } of load('src/content/services').filter((x) => !x.data.draft)) {
     it(`servicio publicado ${file}`, () => {
+      const out: string[] = [];
+      missing(data, '', out);
+      expect(out).toEqual([]);
+    });
+  }
+  for (const { file, data } of load('src/content/activities')) {
+    it(`actividad ${file}`, () => {
       const out: string[] = [];
       missing(data, '', out);
       expect(out).toEqual([]);

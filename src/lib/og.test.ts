@@ -10,10 +10,10 @@ const featured = Object.fromEntries(LANGS.map((l) => [l, ['GridForecast', 'Senti
 const cards = ogCards(featured);
 
 describe('tarjetas OG: qué hay', () => {
-  it('inicio y 6 páginas en los 5 idiomas, más una por cada sitio de muestra', () => {
+  it('inicio y 7 páginas en los 5 idiomas, más una por cada sitio de muestra', () => {
     const keys = [...LANGS.flatMap((l) => [l, ...OG_PAGES.map((p) => `${l}/${p}`)]), ...samples.map((s) => ogSampleKey(s.slug))];
     expect(Object.keys(cards).sort()).toEqual(keys.sort());
-    expect(Object.keys(cards)).toHaveLength(LANGS.length * 7 + samples.length);
+    expect(Object.keys(cards)).toHaveLength(LANGS.length * 8 + samples.length);
   });
   it('el inicio conserva el texto alternativo de siempre (nombre · titular)', () => {
     for (const l of LANGS) expect(cards[l]!.alt).toBe(`Jalil Muñoz Robles · ${ui[l]['home.subtitle']}`);
@@ -43,6 +43,7 @@ describe('ogKey', () => {
     ['en', '/about', 'en/about'],
     ['de', '/de/projects/', 'de/projects'],
     ['es', '/es/quantum-ai/', 'es/quantum-ai'],
+    ['fr', '/fr/activities/', 'fr/activities'],
     ['pt', '/pt/services/forecasting', 'pt/services'],
     ['es', '/es/contact', 'es/contact'],
     ['es', '/es/muestras', 'es/samples'],

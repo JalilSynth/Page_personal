@@ -28,6 +28,7 @@ Jalil Muñoz Robles: físico (UAEMex, materias concluidas, título pendiente) e 
 | Sobre mí | Formación, experiencia (AML / riesgo financiero, Snowflake, PySpark, Azure ML), idiomas (español, inglés C1, alemán B1), CV descargable |
 | Proyectos | Tarjetas con problema, stack, resultado y enlaces a repo y demo |
 | **Quantum + AI** | Seguridad post-cuántica y QML: pregunta, cifra, límites, gráfica y repo por proyecto |
+| **Actividades** | `/activities`: actividades en código de los reels educativos (`jalilsynth-lab`). Receta: `docs/features/2026-12-25-actividades.md` |
 | **GridForecast** | Sección propia (ver abajo) |
 | Publicaciones | El sistema de posts de Ciencia que Fluye, adaptado (ver abajo) |
 | Juegos | Minijuegos en el navegador (ver abajo) |

@@ -1,0 +1,23 @@
+order: 1
+folder: machine-learning/01-linear-regression
+question:
+  en: If four datasets give the same line, do they tell the same story?
+  es: Si cuatro conjuntos de datos dan la misma recta, ¿cuentan la misma historia?
+  pt: Se quatro conjuntos de dados dão a mesma reta, eles contam a mesma história?
+  fr: Si quatre jeux de données donnent la même droite, racontent-ils la même histoire ?
+  de: Wenn vier Datensätze dieselbe Gerade ergeben, erzählen sie dann dieselbe Geschichte?
+summary:
+  en: Linear regression draws the straight line that stays as close as possible to your points. Here you find out when that line can be trusted.
+  es: La regresión lineal traza la recta que queda lo más cerca posible de tus puntos. Aquí descubres cuándo se puede confiar en ella.
+  pt: A regressão linear traça a reta que fica o mais perto possível dos seus pontos. Aqui você descobre quando dá para confiar nela.
+  fr: La régression linéaire trace la droite qui passe au plus près de vos points. Ici, vous découvrez quand on peut s’y fier.
+  de: Die lineare Regression zieht die Gerade, die den Punkten so nahe wie möglich kommt. Hier finden Sie heraus, wann man ihr trauen kann.
+ready: true
+name: Four datasets, one line
+minutes: 10–15
+task:
+  en: You write the line fit yourself, then look for the point that tilts it.
+  es: Escribes tú el ajuste de la recta y luego buscas el punto que la inclina.
+  pt: Você mesmo escreve o ajuste da reta e depois procura o ponto que a inclina.
+  fr: Vous écrivez vous-même l’ajustement de la droite, puis vous cherchez le point qui la fait pencher.
+  de: Sie schreiben die Anpassung der Geraden selbst und suchen dann den Punkt, der sie kippt.

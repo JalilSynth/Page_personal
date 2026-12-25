@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { serviceSchema, bilingual as t } from './lib/services-schema';
 import { QUANTUM_GROUPS } from './lib/quantum';
+import { ACTIVITY_FOLDER } from './lib/activities';
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/projects' }),
@@ -77,4 +78,28 @@ const services = defineCollection({
   schema: serviceSchema,
 });
 
-export const collections = { projects, services };
+/**
+ * Actividades de los reels (/activities): un YAML por actividad. El repositorio de este sitio es público:
+ * `reel` se llena solo cuando el video ya es público; antes, la actividad sale sin mencionarlo. Receta en docs/features/2026-12-25-actividades.md.
+ */
+const activities = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/activities' }),
+  schema: ({ image }) => z.object({
+    order: z.number().int(),
+    /** Carpeta en jalilsynth-lab (serie/NN-nombre): de aquí salen la serie y los enlaces. */
+    folder: z.string().regex(ACTIVITY_FOLDER),
+    reel: z.object({ youtube: z.string().regex(/^[\w-]{11}$/), title: z.string(), cover: image() }).optional(),
+    /** La pregunta que se responde, y de qué trata. */
+    question: t,
+    summary: t,
+    /** true solo cuando activity.ipynb y solution.ipynb ya abren desde main. */
+    ready: z.boolean().default(false),
+    /** Nombre de la actividad (en inglés, como el cuaderno), qué se hace en ella y minutos que toma («10–15»). */
+    name: z.string().optional(),
+    task: t.optional(),
+    minutes: z.string().optional(),
+  }).refine((a) => a.ready || a.reel, 'sin reel publicado ni cuaderno no hay nada que mostrar')
+    .refine((a) => !a.ready || (a.name && a.task && a.minutes), 'una actividad lista lleva name, task y minutes'),
+});
+
+export const collections = { projects, services, activities };
