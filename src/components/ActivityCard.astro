@@ -1,0 +1,58 @@
+---
+/**
+ * Una actividad y su reel. Sin `reel` (video aún sin publicar) la tarjeta no lo menciona. Sin `ready` se ve el reel y el aviso de que la actividad está en preparación, sin enlaces;
+ * con `ready`, el cuaderno, la solución y el código, que salen de `folder` (src/lib/activities.ts).
+ */
+import type { CollectionEntry } from 'astro:content';
+import Button3D from './Button3D.astro';
+import YouTubeBox from './YouTubeBox.astro';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { activityLinks } from '../lib/activities';
+import { tx } from '../lib/services-schema';
+interface Props { a: CollectionEntry<'activities'>; lang: Lang }
+const { a, lang } = Astro.props;
+const d = a.data;
+const t = useT(lang);
+const url = activityLinks(d.folder);
+---
+<article class:list={['act plate', { 'act--plain': !d.reel }]} id={a.id}>
+  {d.reel && <div class="act__reel">
+    <YouTubeBox lang={lang} id={d.reel.youtube} cover={d.reel.cover} play={t('activities.play')} title={d.reel.title} sizes="270px" vertical />
+  </div>}
+  <div class="act__text">
+    <h3>{tx(d.question, lang)}</h3>
+    {d.reel && <p class="act__title">{t('activities.reel')}: <cite lang="en">{d.reel.title}</cite></p>}
+    <p>{tx(d.summary, lang)}</p>
+    {d.ready ? (
+      <div class="act__do">
+        <h4 lang="en">{d.name}</h4>
+        <p>{tx(d.task!, lang)}</p>
+        <p class="act__time">{t('activities.minutes').replace('{n}', d.minutes!)}</p>
+        <Button3D href={url.notebook}>{t('activities.open')}</Button3D>
+        <p class="act__links">
+          <a href={url.solution} rel="noopener" aria-label={`${t('activities.solution')}: ${d.name}`}>{t('activities.solution')} <span aria-hidden="true">↗</span></a>
+          <a href={url.code} rel="noopener" aria-label={`${t('activities.code')}: ${d.name}`}>{t('activities.code')} <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    ) : <p class="act__soon">{t('activities.soon')}</p>}
+  </div>
+</article>
+<style>
+  .act { display: grid; gap: var(--space-6); padding: var(--space-6); scroll-margin-top: 6rem; }
+  .act__reel { width: min(100%, 270px); }
+  .act__text { display: flex; flex-direction: column; gap: var(--space-4); max-width: var(--measure); }
+  .act__text p { margin: 0; }
+  h3 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.15; text-wrap: balance; }
+  .act__title, .act__time { color: var(--color-text-2); }
+  .act__title cite { font-style: normal; color: var(--color-accent); }
+  .act__do { display: grid; justify-items: start; gap: var(--space-3); margin-top: var(--space-2); padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+  h4 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; }
+  .act__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  .act__links a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+  .act__text .act__soon { padding: var(--space-3) var(--space-4); background: var(--color-surface-2); color: var(--color-text); }
+  @media (min-width: 700px) {
+    .act { padding: var(--space-8); }
+    .act:not(.act--plain) { grid-template-columns: 270px minmax(0, 1fr); gap: var(--space-12); align-items: center; }
+  }
+</style>

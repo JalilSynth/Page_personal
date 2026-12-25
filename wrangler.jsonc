@@ -22,7 +22,7 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/", "/es", "/es/*", "/pt", "/pt/*", "/fr", "/fr/*", "/de", "/de/*",
-      "/about*", "/contact*", "/credits*", "/demos*", "/now*", "/projects*", "/quantum-ai*", "/samples*", "/services*",
+      "/about*", "/activities*", "/contact*", "/credits*", "/demos*", "/now*", "/projects*", "/quantum-ai*", "/samples*", "/services*",
       "/muestras*", "/api/*", "/cv/*", "/*.txt", "/*.xml",
       "!/samples/*.webp", "!/samples/*.avif", "!/samples/*.jpg", "!/samples/*.png", "!/samples/*.svg", "!/samples/*.glb",
       "!/es/*.webp", "!/es/*.svg"

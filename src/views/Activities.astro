@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ActivityCard from '../components/ActivityCard.astro';
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { ACTIVITY_SERIES, LAB_REPO, activitySeries } from '../lib/activities';
+import { pageDescription } from '../lib/meta';
+import { YOUTUBE_ORIGIN } from '../lib/youtube';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+Astro.csp?.insertDirective(`frame-src ${YOUTUBE_ORIGIN}`); // los reels (YouTubeBox)
+const all = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
+const series = ACTIVITY_SERIES.map((id) => ({ id, items: all.filter((a) => activitySeries(a.data.folder) === id) })).filter((s) => s.items.length);
+const steps = t('activities.steps');
+const bodies = t('activities.stepsBody');
+---
+<Base lang={lang} title={t('activities.title')} description={pageDescription(lang, 'activities')}>
+  <div class="wrap page">
+    <h1>{t('activities.title')}</h1>
+    <p class="lead prose-ui">{t('activities.lead')}</p>
+    {series.map((s) => (
+      <section aria-labelledby={`s-${s.id}`} data-series={s.id}>
+        <h2 id={`s-${s.id}`}>{t(`activities.series.${s.id}`)}</h2>
+        <ul class="list">{s.items.map((a) => <li><ActivityCard a={a} lang={lang} /></li>)}</ul>
+      </section>
+    ))}
+    <section aria-labelledby="how">
+      <h2 id="how">{t('activities.how')}</h2>
+      <p class="prose-ui">{t('activities.howLead')}</p>
+      <ol class="steps">
+        {steps.map((s, i) => <li><h3>{s}</h3><p>{bodies[i]}</p></li>)}
+      </ol>
+      {/* El repositorio se enlaza cuando ya hay algo que abrir en él. */}
+      {all.some((a) => a.data.ready) && <p><a class="repo" href={LAB_REPO} rel="noopener">{t('activities.repo')} <span aria-hidden="true">↗</span></a></p>}
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-top: var(--space-16); }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text); }
+  section { margin-top: var(--space-16); }
+  section h2 { margin-bottom: var(--space-6); }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); }
+  .steps { counter-reset: step; list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; gap: var(--space-6) var(--space-8); }
+  .steps li { counter-increment: step; padding-top: var(--space-4); border-top: 1px solid var(--color-line-strong); }
+  .steps h3 { font-size: 1.375rem; }
+  .steps h3::before { content: counter(step) '. '; color: var(--color-accent); }
+  .steps p { margin: var(--space-2) 0 0; color: var(--color-text-2); }
+  .repo { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; margin-top: var(--space-6); }
+  @media (min-width: 600px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

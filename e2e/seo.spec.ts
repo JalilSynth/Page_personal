@@ -73,6 +73,7 @@ for (const lang of LANGS) {
     const pages: [string, string][] = [
       ['/about', 'about'],
       ['/quantum-ai', 'quantum-ai'],
+      ['/activities', 'activities'],
       ['/projects', 'projects'],
       ['/services', 'services'],
       ['/services/forecasting', 'services'],
@@ -90,7 +91,7 @@ for (const lang of LANGS) {
       if (!seen.has(img!)) expect(await jpgSize(request, img!)).toEqual([1200, 630]);
       seen.add(img!);
     }
-    expect(seen.size).toBe(6);
+    expect(seen.size).toBe(7);
   });
 }
 

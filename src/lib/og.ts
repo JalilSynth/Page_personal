@@ -23,7 +23,7 @@ export interface OgCard {
 }
 
 /** Páginas con tarjeta propia en los 5 idiomas. El inicio usa la clave del idioma (`en`, `es`…). */
-export const OG_PAGES = ['about', 'quantum-ai', 'projects', 'services', 'contact', 'samples'] as const;
+export const OG_PAGES = ['about', 'quantum-ai', 'activities', 'projects', 'services', 'contact', 'samples'] as const;
 export type OgPage = (typeof OG_PAGES)[number];
 
 const NAME = 'Jalil Muñoz Robles';
@@ -48,7 +48,7 @@ export const ogSampleKey = (slug: SampleSlug): string => `es/samples/${slug}`;
  */
 export function ogKey(lang: Lang, pathname: string): string {
   const p = stripLang(pathname).replace(/\/+$/, '') || '/';
-  if (p === '/about' || p === '/quantum-ai' || p === '/projects' || p === '/contact') return `${lang}${p}`;
+  if (p === '/about' || p === '/quantum-ai' || p === '/activities' || p === '/projects' || p === '/contact') return `${lang}${p}`;
   if (p === '/services' || p.startsWith('/services/')) return `${lang}/services`;
   if (p === '/samples' || (lang === 'es' && p === '/muestras')) return `${lang}/samples`;
   return lang;
@@ -69,6 +69,7 @@ export function ogCards(featured: Record<Lang, string[]>): Record<string, OgCard
     cards[lang] = { eyebrow: 'mrjalil', title: NAME_LINES, subtitle: t['home.subtitle'], footer: 'mrjalil.com', alt: `${NAME} · ${t['home.subtitle']}` };
     cards[`${lang}/about`] = { eyebrow: t['nav.about'], title: NAME_LINES, subtitle: t['about.roles'], footer: url('/about'), alt: `${t['nav.about']} · ${NAME} · ${t['about.roles']}` };
     cards[`${lang}/quantum-ai`] = { eyebrow: NAME, title: t['quantum.title'], subtitle: t['quantum.lead'], footer: url('/quantum-ai'), alt: `${t['quantum.title']} · ${NAME}: ${t['quantum.lead']}` };
+    cards[`${lang}/activities`] = { eyebrow: NAME, title: t['activities.title'], subtitle: t['activities.lead'], footer: url('/activities'), alt: `${t['activities.title']} · ${NAME}: ${t['activities.lead']}` };
     const list = featured[lang].join(' · ');
     cards[`${lang}/projects`] = { eyebrow: NAME, title: t['nav.projects'], subtitle: list, footer: url('/projects'), alt: `${t['nav.projects']} · ${NAME}: ${list}` };
     const divs = `${t['services.div.data-ai']} · ${t['services.div.web']}`;

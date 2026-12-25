@@ -9,6 +9,7 @@ export const PAGE_LEADS = {
   about: 'about.lead',
   projects: 'projects.lead',
   quantum: 'quantum.lead',
+  activities: 'activities.lead',
   now: 'now.lead',
   contact: 'contact.lead',
 } as const;

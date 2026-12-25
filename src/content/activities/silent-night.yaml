@@ -1,0 +1,19 @@
+# Receta para sumar o abrir una actividad: docs/features/2026-12-25-actividades.md
+order: 1
+folder: quantum/01-silent-night
+reel:
+  youtube: QMOfRNCFWJQ
+  title: Quantum computers need a silent night
+  cover: ../../assets/activities/silent-night.jpg
+question:
+  en: Why does a quantum computer need silence?
+  es: ¿Por qué una computadora cuántica necesita silencio?
+  pt: Por que um computador quântico precisa de silêncio?
+  fr: Pourquoi un ordinateur quantique a-t-il besoin de silence ?
+  de: Warum braucht ein Quantencomputer Stille?
+summary:
+  en: Heat and radiation can make a qubit lose its state. The reel goes 350 feet underground, to a lab where the rock blocks much of the cosmic radiation.
+  es: El calor y la radiación pueden hacer que un qubit pierda su estado. El reel baja a 107 metros bajo tierra, a un laboratorio donde la roca frena buena parte de la radiación cósmica.
+  pt: O calor e a radiação podem fazer um qubit perder seu estado. O reel desce a 107 metros de profundidade, até um laboratório onde a rocha barra boa parte da radiação cósmica.
+  fr: La chaleur et le rayonnement peuvent faire perdre son état à un qubit. Le reel descend à 107 mètres sous terre, dans un laboratoire où la roche arrête une bonne partie du rayonnement cosmique.
+  de: Wärme und Strahlung können den Zustand eines Qubits zerstören. Das Reel führt 107 Meter unter die Erde, in ein Labor, in dem das Gestein einen großen Teil der kosmischen Strahlung abhält.
