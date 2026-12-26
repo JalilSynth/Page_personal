@@ -8,7 +8,7 @@ import { pythonYears } from '../../lib/experience';
 
 export const fr: LocaleBundle = {
   "ui": {
-    "meta.title": "Jalil Muñoz · Physicien et ingénieur IA | Quantum Machine Learning et sécurité post-quantique",
+    "meta.title": "Jalil Muñoz Robles · Physicien et ingénieur IA | Quantum Machine Learning et sécurité post-quantique",
     "meta.role": "Physicien et ingénieur IA",
     "meta.description": "Jalil Muñoz Robles (mrjalil), physicien et ingénieur IA à Mexico. Modèles quantiques mesurés face à des alternatives classiques et outils pour migrer vers la cryptographie post-quantique.",
     "nav.label": "Principale",
@@ -24,7 +24,7 @@ export const fr: LocaleBundle = {
     "nav.skip": "Aller au contenu",
     "lang.label": "Langue",
     "home.subtitle": "Physicien et ingénieur IA | Quantum Machine Learning et sécurité post-quantique",
-    "home.title": "Jalil Muñoz",
+    "home.title": "Jalil Muñoz Robles",
     "home.lead": `Je suis physicien et ingénieur IA, avec ${pythonYears} ans de Python. Je construis et j’évalue des modèles quantiques, ainsi que des outils pour migrer vers la cryptographie post-quantique. Je compare tout à des alternatives classiques et je publie le code, les résultats et leurs limites.`,
     "home.cta.quantum": "Voir Quantum + AI",
     "home.tour": "Le site en 3:41",

@@ -283,6 +283,9 @@ const labels = {
   .hero.is-frozen .hero__hud .live { display: none; }
   .hero__hud b { font-variant-numeric: tabular-nums; }
   .hero__inner { grid-area: 1 / 1; position: relative; align-self: end; margin-bottom: var(--space-6); display: grid; gap: var(--space-6); padding-block: var(--space-16) var(--space-8); }
+  /* Nombre completo en una sola línea: a 66 px cabe en la placa (542 px útiles) y en móvil se ajusta al ancho
+     (el nombre mide ~8 veces su tamaño de letra; 98 px = márgenes de .wrap + relleno y borde de la placa). */
+  .hero__plate h1 { font-size: min(var(--text-h1), 4.125rem, (100vw - 98px) / 8.2); }
   .hero__plate { max-width: 40rem; padding: var(--space-8) var(--space-6); background: var(--color-surface); }
   .subtitle { margin-top: var(--space-3); font-family: var(--font-sans); font-size: var(--text-lead); font-weight: 600; color: var(--color-accent); }
   /* Panel de vidrio sobre la escena: lo que pasa detrás (el Sol, un planeta) se ve
