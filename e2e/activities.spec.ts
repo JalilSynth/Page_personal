@@ -16,7 +16,8 @@ for (const lang of LANGS) {
     for (const s of await page.locator('[data-series]').all()) expect(await s.locator('.act').count()).toBeGreaterThan(0);
     for (const card of await page.locator('.act').all()) {
       const soon = await card.locator('.act__soon').count();
-      await expect(card.locator('a[href*="jalilsynth-lab"]')).toHaveCount(soon ? 0 : 3);
+      const build = await card.locator('a[href*="/BUILD"]').count();
+      await expect(card.locator('a[href*="jalilsynth-lab"]')).toHaveCount(soon ? 0 : 3 + build);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 

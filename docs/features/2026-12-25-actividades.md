@@ -26,6 +26,10 @@ task: { en: …, es: …, pt: …, fr: …, de: … }   # qué se hace, en una f
 ```
 Una serie nueva se agrega en `ACTIVITY_SERIES` (`src/lib/activities.ts`) y en `activities.series.*` de `src/i18n/`.
 
+## Actividad que también se construye
+`image` (vertical 4:5, en `src/assets/activities/`, con `alt` en los 5 idiomas) se muestra cuando no hay reel. `build: true` enlaza `BUILD.md`,
+o `BUILD.es.md` en la página en español: los dos deben existir en la carpeta. La serie «Robótica» va primero, por decisión de Jalil (robot con orugas).
+
 ## Archivos
 - `src/views/Activities.astro`, `src/components/ActivityCard.astro`, `src/lib/activities.ts`, `src/content.config.ts`
 - `src/components/TourVideo.astro` (enlace en el inicio), `src/components/YouTubeBox.astro` (`vertical`, 9:16), `src/components/Header.astro` (menú más compacto: con 9 entradas el selector de idioma se caía de renglón)

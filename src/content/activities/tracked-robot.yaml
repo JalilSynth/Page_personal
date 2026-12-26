@@ -1,0 +1,32 @@
+order: 1
+folder: robotics/01-tracked-robot
+image:
+  src: ../../assets/activities/tracked-robot.jpg
+  alt:
+    en: Computer render of a small green robot on black tracks, with a smiling face and one arm raised.
+    es: Imagen por computadora de un pequeño robot verde con orugas negras, cara sonriente y un brazo levantado.
+    pt: Imagem de computador de um pequeno robô verde com esteiras pretas, rosto sorridente e um braço levantado.
+    fr: Image de synthèse d’un petit robot vert à chenilles noires, au visage souriant et un bras levé.
+    de: Computerbild eines kleinen grünen Roboters auf schwarzen Ketten, mit lächelndem Gesicht und einem erhobenen Arm.
+question:
+  en: Why does a robot on tracks sink less than the same robot on wheels?
+  es: ¿Por qué un robot con orugas se hunde menos que el mismo robot con ruedas?
+  pt: Por que um robô com esteiras afunda menos que o mesmo robô com rodas?
+  fr: Pourquoi un robot à chenilles s’enfonce-t-il moins que le même robot à roues ?
+  de: Warum sinkt ein Roboter auf Ketten weniger ein als derselbe Roboter auf Rädern?
+summary:
+  en: Tracks spread the same weight over more ground. This robot has real ones, runs on a rubber band with no motors, and its hollow face seems to follow you. You can print it at home; the design hasn’t been tested in plastic yet.
+  es: Las orugas reparten el mismo peso en más suelo. Este robot tiene orugas de verdad, se mueve con una liga, sin motores, y su cara hundida parece seguirte. Lo puedes imprimir en casa; el diseño aún no se ha probado en plástico.
+  pt: As esteiras distribuem o mesmo peso por mais chão. Este robô tem esteiras de verdade, anda com um elástico, sem motores, e seu rosto côncavo parece seguir você. Dá para imprimir em casa; o projeto ainda não foi testado em plástico.
+  fr: "Les chenilles répartissent le même poids sur plus de sol. Ce robot en a de vraies, avance grâce à un élastique, sans moteur, et son visage en creux semble vous suivre. Vous pouvez l’imprimer chez vous ; le modèle n’a pas encore été testé en plastique."
+  de: Ketten verteilen dasselbe Gewicht auf mehr Boden. Dieser Roboter hat echte Ketten, fährt mit einem Gummiband statt mit Motoren, und sein nach innen gewölbtes Gesicht scheint Ihnen zu folgen. Sie können ihn zu Hause drucken; aus Kunststoff wurde er noch nicht getestet.
+ready: true
+build: true
+name: Tracks or wheels
+minutes: 10–15
+task:
+  en: You calculate how deep each one sinks, then you measure it with a tray of sand.
+  es: Calculas cuánto se hunde cada uno y luego lo mides con una charola de arena.
+  pt: Você calcula quanto cada um afunda e depois mede com uma bandeja de areia.
+  fr: Vous calculez de combien chacun s’enfonce, puis vous le mesurez avec un bac de sable.
+  de: Sie berechnen, wie tief jeder einsinkt, und messen es dann mit einer Schale Sand nach.

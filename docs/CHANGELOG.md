@@ -129,3 +129,4 @@
 - 2026-12-25 · actividades · Sección `/activities` (5 idiomas) con las actividades en código de los reels educativos; un YAML por actividad y nada enlazado hasta que su cuaderno exista. Enlace en el inicio y menú más compacto. Ficha `docs/features/2026-12-25-actividades.md`.
 - 2026-12-25 · actividades · «The 255 trick» (contratos y verificación) y serie «IA y programación».
 - 2026-12-25 · contenido · Nombre completo «Jalil Muñoz Robles» en el titular del inicio, el título de la pestaña y el encabezado, en los 5 idiomas (antes «Jalil Muñoz» y «J. Muñoz Robles»). El titular se ajusta para caber en una línea desde 320 px.
+- 2026-12-26 · actividades · «Tracks or wheels» (robot con orugas para imprimir) como primera actividad y serie «Robótica»; las tarjetas aceptan imagen y enlace a las piezas y los pasos.

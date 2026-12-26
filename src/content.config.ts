@@ -89,6 +89,10 @@ const activities = defineCollection({
     /** Carpeta en jalilsynth-lab (serie/NN-nombre): de aquí salen la serie y los enlaces. */
     folder: z.string().regex(ACTIVITY_FOLDER),
     reel: z.object({ youtube: z.string().regex(/^[\w-]{11}$/), title: z.string(), cover: image() }).optional(),
+    /** Imagen vertical de lo que se construye, cuando no hay reel. */
+    image: z.object({ src: image(), alt: t }).optional(),
+    /** true si la carpeta trae BUILD.md y BUILD.es.md: piezas y pasos para armarlo. */
+    build: z.boolean().default(false),
     /** La pregunta que se responde, y de qué trata. */
     question: t,
     summary: t,

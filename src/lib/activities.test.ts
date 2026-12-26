@@ -8,6 +8,8 @@ describe('actividades de los reels', () => {
       notebook: 'https://colab.research.google.com/github/JalilSynth/jalilsynth-lab/blob/main/quantum/01-silent-night/activity.ipynb',
       solution: 'https://colab.research.google.com/github/JalilSynth/jalilsynth-lab/blob/main/quantum/01-silent-night/solution.ipynb',
       code: 'https://github.com/JalilSynth/jalilsynth-lab/tree/main/quantum/01-silent-night',
+      build: 'https://github.com/JalilSynth/jalilsynth-lab/blob/main/quantum/01-silent-night/BUILD.md',
+      buildEs: 'https://github.com/JalilSynth/jalilsynth-lab/blob/main/quantum/01-silent-night/BUILD.es.md',
     });
   });
   it('solo acepta serie/NN-nombre', () => {

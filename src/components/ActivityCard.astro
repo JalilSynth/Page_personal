@@ -1,9 +1,11 @@
 ---
 /**
- * Una actividad y su reel. Sin `reel` (video aún sin publicar) la tarjeta no lo menciona. Sin `ready` se ve el reel y el aviso de que la actividad está en preparación, sin enlaces;
- * con `ready`, el cuaderno, la solución y el código, que salen de `folder` (src/lib/activities.ts).
+ * Una actividad y su reel. Sin `reel` (video aún sin publicar) la tarjeta no lo menciona. Sin `ready` se ve el reel y el aviso de que la actividad está en preparación, sin enlaces.
+ * Sin `reel` pero con `image` se ve lo que se construye; `build` agrega el enlace a las piezas y los pasos.
+ * Con `ready`, el cuaderno, la solución y el código, que salen de `folder` (src/lib/activities.ts).
  */
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Button3D from './Button3D.astro';
 import YouTubeBox from './YouTubeBox.astro';
 import { useT } from '../i18n/utils';
@@ -16,9 +18,12 @@ const d = a.data;
 const t = useT(lang);
 const url = activityLinks(d.folder);
 ---
-<article class:list={['act plate', { 'act--plain': !d.reel }]} id={a.id}>
+<article class:list={['act plate', { 'act--plain': !d.reel && !d.image }]} id={a.id}>
   {d.reel && <div class="act__reel">
     <YouTubeBox lang={lang} id={d.reel.youtube} cover={d.reel.cover} play={t('activities.play')} title={d.reel.title} sizes="270px" vertical />
+  </div>}
+  {!d.reel && d.image && <div class="act__reel">
+    <Image src={d.image.src} alt={tx(d.image.alt, lang)} widths={[270, 540]} sizes="270px" />
   </div>}
   <div class="act__text">
     <h3>{tx(d.question, lang)}</h3>
@@ -31,6 +36,7 @@ const url = activityLinks(d.folder);
         <p class="act__time">{t('activities.minutes').replace('{n}', d.minutes!)}</p>
         <Button3D href={url.notebook}>{t('activities.open')}</Button3D>
         <p class="act__links">
+          {d.build && <a href={lang === 'es' ? url.buildEs : url.build} hreflang={lang === 'es' ? 'es' : 'en'} rel="noopener">{t('activities.build')} <span aria-hidden="true">↗</span></a>}
           <a href={url.solution} rel="noopener" aria-label={`${t('activities.solution')}: ${d.name}`}>{t('activities.solution')} <span aria-hidden="true">↗</span></a>
           <a href={url.code} rel="noopener" aria-label={`${t('activities.code')}: ${d.name}`}>{t('activities.code')} <span aria-hidden="true">↗</span></a>
         </p>

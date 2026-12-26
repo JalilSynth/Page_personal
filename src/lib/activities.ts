@@ -1,6 +1,6 @@
 /** Actividades de los reels: series, en el orden de la página, y enlaces al repositorio con el código. */
 export const LAB_REPO = 'https://github.com/JalilSynth/jalilsynth-lab';
-export const ACTIVITY_SERIES = ['machine-learning', 'ai', 'quantum'] as const;
+export const ACTIVITY_SERIES = ['robotics', 'machine-learning', 'ai', 'quantum'] as const;
 export type ActivitySeries = (typeof ACTIVITY_SERIES)[number];
 
 /** Carpeta de una actividad en el repositorio: serie/NN-nombre. */
@@ -15,4 +15,6 @@ export const activityLinks = (folder: string) => ({
   notebook: `${COLAB}/blob/main/${folder}/activity.ipynb`,
   solution: `${COLAB}/blob/main/${folder}/solution.ipynb`,
   code: `${LAB_REPO}/tree/main/${folder}`,
+  build: `${LAB_REPO}/blob/main/${folder}/BUILD.md`,
+  buildEs: `${LAB_REPO}/blob/main/${folder}/BUILD.es.md`,
 });
