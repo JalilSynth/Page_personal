@@ -50,6 +50,29 @@ for (const lang of LANGS) {
   });
 }
 
+test('nombre completo: en el encabezado y en una sola línea en la placa, de 320 px a escritorio', async ({ page, isMobile }) => {
+  test.setTimeout(120_000); // 4 anchos × 5 idiomas
+  for (const width of isMobile ? [320, 360, 390, 412] : [768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const lang of LANGS) {
+      await page.goto(`${pre(lang)}/`);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('header .brand')).toHaveText('Jalil Muñoz Robles');
+      const h1 = page.locator('.hero__plate h1');
+      await expect(h1).toHaveText('Jalil Muñoz Robles');
+      const lines = await h1.evaluate((el) => {
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        return new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size;
+      });
+      expect(lines, `${lang} a ${width} px`).toBe(1);
+      const brand = await page.locator('header .brand span').last().evaluate((el) => el.getClientRects().length);
+      expect(brand, `encabezado, ${lang} a ${width} px`).toBe(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
 test('escritorio: la disponibilidad también se ve sin scroll (inglés)', async ({ page, isMobile }) => {
   test.skip(isMobile, 'en móvil van primero los botones');
   await page.goto('/');

@@ -12,7 +12,7 @@ export const LANGS = Object.keys(languages) as Lang[];
 export const EXTRA_LANGS = ['pt', 'fr', 'de'] as const satisfies readonly Lang[];
 
 const en = {
-    'meta.title': "Jalil Muñoz · Physicist & AI Engineer | Quantum Machine Learning & Post-Quantum Security",
+    'meta.title': "Jalil Muñoz Robles · Physicist & AI Engineer | Quantum Machine Learning & Post-Quantum Security",
     'meta.role': "Physicist & AI Engineer",
     'meta.description': "Jalil Muñoz Robles (mrjalil), physicist and AI engineer in Mexico City. Quantum models measured against classical baselines, and tools for migrating to post-quantum cryptography.",
     'nav.label': 'Main',
@@ -29,7 +29,7 @@ const en = {
     'lang.label': 'Language',
 
     'home.subtitle': "Physicist & AI Engineer | Quantum Machine Learning & Post-Quantum Security",
-    'home.title': "Jalil Muñoz",
+    'home.title': "Jalil Muñoz Robles",
     'home.lead': `I’m a physicist and AI engineer, with ${pythonYears} years of Python. I build and evaluate quantum models, and tools for migrating to post-quantum cryptography. I compare everything against classical baselines and publish the code, the results and their limits.`,
     'home.cta.quantum': "See Quantum + AI",
     'home.tour': "The site in 3:41",
@@ -297,7 +297,7 @@ export type UIKey = keyof typeof en;
 export type UIDict = { readonly [K in UIKey]: (typeof en)[K] extends readonly string[] ? readonly string[] : string };
 
 const es: UIDict = {
-    'meta.title': "Jalil Muñoz · Físico e ingeniero de IA | Quantum Machine Learning y seguridad post-cuántica",
+    'meta.title': "Jalil Muñoz Robles · Físico e ingeniero de IA | Quantum Machine Learning y seguridad post-cuántica",
     'meta.role': "Físico e ingeniero de IA",
     'meta.description': "Jalil Muñoz Robles (mrjalil), físico e ingeniero de IA en Ciudad de México. Modelos cuánticos medidos contra alternativas clásicas y herramientas para migrar a criptografía post-cuántica.",
     'nav.label': 'Principal',
@@ -314,7 +314,7 @@ const es: UIDict = {
     'lang.label': 'Idioma',
 
     'home.subtitle': "Físico e ingeniero de IA | Quantum Machine Learning y seguridad post-cuántica",
-    'home.title': "Jalil Muñoz",
+    'home.title': "Jalil Muñoz Robles",
     'home.lead': `Soy físico e ingeniero de IA, con ${pythonYears} años de Python. Construyo y evalúo modelos cuánticos, y herramientas para migrar a criptografía post-cuántica. Comparo todo contra alternativas clásicas y publico el código, los resultados y sus límites.`,
     'home.cta.quantum': "Ver Quantum + AI",
     'home.tour': "El sitio en 3:41",

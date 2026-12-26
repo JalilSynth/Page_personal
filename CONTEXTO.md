@@ -7,6 +7,7 @@ Jalil Muñoz Robles: físico (UAEMex, materias concluidas, título pendiente) e 
 
 ## Cómo se presenta (2026-12-24)
 
+- **Nombre:** siempre «Jalil Muñoz Robles», completo, en titular, encabezado y títulos (Jalil, 2026-12-25).
 - **Titular:** «Físico e ingeniero de IA | Quantum Machine Learning y seguridad post-cuántica» / «Physicist & AI Engineer | Quantum Machine Learning & Post-Quantum Security».
 - **Orden del inicio:** titular y bio, Quantum + AI, ingeniería de IA, ciencia de datos y riesgo.
 - **Quantum + AI** (`/quantum-ai`): primero seguridad post-cuántica, luego QML. Para sumar un proyecto: `docs/features/2026-12-24-quantum-ai.md`.
