@@ -1,0 +1,62 @@
+order: 3
+featured: false
+status: completed
+kind: ml
+title: iqp-spoof-audit
+tagline:
+  en: "Copies trained quantum generative circuits with a classical sampler and checks, with exact metrics, whether the quantum model keeps any edge."
+  es: "Copia circuitos cuánticos generativos ya entrenados con un generador clásico y revisa, con métricas exactas, si el modelo cuántico conserva alguna ventaja."
+  pt: "Copia circuitos quânticos generativos já treinados com um gerador clássico e verifica, com métricas exatas, se o modelo quântico conserva alguma vantagem."
+  fr: "Copie des circuits quantiques génératifs entraînés avec un générateur classique et vérifie, avec des mesures exactes, si le modèle quantique garde un avantage."
+  de: "Kopiert trainierte generative Quantenschaltkreise mit einem klassischen Generator und prüft mit exakten Metriken, ob das Quantenmodell einen Vorteil behält."
+results:
+  en: "At 16 qubits, the classical copy found almost as many new valid strings as the circuit (0.685 against 0.697), and a small classical network found more (0.852). On circuits with random angles the same copy did fail, 0.595 against 0.845."
+  es: "Con 16 qubits, la copia clásica encontró casi tantas cadenas válidas nuevas como el circuito (0.685 contra 0.697), y una red clásica pequeña encontró más (0.852). En circuitos con ángulos al azar la misma copia sí falló, 0.595 contra 0.845."
+  pt: "Com 16 qubits, a cópia clássica encontrou quase tantas cadeias válidas novas quanto o circuito (0,685 contra 0,697), e uma pequena rede clássica encontrou mais (0,852). Em circuitos com ângulos aleatórios a mesma cópia falhou, 0,595 contra 0,845."
+  fr: "Avec 16 qubits, la copie classique trouve presque autant de nouvelles chaînes valides que le circuit (0,685 contre 0,697), et un petit réseau classique en trouve davantage (0,852). Sur des circuits aux angles aléatoires, la même copie échoue, 0,595 contre 0,845."
+  de: "Bei 16 Qubits fand die klassische Kopie fast so viele neue gültige Zeichenketten wie der Schaltkreis (0,685 gegenüber 0,697), ein kleines klassisches Netz fand mehr (0,852). Bei Schaltkreisen mit zufälligen Winkeln scheiterte dieselbe Kopie, 0,595 gegenüber 0,845."
+stack: [Amazon Braket, JAX, Python, Docker, GitHub Actions]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/iqp-spoof-audit' }
+quantum:
+  group: qml
+  question:
+    en: "If a classical program copies a trained quantum generative model, does the quantum one keep any edge?"
+    es: "Si un programa clásico copia un modelo generativo cuántico ya entrenado, ¿le queda alguna ventaja al cuántico?"
+    pt: "Se um programa clássico copia um modelo generativo quântico já treinado, sobra alguma vantagem para o quântico?"
+    fr: "Si un programme classique copie un modèle génératif quantique entraîné, le quantique garde-t-il un avantage ?"
+    de: "Wenn ein klassisches Programm ein trainiertes generatives Quantenmodell kopiert, bleibt dem Quantenmodell ein Vorteil?"
+  value: "0.697"
+  metric:
+    en: "of the ideal coverage for the quantum circuit; its classical copy: 0.685"
+    es: "de la cobertura ideal con el circuito cuántico; su copia clásica: 0.685"
+    pt: "da cobertura ideal com o circuito quântico; sua cópia clássica: 0,685"
+    fr: "de la couverture idéale pour le circuit quantique ; sa copie classique : 0,685"
+    de: "der idealen Abdeckung für den Quantenschaltkreis; seine klassische Kopie: 0,685"
+  result:
+    en: "Coverage is the share of unseen valid strings that a model finds. At 16 qubits the classical copy almost matched the circuit, and a small classical network beat both (0.852). On circuits with random angles the same copy failed, 0.595 against 0.845, so the test can detect an edge when there is one."
+    es: "La cobertura es la parte de las cadenas válidas nunca vistas que un modelo encuentra. Con 16 qubits la copia clásica casi igualó al circuito, y una red clásica pequeña superó a los dos (0.852). En circuitos con ángulos al azar la misma copia falló, 0.595 contra 0.845, así que la prueba sí detecta una ventaja cuando existe."
+    pt: "A cobertura é a parte das cadeias válidas nunca vistas que um modelo encontra. Com 16 qubits a cópia clássica quase igualou o circuito, e uma pequena rede clássica superou os dois (0,852). Em circuitos com ângulos aleatórios a mesma cópia falhou, 0,595 contra 0,845, então o teste detecta uma vantagem quando ela existe."
+    fr: "La couverture est la part des chaînes valides jamais vues qu’un modèle trouve. Avec 16 qubits, la copie classique égale presque le circuit, et un petit réseau classique dépasse les deux (0,852). Sur des circuits aux angles aléatoires, la même copie échoue, 0,595 contre 0,845 : le test détecte donc un avantage quand il existe."
+    de: "Die Abdeckung ist der Anteil nie gesehener gültiger Zeichenketten, die ein Modell findet. Bei 16 Qubits erreichte die klassische Kopie den Schaltkreis fast, und ein kleines klassisches Netz übertraf beide (0,852). Bei Schaltkreisen mit zufälligen Winkeln scheiterte dieselbe Kopie, 0,595 gegenüber 0,845: Der Test erkennt also einen Vorteil, wenn es ihn gibt."
+  limits:
+    en: "Local simulators only, up to 16 qubits, with two synthetic tasks and one family of circuits. It does not show that these circuits are easy to simulate."
+    es: "Solo simuladores locales, hasta 16 qubits, con dos tareas sintéticas y una familia de circuitos. No demuestra que estos circuitos sean fáciles de simular."
+    pt: "Só simuladores locais, até 16 qubits, com duas tarefas sintéticas e uma família de circuitos. Não demonstra que esses circuitos sejam fáceis de simular."
+    fr: "Simulateurs locaux uniquement, jusqu’à 16 qubits, avec deux tâches synthétiques et une famille de circuits. Cela ne montre pas que ces circuits sont faciles à simuler."
+    de: "Nur lokale Simulatoren, bis 16 Qubits, mit zwei synthetischen Aufgaben und einer Schaltkreisfamilie. Es zeigt nicht, dass diese Schaltkreise leicht zu simulieren sind."
+  figures:
+    - src: ../../assets/quantum/iqp-spoof-coverage.png
+      alt:
+        en: "Two line charts, one per task: coverage from 10 to 16 qubits. The circuit and its classical copy overlap, and the autoregressive network ends above both."
+        es: "Dos gráficas de líneas, una por tarea: cobertura de 10 a 16 qubits. El circuito y su copia clásica se enciman, y la red autorregresiva termina arriba de los dos."
+        pt: "Dois gráficos de linhas, um por tarefa: cobertura de 10 a 16 qubits. O circuito e sua cópia clássica se sobrepõem, e a rede autorregressiva termina acima dos dois."
+        fr: "Deux courbes, une par tâche : couverture de 10 à 16 qubits. Le circuit et sa copie classique se superposent, et le réseau autorégressif finit au-dessus des deux."
+        de: "Zwei Liniendiagramme, eines pro Aufgabe: Abdeckung von 10 bis 16 Qubits. Schaltkreis und klassische Kopie liegen übereinander, das autoregressive Netz endet über beiden."
+    - src: ../../assets/quantum/iqp-spoof-control.png
+      alt:
+        en: "Line chart with random angles at 12 qubits: as the angles grow, the classical copy falls to 0.595 while the circuit stays at 0.845."
+        es: "Gráfica de líneas con ángulos al azar en 12 qubits: al crecer los ángulos, la copia clásica cae a 0.595 y el circuito se queda en 0.845."
+        pt: "Gráfico de linhas com ângulos aleatórios em 12 qubits: conforme os ângulos crescem, a cópia clássica cai para 0,595 e o circuito fica em 0,845."
+        fr: "Courbes avec des angles aléatoires sur 12 qubits : quand les angles augmentent, la copie classique tombe à 0,595 et le circuit reste à 0,845."
+        de: "Liniendiagramm mit zufälligen Winkeln bei 12 Qubits: Mit wachsenden Winkeln fällt die klassische Kopie auf 0,595, der Schaltkreis bleibt bei 0,845."

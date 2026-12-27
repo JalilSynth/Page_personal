@@ -1,0 +1,55 @@
+order: 32
+featured: false
+status: completed
+kind: web
+title: vouchsafe
+tagline:
+  en: "Test bench for Ethereum accounts that swap their ECDSA key for a post-quantum one and keep the same address."
+  es: "Banco de pruebas para cuentas de Ethereum que cambian su llave ECDSA por una post-cuántica y conservan la misma dirección."
+  pt: "Bancada de testes para contas Ethereum que trocam sua chave ECDSA por uma pós-quântica e mantêm o mesmo endereço."
+  fr: "Banc d’essai pour des comptes Ethereum qui remplacent leur clé ECDSA par une clé post-quantique en gardant la même adresse."
+  de: "Prüfstand für Ethereum-Konten, die ihren ECDSA-Schlüssel gegen einen Post-Quanten-Schlüssel tauschen und dieselbe Adresse behalten."
+results:
+  en: "The reference wallet lost nothing in 19 attacks, and the 17 wallets with one planted mistake each were all robbed. Installing a post-quantum wallet today protects nothing by itself: the old key still wins in 14 of 14 contract functions."
+  es: "La billetera de referencia no perdió nada en 19 ataques, y las 17 billeteras con un error puesto a propósito fueron robadas. Instalar hoy una billetera post-cuántica no protege nada por sí sola: la llave vieja sigue ganando en 14 de 14 funciones de contratos."
+  pt: "A carteira de referência não perdeu nada em 19 ataques, e as 17 carteiras com um erro colocado de propósito foram roubadas. Instalar hoje uma carteira pós-quântica não protege nada por si só: a chave antiga ainda vence em 14 de 14 funções de contratos."
+  fr: "Le portefeuille de référence n’a rien perdu face à 19 attaques, et les 17 portefeuilles contenant une erreur volontaire ont tous été volés. Installer aujourd’hui un portefeuille post-quantique ne protège rien à lui seul : l’ancienne clé gagne encore dans 14 fonctions de contrats sur 14."
+  de: "Die Referenz-Wallet verlor bei 19 Angriffen nichts, und alle 17 Wallets mit je einem eingebauten Fehler wurden ausgeraubt. Eine Post-Quanten-Wallet heute zu installieren schützt allein nicht: Der alte Schlüssel gewinnt weiterhin bei 14 von 14 Vertragsfunktionen."
+stack: [Solidity, Python, py-evm, "SLH-DSA (FIPS 205)", EIP-7851, EIP-8151, EIP-8565]
+links:
+  - { kind: repo, url: 'https://github.com/JalilSynth/vouchsafe' }
+quantum:
+  group: pqc
+  question:
+    en: "Can an Ethereum account move to a post-quantum key without changing address, and what could a thief with the old key still take?"
+    es: "¿Puede una cuenta de Ethereum pasar a una llave post-cuántica sin cambiar de dirección, y qué podría llevarse todavía un ladrón con la llave vieja?"
+    pt: "Uma conta Ethereum pode passar a uma chave pós-quântica sem mudar de endereço, e o que um ladrão com a chave antiga ainda poderia levar?"
+    fr: "Un compte Ethereum peut-il passer à une clé post-quantique sans changer d’adresse, et que pourrait encore prendre un voleur avec l’ancienne clé ?"
+    de: "Kann ein Ethereum-Konto auf einen Post-Quanten-Schlüssel wechseln, ohne die Adresse zu ändern, und was könnte ein Dieb mit dem alten Schlüssel noch nehmen?"
+  value: "17 / 17"
+  metric:
+    en: "flawed wallets robbed in the test; the reference wallet lost nothing in 19 attacks"
+    es: "billeteras con errores robadas en la prueba; la de referencia no perdió nada en 19 ataques"
+    pt: "carteiras com erros roubadas no teste; a de referência não perdeu nada em 19 ataques"
+    fr: "portefeuilles défectueux volés pendant le test ; celui de référence n’a rien perdu en 19 attaques"
+    de: "fehlerhafte Wallets im Test ausgeraubt; die Referenz-Wallet verlor bei 19 Angriffen nichts"
+  result:
+    en: "I ran three draft Ethereum proposals against real contracts. Installing a post-quantum wallet today protects nothing by itself: the old key still wins in 14 of 14 functions. With the three proposals the thief wins in none, but only 4 of 14 still accept a signature that someone else submits later."
+    es: "Corrí tres propuestas de Ethereum en borrador contra contratos reales. Instalar hoy una billetera post-cuántica no protege nada por sí sola: la llave vieja sigue ganando en 14 de 14 funciones. Con las tres propuestas el ladrón no gana en ninguna, pero solo 4 de 14 siguen aceptando una firma que otra persona envía después."
+    pt: "Rodei três propostas do Ethereum em rascunho contra contratos reais. Instalar hoje uma carteira pós-quântica não protege nada por si só: a chave antiga ainda vence em 14 de 14 funções. Com as três propostas o ladrão não vence em nenhuma, mas só 4 de 14 ainda aceitam uma assinatura que outra pessoa envia depois."
+    fr: "J’ai exécuté trois propositions Ethereum à l’état de brouillon sur de vrais contrats. Installer aujourd’hui un portefeuille post-quantique ne protège rien à lui seul : l’ancienne clé gagne encore dans 14 fonctions sur 14. Avec les trois propositions, le voleur ne gagne nulle part, mais seules 4 fonctions sur 14 acceptent encore une signature envoyée plus tard par quelqu’un d’autre."
+    de: "Ich habe drei Ethereum-Entwürfe gegen echte Verträge laufen lassen. Eine Post-Quanten-Wallet heute zu installieren schützt allein nicht: Der alte Schlüssel gewinnt weiterhin bei 14 von 14 Funktionen. Mit den drei Vorschlägen gewinnt der Dieb nirgends, aber nur 4 von 14 akzeptieren noch eine Signatur, die später jemand anderes einreicht."
+  limits:
+    en: "It is a simulation of drafts that can still change, with 14 functions that I chose. I planted the mistakes. The wallet is research code without an audit: it is not for real money."
+    es: "Es una simulación de borradores que aún pueden cambiar, con 14 funciones que elegí. Los errores los puse yo. La billetera es código de investigación sin auditoría: no es para dinero real."
+    pt: "É uma simulação de rascunhos que ainda podem mudar, com 14 funções que escolhi. Os erros foram colocados por mim. A carteira é código de pesquisa sem auditoria: não é para dinheiro real."
+    fr: "C’est une simulation de brouillons qui peuvent encore changer, avec 14 fonctions que j’ai choisies. C’est moi qui ai introduit les erreurs. Le portefeuille est du code de recherche non audité : il n’est pas fait pour de l’argent réel."
+    de: "Es ist eine Simulation von Entwürfen, die sich noch ändern können, mit 14 von mir gewählten Funktionen. Die Fehler habe ich eingebaut. Die Wallet ist Forschungscode ohne Audit und nicht für echtes Geld gedacht."
+  figures:
+    - src: ../../assets/quantum/vouchsafe-stages.png
+      alt:
+        en: "Bar chart with five migration stages. The thief wins in 14, 14, 10, 0 and 0 functions. The owner can sign for someone else to submit later in 14, 14, 14, 4 and 4."
+        es: "Gráfica de barras con cinco etapas de migración. El ladrón gana en 14, 14, 10, 0 y 0 funciones. El dueño puede firmar para que otra persona envíe después en 14, 14, 14, 4 y 4."
+        pt: "Gráfico de barras com cinco etapas de migração. O ladrão vence em 14, 14, 10, 0 e 0 funções. O dono pode assinar para outra pessoa enviar depois em 14, 14, 14, 4 e 4."
+        fr: "Graphique à barres avec cinq étapes de migration. Le voleur gagne dans 14, 14, 10, 0 et 0 fonctions. Le propriétaire peut signer pour un envoi ultérieur par quelqu’un d’autre dans 14, 14, 14, 4 et 4."
+        de: "Balkendiagramm mit fünf Migrationsstufen. Der Dieb gewinnt bei 14, 14, 10, 0 und 0 Funktionen. Der Besitzer kann bei 14, 14, 14, 4 und 4 signieren, damit später jemand anderes einreicht."
