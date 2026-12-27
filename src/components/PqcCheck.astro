@@ -1,0 +1,73 @@
+---
+/**
+ * Indicador en vivo: ¿la conexión de este visitante usa intercambio de llaves post-cuántico?
+ * Debajo, qué protege y qué no en este sitio. Sin JS se ve la explicación, sin afirmar nada de la conexión.
+ */
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const states = ['pq', 'classic', 'unknown'] as const;
+const rows = [
+  { k: 'key', s: 'yes' },
+  { k: 'cert', s: 'no' },
+  { k: 'mail', s: 'no' },
+] as const;
+---
+<section class="pqc plate" aria-labelledby="pqc-h" data-pqc data-state="loading">
+  <h2 id="pqc-h">{t('pqc.heading')}</h2>
+  <!-- Los tres resultados ocupan la misma celda: el alto queda reservado y al llegar la respuesta nada se mueve. -->
+  <div class="pqc__live" role="status">
+    <p class="pqc__title" data-when="loading"><span class="pqc__dot" aria-hidden="true"></span>{t('pqc.loading')}</p>
+    {states.map((s) => (
+      <div data-when={s}>
+        <p class="pqc__title"><span class="pqc__dot" aria-hidden="true"></span>{t(`pqc.${s}.title`)}</p>
+        {s !== 'unknown' && <p class="pqc__kex" data-pqc-kex>&nbsp;</p>}
+        <p>{t(`pqc.${s}.body`)}</p>
+      </div>
+    ))}
+  </div>
+  <noscript><p>{t('pqc.noscript')}</p></noscript>
+  <details>
+    <summary>{t('pqc.details')}</summary>
+    <dl>
+      {rows.map(({ k, s }) => (
+        <div>
+          <dt>{t(`pqc.${k}.name`)} <span class={`pqc__tag pqc__tag--${s}`}>{t(`pqc.${s}`)}</span></dt>
+          <dd>{t(`pqc.${k}.body`)}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="pqc__note">{t('pqc.note')}</p>
+  </details>
+</section>
+<script>
+  import { initPqcCheck } from '../scripts/pqc-check';
+  void initPqcCheck();
+</script>
+<style>
+  .pqc { --pqc-tone: var(--color-text-2); margin-top: var(--space-8); padding: var(--space-6); display: grid; gap: var(--space-4); }
+  .pqc[data-state='pq'] { --pqc-tone: var(--color-success); }
+  .pqc[data-state='classic'] { --pqc-tone: var(--color-warning); }
+  .pqc p { margin: 0; max-width: var(--measure); }
+  h2 { margin: 0; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--color-text-2); }
+  .pqc__live { display: grid; }
+  .pqc__live > * { grid-area: 1 / 1; visibility: hidden; }
+  .pqc__live > div { display: grid; gap: var(--space-2); align-content: start; }
+  .pqc[data-state='loading'] [data-when='loading'], .pqc[data-state='pq'] [data-when='pq'],
+  .pqc[data-state='classic'] [data-when='classic'], .pqc[data-state='unknown'] [data-when='unknown'] { visibility: visible; }
+  .pqc__title { display: flex; align-items: baseline; gap: var(--space-3); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.15; }
+  .pqc__dot { flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--pqc-tone); }
+  .pqc__kex { font-family: var(--font-mono); font-size: 0.9375rem; color: var(--pqc-tone); overflow-wrap: anywhere; }
+  @media (scripting: none) { .pqc__live { display: none; } }
+  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-primary); }
+  dl { margin: var(--space-3) 0 0; display: grid; gap: var(--space-4); }
+  dl > div { padding-top: var(--space-4); border-top: 1px solid var(--color-line); }
+  dt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-weight: 600; }
+  dd { margin: var(--space-2) 0 0; max-width: var(--measure); color: var(--color-text-2); }
+  .pqc__tag { font-family: var(--font-mono); font-size: var(--text-hud); font-weight: 400; padding: 2px 8px; border: 1px solid currentColor; }
+  .pqc__tag--yes { color: var(--color-success); }
+  .pqc__tag--no { color: var(--color-warning); }
+  .pqc .pqc__note { margin-top: var(--space-4); font-size: 0.875rem; color: var(--color-text-2); }
+</style>

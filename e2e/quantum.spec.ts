@@ -38,3 +38,18 @@ test('Proyectos no duplica las tarjetas y conserva las anclas viejas', async ({ 
   await page.locator('#rekey a').click();
   await expect(page).toHaveURL(/\/es\/quantum-ai\/?#rekey$/);
 });
+
+/** Indicador post-cuántico: la respuesta de Cloudflare se simula, porque en local no existe /cdn-cgi/trace. */
+for (const [state, kex] of [['pq', 'X25519MLKEM768'], ['classic', 'X25519'], ['unknown', '']] as const) {
+  test(`indicador post-cuántico: ${state}`, async ({ page }) => {
+    await page.route('**/cdn-cgi/trace', (r) => (kex ? r.fulfill({ contentType: 'text/plain', body: `ip=203.0.113.7\ntls=TLSv1.3\nkex=${kex}\n` }) : r.fulfill({ status: 404, body: '' })));
+    await page.goto('/es/quantum-ai');
+    const box = page.locator('[data-pqc]');
+    await expect(box).toHaveAttribute('data-state', state);
+    const shown = box.locator('[data-when]:visible');
+    await expect(shown).toHaveCount(1);
+    await expect(shown).toContainText(ui.es[`pqc.${state}.title`]);
+    if (kex) await expect(shown.locator('[data-pqc-kex]')).toHaveText(`${kex} · TLS 1.3`);
+    await expect(box).not.toContainText('203.0.113.7');
+  });
+}

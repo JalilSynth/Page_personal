@@ -137,8 +137,9 @@ async function openDemo(page: Page, url: string) {
     if (!['localhost', '127.0.0.1'].includes(u.hostname)) external.push(r.url());
     if (u.pathname.startsWith('/inmuebles/v2/')) assets.push(u.pathname);
   });
-  // el visor carga 3 MB y compila con WebGL por software en CI: mucho más que los 30 s por defecto
-  test.setTimeout(150_000);
+  // el visor carga 3 MB y compila con WebGL por software en CI: mucho más que los 30 s por defecto.
+  // Según el runner tarda de 1.0 a 2.5 min (2026-12-27), así que 150 s se quedaban cortos.
+  test.setTimeout(240_000);
   await page.goto(url);
   const root = page.locator('[data-visor]');
   await expect(root).toHaveAttribute('data-state', 'ready', { timeout: 60_000 });
