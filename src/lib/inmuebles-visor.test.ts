@@ -20,6 +20,7 @@ describe('textos', () => {
     expect(roomName('Recámara 1 (16 m²)', en)).toBe('Bedroom 1 (16 m²)');
     expect(roomName('Sala comedor (37 m²)', en)).toBe('Living-dining room (37 m²)');
     expect(roomName('Baño (5 m²)', inmuebles.de.viewer.rooms_)).toBe('Bad (5 m²)');
+    expect(roomName('Baño (5 m²)', inmuebles.ar.viewer.rooms_)).toMatch(/\(5 م²\)$/);
     expect(roomName('Estudio (9 m²)', en)).toBe('Estudio (9 m²)');
     expect(roomName('Cocinas', en)).toBe('Cocinas');
   });

@@ -48,7 +48,7 @@ html:is(:lang(zh), :lang(ja)) .demo * { letter-spacing: 0 !important; }
 html:is(:lang(ar), :lang(hi)) :is(h1, h2, h3) { line-height: 1.35 !important; }
 html:is(:lang(zh), :lang(ja)) :is(h1, h2, h3) { line-height: 1.25 !important; }
 html:lang(ja) { line-break: strict; }
-html:lang(ja) :is(h1, h2, h3, a, button, summary, .subtitle, .lead) { word-break: auto-phrase; }
+html:lang(ja) :is(h1, h2, h3, a, button, summary, .subtitle) { word-break: auto-phrase; }
 
 /* ---------- de derecha a izquierda ---------- */
 /* El destello de los botones espera del lado donde empieza el texto: del otro, ensancharía la página. */

@@ -18,7 +18,12 @@ export const fill = (tpl: string, vars: Record<string, string | number>): string
 export function roomName(nombre: string, map: Record<string, string>): string {
   // Primero los prefijos más largos, para que «Sala comedor» gane a un hipotético «Sala».
   for (const es of Object.keys(map).sort((a, b) => b.length - a.length)) {
-    if (nombre === es || nombre.startsWith(`${es} `)) return map[es] + nombre.slice(es.length);
+    if (nombre === es || nombre.startsWith(`${es} `)) {
+      const name = map[es]!;
+      const rest = nombre.slice(es.length);
+      // En árabe la unidad también va en árabe: «m²» en letras latinas quedaría antes de la cifra.
+      return name + (/[\u0600-\u06ff]/.test(name) ? rest.replace(' m²', ' م²') : rest);
+    }
   }
   return nombre;
 }
