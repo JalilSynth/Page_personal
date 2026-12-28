@@ -1,0 +1,39 @@
+# TEMPORAL: pruebas y capturas de la rama idiomas-nuevos. No va a main y no publica nada.
+name: Prueba de idiomas
+on:
+  push:
+    branches: [idiomas-nuevos]
+permissions:
+  contents: read
+concurrency: { group: idiomas-prueba, cancel-in-progress: true }
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ['1/4', '2/4', '3/4', '4/4']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: |
+          ! grep -rIlE '[A-Za-z0-9._%+-]+@(gmail|hotmail|outlook|yahoo|uaemex)\.' dist
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-noto-cjk
+      - run: npx playwright test --shard=${{ matrix.parte }}
+      - run: npx --yes impeccable@4.12.0 detect --github src/
+        if: always() && matrix.parte == '1/4'
+      - id: n
+        if: always()
+        run: echo "n=$(echo '${{ matrix.parte }}' | cut -c1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-${{ steps.n.outputs.n }}
+          path: capturas
+          retention-days: 7
+          if-no-files-found: ignore
