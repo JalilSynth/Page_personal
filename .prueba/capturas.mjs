@@ -10,7 +10,7 @@ const b = await chromium.launch();
 for (const [dev, o] of [['pc', { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 }], ['cel', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
   const ctx = await b.newContext({ ...o, timezoneId: 'America/Mexico_City' });
   const full = await b.newContext({ ...o, deviceScaleFactor: 1 });
-  for (const p of pages) {
+  for (const p of pages) try {
     const url = `http://localhost:4321${lang === 'en' ? p || '/' : `/${lang}${p}`}`;
     const name = `capturas/${lang}${p.replace(/\//g, '_') || '_inicio'}-${dev}`;
     const pg = await ctx.newPage();
@@ -38,6 +38,6 @@ for (const [dev, o] of [['pc', { viewport: { width: 1280, height: 800 }, deviceS
     const img = await pf.screenshot({ fullPage: true, clip: { x: 0, y: 0, width: o.viewport.width, height: Math.min(h, 14000) } });
     for (let i = 0, y = 0; y < Math.min(h, 14000); i++, y += 2400) await sharp(img).extract({ left: 0, top: y, width: o.viewport.width, height: Math.min(2400, Math.min(h, 14000) - y) }).webp({ quality: 45 }).toFile(`${name}-t${i}.webp`);
     await pf.close();
-  }
+  } catch (e) { console.log('FALLA', dev, p, String(e).slice(0, 200)); }
 }
 await b.close();
