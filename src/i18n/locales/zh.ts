@@ -3,7 +3,6 @@
  * Reglas y términos: docs/i18n/glosario.md. Las claves no se tocan: el tipo LocaleBundle hace fallar el build si falta alguna.
  */
 import type { LocaleBundle } from '../bundle';
-import { pythonYears } from '../../lib/experience';
 
 export const zh: LocaleBundle = {
   "ui": {
@@ -24,7 +23,7 @@ export const zh: LocaleBundle = {
     "lang.label": "语言",
     "home.subtitle": "物理学家与 AI 工程师 | 量子机器学习与后量子安全",
     "home.title": "Jalil Muñoz Robles",
-    "home.lead": `我是物理学家与 AI 工程师，有 ${pythonYears} 年 Python 经验。我构建并评估量子模型，也开发后量子密码迁移工具。所有结果我都与经典基线对比，并公开代码、结果及其局限。`,
+    "home.lead": "我是物理学家，也是 AI 工程师。我构建用于调查欺诈的智能体、衡量风险并预测电力需求的模型，以及帮助密码技术应对量子计算机的工具。我在自己的频道讲解科学与技术，并配有编程活动，让你亲手尝试。我公开自己的代码、结果及其局限。",
     "home.cta.quantum": "查看 Quantum + AI",
     "home.tour": "3 分 41 秒了解本站",
     "home.tourLead": "介绍我是谁，并带你浏览本站内容：Quantum + AI、一栋可以走进去看的 3D 房屋、Inkeleon 和预测实验室。",
@@ -105,7 +104,7 @@ export const zh: LocaleBundle = {
     "about.title": "关于我",
     "about.photo": "Jalil Muñoz Robles 手持物理学专业的课程修毕证明（carta de pasante），站在理学院喷泉前",
     "about.roles": "物理学家与 AI 工程师 · 量子机器学习与后量子安全",
-    "about.intro": `我是 Jalil Muñoz Robles（mrjalil），墨西哥城的物理学家与 AI 工程师，有 ${pythonYears} 年 Python 经验。我专注于量子 AI：量子机器学习与后量子安全。我已修完墨西哥州自治大学（UAEMex）物理学专业的全部课程（尚未取得学位），2026 年完成了 UAEMex 的 Diplomado en Machine Learning（机器学习文凭课程），目前正在攻读 Máster en IA Aplicada y Optimización de Procesos Productivos（应用人工智能与生产流程优化硕士，Visual Business School 授课，UTAMED 颁发学位）。`,
+    "about.intro": "我是 Jalil Muñoz Robles（mrjalil），墨西哥城的物理学家与 AI 工程师。我专注于量子 AI：量子机器学习与后量子安全。我已修完墨西哥州自治大学（UAEMex）物理学专业的全部课程（尚未取得学位），2026 年完成了 UAEMex 的 Diplomado en Machine Learning（机器学习文凭课程），目前正在攻读 Máster en IA Aplicada y Optimización de Procesos Productivos（应用人工智能与生产流程优化硕士，Visual Business School 授课，UTAMED 颁发学位）。",
     "about.lead": "我构建并评估量子模型，也开发后量子密码迁移工具。所有结果我都与经典基线对比，并公开代码、结果及其局限。",
     "about.why": "为什么聘用我",
     "about.why.items": [

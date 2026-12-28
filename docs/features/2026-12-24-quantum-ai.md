@@ -20,9 +20,9 @@ Que quien contrata para cómputo cuántico, migración post-cuántica o evaluaci
 ## Archivos
 - `src/views/Quantum.astro`, `src/components/QuantumCard.astro`, `src/components/QuantumFeature.astro`, `src/lib/quantum.ts`
 - `src/content.config.ts` (`quantum`, `home`, `short`), `src/content/projects/*.yaml`, `src/assets/quantum/`
-- `src/lib/experience.ts`: años completos de Python calculados en el build. Suben en el primer deploy después del aniversario.
+- Años de Python: ya no se citan en el sitio desde 2026-12-27 (se quitó `src/lib/experience.ts`).
 - `src/lib/og.ts` y `src/pages/og/v3/`, `src/lib/jsonld.ts`, `src/lib/llms.ts`, `wrangler.jsonc`
-- `public/cv/*.pdf`: son estáticos, así que los años de Python ahí se cambian al volver a generarlos.
+- `public/cv/*.pdf`: son estáticos, así que todavía llevan la bio anterior, con los 7 años de Python; cambia al volver a generarlos.
 
 ## Cómo probarla
 `npx vitest run` y `npx playwright test e2e/quantum.spec.ts e2e/home-venta.spec.ts e2e/seo.spec.ts`.

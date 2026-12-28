@@ -3,7 +3,6 @@
  * Reglas y términos: docs/i18n/glosario.md. Las claves no se tocan: el tipo LocaleBundle hace fallar el build si falta alguna.
  */
 import type { LocaleBundle } from '../bundle';
-import { pythonYears } from '../../lib/experience';
 
 export const ja: LocaleBundle = {
   "ui": {
@@ -24,7 +23,7 @@ export const ja: LocaleBundle = {
     "lang.label": "言語",
     "home.subtitle": "物理学者・AIエンジニア | 量子機械学習と耐量子セキュリティ",
     "home.title": "Jalil Muñoz Robles",
-    "home.lead": `物理学者・AIエンジニアです。Python歴は${pythonYears}年です。量子モデルと、耐量子計算機暗号（PQC）への移行を支援するツールを構築し、評価しています。すべてを古典的なベースラインと比較し、コード、結果、その限界を公開しています。`,
+    "home.lead": "物理学者・AIエンジニアです。不正取引を調査するAIエージェント、リスクを測定し電力需要を予測するモデル、量子コンピューターに備えて暗号の移行を支援するツールを構築しています。チャンネルでは科学と技術を解説し、自分で試せるプログラミングのアクティビティも用意しています。コード、結果、その限界を公開しています。",
     "home.cta.quantum": "Quantum + AIを見る",
     "home.tour": "3:41でわかるこのサイト",
     "home.tourLead": "私の紹介と、このサイトの見どころです。Quantum + AI、中を歩ける3Dの家、Inkeleon、予測ラボを案内します。",
@@ -105,7 +104,7 @@ export const ja: LocaleBundle = {
     "about.title": "自己紹介",
     "about.photo": "理学部の噴水の前で、物理学課程の履修完了を示す書状（carta de pasante）を手にするJalil Muñoz Robles",
     "about.roles": "物理学者・AIエンジニア · 量子機械学習と耐量子セキュリティ",
-    "about.intro": `Jalil Muñoz Robles（mrjalil）です。メキシコシティを拠点とする物理学者・AIエンジニアで、Python歴は${pythonYears}年です。主に取り組んでいるのは量子AI、つまり量子機械学習と耐量子セキュリティです。メキシコ州自治大学（Universidad Autónoma del Estado de México、UAEMex）で物理学の全科目の履修を終え（学位は未取得）、2026年に同大学の「Diplomado en Machine Learning」（機械学習の専門講座）を修了しました。現在は修士課程「Máster en IA Aplicada y Optimización de Procesos Productivos」（応用AIと生産プロセス最適化。Visual Business School、学位授与はUTAMED）に在籍しています。`,
+    "about.intro": "Jalil Muñoz Robles（mrjalil）です。メキシコシティを拠点とする物理学者・AIエンジニアです。主に取り組んでいるのは量子AI、つまり量子機械学習と耐量子セキュリティです。メキシコ州自治大学（Universidad Autónoma del Estado de México、UAEMex）で物理学の全科目の履修を終え（学位は未取得）、2026年に同大学の「Diplomado en Machine Learning」（機械学習の専門講座）を修了しました。現在は修士課程「Máster en IA Aplicada y Optimización de Procesos Productivos」（応用AIと生産プロセス最適化。Visual Business School、学位授与はUTAMED）に在籍しています。",
     "about.lead": "量子モデルと、耐量子計算機暗号（PQC）への移行を支援するツールを構築し、評価しています。すべてを古典的なベースラインと比較し、コード、結果、その限界を公開しています。",
     "about.why": "私を採用する理由",
     "about.why.items": [
