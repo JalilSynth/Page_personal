@@ -234,7 +234,7 @@ export const ar: FeatureTexts = {
       "من Insert ثم Equation: معادلة بصيغة LaTeX.",
       "من Review: تعليق على النص المحدد. ويراه الشخص الآخر خلال ثوانٍ.",
       "من File ثم Version history: العودة إلى إصدار سابق.",
-      "من File ثم Import file: فتح ملف بامتداد .docx أو .md أو .txt.",
+      "من File ثم Import file: فتح ملف بامتداد ⁦.docx⁩ أو ⁦.md⁩ أو ⁦.txt⁩.",
       "من Share في لوحة Ana: قصر صلاحية Ben على القراءة."
     ],
     "code": "عرض الشيفرة",

@@ -61,7 +61,7 @@ export const ja: LocaleBundle = {
     "sky.real.nova": "約2年に1回",
     "sky.real.supernova": "過去1000年で5回観測",
     "hero.hud.real": "実際",
-    "hero.pause": "アニメーションを一時停止",
+    "hero.pause": "動きを止める",
     "hero.ctl.title": "シーンの操作",
     "hero.ctl.short": "操作",
     "hero.ctl.speed": "時間の速さ",
@@ -82,7 +82,7 @@ export const ja: LocaleBundle = {
     "hero.ctl.left": "左へ回す",
     "hero.ctl.right": "右へ回す",
     "hero.ctl.drag": "シーン上のドラッグでも操作できます（指の場合は左右に）。",
-    "hero.play": "アニメーションを再開",
+    "hero.play": "動きを再開",
     "hero.real.title": "どこまで本物？",
     "hero.real.close": "閉じる",
     "hero.real.items": [
