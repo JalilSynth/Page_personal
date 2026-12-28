@@ -3,7 +3,6 @@
  * Reglas y términos: docs/i18n/glosario.md. Las claves no se tocan: el tipo LocaleBundle hace fallar el build si falta alguna.
  */
 import type { LocaleBundle } from '../bundle';
-import { pythonYears } from '../../lib/experience';
 
 export const ar: LocaleBundle = {
   "ui": {
@@ -24,7 +23,7 @@ export const ar: LocaleBundle = {
     "lang.label": "اللغة",
     "home.subtitle": "فيزيائي ومهندس ذكاء اصطناعي | تعلّم الآلة الكمّي والأمن ما بعد الكمّي",
     "home.title": "Jalil Muñoz Robles",
-    "home.lead": `أنا فيزيائي ومهندس ذكاء اصطناعي، أعمل بلغة Python منذ ${pythonYears} سنوات. أبني نماذج للحوسبة الكمّية وأقيّمها، وأطوّر أدوات للانتقال إلى التشفير ما بعد الكمّي. أقارن كل شيء بخطوط أساس كلاسيكية وأنشر الشيفرة والنتائج وحدودها.`,
+    "home.lead": "أنا فيزيائي ومهندس ذكاء اصطناعي. أبني وكلاء ذكاء اصطناعي يحققون في الاحتيال، ونماذج تقيس المخاطر وتتنبأ بالطلب على الكهرباء، وأدوات تُعِدّ التشفير لعصر الحواسيب الكمّية. في قناتي أشرح العلوم والتقنية، مع أنشطة برمجية لتجرّب بنفسك. أنشر شيفرتي البرمجية والنتائج وحدودها.",
     "home.cta.quantum": "عرض قسم Quantum + AI",
     "home.tour": "الموقع في 3:41",
     "home.tourLead": "من أنا، وجولة في محتوى الموقع: قسم Quantum + AI، ومنزل 3D يمكن التجول فيه، وInkeleon، ومختبر التنبؤ.",
@@ -105,7 +104,7 @@ export const ar: LocaleBundle = {
     "about.title": "نبذة عني",
     "about.photo": "صورة Jalil Muñoz Robles حاملًا وثيقة إتمام مقررات الفيزياء (carta de pasante) أمام نافورة كلية العلوم",
     "about.roles": "فيزيائي ومهندس ذكاء اصطناعي · تعلّم الآلة الكمّي والأمن ما بعد الكمّي",
-    "about.intro": `أنا Jalil Muñoz Robles (mrjalil)، فيزيائي ومهندس ذكاء اصطناعي في مدينة مكسيكو، أعمل بلغة Python منذ ${pythonYears} سنوات. أركّز على الذكاء الاصطناعي الكمّي: تعلّم الآلة الكمّي والأمن ما بعد الكمّي. أنهيت مقررات الفيزياء في الجامعة المستقلة لولاية المكسيك (UAEMex، ولم أحصل على الدرجة بعد)، وأتممت دبلوم تعلّم الآلة «Diplomado en Machine Learning» في UAEMex عام 2026، وأدرس حاليًا ماجستير الذكاء الاصطناعي التطبيقي وتحسين العمليات الإنتاجية «Máster en IA Aplicada y Optimización de Procesos Productivos» (في Visual Business School، والشهادة تصدرها UTAMED).`,
+    "about.intro": "أنا Jalil Muñoz Robles (mrjalil)، فيزيائي ومهندس ذكاء اصطناعي في مدينة مكسيكو. أركّز على الذكاء الاصطناعي الكمّي: تعلّم الآلة الكمّي والأمن ما بعد الكمّي. أنهيت مقررات الفيزياء في الجامعة المستقلة لولاية المكسيك (UAEMex، ولم أحصل على الدرجة بعد)، وأتممت دبلوم تعلّم الآلة «Diplomado en Machine Learning» في UAEMex عام 2026، وأدرس حاليًا ماجستير الذكاء الاصطناعي التطبيقي وتحسين العمليات الإنتاجية «Máster en IA Aplicada y Optimización de Procesos Productivos» (في Visual Business School، والشهادة تصدرها UTAMED).",
     "about.lead": "أبني نماذج للحوسبة الكمّية وأقيّمها، وأطوّر أدوات للانتقال إلى التشفير ما بعد الكمّي. أقارن كل شيء بخطوط أساس كلاسيكية وأنشر الشيفرة والنتائج وحدودها.",
     "about.why": "لماذا توظّفني",
     "about.why.items": [

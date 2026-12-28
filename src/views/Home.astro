@@ -300,6 +300,8 @@ const labels = {
     .hero__plate { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text); max-width: 34rem; }
+  /* La bio de 2026-12-27 es más larga: a 18 px la disponibilidad sigue cabiendo sin scroll en 1280 × 720. */
+  .hero__plate .lead { font-size: min(var(--text-lead), 1.125rem); }
   .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
   /* Franja compacta de evidencia en el hero: 2×2 a la derecha de la placa en escritorio, debajo en móvil. */
   .ev-mini { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }

@@ -4,7 +4,6 @@
  * Espacio fino no separable (U+202F) escrito como   antes de ; : ! ? y dentro de « ».
  */
 import type { LocaleBundle } from '../bundle';
-import { pythonYears } from '../../lib/experience';
 
 export const fr: LocaleBundle = {
   "ui": {
@@ -25,7 +24,7 @@ export const fr: LocaleBundle = {
     "lang.label": "Langue",
     "home.subtitle": "Physicien et ingénieur IA | Quantum Machine Learning et sécurité post-quantique",
     "home.title": "Jalil Muñoz Robles",
-    "home.lead": `Je suis physicien et ingénieur IA, avec ${pythonYears} ans de Python. Je construis et j’évalue des modèles quantiques, ainsi que des outils pour migrer vers la cryptographie post-quantique. Je compare tout à des alternatives classiques et je publie le code, les résultats et leurs limites.`,
+    "home.lead": "Je suis physicien et ingénieur IA. Je construis des agents qui enquêtent sur les fraudes, des modèles qui mesurent le risque et prévoient la demande d’électricité, et des outils qui préparent la cryptographie aux ordinateurs quantiques. Sur ma chaîne, j’explique la science et la technologie, avec des activités de code pour que vous puissiez essayer vous-même. Je publie mon code, les résultats et leurs limites.",
     "home.cta.quantum": "Voir Quantum + AI",
     "home.tour": "Le site en 3:41",
     "home.tourLead": "Qui je suis et un tour de ce qu’il y a ici : Quantum + AI, une maison en 3D à parcourir, Inkeleon et le laboratoire de prévision.",
@@ -106,7 +105,7 @@ export const fr: LocaleBundle = {
     "about.title": "À propos",
     "about.photo": "Jalil Muñoz Robles avec sa carta de pasante en physique devant la fontaine de la Faculté des sciences",
     "about.roles": "Physicien et ingénieur IA · Quantum Machine Learning et sécurité post-quantique",
-    "about.intro": `Je suis Jalil Muñoz Robles (mrjalil), physicien et ingénieur IA à Mexico, avec ${pythonYears} ans de Python. Je me consacre à la Quantum AI : Quantum Machine Learning et sécurité post-quantique. J’ai terminé les cours de physique à l’Universidad Autónoma del Estado de México (UAEMex ; diplôme en attente), j’ai terminé le Diplomado en Machine Learning de l’UAEMex en 2026 et je suis le Master en IA appliquée et optimisation des processus de production (Visual Business School ; diplôme délivré par UTAMED).`,
+    "about.intro": "Je suis Jalil Muñoz Robles (mrjalil), physicien et ingénieur IA à Mexico. Je me consacre à la Quantum AI : Quantum Machine Learning et sécurité post-quantique. J’ai terminé les cours de physique à l’Universidad Autónoma del Estado de México (UAEMex ; diplôme en attente), j’ai terminé le Diplomado en Machine Learning de l’UAEMex en 2026 et je suis le Master en IA appliquée et optimisation des processus de production (Visual Business School ; diplôme délivré par UTAMED).",
     "about.lead": "Je construis et j’évalue des modèles quantiques, et des outils pour migrer vers la cryptographie post-quantique. Je compare tout à des alternatives classiques et je publie code, résultats et limites.",
     "about.why": "Pourquoi me recruter",
     "about.why.items": [

@@ -241,7 +241,8 @@ test.describe('con prefers-reduced-motion', () => {
       expect(hit).toBe(false);
     }
     // solo lo que el texto ya ocupaba (en móvil la placa y, desde 2026-12-13, la franja de evidencia); en escritorio poco
-    expect(await run(page)).toBeLessThanOrEqual(800);
+    // (2026-12-27: 800 → 900, la bio nueva ocupa más líneas; una pista de scroll sumaría 120svh y lo rebasaría igual)
+    expect(await run(page)).toBeLessThanOrEqual(900);
     // el bucle se detuvo: no hay más cuadros (el cielo fijo, al llegar, pinta uno más: se espera antes)
     await expect(page.locator('[data-hero-canvas][data-sky="ready"]')).toHaveCount(1, { timeout: 20_000 });
     const frames = await page.evaluate(() => new Promise<number>((done) => {

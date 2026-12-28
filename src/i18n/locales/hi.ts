@@ -3,7 +3,6 @@
  * Reglas y términos: docs/i18n/glosario.md. Las claves no se tocan: el tipo LocaleBundle hace fallar el build si falta alguna.
  */
 import type { LocaleBundle } from '../bundle';
-import { pythonYears } from '../../lib/experience';
 
 export const hi: LocaleBundle = {
   "ui": {
@@ -24,7 +23,7 @@ export const hi: LocaleBundle = {
     "lang.label": "भाषा",
     "home.subtitle": "भौतिक विज्ञानी और AI इंजीनियर | क्वांटम मशीन लर्निंग और पोस्ट-क्वांटम सुरक्षा",
     "home.title": "Jalil Muñoz Robles",
-    "home.lead": `मैं भौतिक विज्ञानी और AI इंजीनियर हूँ, और ${pythonYears} साल से Python में काम कर रहा हूँ। मैं क्वांटम मॉडल बनाता और परखता हूँ, और पोस्ट-क्वांटम क्रिप्टोग्राफ़ी में माइग्रेट करने के टूल बनाता हूँ। मैं हर चीज़ की तुलना क्लासिकल बेसलाइन से करता हूँ और कोड, नतीजे और उनकी सीमाएँ प्रकाशित करता हूँ।`,
+    "home.lead": "मैं भौतिक विज्ञानी और AI इंजीनियर हूँ। मैं धोखाधड़ी की जाँच करने वाले एजेंट, जोखिम मापने और बिजली की माँग का पूर्वानुमान लगाने वाले मॉडल, और क्रिप्टोग्राफ़ी को क्वांटम कंप्यूटरों के लिए तैयार करने वाले टूल बनाता हूँ। अपने चैनल पर मैं विज्ञान और तकनीक समझाता हूँ, साथ में कोड वाली गतिविधियाँ भी होती हैं ताकि आप ख़ुद आज़मा सकें। मैं अपना कोड, नतीजे और उनकी सीमाएँ प्रकाशित करता हूँ।",
     "home.cta.quantum": "Quantum + AI देखें",
     "home.tour": "3:41 में पूरी साइट",
     "home.tourLead": "मैं कौन हूँ और यहाँ क्या-क्या है, उसकी एक सैर: Quantum + AI, एक 3D घर जिसमें आप घूम सकते हैं, Inkeleon और पूर्वानुमान लैब।",
@@ -105,7 +104,7 @@ export const hi: LocaleBundle = {
     "about.title": "परिचय",
     "about.photo": "विज्ञान संकाय के फ़व्वारे के पास Jalil Muñoz Robles, हाथ में भौतिकी की अपनी carta de pasante (कोर्सवर्क पूरा होने का पत्र) लिए हुए",
     "about.roles": "भौतिक विज्ञानी और AI इंजीनियर · क्वांटम मशीन लर्निंग और पोस्ट-क्वांटम सुरक्षा",
-    "about.intro": `मैं Jalil Muñoz Robles (mrjalil) हूँ, मेक्सिको सिटी में रहने वाला भौतिक विज्ञानी और AI इंजीनियर, और ${pythonYears} साल से Python में काम कर रहा हूँ। मेरा ध्यान क्वांटम AI पर है: क्वांटम मशीन लर्निंग और पोस्ट-क्वांटम सुरक्षा। मैंने Universidad Autónoma del Estado de México (UAEMex) से भौतिकी का कोर्सवर्क पूरा किया है (डिग्री मिलनी बाकी है), 2026 में UAEMex का मशीन लर्निंग डिप्लोमा (Diplomado en Machine Learning) पूरा किया, और अभी एप्लाइड AI और उत्पादन प्रक्रियाओं के ऑप्टिमाइज़ेशन में मास्टर्स (Máster en IA Aplicada y Optimización de Procesos Productivos) कर रहा हूँ (Visual Business School; डिग्री UTAMED जारी करता है)।`,
+    "about.intro": "मैं Jalil Muñoz Robles (mrjalil) हूँ, मेक्सिको सिटी में रहने वाला भौतिक विज्ञानी और AI इंजीनियर। मेरा ध्यान क्वांटम AI पर है: क्वांटम मशीन लर्निंग और पोस्ट-क्वांटम सुरक्षा। मैंने Universidad Autónoma del Estado de México (UAEMex) से भौतिकी का कोर्सवर्क पूरा किया है (डिग्री मिलनी बाकी है), 2026 में UAEMex का मशीन लर्निंग डिप्लोमा (Diplomado en Machine Learning) पूरा किया, और अभी एप्लाइड AI और उत्पादन प्रक्रियाओं के ऑप्टिमाइज़ेशन में मास्टर्स (Máster en IA Aplicada y Optimización de Procesos Productivos) कर रहा हूँ (Visual Business School; डिग्री UTAMED जारी करता है)।",
     "about.lead": "मैं क्वांटम मॉडल बनाता और परखता हूँ, और पोस्ट-क्वांटम क्रिप्टोग्राफ़ी में माइग्रेट करने के टूल बनाता हूँ। मैं हर चीज़ की तुलना क्लासिकल बेसलाइन से करता हूँ और कोड, नतीजे और उनकी सीमाएँ प्रकाशित करता हूँ।",
     "about.why": "मुझे क्यों चुनें",
     "about.why.items": [

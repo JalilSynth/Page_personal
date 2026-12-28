@@ -13,7 +13,7 @@ Jalil Muñoz Robles: físico (UAEMex, materias concluidas, título pendiente) e 
 - **Quantum + AI** (`/quantum-ai`): primero seguridad post-cuántica, luego QML. Para sumar un proyecto: `docs/features/2026-12-24-quantum-ai.md`.
 - **Tono:** directo, con una cifra o un enlace detrás de cada afirmación; las cifras salen del README de cada repo. Sin «experto», «pionero», «revolucionario» ni «apasionado».
 - **Cómo nombrarlo:** «físico» / «Physicist» a secas, sin calificarlo (Jalil, 2026-12-24).
-- **No decir:** que tiene el título de Física; años de experiencia en cuántica (los de Python se calculan en `src/lib/experience.ts`); ventaja cuántica; experiencia en hardware cuántico (todo corre en simuladores).
+- **No decir:** que tiene el título de Física; años de experiencia, ni en cuántica ni en Python (Jalil, 2026-12-27: la bio cuenta lo que hace); ventaja cuántica; experiencia en hardware cuántico (todo corre en simuladores).
 
 ## Para qué es el sitio
 

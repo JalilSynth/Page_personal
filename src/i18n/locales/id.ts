@@ -3,7 +3,6 @@
  * Reglas y términos: docs/i18n/glosario.md. Las claves no se tocan: el tipo LocaleBundle hace fallar el build si falta alguna.
  */
 import type { LocaleBundle } from '../bundle';
-import { pythonYears } from '../../lib/experience';
 
 export const id: LocaleBundle = {
   "ui": {
@@ -24,7 +23,7 @@ export const id: LocaleBundle = {
     "lang.label": "Bahasa",
     "home.subtitle": "Fisikawan & AI Engineer | Quantum Machine Learning & Keamanan Pascakuantum",
     "home.title": "Jalil Muñoz Robles",
-    "home.lead": `Saya fisikawan dan AI Engineer dengan ${pythonYears} tahun pengalaman Python. Saya membangun dan mengevaluasi model kuantum, serta alat bantu untuk migrasi ke kriptografi pascakuantum. Semuanya saya bandingkan dengan baseline klasik, lalu saya publikasikan kode, hasil, dan batasannya.`,
+    "home.lead": "Saya fisikawan dan AI Engineer. Saya membangun agen AI yang menyelidiki penipuan, model yang mengukur risiko dan memprakirakan permintaan listrik, serta alat bantu yang menyiapkan kriptografi untuk menghadapi komputer kuantum. Saya menjelaskan sains dan teknologi di kanal saya, dengan aktivitas pemrograman agar Anda bisa mencobanya sendiri. Saya memublikasikan kode saya, hasilnya, dan batasannya.",
     "home.cta.quantum": "Lihat Quantum + AI",
     "home.tour": "Situs ini dalam 3:41",
     "home.tourLead": "Siapa saya dan tur singkat isi situs ini: Quantum + AI, rumah 3D yang bisa Anda jelajahi, Inkeleon, dan lab peramalan.",
@@ -105,7 +104,7 @@ export const id: LocaleBundle = {
     "about.title": "Tentang",
     "about.photo": "Jalil Muñoz Robles memegang surat keterangan telah menyelesaikan perkuliahan Fisika (carta de pasante) di depan air mancur Fakultas Sains",
     "about.roles": "Fisikawan dan AI Engineer · Quantum Machine Learning & Keamanan Pascakuantum",
-    "about.intro": `Saya Jalil Muñoz Robles (mrjalil), fisikawan dan AI Engineer di Mexico City, dengan ${pythonYears} tahun pengalaman Python. Fokus saya adalah Quantum AI: quantum machine learning (pembelajaran mesin kuantum) dan keamanan pascakuantum. Saya telah menyelesaikan seluruh mata kuliah Fisika di Universidad Autónoma del Estado de México (UAEMex; gelar belum diperoleh), menuntaskan Diplomado en Machine Learning (program nongelar) UAEMex pada 2026, dan sedang menempuh Máster en IA Aplicada y Optimización de Procesos Productivos (magister AI terapan dan optimasi proses produksi; Visual Business School, ijazah diterbitkan oleh UTAMED).`,
+    "about.intro": "Saya Jalil Muñoz Robles (mrjalil), fisikawan dan AI Engineer di Mexico City. Fokus saya adalah Quantum AI: quantum machine learning (pembelajaran mesin kuantum) dan keamanan pascakuantum. Saya telah menyelesaikan seluruh mata kuliah Fisika di Universidad Autónoma del Estado de México (UAEMex; gelar belum diperoleh), menuntaskan Diplomado en Machine Learning (program nongelar) UAEMex pada 2026, dan sedang menempuh Máster en IA Aplicada y Optimización de Procesos Productivos (magister AI terapan dan optimasi proses produksi; Visual Business School, ijazah diterbitkan oleh UTAMED).",
     "about.lead": "Saya membangun dan mengevaluasi model kuantum, serta alat bantu untuk migrasi ke kriptografi pascakuantum. Semuanya saya bandingkan dengan baseline klasik, lalu saya publikasikan kode, hasil, dan batasannya.",
     "about.why": "Mengapa merekrut saya",
     "about.why.items": [
