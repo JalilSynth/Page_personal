@@ -1,51 +1,93 @@
 division: data-ai
 order: 3
 draft: false
-title: { en: "Custom machine learning", es: "Machine learning a la medida", pt: "Machine learning sob medida", fr: "Machine learning sur mesure", de: "Maßgeschneidertes Machine Learning" }
+title: { en: "Custom machine learning", es: "Machine learning a la medida", pt: "Machine learning sob medida", fr: "Machine learning sur mesure", de: "Maßgeschneidertes Machine Learning", zh: "定制机器学习", ja: "カスタム機械学習", ar: "تعلّم آلة مخصص", hi: "कस्टम मशीन लर्निंग", id: "Machine learning sesuai kebutuhan", ru: "Машинное обучение под задачу" }
 tagline:
   en: "Churn, lead scoring or fraud models, judged by the metric that matters and explained with SHAP."
   es: "Modelos de abandono, calificación de leads o fraude, juzgados con la métrica que importa y explicados con SHAP."
   pt: "Modelos de churn, lead scoring ou fraude, avaliados pela métrica que importa e explicados com SHAP."
   fr: "Des modèles de churn, de lead scoring ou de fraude, jugés sur la métrique qui compte et expliqués avec SHAP."
   de: "Modelle für Churn, Lead Scoring oder Betrug, bewertet an der Kennzahl, auf die es ankommt, und mit SHAP erklärt."
+  zh: "客户流失、线索评分或欺诈模型，用真正重要的指标评判，并用 SHAP 解释。"
+  ja: "解約予測、リードスコアリング、不正検知のモデル。重要な指標で評価し、SHAPで説明します。"
+  ar: "نماذج لتسرّب العملاء أو تقييم العملاء المحتملين أو الاحتيال، يُحكم عليها بالمقياس المهم وتُفسَّر بطريقة SHAP."
+  hi: "चर्न, लीड स्कोरिंग या फ़्रॉड के मॉडल, जो उस मेट्रिक से परखे जाते हैं जो मायने रखता है और SHAP से समझाए जाते हैं।"
+  id: "Model churn, skor prospek, atau penipuan, dinilai dengan metrik yang penting dan dijelaskan dengan SHAP."
+  ru: "Модели для прогноза оттока, скоринга лидов или выявления мошенничества, которые оцениваются по действительно важной метрике и объясняются с помощью SHAP."
 problem:
   en: "You suspect your data can tell you which customers will leave, which leads will buy or which transactions are fraud, but you have no way to check without building it."
   es: "Sospechas que tus datos pueden decirte qué clientes se van, qué leads van a comprar o qué transacciones son fraude, pero no hay forma de comprobarlo sin construirlo."
   pt: "Você suspeita que seus dados podem dizer quais clientes vão embora, quais leads vão comprar ou quais transações são fraude, mas não há como comprovar sem construir o modelo."
   fr: "Vous soupçonnez que vos données peuvent vous dire quels clients vont partir, quels leads vont acheter ou quelles transactions sont frauduleuses, mais il n’y a aucun moyen de le vérifier sans construire le modèle."
   de: "Sie vermuten, dass Ihre Daten verraten können, welche Kunden abwandern, welche Leads kaufen werden oder welche Transaktionen Betrug sind, aber ohne ein gebautes Modell lässt sich das nicht überprüfen."
+  zh: "你觉得自己的数据也许能告诉你哪些客户会离开、哪些潜在客户会购买、哪些交易是欺诈，但不动手做出来就无从验证。"
+  ja: "どの顧客が離れるか、どの見込み客が購入するか、どの取引が不正かを、データから読み取れそうだと感じていても、実際に作ってみるまで確かめる方法がありません。"
+  ar: "تظن أن بياناتك تستطيع إخبارك أي العملاء سيغادر، وأي العملاء المحتملين سيشتري، وأي المعاملات احتيال، لكن لا سبيل إلى التحقق دون بناء النموذج."
+  hi: "आपको लगता है कि आपका डेटा बता सकता है कि कौन से ग्राहक छोड़कर जाएँगे, कौन सी लीड खरीदेंगी या कौन से लेन-देन धोखाधड़ी हैं, लेकिन बनाए बिना इसे जाँचने का कोई तरीका नहीं है।"
+  id: "Anda menduga data Anda bisa menunjukkan pelanggan mana yang akan pergi, prospek mana yang akan membeli, atau transaksi mana yang merupakan penipuan, tetapi tidak ada cara untuk memeriksanya tanpa membangunnya."
+  ru: "Вы подозреваете, что ваши данные могут подсказать, какие клиенты уйдут, какие лиды купят или какие транзакции мошеннические, но проверить это, не построив модель, нельзя."
 process:
   - en: "Define the target and the cost of each error, so we optimize something real."
     es: "Definimos el objetivo y el costo de cada tipo de error, para optimizar algo real."
     pt: "Definimos o alvo e o custo de cada tipo de erro, para otimizar algo real."
     fr: "Nous définissons la cible et le coût de chaque type d’erreur, pour optimiser quelque chose de concret."
     de: "Wir legen das Ziel und die Kosten jeder Fehlerart fest, damit wir etwas Reales optimieren."
+    zh: "明确预测目标和每种错误的代价，确保优化的是真实的东西。"
+    ja: "予測の対象と、誤りの種類ごとのコストを定義します。現実に意味のあるものを最適化するためです。"
+    ar: "نحدد الهدف وتكلفة كل نوع من الأخطاء، لنحسّن شيئًا حقيقيًا."
+    hi: "आपके साथ लक्ष्य और हर तरह की गलती की कीमत तय करता हूँ, ताकि ऑप्टिमाइज़ेशन किसी असली चीज़ का हो।"
+    id: "Menetapkan target dan biaya setiap jenis kesalahan, agar yang dioptimalkan adalah sesuatu yang nyata."
+    ru: "Определяем цель и цену каждой ошибки, чтобы оптимизировать нечто реальное."
   - en: "Features and a baseline rule (your current process) to beat."
     es: "Variables y una regla base (tu proceso actual) a la que hay que ganarle."
     pt: "Variáveis e uma regra de base (o seu processo atual) a ser superada."
     fr: "Des variables et une règle de référence (votre processus actuel) à battre."
     de: "Merkmale und eine Basisregel (Ihr aktueller Prozess), die es zu schlagen gilt."
+    zh: "构建特征，并设定一条需要胜过的基线规则（你现有的流程）。"
+    ja: "特徴量と、超えるべきベースラインのルール（現在の業務手順）を用意します。"
+    ar: "المتغيرات وقاعدة أساس (طريقتك الحالية) ينبغي التفوق عليها."
+    hi: "फ़ीचर और एक बेसलाइन नियम (आपकी मौजूदा प्रक्रिया) जिससे बेहतर होना है।"
+    id: "Fitur dan aturan baseline (proses Anda saat ini) yang harus diungguli."
+    ru: "Признаки и базовое правило (ваш текущий процесс), которое нужно превзойти."
   - en: "Train, tune and validate with a time-based split. Report PR-AUC, precision at k and SHAP explanations."
     es: "Entreno, ajusto y valido con corte temporal. Reporto PR-AUC, precisión en k y explicaciones SHAP."
     pt: "Treino, ajusto e valido com divisão temporal. Reporto PR-AUC, precisão em k e explicações SHAP."
     fr: "J’entraîne, j’ajuste et je valide avec une coupe temporelle. Je rapporte la PR-AUC, la précision à k et des explications SHAP."
     de: "Ich trainiere, optimiere und validiere mit zeitlicher Trennung. Ich berichte PR-AUC, Precision at k und SHAP-Erklärungen."
+    zh: "按时间划分数据来训练、调优和验证。汇报 PR-AUC、前 k 项精确率和 SHAP 解释。"
+    ja: "時系列に沿ったデータ分割で、学習、調整、検証を行います。PR-AUC、上位k件の適合率、SHAPによる説明を報告します。"
+    ar: "أدرّب وأضبط وأتحقق بتقسيم زمني. وأقدّم PR-AUC والدقة الإيجابية عند k (precision@k) وتفسيرات SHAP."
+    hi: "समय-आधारित स्प्लिट के साथ ट्रेन, ट्यून और वैलिडेट करता हूँ। PR-AUC, precision at k और SHAP व्याख्याएँ रिपोर्ट करता हूँ।"
+    id: "Melatih, menyetel, dan memvalidasi dengan pembagian data berdasarkan waktu. Melaporkan PR-AUC, presisi pada k, dan penjelasan SHAP."
+    ru: "Обучаю, настраиваю и проверяю на разбиении по времени. В отчёте — PR-AUC, точность на первых k (precision@k) и объяснения SHAP."
   - en: "In production: the model served behind an endpoint, with monitoring and documentation."
     es: "En producción: el modelo servido detrás de un endpoint, con monitoreo y documentación."
     pt: "Em produção: o modelo servido por trás de um endpoint, com monitoramento e documentação."
     fr: "En production : le modèle servi derrière un endpoint, avec monitoring et documentation."
     de: "In Produktion: das Modell hinter einem Endpoint bereitgestellt, mit Monitoring und Dokumentation."
+    zh: "上线部署：模型通过 API 端点提供服务，配有监控和文档。"
+    ja: "本番稼働：モデルをエンドポイントとして提供し、監視とドキュメントを付けます。"
+    ar: "في بيئة الإنتاج: النموذج متاح عبر نقطة نهاية (endpoint)، مع مراقبة وتوثيق."
+    hi: "प्रोडक्शन में: एंडपॉइंट के पीछे सर्व किया गया मॉडल, मॉनिटरिंग और डॉक्यूमेंटेशन के साथ।"
+    id: "Di produksi: model disajikan lewat endpoint, dengan pemantauan dan dokumentasi."
+    ru: "Внедрение: модель доступна через эндпоинт, с мониторингом и документацией."
 metric:
-  label: { en: "Lift over your current rule", es: "Mejora sobre tu regla actual", pt: "Ganho sobre a sua regra atual", fr: "Gain par rapport à votre règle actuelle", de: "Verbesserung gegenüber Ihrer aktuellen Regel" }
+  label: { en: "Lift over your current rule", es: "Mejora sobre tu regla actual", pt: "Ganho sobre a sua regra atual", fr: "Gain par rapport à votre règle actuelle", de: "Verbesserung gegenüber Ihrer aktuellen Regel", zh: "相对你现有规则的提升", ja: "現在のルールからの改善幅", ar: "التحسن مقارنةً بقاعدتك الحالية", hi: "आपके मौजूदा नियम से कितना बेहतर", id: "Peningkatan dibanding aturan Anda saat ini", ru: "Прирост относительно вашего текущего правила" }
   how:
     en: "Precision at the top k predictions compared with your current rule on a held-out period. The proof of concept ends with this one number."
     es: "Precisión en las k primeras predicciones comparada con tu regla actual en un periodo reservado. La prueba de concepto termina con ese número."
     pt: "Precisão nas k primeiras previsões, comparada com a sua regra atual em um período reservado. A prova de conceito termina com esse número."
     fr: "Précision sur les k premières prédictions, comparée à votre règle actuelle sur une période mise de côté. La preuve de concept se termine sur ce chiffre."
     de: "Precision bei den k wahrscheinlichsten Vorhersagen, verglichen mit Ihrer aktuellen Regel in einem zurückgehaltenen Zeitraum. Der Proof of Concept endet mit genau dieser Zahl."
+    zh: "在留出的时间段上，将得分最高的 k 项预测的精确率与你现有的规则对比。概念验证最终就以这一个数字作结。"
+    ja: "ホールドアウトした期間で、予測上位k件の適合率を現在のルールと比較します。概念実証の結論は、この1つの数値で示します。"
+    ar: "الدقة الإيجابية (precision) في أعلى k من التنبؤات مقارنةً بقاعدتك الحالية على فترة محجوزة للاختبار. وينتهي إثبات المفهوم بهذا الرقم الواحد."
+    hi: "अलग रखी गई अवधि पर शीर्ष k पूर्वानुमानों का प्रिसिज़न, आपके मौजूदा नियम की तुलना में। प्रूफ़ ऑफ़ कॉन्सेप्ट इसी एक आँकड़े पर खत्म होता है।"
+    id: "Presisi pada k prediksi teratas dibandingkan dengan aturan Anda saat ini pada periode yang disisihkan. Uji konsep berakhir dengan satu angka ini."
+    ru: "Точность (precision) на первых k предсказаниях по сравнению с вашим текущим правилом на отложенном периоде. Пилотная проверка завершается этой единственной цифрой."
 packages:
   - id: poc
-    name: { en: "Proof of concept", es: "Prueba de concepto", pt: "Prova de conceito", fr: "Preuve de concept", de: "Proof of Concept" }
+    name: { en: "Proof of concept", es: "Prueba de concepto", pt: "Prova de conceito", fr: "Preuve de concept", de: "Proof of Concept", zh: "概念验证", ja: "概念実証（PoC）", ar: "إثبات المفهوم", hi: "प्रूफ़ ऑफ़ कॉन्सेप्ट", id: "Uji konsep (PoC)", ru: "Пилотная проверка" }
     mxn: { amount: 14900 }
     usd: { amount: 850 }
     deliverables:
@@ -54,8 +96,14 @@ packages:
       pt: ["Churn, lead scoring ou fraude", "Métricas", "Explicações SHAP"]
       fr: ["Churn, lead scoring ou fraude", "Métriques", "Explications SHAP"]
       de: ["Churn, Lead Scoring oder Betrug", "Kennzahlen", "SHAP-Erklärungen"]
+      zh: ["客户流失、线索评分或欺诈", "指标报告", "SHAP 解释"]
+      ja: ["解約予測、リードスコアリング、不正検知のいずれか", "評価指標の報告書", "SHAPによる説明"]
+      ar: ["تسرّب العملاء أو تقييم العملاء المحتملين أو الاحتيال", "تقرير المقاييس", "تفسيرات SHAP"]
+      hi: ["चर्न, लीड स्कोरिंग या फ़्रॉड", "मेट्रिक रिपोर्ट", "SHAP व्याख्याएँ"]
+      id: ["Churn, skor prospek, atau penipuan", "Laporan metrik", "Penjelasan SHAP"]
+      ru: ["Отток, скоринг лидов или мошенничество", "Отчёт по метрикам", "Объяснения SHAP"]
   - id: production
-    name: { en: "In production", es: "En producción", pt: "Em produção", fr: "En production", de: "Im Betrieb" }
+    name: { en: "In production", es: "En producción", pt: "Em produção", fr: "En production", de: "Im Betrieb", zh: "上线部署", ja: "本番稼働", ar: "في بيئة الإنتاج", hi: "प्रोडक्शन में", id: "Produksi", ru: "Внедрение" }
     mxn: { amount: 34900 }
     usd: { amount: 1950 }
     deliverables:
@@ -64,8 +112,14 @@ packages:
       pt: ["Modelo servido", "Monitoramento", "Documentação"]
       fr: ["Modèle servi", "Monitoring", "Documentation"]
       de: ["Bereitgestelltes Modell", "Monitoring", "Dokumentation"]
+      zh: ["通过 API 端点提供的模型服务", "监控", "文档"]
+      ja: ["エンドポイントで提供するモデル", "監視", "ドキュメント"]
+      ar: ["نموذج متاح عبر نقطة نهاية (endpoint)", "المراقبة", "التوثيق"]
+      hi: ["एंडपॉइंट के पीछे सर्व किया गया मॉडल", "मॉनिटरिंग", "डॉक्यूमेंटेशन"]
+      id: ["Model disajikan lewat endpoint", "Pemantauan", "Dokumentasi"]
+      ru: ["Модель, доступная через эндпоинт", "Мониторинг", "Документация"]
   - id: retainer
-    name: { en: "Retainer", es: "Retainer", pt: "Retainer", fr: "Retainer", de: "Retainer" }
+    name: { en: "Retainer", es: "Retainer", pt: "Retainer", fr: "Retainer", de: "Retainer", zh: "长期合作", ja: "継続契約", ar: "تعاقد مستمر", hi: "रिटेनर", id: "Retainer", ru: "Абонентское обслуживание" }
     mxn: { amount: 9900, per: month }
     usd: { amount: 560, per: month }
     deliverables:
@@ -74,26 +128,50 @@ packages:
       pt: ["Melhorias", "Retreinamentos"]
       fr: ["Améliorations", "Réentraînements"]
       de: ["Verbesserungen", "Nachtrainings"]
+      zh: ["改进", "重新训练"]
+      ja: ["改善", "再学習"]
+      ar: ["التحسينات", "إعادة التدريب"]
+      hi: ["सुधार", "रीट्रेनिंग"]
+      id: ["Penyempurnaan", "Pelatihan ulang"]
+      ru: ["Улучшения", "Переобучение"]
 tools: ["Python", "scikit-learn", "XGBoost", "SHAP", "Optuna", "DuckDB"]
 faq:
-  - q: { en: "How many records do I need?", es: "¿Cuántos registros necesito?", pt: "De quantos registros eu preciso?", fr: "De combien d’enregistrements ai-je besoin ?", de: "Wie viele Datensätze brauche ich?" }
+  - q: { en: "How many records do I need?", es: "¿Cuántos registros necesito?", pt: "De quantos registros eu preciso?", fr: "De combien d’enregistrements ai-je besoin ?", de: "Wie viele Datensätze brauche ich?", zh: "我需要多少条记录？", ja: "データは何件必要ですか？", ar: "كم سجلًا أحتاج؟", hi: "मुझे कितने रिकॉर्ड चाहिए?", id: "Berapa banyak data yang saya butuhkan?", ru: "Сколько записей мне нужно?" }
     a:
       en: "It depends on how rare the event is. As a rule, at least a few hundred examples of the rare class. I check this in the first week and tell you if it is not enough."
       es: "Depende de qué tan raro sea el evento. Como regla, al menos unos cientos de ejemplos de la clase rara. Lo reviso en la primera semana y te digo si no alcanza."
       pt: "Depende de quão raro é o evento. Como regra, pelo menos algumas centenas de exemplos da classe rara. Verifico isso na primeira semana e aviso você se não for suficiente."
       fr: "Cela dépend de la rareté de l’événement. En règle générale, au moins quelques centaines d’exemples de la classe rare. Je le vérifie dans la première semaine et je vous dis si cela ne suffit pas."
       de: "Das hängt davon ab, wie selten das Ereignis ist. Als Faustregel braucht es mindestens einige hundert Beispiele der seltenen Klasse. Ich prüfe das in der ersten Woche und sage Ihnen, wenn es nicht reicht."
-  - q: { en: "Will you use my data to train anything else?", es: "¿Usarás mis datos para entrenar otra cosa?", pt: "Você vai usar meus dados para treinar outra coisa?", fr: "Utiliserez-vous mes données pour entraîner autre chose ?", de: "Verwenden Sie meine Daten, um etwas anderes zu trainieren?" }
+      zh: "取决于事件有多罕见。一般来说，稀有类别至少要有几百个样本。我会在第一周检查，如果不够会告诉你。"
+      ja: "対象の事象がどれだけまれかによります。目安として、まれなほうのクラスの事例が少なくとも数百件必要です。最初の週に確認し、足りない場合はお伝えします。"
+      ar: "يتوقف ذلك على مدى ندرة الحدث. والقاعدة العامة بضع مئات من أمثلة الفئة النادرة على الأقل. أفحص ذلك في الأسبوع الأول وأخبرك إن لم يكن كافيًا."
+      hi: "यह इस पर निर्भर है कि घटना कितनी दुर्लभ है। आम नियम यह है कि दुर्लभ क्लास के कम से कम कुछ सौ उदाहरण हों। मैं इसे पहले सप्ताह में जाँचता हूँ और काफ़ी न हो तो बता देता हूँ।"
+      id: "Tergantung seberapa langka kejadiannya. Patokannya, setidaknya beberapa ratus contoh dari kelas yang langka. Saya memeriksanya pada minggu pertama dan memberi tahu jika datanya belum cukup."
+      ru: "Зависит от того, насколько редкое событие. Как правило, не менее нескольких сотен примеров редкого класса. Я проверяю это в первую неделю и говорю, если данных не хватает."
+  - q: { en: "Will you use my data to train anything else?", es: "¿Usarás mis datos para entrenar otra cosa?", pt: "Você vai usar meus dados para treinar outra coisa?", fr: "Utiliserez-vous mes données pour entraîner autre chose ?", de: "Verwenden Sie meine Daten, um etwas anderes zu trainieren?", zh: "你会用我的数据去训练别的东西吗？", ja: "預けたデータが別のモデルの学習に使われることはありますか？", ar: "هل ستستخدم بياناتي لتدريب أي شيء آخر؟", hi: "क्या आप मेरे डेटा से कुछ और भी ट्रेन करेंगे?", id: "Apakah data saya akan dipakai untuk melatih hal lain?", ru: "Будете ли вы обучать на моих данных что-то ещё?" }
     a:
       en: "No. Your data stays in your environment or is deleted from mine when the project closes."
       es: "No. Tus datos se quedan en tu entorno o se borran del mío al cerrar el proyecto."
       pt: "Não. Seus dados ficam no seu ambiente ou são apagados do meu ao encerrar o projeto."
       fr: "Non. Vos données restent dans votre environnement ou sont supprimées du mien à la clôture du projet."
       de: "Nein. Ihre Daten bleiben in Ihrer Umgebung oder werden bei Projektabschluss aus meiner gelöscht."
-  - q: { en: "Do you do deep learning?", es: "¿Haces deep learning?", pt: "Você faz deep learning?", fr: "Faites-vous du deep learning ?", de: "Machen Sie Deep Learning?" }
+      zh: "不会。你的数据留在你的环境中，或者在项目结束时从我的环境中删除。"
+      ja: "ありません。データはお客様の環境に置いたままにするか、プロジェクト終了時に私の環境から削除します。"
+      ar: "لا. تبقى بياناتك في بيئتك أو تُحذف من بيئتي عند إغلاق المشروع."
+      hi: "नहीं। आपका डेटा आपके एनवायरनमेंट में रहता है, या प्रोजेक्ट बंद होने पर मेरे एनवायरनमेंट से मिटा दिया जाता है।"
+      id: "Tidak. Data Anda tetap berada di lingkungan Anda atau dihapus dari lingkungan saya saat proyek ditutup."
+      ru: "Нет. Ваши данные остаются в вашей среде или удаляются из моей при закрытии проекта."
+  - q: { en: "Do you do deep learning?", es: "¿Haces deep learning?", pt: "Você faz deep learning?", fr: "Faites-vous du deep learning ?", de: "Machen Sie Deep Learning?", zh: "你做深度学习吗？", ja: "ディープラーニングにも対応していますか？", ar: "هل تعمل بالتعلّم العميق؟", hi: "क्या आप डीप लर्निंग करते हैं?", id: "Apakah Anda mengerjakan deep learning?", ru: "Вы занимаетесь глубоким обучением?" }
     a:
       en: "Only when it beats gradient boosting on your data. For tabular data it usually does not."
       es: "Solo cuando le gana a gradient boosting con tus datos. En datos tabulares casi nunca lo hace."
       pt: "Só quando ele supera o gradient boosting com os seus dados. Em dados tabulares, quase nunca supera."
       fr: "Seulement quand il bat le gradient boosting sur vos données. Sur des données tabulaires, ce n’est presque jamais le cas."
       de: "Nur, wenn es auf Ihren Daten Gradient Boosting schlägt. Bei tabellarischen Daten ist das fast nie der Fall."
+      zh: "只有当它在你的数据上胜过梯度提升时才做。对于表格数据，通常胜不过。"
+      ja: "お客様のデータで勾配ブースティングを上回る場合にのみ使います。表形式データでは、たいてい上回りません。"
+      ar: "فقط حين يتفوق على gradient boosting في بياناتك. وهو في البيانات الجدولية لا يتفوق عادةً."
+      hi: "सिर्फ़ तब, जब वह आपके डेटा पर ग्रेडिएंट बूस्टिंग से बेहतर हो। टैब्युलर डेटा पर आम तौर पर ऐसा नहीं होता।"
+      id: "Hanya jika mengungguli gradient boosting pada data Anda. Untuk data tabular, biasanya tidak."
+      ru: "Только когда оно превосходит градиентный бустинг на ваших данных. На табличных данных обычно этого не происходит."

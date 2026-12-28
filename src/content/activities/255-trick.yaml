@@ -6,12 +6,24 @@ question:
   pt: Se uma máquina prova que o código cumpre sua promessa, o código está certo?
   fr: Si une machine prouve que le code tient sa promesse, le code est-il juste ?
   de: Wenn eine Maschine beweist, dass Code sein Versprechen hält, ist der Code dann richtig?
+  zh: "如果机器证明了代码信守承诺，代码就是对的吗？"
+  ja: "コードが約束を守っていると機械が証明したら、そのコードは正しいのでしょうか？"
+  ar: "إذا أثبتت آلة أن الشيفرة تفي بوعدها، فهل الشيفرة صحيحة؟"
+  hi: "अगर मशीन साबित कर दे कि कोड अपना वादा निभाता है, तो क्या कोड सही है?"
+  id: "Jika mesin membuktikan bahwa kode menepati janjinya, apakah kodenya benar?"
+  ru: "Если машина доказывает, что код выполняет своё обещание, значит ли это, что код правильный?"
 summary:
   en: A contract is a short promise about what the code returns. Here useless code keeps it every time, so the promise is what needs fixing.
   es: Un contrato es una promesa corta sobre lo que devuelve el código. Aquí un código inútil la cumple siempre, así que lo que hay que corregir es la promesa.
   pt: Um contrato é uma promessa curta sobre o que o código devolve. Aqui um código inútil a cumpre sempre, então o que precisa ser corrigido é a promessa.
   fr: "Un contrat est une courte promesse sur ce que renvoie le code. Ici, un code inutile la tient à chaque fois : c’est donc la promesse qu’il faut corriger."
   de: Ein Vertrag ist ein kurzes Versprechen darüber, was der Code zurückgibt. Hier hält nutzloser Code es jedes Mal ein, also muss das Versprechen korrigiert werden.
+  zh: "契约是关于代码返回什么的一个简短承诺。在这里，毫无用处的代码每次都能信守承诺，所以需要修正的是承诺本身。"
+  ja: "契約（contract）とは、コードが何を返すかについての短い約束です。ここでは、役に立たないコードがいつもその約束を守ってしまいます。直すべきなのは約束のほうです。"
+  ar: "العقد وعد قصير بما تُرجعه الشيفرة. وهنا شيفرة عديمة الفائدة تفي به في كل مرة، فالوعد إذن هو ما يحتاج إلى إصلاح."
+  hi: "कॉन्ट्रैक्ट एक छोटा वादा है कि कोड क्या लौटाएगा। यहाँ बेकार कोड भी उसे हर बार निभा देता है, इसलिए सुधार वादे में करना है।"
+  id: "Kontrak adalah janji singkat tentang apa yang dikembalikan kode. Di sini kode yang tidak berguna selalu menepatinya, jadi yang perlu diperbaiki adalah janjinya."
+  ru: "Контракт — это короткое обещание о том, что возвращает код. Здесь бесполезный код выполняет его всегда, так что исправлять нужно само обещание."
 ready: true
 name: The 255 trick
 minutes: 10–15
@@ -21,3 +33,9 @@ task:
   pt: Você escreve um contrato que só a resposta certa pode cumprir e depois outro para ordenar uma lista.
   fr: Vous écrivez un contrat que seule la bonne réponse peut tenir, puis un autre pour trier une liste.
   de: Sie schreiben einen Vertrag, den nur die richtige Antwort erfüllen kann, und danach einen für das Sortieren einer Liste.
+  zh: "写一个只有正确答案才能满足的契约，然后再为列表排序写一个。"
+  ja: "正しい答えだけが守れる契約を書き、次にリストの並べ替えでも同じことをします。"
+  ar: "تكتب عقدًا لا يمكن أن تفي به إلا الإجابة الصحيحة، ثم تكرر ذلك لترتيب قائمة."
+  hi: "आप ऐसा कॉन्ट्रैक्ट लिखते हैं जिसे सिर्फ़ सही जवाब निभा सके, फिर लिस्ट सॉर्ट करने के लिए यही दोबारा करते हैं।"
+  id: "Anda menulis kontrak yang hanya bisa dipenuhi oleh jawaban yang benar, lalu mengulanginya untuk pengurutan daftar."
+  ru: "Вы пишете контракт, который может выполнить только правильный ответ, а затем ещё один — для сортировки списка."

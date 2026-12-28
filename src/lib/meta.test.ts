@@ -16,7 +16,8 @@ describe.each(LANGS)('pageDescription (%s)', (lang) => {
   });
   it('largo útil para buscadores (50–260 caracteres; Google corta hacia 155, pero lo importante va al inicio)', () => {
     for (const d of all) {
-      expect(d.length).toBeGreaterThanOrEqual(50);
+      // Un ideograma dice lo que dos o tres letras: en chino y japonés basta con menos.
+      expect(d.length).toBeGreaterThanOrEqual(lang === 'zh' || lang === 'ja' ? 40 : 50);
       expect(d.length).toBeLessThanOrEqual(260);
     }
   });

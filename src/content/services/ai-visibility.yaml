@@ -1,51 +1,93 @@
 division: web
 order: 4
 draft: false
-title: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA", pt: "Auditoria de visibilidade em IA", fr: "Audit de visibilité dans les IA", de: "KI-Sichtbarkeitsaudit" }
+title: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA", pt: "Auditoria de visibilidade em IA", fr: "Audit de visibilité dans les IA", de: "KI-Sichtbarkeitsaudit", zh: "AI 可见度审计", ja: "AI可視性診断", ar: "تدقيق الظهور في الذكاء الاصطناعي", hi: "AI विज़िबिलिटी ऑडिट", id: "Audit visibilitas AI", ru: "Аудит видимости в ИИ" }
 tagline:
   en: "Find out what ChatGPT, Gemini, Perplexity and Copilot say about your business, and what to fix so they describe you correctly."
   es: "Descubre qué dicen ChatGPT, Gemini, Perplexity y Copilot de tu negocio y qué corregir para que te describan bien."
   pt: "Descubra o que ChatGPT, Gemini, Perplexity e Copilot dizem sobre o seu negócio e o que corrigir para que descrevam você corretamente."
   fr: "Découvrez ce que ChatGPT, Gemini, Perplexity et Copilot disent de votre entreprise, et ce qu’il faut corriger pour qu’ils la décrivent correctement."
   de: "Finden Sie heraus, was ChatGPT, Gemini, Perplexity und Copilot über Ihr Unternehmen sagen und was Sie korrigieren müssen, damit sie es richtig beschreiben."
+  zh: "了解 ChatGPT、Gemini、Perplexity 和 Copilot 如何介绍你的生意，以及需要修正什么，才能让它们正确地描述你。"
+  ja: "ChatGPT、Gemini、Perplexity、Copilotがお客様の事業について何と答えているか、正しく紹介されるには何を直せばよいかを明らかにします。"
+  ar: "لتعرف ما يقوله ChatGPT وGemini وPerplexity وCopilot عن نشاطك التجاري، وما ينبغي إصلاحه ليصفوك بدقة."
+  hi: "जानें कि ChatGPT, Gemini, Perplexity और Copilot आपके कारोबार के बारे में क्या कहते हैं, और क्या ठीक करना है ताकि वे आपके बारे में सही बताएँ।"
+  id: "Cari tahu apa yang dikatakan ChatGPT, Gemini, Perplexity, dan Copilot tentang bisnis Anda, dan apa yang perlu diperbaiki agar mereka menggambarkannya dengan benar."
+  ru: "Узнайте, что говорят о вашем бизнесе ChatGPT, Gemini, Perplexity и Copilot и что исправить, чтобы они описывали вас верно."
 problem:
   en: "More and more customers ask an AI assistant instead of searching on Google. If your site has no structured data and your listings disagree with each other, the assistant guesses, names a competitor or gets your address wrong."
   es: "Cada vez más clientes le preguntan a un asistente de IA en lugar de buscar en Google. Si tu sitio no tiene datos estructurados y tus fichas se contradicen, el asistente adivina, nombra a un competidor o se equivoca de dirección."
   pt: "Cada vez mais clientes perguntam a um assistente de IA em vez de pesquisar no Google. Se o seu site não tem dados estruturados e os seus perfis se contradizem, o assistente chuta, cita um concorrente ou erra o endereço."
   fr: "De plus en plus de clients posent leurs questions à un assistant d’IA plutôt que de chercher sur Google. Si votre site n’a pas de données structurées et que vos fiches se contredisent, l’assistant devine, cite un concurrent ou se trompe d’adresse."
   de: "Immer mehr Kunden fragen einen KI-Assistenten, statt bei Google zu suchen. Wenn Ihre Website keine strukturierten Daten hat und Ihre Einträge einander widersprechen, rät der Assistent, nennt einen Wettbewerber oder gibt die falsche Adresse an."
+  zh: "越来越多的客户不再用 Google 搜索，而是直接问 AI 助手。如果你的网站没有结构化数据，各处名录信息又互相矛盾，助手就会靠猜，推荐你的竞争对手，或者弄错你的地址。"
+  ja: "Googleで検索する代わりにAIアシスタントに尋ねる顧客が増えています。サイトに構造化データがなく、各種の掲載情報が互いに食い違っていると、アシスタントは推測で答えたり、競合他社の名前を挙げたり、住所を間違えたりします。"
+  ar: "يتزايد عدد العملاء الذين يسألون مساعد ذكاء اصطناعي بدل البحث في Google. فإذا لم تكن في موقعك بيانات مهيكلة وكانت بياناتك في الأدلة متضاربة، فإن المساعد يخمّن أو يذكر منافسًا أو يخطئ في عنوانك."
+  hi: "अब ज़्यादा से ज़्यादा ग्राहक Google पर खोजने के बजाय AI असिस्टेंट से पूछते हैं। अगर आपकी साइट में स्ट्रक्चर्ड डेटा नहीं है और आपकी लिस्टिंग एक-दूसरे से मेल नहीं खातीं, तो असिस्टेंट अंदाज़ा लगाता है, किसी प्रतिस्पर्धी का नाम ले लेता है या आपका पता गलत बता देता है।"
+  id: "Makin banyak pelanggan bertanya kepada asisten AI alih-alih mencari di Google. Jika situs Anda tidak memiliki data terstruktur dan listing Anda saling bertentangan, asisten akan menebak, menyebut pesaing, atau salah menyebut alamat Anda."
+  ru: "Всё больше клиентов спрашивают ИИ-ассистента, а не ищут в Google. Если на вашем сайте нет структурированных данных, а карточки в каталогах противоречат друг другу, ассистент гадает, называет конкурента или ошибается с адресом."
 process:
   - en: "Test 20 to 30 questions a customer would ask, in each assistant, and record how it answers about you and your competitors."
     es: "Pruebo de 20 a 30 preguntas que haría un cliente, en cada asistente, y registro cómo responde sobre ti y sobre tu competencia."
     pt: "Testo de 20 a 30 perguntas que um cliente faria, em cada assistente, e registro como ele responde sobre você e sobre a concorrência."
     fr: "Je teste de 20 à 30 questions qu’un client poserait, dans chaque assistant, et je consigne comment il répond sur vous et sur vos concurrents."
     de: "Ich teste 20 bis 30 Fragen, die ein Kunde stellen würde, in jedem Assistenten und halte fest, wie er über Sie und Ihre Wettbewerber antwortet."
+    zh: "在每个助手中测试 20 至 30 个客户会问的问题，记录它如何回答与你和竞争对手有关的内容。"
+    ja: "顧客が尋ねそうな質問を20〜30件、各アシスタントで試し、お客様の事業と競合他社についてどう答えるかを記録します。"
+    ar: "أختبر من 20 إلى 30 سؤالًا قد يطرحها عميل، في كل مساعد، وأسجّل كيف يجيب عنك وعن منافسيك."
+    hi: "हर असिस्टेंट में 20 से 30 ऐसे सवाल परखता हूँ जो ग्राहक पूछेगा, और दर्ज करता हूँ कि वह आपके और आपके प्रतिस्पर्धियों के बारे में क्या जवाब देता है।"
+    id: "Menguji 20 sampai 30 pertanyaan yang akan diajukan pelanggan, di setiap asisten, dan mencatat jawabannya tentang Anda dan pesaing Anda."
+    ru: "Задаю каждому ассистенту от 20 до 30 вопросов, которые задал бы клиент, и записываю, как он отвечает о вас и ваших конкурентах."
   - en: "Review your site: schema.org markup, llms.txt, crawler access, FAQ wording and consistency of name, address and phone across listings."
     es: "Reviso tu sitio: marcado schema.org, llms.txt, acceso de rastreadores, redacción de las preguntas frecuentes y consistencia de nombre, dirección y teléfono en tus fichas."
     pt: "Reviso o seu site: marcação schema.org, llms.txt, acesso de rastreadores, redação das perguntas frequentes e consistência de nome, endereço e telefone nos seus perfis."
     fr: "Je passe en revue votre site : balisage schema.org, llms.txt, accès des robots d’exploration, rédaction de la FAQ et cohérence du nom, de l’adresse et du téléphone dans vos fiches."
     de: "Ich prüfe Ihre Website: schema.org-Markup, llms.txt, Zugriff für Crawler, Formulierung der FAQ sowie Konsistenz von Name, Adresse und Telefonnummer in Ihren Einträgen."
+    zh: "检查你的网站：schema.org 标记、llms.txt、爬虫访问权限、常见问题的措辞，以及名称、地址和电话在各处名录中是否一致。"
+    ja: "サイトを点検します。schema.orgのマークアップ、llms.txt、クローラーのアクセス、よくある質問の書き方、各掲載情報での名称・住所・電話番号の一致を確認します。"
+    ar: "أراجع موقعك: ترميز schema.org، وملف llms.txt، ووصول الزواحف، وصياغة الأسئلة الشائعة، واتساق الاسم والعنوان والهاتف في الأدلة."
+    hi: "आपकी साइट की समीक्षा करता हूँ: schema.org मार्कअप, llms.txt, क्रॉलर का एक्सेस, FAQ की भाषा, और सभी लिस्टिंग में नाम, पते और फ़ोन का एक जैसा होना।"
+    id: "Meninjau situs Anda: markup schema.org, llms.txt, akses perayap, susunan kata tanya jawab, serta konsistensi nama, alamat, dan telepon di semua listing."
+    ru: "Проверяю ваш сайт: разметку schema.org, llms.txt, доступ для краулеров, формулировки частых вопросов и совпадение названия, адреса и телефона в разных каталогах."
   - en: "Deliver a report with the gaps ranked by effort and impact, and the exact fixes."
     es: "Entrego un informe con las brechas ordenadas por esfuerzo e impacto, y las correcciones exactas."
     pt: "Entrego um relatório com as lacunas ordenadas por esforço e impacto, e as correções exatas."
     fr: "Je remets un rapport avec les écarts classés par effort et par impact, et les corrections précises."
     de: "Ich liefere einen Bericht mit den Lücken, geordnet nach Aufwand und Wirkung, und den genauen Korrekturen."
+    zh: "交付一份报告，列出按工作量和影响排序的差距，以及具体的修正办法。"
+    ja: "課題を労力と効果の順に並べ、具体的な修正内容を記載した報告書を納品します。"
+    ar: "أسلّم تقريرًا بالثغرات مرتبةً حسب الجهد والأثر، مع تحديد الإصلاحات المطلوبة بدقة."
+    hi: "एक रिपोर्ट देता हूँ जिसमें कमियाँ मेहनत और असर के हिसाब से क्रम में होती हैं, और साथ में सटीक सुधार।"
+    id: "Menyerahkan laporan berisi celah yang diurutkan menurut upaya dan dampak, beserta perbaikan konkretnya."
+    ru: "Передаю отчёт, в котором недочёты упорядочены по трудозатратам и эффекту и к каждому указано точное исправление."
   - en: "Repeat the same questions 30 days after the fixes and compare."
     es: "Repito las mismas preguntas 30 días después de las correcciones y comparo."
     pt: "Repito as mesmas perguntas 30 dias após as correções e comparo."
     fr: "Je repose les mêmes questions 30 jours après les corrections et je compare."
     de: "Ich stelle dieselben Fragen 30 Tage nach den Korrekturen erneut und vergleiche."
+    zh: "修正 30 天后，用同样的问题再测一次并对比。"
+    ja: "修正から30日後に同じ質問を繰り返し、結果を比較します。"
+    ar: "أكرر الأسئلة نفسها بعد 30 يومًا من الإصلاحات وأقارن."
+    hi: "सुधारों के 30 दिन बाद वही सवाल दोहराता हूँ और तुलना करता हूँ।"
+    id: "Mengulang pertanyaan yang sama 30 hari setelah perbaikan dan membandingkannya."
+    ru: "Через 30 дней после исправлений задаю те же вопросы и сравниваю."
 metric:
-  label: { en: "Test questions where the assistant describes you correctly", es: "Preguntas de prueba donde el asistente te describe bien", pt: "Perguntas de teste em que o assistente descreve você corretamente", fr: "Questions de test pour lesquelles l’assistant vous décrit correctement", de: "Testfragen, bei denen der Assistent Sie korrekt beschreibt" }
+  label: { en: "Test questions where the assistant describes you correctly", es: "Preguntas de prueba donde el asistente te describe bien", pt: "Perguntas de teste em que o assistente descreve você corretamente", fr: "Questions de test pour lesquelles l’assistant vous décrit correctement", de: "Testfragen, bei denen der Assistent Sie korrekt beschreibt", zh: "助手能正确描述你的测试问题数", ja: "アシスタントが正しく紹介したテスト質問の数", ar: "أسئلة الاختبار التي يصفك فيها المساعد وصفًا صحيحًا", hi: "टेस्ट के वे सवाल जिनमें असिस्टेंट आपके बारे में सही बताता है", id: "Pertanyaan uji yang jawabannya menggambarkan Anda dengan benar", ru: "Тестовые вопросы, в ответе на которые ассистент описывает вас верно" }
   how:
     en: "The same list of questions, asked before and 30 days after the fixes. We count the answers that name you with correct data. The result is in the final report."
     es: "La misma lista de preguntas, antes y 30 días después de las correcciones. Contamos las respuestas que te nombran con datos correctos. El resultado va en el informe final."
     pt: "A mesma lista de perguntas, feita antes e 30 dias depois das correções. Contamos as respostas que citam você com dados corretos. O resultado vai no relatório final."
     fr: "La même liste de questions, posée avant puis 30 jours après les corrections. Nous comptons les réponses qui vous citent avec des données exactes. Le résultat figure dans le rapport final."
     de: "Dieselbe Fragenliste, gestellt vor und 30 Tage nach den Korrekturen. Wir zählen die Antworten, die Sie mit korrekten Daten nennen. Das Ergebnis steht im Abschlussbericht."
+    zh: "同一份问题清单，在修正之前和修正 30 天后各问一遍，统计提到你且信息正确的回答数量。结果写入最终报告。"
+    ja: "同じ質問リストを、修正前と修正の30日後に試します。正しい情報とともにお客様の事業名を挙げた回答を数え、結果を最終報告書に記載します。"
+    ar: "قائمة الأسئلة نفسها، تُطرح قبل الإصلاحات وبعدها بـ 30 يومًا. وأحسب الإجابات التي تذكرك ببيانات صحيحة. وتكون النتيجة في التقرير النهائي."
+    hi: "सवालों की वही सूची, सुधारों से पहले और उनके 30 दिन बाद पूछी जाती है। मैं उन जवाबों को गिनता हूँ जो सही जानकारी के साथ आपका नाम लेते हैं। नतीजा अंतिम रिपोर्ट में होता है।"
+    id: "Daftar pertanyaan yang sama, diajukan sebelum perbaikan dan 30 hari sesudahnya. Saya menghitung jawaban yang menyebut Anda dengan data yang benar. Hasilnya ada di laporan akhir."
+    ru: "Один и тот же список вопросов до исправлений и через 30 дней после них. Считаем ответы, в которых вас называют с верными данными. Результат входит в итоговый отчёт."
 packages:
   - id: audit
-    name: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA", pt: "Auditoria de visibilidade em IA", fr: "Audit de visibilité dans les IA", de: "KI-Sichtbarkeitsaudit" }
+    name: { en: "AI visibility audit", es: "Auditoría de visibilidad en IA", pt: "Auditoria de visibilidade em IA", fr: "Audit de visibilité dans les IA", de: "KI-Sichtbarkeitsaudit", zh: "AI 可见度审计", ja: "AI可視性診断", ar: "تدقيق الظهور في الذكاء الاصطناعي", hi: "AI विज़िबिलिटी ऑडिट", id: "Audit visibilitas AI", ru: "Аудит видимости в ИИ" }
     mxn: { amount: 3900, quote: true }
     usd: { amount: 250, quote: true }
     note:
@@ -54,38 +96,74 @@ packages:
       pt: "O preço depende do número de unidades e de idiomas. Conte-me sobre o seu negócio e eu envio um orçamento."
       fr: "Le prix dépend du nombre d’établissements et de langues. Parlez-moi de votre entreprise et je vous envoie un devis."
       de: "Der Preis hängt von der Anzahl der Standorte und Sprachen ab. Erzählen Sie mir von Ihrem Unternehmen, dann schicke ich Ihnen ein Angebot."
+      zh: "价格取决于门店数量和语言数量。说说你的生意，我会发一份报价给你。"
+      ja: "料金は拠点数と言語数によって変わります。事業内容をお知らせいただければ、見積もりをお送りします。"
+      ar: "يتوقف السعر على عدد الفروع واللغات. أخبرني عن نشاطك التجاري وأرسل إليك عرض سعر."
+      hi: "कीमत लोकेशन और भाषाओं की संख्या पर निर्भर है। अपने कारोबार के बारे में बताएँ, मैं कोटेशन भेज दूँगा।"
+      id: "Harga bergantung pada jumlah lokasi dan bahasa. Ceritakan bisnis Anda dan saya akan mengirim penawaran."
+      ru: "Цена зависит от числа филиалов и языков. Расскажите о своём бизнесе, и я пришлю расчёт стоимости."
     deliverables:
       en: ["Test of 20 to 30 questions in ChatGPT, Gemini, Perplexity and Copilot", "Site and listings review", "Report with ranked fixes", "Re-test at 30 days"]
       es: ["Prueba de 20 a 30 preguntas en ChatGPT, Gemini, Perplexity y Copilot", "Revisión del sitio y de las fichas", "Informe con correcciones priorizadas", "Nueva prueba a los 30 días"]
       pt: ["Teste de 20 a 30 perguntas no ChatGPT, Gemini, Perplexity e Copilot", "Revisão do site e dos perfis", "Relatório com correções priorizadas", "Novo teste aos 30 dias"]
       fr: ["Test de 20 à 30 questions dans ChatGPT, Gemini, Perplexity et Copilot", "Revue du site et des fiches", "Rapport avec corrections priorisées", "Nouveau test à 30 jours"]
       de: ["Test mit 20 bis 30 Fragen in ChatGPT, Gemini, Perplexity und Copilot", "Prüfung von Website und Einträgen", "Bericht mit priorisierten Korrekturen", "Erneuter Test nach 30 Tagen"]
+      zh: ["在 ChatGPT、Gemini、Perplexity 和 Copilot 中测试 20 至 30 个问题", "网站与名录信息检查", "附修正优先级的报告", "30 天后复测"]
+      ja: ["ChatGPT、Gemini、Perplexity、Copilotでの20〜30件の質問テスト", "サイトと掲載情報の点検", "優先順位を付けた修正内容の報告書", "30日後の再テスト"]
+      ar: ["اختبار من 20 إلى 30 سؤالًا في ChatGPT وGemini وPerplexity وCopilot", "مراجعة الموقع والأدلة", "تقرير بإصلاحات مرتبة حسب الأولوية", "إعادة الاختبار بعد 30 يومًا"]
+      hi: ["ChatGPT, Gemini, Perplexity और Copilot में 20 से 30 सवालों का टेस्ट", "साइट और लिस्टिंग की समीक्षा", "प्राथमिकता के क्रम में सुधारों वाली रिपोर्ट", "30 दिन बाद दोबारा टेस्ट"]
+      id: ["Uji 20 sampai 30 pertanyaan di ChatGPT, Gemini, Perplexity, dan Copilot", "Tinjauan situs dan listing", "Laporan perbaikan menurut prioritas", "Uji ulang setelah 30 hari"]
+      ru: ["Проверка на 20–30 вопросах в ChatGPT, Gemini, Perplexity и Copilot", "Проверка сайта и карточек в каталогах", "Отчёт с исправлениями по приоритету", "Повторная проверка через 30 дней"]
 notes:
   - en: "No provider can guarantee appearances in AI answers. We work to maximize the probability and we measure results."
     es: "Ningún proveedor puede garantizar apariciones en respuestas de IA; trabajamos para maximizar la probabilidad y medimos resultados."
     pt: "Nenhum fornecedor pode garantir aparições em respostas de IA; trabalhamos para maximizar a probabilidade e medimos os resultados."
     fr: "Aucun prestataire ne peut garantir d’apparaître dans les réponses des IA ; je travaille à maximiser cette probabilité et je mesure les résultats."
     de: "Kein Anbieter kann Erwähnungen in KI-Antworten garantieren; wir arbeiten darauf hin, die Wahrscheinlichkeit zu erhöhen, und messen die Ergebnisse."
+    zh: "没有任何服务商能保证你出现在 AI 的回答中。我的工作是尽可能提高概率，并衡量结果。"
+    ja: "AIの回答に表示されることを保証できる事業者は存在しません。可能性を最大限に高めるように取り組み、結果を測定します。"
+    ar: "لا يستطيع أي مزوّد ضمان الظهور في إجابات الذكاء الاصطناعي. أعمل على رفع احتمال ذلك إلى أقصى حد وأقيس النتائج."
+    hi: "AI के जवाबों में दिखने की गारंटी कोई भी प्रोवाइडर नहीं दे सकता। मैं इसकी संभावना को ज़्यादा से ज़्यादा बढ़ाने पर काम करता हूँ और नतीजे मापता हूँ।"
+    id: "Tidak ada penyedia yang dapat menjamin kemunculan dalam jawaban AI. Saya bekerja untuk memaksimalkan peluangnya dan mengukur hasilnya."
+    ru: "Ни один подрядчик не может гарантировать появление в ответах ИИ. Мы работаем над тем, чтобы повысить вероятность до максимума, и измеряем результаты."
 tools: ["Google Search Console", "Schema Markup Validator", "Rich Results Test", "Google Business Profile", "Google Sheets"]
 faq:
-  - q: { en: "Can you guarantee my business will appear in ChatGPT?", es: "¿Pueden garantizar que mi negocio salga en ChatGPT?", pt: "Você pode garantir que o meu negócio apareça no ChatGPT?", fr: "Pouvez-vous garantir que mon entreprise apparaîtra dans ChatGPT ?", de: "Können Sie garantieren, dass mein Unternehmen in ChatGPT erscheint?" }
+  - q: { en: "Can you guarantee my business will appear in ChatGPT?", es: "¿Pueden garantizar que mi negocio salga en ChatGPT?", pt: "Você pode garantir que o meu negócio apareça no ChatGPT?", fr: "Pouvez-vous garantir que mon entreprise apparaîtra dans ChatGPT ?", de: "Können Sie garantieren, dass mein Unternehmen in ChatGPT erscheint?", zh: "你能保证我的生意会出现在 ChatGPT 里吗？", ja: "ChatGPTに自社が表示されることを保証してもらえますか？", ar: "هل تضمن ظهور نشاطي التجاري في ChatGPT؟", hi: "क्या आप गारंटी दे सकते हैं कि मेरा कारोबार ChatGPT में दिखेगा?", id: "Bisakah Anda menjamin bisnis saya muncul di ChatGPT?", ru: "Можете ли вы гарантировать, что мой бизнес появится в ChatGPT?" }
     a:
       en: "No, and nobody honest can. The assistants change their answers and their sources. What I can do is remove the causes that make them get you wrong, and measure the change with the same questions."
       es: "No, y nadie que sea honesto puede. Los asistentes cambian sus respuestas y sus fuentes. Lo que sí hago es quitar las causas por las que se equivocan contigo y medir el cambio con las mismas preguntas."
       pt: "Não, e ninguém honesto pode. Os assistentes mudam suas respostas e suas fontes. O que eu faço é eliminar as causas que levam o assistente a errar sobre você e medir a mudança com as mesmas perguntas."
       fr: "Non, et personne d’honnête ne le peut. Les assistants changent leurs réponses et leurs sources. Ce que je peux faire, c’est supprimer les causes qui les poussent à se tromper sur vous et mesurer le changement avec les mêmes questions."
       de: "Nein, und das kann niemand seriös. Die Assistenten ändern ihre Antworten und ihre Quellen. Ich kann die Ursachen beseitigen, die sie bei Ihnen falsch liegen lassen, und die Veränderung mit denselben Fragen messen."
-  - q: { en: "Do you make the fixes too?", es: "¿También hago las correcciones?", pt: "Você também faz as correções?", fr: "Faites-vous aussi les corrections ?", de: "Setzen Sie die Korrekturen auch um?" }
+      zh: "不能，任何诚实的人都无法保证。这些助手的回答和信息来源会不断变化。我能做的是消除导致它们误解你的原因，并用同样的问题衡量变化。"
+      ja: "いいえ。誠実な事業者であれば、誰も保証はできません。アシスタントの回答も情報源も変わるからです。私にできるのは、誤った紹介の原因を取り除き、同じ質問を使って変化を測定することです。"
+      ar: "لا، ولا يستطيع ذلك أي شخص صادق. فالمساعدون يغيّرون إجاباتهم ومصادرهم. ما أستطيع فعله هو إزالة الأسباب التي تجعلهم يخطئون بشأنك، وقياس التغيير بالأسئلة نفسها."
+      hi: "नहीं, और कोई भी ईमानदार व्यक्ति नहीं दे सकता। असिस्टेंट अपने जवाब और अपने स्रोत बदलते रहते हैं। मैं यह कर सकता हूँ कि वे कारण हटाऊँ जिनसे वे आपके बारे में गलत बताते हैं, और उन्हीं सवालों से बदलाव मापूँ।"
+      id: "Tidak, dan tidak ada orang jujur yang bisa. Asisten terus mengubah jawaban dan sumbernya. Yang bisa saya lakukan adalah menghilangkan penyebab mereka keliru tentang Anda, lalu mengukur perubahannya dengan pertanyaan yang sama."
+      ru: "Нет, и ни один честный человек не может. Ассистенты меняют свои ответы и источники. Я могу устранить причины, из-за которых они ошибаются на ваш счёт, и измерить изменения на тех же вопросах."
+  - q: { en: "Do you make the fixes too?", es: "¿También hago las correcciones?", pt: "Você também faz as correções?", fr: "Faites-vous aussi les corrections ?", de: "Setzen Sie die Korrekturen auch um?", zh: "你也负责修正吗？", ja: "修正作業も依頼できますか？", ar: "هل تنفّذ الإصلاحات أيضًا؟", hi: "क्या सुधार भी आप ही करते हैं?", id: "Apakah perbaikannya juga Anda kerjakan?", ru: "Вы и исправления вносите?" }
     a:
       en: "The audit tells you what to change and how. If your site is one of mine, I apply the fixes. If it is on another platform, your developer can follow the report."
       es: "La auditoría te dice qué cambiar y cómo. Si tu sitio es de los míos, aplico las correcciones. Si está en otra plataforma, tu desarrollador puede seguir el informe."
       pt: "A auditoria diz o que mudar e como. Se o seu site é um dos meus, eu aplico as correções. Se está em outra plataforma, o seu desenvolvedor pode seguir o relatório."
       fr: "L’audit vous dit quoi changer et comment. Si votre site est l’un des miens, j’applique les corrections. S’il est sur une autre plateforme, votre développeur peut suivre le rapport."
       de: "Das Audit sagt Ihnen, was Sie ändern müssen und wie. Wenn Ihre Website eine von mir ist, setze ich die Korrekturen um. Liegt sie auf einer anderen Plattform, kann Ihr Entwickler dem Bericht folgen."
-  - q: { en: "How is this different from SEO?", es: "¿En qué se diferencia del SEO?", pt: "Qual a diferença para o SEO?", fr: "En quoi est-ce différent du SEO ?", de: "Wie unterscheidet sich das von SEO?" }
+      zh: "审计会告诉你要改什么、怎么改。如果你的网站是我做的，由我来修正。如果它在其他平台上，你的开发人员可以按报告操作。"
+      ja: "診断では、何をどう変えるべきかをお伝えします。私が制作したサイトであれば、修正も行います。別のプラットフォームのサイトであれば、担当の開発者が報告書に沿って対応できます。"
+      ar: "يبيّن لك التدقيق ما ينبغي تغييره وكيف. فإذا كان موقعك من المواقع التي بنيتها، طبّقت الإصلاحات بنفسي. وإذا كان على منصة أخرى، أمكن لمطوّرك اتباع التقرير."
+      hi: "ऑडिट बताता है कि क्या बदलना है और कैसे। अगर आपकी साइट मेरी बनाई हुई है, तो सुधार मैं लागू करता हूँ। अगर वह किसी और प्लेटफ़ॉर्म पर है, तो आपका डेवलपर रिपोर्ट के हिसाब से काम कर सकता है।"
+      id: "Audit ini memberi tahu apa yang harus diubah dan caranya. Jika situs Anda adalah buatan saya, saya yang menerapkan perbaikannya. Jika memakai platform lain, pengembang Anda bisa mengikuti laporannya."
+      ru: "Аудит говорит, что изменить и как. Если ваш сайт сделал я, я сам внесу исправления. Если он на другой платформе, ваш разработчик сможет работать по отчёту."
+  - q: { en: "How is this different from SEO?", es: "¿En qué se diferencia del SEO?", pt: "Qual a diferença para o SEO?", fr: "En quoi est-ce différent du SEO ?", de: "Wie unterscheidet sich das von SEO?", zh: "这和 SEO 有什么不同？", ja: "SEOとは何が違いますか？", ar: "ما الفرق بين هذا وSEO؟", hi: "यह SEO से अलग कैसे है?", id: "Apa bedanya dengan SEO?", ru: "Чем это отличается от SEO?" }
     a:
       en: "SEO targets the Google results page. This audit looks at how language models read and summarize you. They share a base (structured data, consistent listings), so the report covers both."
       es: "El SEO apunta a la página de resultados de Google. Esta auditoría mira cómo te leen y resumen los modelos de lenguaje. Comparten base (datos estructurados, fichas consistentes), así que el informe cubre ambos."
       pt: "O SEO mira a página de resultados do Google. Esta auditoria olha como os modelos de linguagem leem e resumem você. Eles compartilham uma base (dados estruturados, perfis consistentes), então o relatório cobre os dois."
       fr: "Le SEO vise la page de résultats de Google. Cet audit examine comment les modèles de langage vous lisent et vous résument. Ils partagent une base (données structurées, fiches cohérentes), donc le rapport couvre les deux."
       de: "SEO zielt auf die Google-Ergebnisseite. Dieses Audit untersucht, wie Sprachmodelle Sie lesen und zusammenfassen. Beide haben eine gemeinsame Grundlage (strukturierte Daten, konsistente Einträge), deshalb deckt der Bericht beides ab."
+      zh: "SEO 针对的是 Google 搜索结果页。这项审计关注的是语言模型如何读取和概括你的信息。两者有共同的基础（结构化数据、一致的名录信息），因此报告对两者都有涵盖。"
+      ja: "SEOが対象とするのは、Googleの検索結果ページです。この診断では、言語モデルがお客様の事業をどう読み取り、どう要約するかを調べます。構造化データや一貫した掲載情報といった土台は共通なので、報告書では両方を扱います。"
+      ar: "يستهدف SEO صفحة نتائج Google. أما هذا التدقيق فينظر في كيفية قراءة النماذج اللغوية لك وتلخيصها لما تقدّمه. وللاثنين أساس مشترك (بيانات مهيكلة وأدلة متسقة)، ولذلك يغطي التقرير كليهما."
+      hi: "SEO का लक्ष्य Google के नतीजों का पेज है। यह ऑडिट देखता है कि भाषा मॉडल आपको कैसे पढ़ते हैं और आपका सार कैसे बताते हैं। दोनों की बुनियाद साझा है (स्ट्रक्चर्ड डेटा, एक जैसी लिस्टिंग), इसलिए रिपोर्ट दोनों को कवर करती है।"
+      id: "SEO menyasar halaman hasil pencarian Google. Audit ini melihat bagaimana model bahasa membaca dan merangkum Anda. Dasarnya sama (data terstruktur, listing yang konsisten), jadi laporannya mencakup keduanya."
+      ru: "SEO нацелено на страницу результатов Google. Этот аудит смотрит, как вас читают и пересказывают языковые модели. Основа у них общая (структурированные данные, согласованные карточки), поэтому отчёт охватывает и то, и другое."

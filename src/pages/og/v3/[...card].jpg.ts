@@ -17,7 +17,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute<{ data: OgCard }> = async ({ props }) => {
-  const { fonts, colors, scene } = ogAssets();
+  const { fonts, colors, scene } = ogAssets(props.data.lang);
   const jpg = await sharp(Buffer.from(renderCardSvg(props.data, fonts, colors, scene))).jpeg({ quality: 85, mozjpeg: true }).toBuffer();
   return new Response(new Uint8Array(jpg), { headers: { 'content-type': 'image/jpeg' } });
 };

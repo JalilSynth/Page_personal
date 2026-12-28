@@ -3,6 +3,7 @@
  * La simulación es ilustrativa; las cifras de LeverBench salen del README del repo (lever-causal-agent).
  */
 import type { Lang } from './ui';
+import { feature } from './features';
 
 export interface LeverText {
   eyebrow: string;
@@ -151,4 +152,4 @@ const de: LeverText = {
   repo: 'Zum Repo',
 };
 
-export const leverText: Record<Lang, LeverText> = { es, en, pt, fr, de };
+export const leverText: Record<Lang, LeverText> = { es, en, pt, fr, de, ...feature('lever') };

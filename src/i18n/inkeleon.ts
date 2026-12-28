@@ -3,6 +3,7 @@
  * El editor en sí está en inglés: es el del repo, sin cambios. Los datos salen del README del repo.
  */
 import type { Lang } from './ui';
+import { feature } from './features';
 
 export const INKELEON_DEMO = '/demos/inkeleon';
 export const INKELEON_VIDEO = 'SZoczVH_cPo';
@@ -55,6 +56,7 @@ const es = {
   ogAlt: 'Inkeleon con dos personas en el mismo documento y el aviso para combinar sus cambios',
 };
 type Texts = typeof es;
+export type InkeleonTexts = Texts;
 
 const en: Texts = {
   videoTitle: 'Watch it on video',
@@ -244,4 +246,4 @@ const de: Texts = {
   ogAlt: 'Inkeleon mit zwei Personen im selben Dokument und dem Hinweis zum Zusammenführen ihrer Änderungen',
 };
 
-export const inkeleon: Record<Lang, Texts> = { en, es, pt, fr, de };
+export const inkeleon: Record<Lang, Texts> = { en, es, pt, fr, de, ...feature('inkeleon') };

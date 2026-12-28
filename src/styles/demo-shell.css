@@ -18,8 +18,8 @@ a:hover { color: var(--ink); }
 .wrap { width: min(100% - 2rem, 76rem); margin-inline: auto; }
 .tablewrap { overflow-x: auto; max-width: 100%; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 0.5rem 0.75rem; white-space: nowrap; }
-.num { text-align: right; }
+th, td { text-align: start; padding: 0.5rem 0.75rem; white-space: nowrap; }
+.num { text-align: end; }
 details > summary { cursor: pointer; display: flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 .chart { display: block; width: 100%; height: auto; overflow: visible; }

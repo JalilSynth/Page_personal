@@ -36,9 +36,9 @@ const url = activityLinks(d.folder);
         <p class="act__time">{t('activities.minutes').replace('{n}', d.minutes!)}</p>
         <Button3D href={url.notebook}>{t('activities.open')}</Button3D>
         <p class="act__links">
-          {d.build && <a href={lang === 'es' ? url.buildEs : url.build} hreflang={lang === 'es' ? 'es' : 'en'} rel="noopener">{t('activities.build')} <span aria-hidden="true">↗</span></a>}
-          <a href={url.solution} rel="noopener" aria-label={`${t('activities.solution')}: ${d.name}`}>{t('activities.solution')} <span aria-hidden="true">↗</span></a>
-          <a href={url.code} rel="noopener" aria-label={`${t('activities.code')}: ${d.name}`}>{t('activities.code')} <span aria-hidden="true">↗</span></a>
+          {d.build && <a href={lang === 'es' ? url.buildEs : url.build} hreflang={lang === 'es' ? 'es' : 'en'} rel="noopener">{t('activities.build')} <span class="arrow" aria-hidden="true">↗</span></a>}
+          <a href={url.solution} rel="noopener" aria-label={`${t('activities.solution')}: ${d.name}`}>{t('activities.solution')} <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href={url.code} rel="noopener" aria-label={`${t('activities.code')}: ${d.name}`}>{t('activities.code')} <span class="arrow" aria-hidden="true">↗</span></a>
         </p>
       </div>
     ) : <p class="act__soon">{t('activities.soon')}</p>}

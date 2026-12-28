@@ -4,6 +4,7 @@
  */
 import type { Lang } from '../i18n/ui';
 import { isExtra, locales, intlLocale } from '../i18n/bundle';
+import { isolate } from './text';
 import { tx, type Money, type ServiceData } from './services-schema';
 
 export type Currency = 'mxn' | 'usd';
@@ -30,7 +31,7 @@ export const isQuoteFrom = (m: Money) => !!m.quote && m.amount > 0;
 export function formatMoney(m: Money, cur: Currency, lang: Lang): string {
   const group = groupFor(lang);
   const t = P(lang);
-  const fmt = (n: number) => (cur === 'mxn' ? `$${group(n)} MXN` : `USD ${group(n)}`);
+  const fmt = (n: number) => isolate(cur === 'mxn' ? `$${group(n)} MXN` : `USD ${group(n)}`, lang);
   if (m.quote) return m.amount > 0 ? `${t.quoteFrom} ${fmt(m.amount)}` : t.quote;
   let s = fmt(m.amount);
   if (m.per) s += t.per[m.per];

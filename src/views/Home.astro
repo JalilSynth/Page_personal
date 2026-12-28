@@ -9,6 +9,7 @@ import QuantumFeature from '../components/QuantumFeature.astro';
 import InmueblesFeature from '../components/InmueblesFeature.astro';
 import { useT, href } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { cv, decimal } from '../i18n/bundle';
 import { meanLongitude } from '../lib/sky';
 import { links } from '../lib/site';
 import { YOUTUBE_ORIGIN } from '../lib/youtube';
@@ -35,11 +36,13 @@ const evidence = (await getCollection('projects')).filter((p) => p.data.evidence
   const others = ev.bars.filter((b) => !b.ours);
   // El baseline de referencia: el marcado con base: true o, si no hay, el primero.
   const base = others.find((b) => b.base) ?? others[0]!;
-  const loc = (v: string) => (lang === 'en' || lang === 'es' ? v : v.replace('.', ','));
+  const loc = (v: string) => decimal(v, lang);
   // El baseline, con los mismos decimales que la cifra del README.
   const dec = ev.value.split('.')[1]?.length ?? 3;
   return { url: `${href(lang, projectPage(p))}#${p.id}`, name: txs(p.data.title, lang), value: loc(ev.value), metric: tx(ev.metric, lang) + (ev.lowerBetter ? ` (${t('projects.lower')})` : ''), base: `${txs(base.label, lang)}: ${loc(base.value.toFixed(dec))}`, ours: ours.value, max: Math.max(...ev.bars.map((b) => b.value)), baseV: base.value };
 });
+// «frente a» en los alfabetos no latinos; en los demás idiomas, «vs», como siempre.
+const vs = ({ zh: '对比', ja: '比較：', ar: 'مقابل', hi: 'बनाम', ru: 'против' } as Partial<Record<Lang, string>>)[lang] ?? 'vs';
 const now = t('now.items').slice(0, 3);
 const planetNames = Object.fromEntries((['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'] as const).map((k) => [k, t(`planet.${k}`)]));
 const labels = {
@@ -68,10 +71,10 @@ const labels = {
         <p class="status hud hud--text" data-open>
           <span class="dot" aria-hidden="true"></span>{t('home.open')}
           <span class="profiles">
-            <a href={links.github} rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>
-            {links.linkedin && <a href={links.linkedin} rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>}
-            {links.youtube && <a href={links.youtube} rel="me noopener">YouTube <span aria-hidden="true">↗</span></a>}
-            <a href={`/cv/Jalil_Munoz_Robles_CV_${lang.toUpperCase()}.pdf`} download>CV <span aria-hidden="true">↓</span></a>
+            <a href={links.github} rel="me noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            {links.linkedin && <a href={links.linkedin} rel="me noopener">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>}
+            {links.youtube && <a href={links.youtube} rel="me noopener">YouTube <span class="arrow" aria-hidden="true">↗</span></a>}
+            <a href={cv(lang).href} hreflang={cv(lang).hreflang} download>CV <span aria-hidden="true">↓</span></a>
           </span>
         </p>
       </div>
@@ -84,7 +87,7 @@ const labels = {
               <span class="ev-mini__name">{e.name}</span>
               <span class="ev-mini__num">{e.value}</span>
               <span class="ev-mini__metric">{e.metric}</span>
-              <span class="ev-mini__base">vs {e.base}</span>
+              <span class="ev-mini__base">{vs} {e.base}</span>
             </a>
           </li>
         ))}
@@ -180,7 +183,7 @@ const labels = {
           <h2 id={`home-${k.id}`}>{k.title}</h2>
           <p class="track-lead">{k.lead}</p>
         </div>
-        <a href={href(lang, '/projects')}>{t('home.allProjects')} →</a>
+        <a href={href(lang, '/projects')}>{t('home.allProjects')} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ul class="grid">
         {k.items.map((p) => <li><ProjectCard p={p} lang={lang} /></li>)}
@@ -204,7 +207,7 @@ const labels = {
               <rect class="ev__bar ev__bar--ours" width={((e.ours / e.max) * 100).toFixed(1)} height="6" />
               <rect class="ev__bar" y="10" width={((e.baseV / e.max) * 100).toFixed(1)} height="6" />
             </svg>
-            <span class="ev__base">vs {e.base}</span>
+            <span class="ev__base">{vs} {e.base}</span>
           </a>
         </li>
       ))}
@@ -216,13 +219,13 @@ const labels = {
   </section>
 
   <p class="wrap svc-line" data-services-line>
-    {t('home.servicesLine')} <a href={href(lang, '/services')}>{t('home.servicesLink')} →</a>
+    {t('home.servicesLine')} <a href={href(lang, '/services')}>{t('home.servicesLink')} <span class="arrow" aria-hidden="true">→</span></a>
   </p>
 
   <section class="wrap block">
     <div class="head">
       <h2>{t('home.now')}</h2>
-      <a href={href(lang, '/now')}>{t('home.nowMore')} →</a>
+      <a href={href(lang, '/now')}>{t('home.nowMore')} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <ul class="now">{now.map((i) => <li>{i}</li>)}</ul>
   </section>
@@ -334,7 +337,7 @@ const labels = {
   .hero__pause:hover, .real summary:hover { border-color: var(--color-primary); }
   .real summary { list-style: none; }
   .real summary::-webkit-details-marker { display: none; }
-  .real summary::after { content: '+'; margin-left: var(--space-2); }
+  .real summary::after { content: '+'; margin-inline-start: var(--space-2); }
   .real[open] summary::after { content: '−'; }
   /* El panel se abre hacia arriba, encima de la escena, sin mover el resto del hero. */
   .real:not([open]) > .real__panel { display: none; }
@@ -407,7 +410,7 @@ const labels = {
   .hero.is-focused { touch-action: pan-y; }
   .ctl__sel { min-height: 44px; padding: 0 var(--space-3); background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-line-strong); font: inherit; }
   .real__panel { position: absolute; right: 0; bottom: calc(100% + var(--space-2)); width: min(32rem, calc(100vw - 2rem)); padding: var(--space-4) var(--space-6); background: var(--color-surface); border: 1px solid var(--color-line-strong); font-size: 0.875rem; color: var(--color-text); z-index: 2; }
-  .real__panel ul { margin: 0; padding-left: var(--space-4); display: grid; gap: var(--space-2); }
+  .real__panel ul { margin: 0; padding-inline-start: var(--space-4); display: grid; gap: var(--space-2); }
   .real__off { margin: var(--space-3) 0 0; color: var(--color-text-2); }
   /* Móvil: los controles de la escena van sobre la esquina inferior de la franja del canvas (440 px), donde se ve
      la escena sin hacer scroll (con scroll empieza el alejamiento y el enfoque se suelta). */
@@ -420,23 +423,23 @@ const labels = {
   @media (max-width: 767px) { .real__panel { right: auto; left: 0; position: fixed; left: 1rem; right: 1rem; width: auto; bottom: 1rem; } }
   .hero__base { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-2); }
   .hero__base .hero__hud { flex: 1 1 24rem; min-width: 0; }
-  .hero__tools--info { margin-left: auto; flex: none; }
+  .hero__tools--info { margin-inline-start: auto; flex: none; }
   /* Vista congelada: busca sitio a la derecha del texto (zoom.ts, freeArea), así que la fila de abajo no se estira. */
   @media (prefers-reduced-motion: reduce) {
     .hero__base { justify-self: start; max-width: 40rem; }
-    .hero__tools--info { margin-left: 0; }
+    .hero__tools--info { margin-inline-start: 0; }
   }
   .hero__hud { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); background: var(--color-bg); padding: var(--space-2) var(--space-3); justify-self: start; border: 1px solid var(--color-line); }
   .hero__hud div { display: flex; gap: var(--space-2); }
   .hero__hud dd { margin: 0; }
   .status { margin-top: var(--space-6); color: var(--color-text-2); text-wrap: pretty; }
-  .dot { display: inline-block; width: 8px; height: 8px; background: var(--color-success); margin-right: var(--space-2); }
+  .dot { display: inline-block; width: 8px; height: 8px; background: var(--color-success); margin-inline-end: var(--space-2); }
   .profiles { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-1); }
   .profiles a { display: inline-flex; align-items: center; min-height: 24px; text-transform: uppercase; letter-spacing: 0.08em; }
   .block { margin-top: var(--space-16); }
   /* línea discreta hacia Servicios: el inicio vende el perfil de datos/ML/IA; los servicios quedan a un clic */
   .svc-line { margin-top: var(--space-12); }
-  .svc-line a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; min-height: 44px; display: inline-flex; align-items: center; margin-left: var(--space-2); }
+  .svc-line a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; min-height: 44px; display: inline-flex; align-items: center; margin-inline-start: var(--space-2); }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
   .head a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; min-height: 44px; display: inline-flex; align-items: center; }
   .grid { display: grid; gap: var(--space-6); list-style: none; padding: 0; margin: 0; }
@@ -466,6 +469,6 @@ const labels = {
     .hero__plate .status { order: 3; }
   }
   .now { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); max-width: var(--measure); }
-  .now li { padding-left: var(--space-6); position: relative; }
-  .now li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 10px; height: 2px; background: var(--color-accent); }
+  .now li { padding-inline-start: var(--space-6); position: relative; }
+  .now li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.65em; width: 10px; height: 2px; background: var(--color-accent); }
 </style>

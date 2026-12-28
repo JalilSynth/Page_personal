@@ -176,8 +176,8 @@ export function bootHero(): void {
   const focusSel = host.querySelector<HTMLSelectElement>('[data-focus]');
   const orbitCtl = host.querySelector<HTMLElement>('[data-orbit-ctl]');
   const showOrbit = () => { if (orbitCtl) orbitCtl.hidden = !focusSel?.value; };
-  // Mismo criterio que el resto del sitio: punto decimal en inglés y español (México), coma en pt/fr/de.
-  const comma = !['en', 'es'].includes((document.documentElement.lang || 'en').slice(0, 2));
+  // Mismo criterio que el resto del sitio: punto decimal en inglés y español (México), coma en pt/fr/de/id/ru.
+  const comma = ['pt', 'fr', 'de', 'id', 'ru'].includes((document.documentElement.lang || 'en').slice(0, 2));
   const numFmt = { format: (v: number) => { const t = String(Math.round(v * 10) / 10); return comma ? t.replace('.', ',') : t; } };
   let step = BASE_STEP;
   const showSpeed = () => {

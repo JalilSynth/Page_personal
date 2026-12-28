@@ -7,6 +7,7 @@ import { getImage, Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { decimal } from '../i18n/bundle';
 import { tx, txs } from '../lib/services-schema';
 
 interface Props { p: CollectionEntry<'projects'>; lang: Lang }
@@ -14,7 +15,7 @@ const { p, lang } = Astro.props;
 const d = p.data;
 const q = d.quantum!;
 const t = useT(lang);
-const value = q.value && (lang === 'en' || lang === 'es' ? q.value : q.value.replace('.', ','));
+const value = q.value && decimal(q.value, lang);
 const figures = await Promise.all(q.figures.map(async (f) => ({ ...f, full: (await getImage({ src: f.src, format: 'webp', quality: 90 })).src })));
 ---
 <article class:list={['qcard plate', { 'qcard--plain': !figures.length }]} id={p.id}>
@@ -35,7 +36,7 @@ const figures = await Promise.all(q.figures.map(async (f) => ({ ...f, full: (awa
       </details>
     )}
     <p class="qcard__links">
-      {d.links.map((l) => <a href={l.url} rel="noopener" aria-label={`${t(`link.${l.kind}`)}: ${txs(d.title, lang)}`}>{t(`link.${l.kind}`)} <span aria-hidden="true">↗</span></a>)}
+      {d.links.map((l) => <a href={l.url} rel="noopener" aria-label={`${t(`link.${l.kind}`)}: ${txs(d.title, lang)}`}>{t(`link.${l.kind}`)} <span class="arrow" aria-hidden="true">↗</span></a>)}
     </p>
   </div>
   {figures.length > 0 && (

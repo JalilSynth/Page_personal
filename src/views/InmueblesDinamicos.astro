@@ -37,7 +37,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base lang={lang} title={T.meta.title} description={T.meta.description} image={{ path: ogPath, alt: T.meta.ogAlt }} graphExtra={[jsonld]}>
   <div class="wrap page">
-    <p class="crumb"><a href={href(lang, '/services')}>← {t('services.back')}</a></p>
+    <p class="crumb"><a href={href(lang, '/services')}><span class="arrow">←</span> {t('services.back')}</a></p>
     <p class="eyebrow">{T.page.eyebrow}</p>
     <h1>{T.page.title}</h1>
     <p class="lead prose-ui">{T.page.lead}</p>
@@ -150,7 +150,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (min-width: 860px) { .flow { grid-template-columns: repeat(3, 1fr); } }
   .flow li { border-top: 2px solid var(--color-accent); padding-top: var(--space-4); }
   .flow .code { margin: 0 0 var(--space-2); color: var(--color-accent); }
-  .list { margin: var(--space-4) 0 0; padding-left: 1.1rem; display: grid; gap: var(--space-2); max-width: var(--measure); }
+  .list { margin: var(--space-4) 0 0; padding-inline-start: 1.1rem; display: grid; gap: var(--space-2); max-width: var(--measure); }
   .again { margin-top: var(--space-6); }
   .credits dl { margin: 0; }
   .credits dt { font-weight: 600; margin-top: var(--space-4); }

@@ -9,18 +9,36 @@ tagline:
   pt: "As ferramentas de investigação do Sentinel publicadas como servidor MCP, para que um analista investigue fraude e lavagem a partir de qualquer cliente MCP."
   fr: "Les outils d’enquête de Sentinel publiés comme serveur MCP, pour qu’un analyste enquête sur la fraude et le blanchiment depuis n’importe quel client MCP."
   de: "Die Ermittlungswerkzeuge von Sentinel als MCP-Server, damit Analysten Betrug und Geldwäsche aus jedem MCP-Client untersuchen können."
+  zh: "以 MCP 服务器形式发布的 Sentinel 调查工具，让分析师可以从任何 MCP 客户端调查欺诈和洗钱。"
+  ja: "Sentinelの調査ツールをMCPサーバーとして公開したもの。アナリストは、どのMCPクライアントからでも不正取引とマネーロンダリングを調査できます。"
+  ar: "أدوات التحقيق في Sentinel منشورة كخادم MCP، ليتمكن المحلل من التحقيق في الاحتيال وغسل الأموال من أي عميل MCP."
+  hi: "Sentinel के जाँच टूल MCP सर्वर के रूप में प्रकाशित, ताकि विश्लेषक किसी भी MCP क्लाइंट से धोखाधड़ी और मनी लॉन्ड्रिंग की जाँच कर सके।"
+  id: "Alat investigasi Sentinel yang dipublikasikan sebagai server MCP, agar analis dapat menyelidiki penipuan dan pencucian uang dari klien MCP mana pun."
+  ru: "Инструменты расследования Sentinel, опубликованные как MCP-сервер, чтобы аналитик мог расследовать мошенничество и отмывание денег из любого MCP-клиента."
 problem:
   en: The agents' evidence tools were only usable inside the pipeline; an analyst reviewing a case needs the same tools in their own assistant.
   es: Las herramientas de evidencia de los agentes solo servían dentro del pipeline; un analista que revisa un caso necesita las mismas en su propio asistente.
   pt: "As ferramentas de evidência dos agentes só funcionavam dentro do pipeline; um analista que revisa um caso precisa das mesmas no seu próprio assistente."
   fr: "Les outils de preuve des agents n’étaient utilisables que dans le pipeline ; un analyste qui revoit un dossier a besoin des mêmes dans son propre assistant."
   de: "Die Beweiswerkzeuge der Agenten waren nur in der Pipeline nutzbar; wer einen Fall prüft, braucht dieselben Werkzeuge im eigenen Assistenten."
+  zh: "智能体的取证工具原本只能在流程内部使用；审查案件的分析师需要在自己的助手里用上同样的工具。"
+  ja: "エージェントの証拠収集ツールは、パイプラインの中でしか使えませんでした。案件を確認するアナリストには、自分のアシスタントで使える同じツールが必要です。"
+  ar: "لم تكن أدوات الأدلة الخاصة بالوكلاء صالحة للاستخدام إلا داخل خط المعالجة؛ والمحلل الذي يراجع حالة يحتاج إلى الأدوات نفسها في مساعده الخاص."
+  hi: "एजेंटों के प्रमाण जुटाने वाले टूल सिर्फ़ पाइपलाइन के अंदर इस्तेमाल हो सकते थे; किसी मामले की समीक्षा करने वाले विश्लेषक को वही टूल अपने असिस्टेंट में चाहिए।"
+  id: "Alat bukti milik agen hanya bisa dipakai di dalam pipeline; analis yang meninjau suatu kasus membutuhkan alat yang sama di asistennya sendiri."
+  ru: "Инструменты агентов для сбора доказательств работали только внутри пайплайна; аналитику, который разбирает дело, нужны те же инструменты в его собственном ассистенте."
 approach:
   en: "12 tools (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, open, investigate and review a case…) plus an investigate_alert prompt, over stdio or streamable HTTP, with an optional Neo4j graph backend. Blocking an account still needs a human approval that survives restarts."
   es: "12 herramientas (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, abrir, investigar y revisar un caso…) y un prompt investigate_alert, por stdio o HTTP streamable, con Neo4j opcional para el grafo. Bloquear una cuenta sigue necesitando la aprobación de un humano, que sobrevive a reinicios."
   pt: "12 ferramentas (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, abrir, investigar e revisar um caso…) e um prompt investigate_alert, via stdio ou HTTP streamable, com Neo4j opcional para o grafo. Bloquear uma conta continua exigindo a aprovação de um humano, que sobrevive a reinícios."
   fr: "12 outils (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, ouvrir, enquêter et revoir un dossier…) et un prompt investigate_alert, en stdio ou HTTP streamable, avec Neo4j en option pour le graphe. Bloquer un compte exige toujours l’accord d’un humain, qui survit aux redémarrages."
   de: "12 Werkzeuge (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, Fall öffnen, untersuchen und prüfen…) und ein investigate_alert-Prompt, über stdio oder Streamable HTTP, optional mit Neo4j als Graph-Backend. Eine Kontosperre braucht weiterhin die Freigabe eines Menschen, die Neustarts übersteht."
+  zh: "12 个工具（list_alerts、score_transaction、account_profile、find_patterns、graph_neighbors、money_path、similar_cases，以及打开、调查和复核案件等）外加一个 investigate_alert 提示词，通过 stdio 或 Streamable HTTP 提供，图后端可选用 Neo4j。冻结账户仍需人工批准，且批准状态在重启后依然保留。"
+  ja: "12個のツール（list_alerts、score_transaction、account_profile、find_patterns、graph_neighbors、money_path、similar_cases、案件の作成・調査・確認など）とinvestigate_alertプロンプトを、stdioまたはstreamable HTTPで提供します。グラフのバックエンドとしてNeo4jも選べます。口座の凍結には引き続き人間の承認が必要で、承認の状態は再起動しても保持されます。"
+  ar: "يوفر 12 أداة (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases، وفتح الحالة والتحقيق فيها ومراجعتها…) إضافةً إلى قالب تعليمات (prompt) باسم investigate_alert، عبر stdio أو streamable HTTP، مع خيار Neo4j لتخزين الرسم البياني للعلاقات. ويظل حظر أي حساب بحاجة إلى موافقة بشرية تبقى محفوظة بعد إعادة التشغيل."
+  hi: "12 टूल (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, मामला खोलना, जाँचना और उसकी समीक्षा करना…) और एक investigate_alert प्रॉम्प्ट, stdio या streamable HTTP पर, ग्राफ़ के लिए वैकल्पिक Neo4j बैकएंड के साथ। खाता ब्लॉक करने के लिए अब भी इंसान की मंज़ूरी चाहिए, जो रीस्टार्ट के बाद भी बनी रहती है।"
+  id: "12 alat (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, membuka, menyelidiki, dan meninjau kasus…) ditambah prompt investigate_alert, lewat stdio atau streamable HTTP, dengan backend graf Neo4j opsional. Pemblokiran rekening tetap memerlukan persetujuan manusia, yang tersimpan meski sistem dimulai ulang."
+  ru: "12 инструментов (list_alerts, score_transaction, account_profile, find_patterns, graph_neighbors, money_path, similar_cases, открыть, расследовать и проверить дело…) и промпт investigate_alert, через stdio или streamable HTTP, с необязательным графовым бэкендом на Neo4j. Блокировка счёта по-прежнему требует одобрения человека, которое сохраняется после перезапусков."
 stack: [Python, MCP, LangGraph, Neo4j, pandas]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/sentinel-fraud-detection' }

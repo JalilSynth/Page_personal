@@ -12,29 +12,47 @@ const { lang } = Astro.props;
 
 type L = Record<Lang, string>;
 const T = {
-  title: { en: 'Credits and licenses', es: 'Créditos y licencias', pt: 'Créditos e licenças', fr: 'Crédits et licences', de: 'Danksagungen und Lizenzen' },
+  title: { en: 'Credits and licenses', es: 'Créditos y licencias', pt: 'Créditos e licenças', fr: 'Crédits et licences', de: 'Danksagungen und Lizenzen', zh: '来源与许可', ja: 'クレジットとライセンス', ar: 'المصادر والرخص', hi: 'क्रेडिट और लाइसेंस', id: 'Kredit dan lisensi', ru: 'Источники и лицензии' },
   lead: {
     en: 'The data, code and fonts this site uses, with their authors and licenses. Everything is served from this site; the only exception is the Inkeleon video, which loads from YouTube if you press it.',
     es: 'Los datos, el código y las fuentes que usa este sitio, con sus autores y licencias. Todo se sirve desde este mismo sitio; la única excepción es el video de Inkeleon, que se carga de YouTube si lo pulsas.',
     pt: 'Os dados, o código e as fontes que este site usa, com seus autores e licenças. Tudo é servido por este próprio site; a única exceção é o vídeo do Inkeleon, que carrega do YouTube se você clicar nele.',
     fr: 'Les données, le code et les polices utilisés par ce site, avec leurs auteurs et leurs licences. Tout est servi par ce site ; seule exception : la vidéo d’Inkeleon, chargée depuis YouTube si vous cliquez dessus.',
     de: 'Die Daten, der Code und die Schriften dieser Website mit ihren Urhebern und Lizenzen. Alles wird von dieser Website ausgeliefert; einzige Ausnahme ist das Inkeleon-Video, das nach einem Klick von YouTube geladen wird.',
+    zh: '本站使用的数据、代码和字体，及其作者与许可。所有内容都由本站直接提供，唯一的例外是 Inkeleon 视频，点击后才从 YouTube 加载。',
+    ja: 'このサイトで使用しているデータ、コード、フォントと、その作者およびライセンスです。すべてこのサイトから配信しています。唯一の例外はInkeleonの動画で、再生ボタンを押すとYouTubeから読み込まれます。',
+    ar: 'البيانات والشيفرة والخطوط التي يستخدمها هذا الموقع، مع مؤلفيها ورخصها. كل شيء يُقدَّم من هذا الموقع نفسه، والاستثناء الوحيد هو فيديو Inkeleon الذي يُحمَّل من YouTube عند الضغط عليه.',
+    hi: 'इस साइट में इस्तेमाल हुआ डेटा, कोड और फ़ॉन्ट, उनके लेखकों और लाइसेंस के साथ। सब कुछ इसी साइट से सर्व होता है; अपवाद सिर्फ़ Inkeleon का वीडियो है, जो चलाने पर YouTube से लोड होता है।',
+    id: 'Data, kode, dan font yang dipakai situs ini, beserta pembuat dan lisensinya. Semuanya disajikan dari situs ini; satu-satunya pengecualian adalah video Inkeleon, yang dimuat dari YouTube jika Anda menekannya.',
+    ru: 'Данные, код и шрифты, которые использует этот сайт, с авторами и лицензиями. Всё загружается с самого сайта; единственное исключение — видео об Inkeleon, которое загружается с YouTube после нажатия.',
   },
-  sky: { en: 'Background sky', es: 'Cielo de fondo', pt: 'Céu de fundo', fr: 'Ciel d’arrière-plan', de: 'Sternhimmel im Hintergrund' },
+  sky: { en: 'Background sky', es: 'Cielo de fondo', pt: 'Céu de fundo', fr: 'Ciel d’arrière-plan', de: 'Sternhimmel im Hintergrund', zh: '背景星空', ja: '背景の空', ar: 'سماء الخلفية', hi: 'पृष्ठभूमि का आकाश', id: 'Langit latar', ru: 'Фоновое небо' },
   skyBody: {
     en: 'The sky behind the solar system is the real sky: the Deep Star Maps 2020 from NASA’s Scientific Visualization Studio, built from the Hipparcos-2, Tycho-2 and Gaia DR2 star catalogs, rotated from equatorial to ecliptic coordinates so the Milky Way sits where it really is relative to the planets.',
     es: 'El cielo detrás del sistema solar es el cielo real: los Deep Star Maps 2020 del Scientific Visualization Studio de la NASA, hechos con los catálogos de estrellas Hipparcos-2, Tycho-2 y Gaia DR2, girados de coordenadas ecuatoriales a eclípticas para que la Vía Láctea quede donde de verdad está respecto a los planetas.',
     pt: 'O céu atrás do sistema solar é o céu real: os Deep Star Maps 2020 do Scientific Visualization Studio da NASA, feitos com os catálogos estelares Hipparcos-2, Tycho-2 e Gaia DR2, girados de coordenadas equatoriais para eclípticas para que a Via Láctea fique onde realmente está em relação aos planetas.',
     fr: 'Le ciel derrière le système solaire est le vrai ciel : les Deep Star Maps 2020 du Scientific Visualization Studio de la NASA, construites à partir des catalogues d’étoiles Hipparcos-2, Tycho-2 et Gaia DR2, tournées des coordonnées équatoriales aux coordonnées écliptiques pour que la Voie lactée soit là où elle est vraiment par rapport aux planètes.',
     de: 'Der Himmel hinter dem Sonnensystem ist der echte Himmel: die Deep Star Maps 2020 des Scientific Visualization Studio der NASA, erstellt aus den Sternkatalogen Hipparcos-2, Tycho-2 und Gaia DR2 und von äquatorialen in ekliptikale Koordinaten gedreht, damit die Milchstraße relativ zu den Planeten dort liegt, wo sie wirklich ist.',
+    zh: '太阳系背后的星空是真实的星空：NASA 科学可视化工作室（Scientific Visualization Studio）的 Deep Star Maps 2020，由 Hipparcos-2、Tycho-2 和 Gaia DR2 星表制作，并从赤道坐标旋转到黄道坐标，使银河相对于行星处在真实的位置。',
+    ja: '太陽系の背後にある空は、実際の空です。NASAのScientific Visualization Studioによる「Deep Star Maps 2020」で、星表Hipparcos-2、Tycho-2、Gaia DR2から作られています。天の川が惑星に対して実際の位置に来るように、赤道座標から黄道座標へ回転させています。',
+    ar: 'السماء خلف النظام الشمسي هي السماء الحقيقية: خرائط Deep Star Maps 2020 من استوديو التصوير العلمي في NASA (Scientific Visualization Studio)، المبنية على فهارس النجوم Hipparcos-2 وTycho-2 وGaia DR2، بعد تدويرها من الإحداثيات الاستوائية إلى إحداثيات دائرة البروج ليظهر درب التبانة في موضعه الحقيقي بالنسبة إلى الكواكب.',
+    hi: 'सौरमंडल के पीछे का आकाश असली आकाश है: NASA के Scientific Visualization Studio का Deep Star Maps 2020, जो Hipparcos-2, Tycho-2 और Gaia DR2 तारा कैटलॉग से बना है। इसे विषुवतीय (equatorial) से क्रांतिवृत्तीय (ecliptic) निर्देशांकों में घुमाया गया है, ताकि आकाशगंगा (मिल्की वे) ग्रहों के मुकाबले वहीं रहे जहाँ वह सच में है।',
+    id: 'Langit di belakang tata surya adalah langit sebenarnya: Deep Star Maps 2020 dari Scientific Visualization Studio NASA, yang dibuat dari katalog bintang Hipparcos-2, Tycho-2, dan Gaia DR2, lalu diputar dari koordinat ekuatorial ke koordinat ekliptika agar Bima Sakti berada di posisi sebenarnya terhadap planet-planet.',
+    ru: 'Небо за Солнечной системой настоящее: это Deep Star Maps 2020 от Scientific Visualization Studio NASA, построенные по звёздным каталогам Hipparcos-2, Tycho-2 и Gaia DR2 и повёрнутые из экваториальных координат в эклиптические, чтобы Млечный Путь находился там, где он действительно расположен относительно планет.',
   },
-  creditAsked: { en: 'Credit as requested by the source:', es: 'Crédito como lo pide la fuente:', pt: 'Crédito como pedido pela fonte:', fr: 'Crédit tel que demandé par la source :', de: 'Nennung wie von der Quelle verlangt:' },
+  creditAsked: { en: 'Credit as requested by the source:', es: 'Crédito como lo pide la fuente:', pt: 'Crédito como pedido pela fonte:', fr: 'Crédit tel que demandé par la source :', de: 'Nennung wie von der Quelle verlangt:', zh: '按来源方要求的署名：', ja: '提供元が指定するクレジット表記：', ar: 'نص الإسناد كما يطلبه المصدر:', hi: 'क्रेडिट, जैसा स्रोत ने माँगा है:', id: 'Kredit sesuai permintaan sumbernya:', ru: 'Указание авторства в том виде, в каком просит источник:' },
   noEndorse: {
     en: 'NASA content is used under NASA’s media usage guidelines. Its use does not imply any endorsement, review or approval by NASA.',
     es: 'El contenido de la NASA se usa según sus lineamientos de uso de medios. Su uso no implica respaldo, revisión ni aprobación de la NASA.',
     pt: 'O conteúdo da NASA é usado conforme suas diretrizes de uso de mídia. Seu uso não implica endosso, revisão nem aprovação da NASA.',
     fr: 'Le contenu de la NASA est utilisé selon ses règles d’utilisation des médias. Son utilisation n’implique aucune approbation, relecture ni validation de la NASA.',
     de: 'NASA-Inhalte werden gemäß den Medien-Nutzungsrichtlinien der NASA verwendet. Die Nutzung bedeutet keine Billigung, Prüfung oder Genehmigung durch die NASA.',
+    zh: 'NASA 内容依照 NASA 媒体使用指南使用。使用这些内容并不表示 NASA 作出任何背书、审核或批准。',
+    ja: 'NASAのコンテンツは、NASAのメディア利用ガイドラインに従って使用しています。その使用は、NASAによる推奨、審査、承認を意味するものではありません。',
+    ar: 'يُستخدم محتوى NASA وفق إرشاداتها لاستخدام المواد الإعلامية. ولا يعني استخدامه أي تأييد أو مراجعة أو موافقة من NASA.',
+    hi: 'NASA की सामग्री का इस्तेमाल NASA के मीडिया उपयोग दिशानिर्देशों के तहत किया गया है। इसका मतलब यह नहीं कि NASA ने किसी तरह का समर्थन, समीक्षा या मंज़ूरी दी है।',
+    id: 'Konten NASA digunakan sesuai pedoman penggunaan media NASA. Penggunaannya tidak menyiratkan dukungan, peninjauan, atau persetujuan apa pun dari NASA.',
+    ru: 'Материалы NASA используются согласно правилам NASA по использованию медиаматериалов. Их использование не означает одобрения, проверки или поддержки со стороны NASA.',
   },
   sunNote: {
     en: 'The Sun’s color is artistic license; seen from space, the Sun is white.',
@@ -42,22 +60,40 @@ const T = {
     pt: 'A cor do Sol é uma licença artística; visto do espaço, o Sol é branco.',
     fr: 'La couleur du Soleil est une licence artistique ; vu de l’espace, le Soleil est blanc.',
     de: 'Die Farbe der Sonne ist künstlerische Freiheit; vom Weltraum aus gesehen ist die Sonne weiß.',
+    zh: '太阳的颜色属于艺术处理；从太空看，太阳是白色的。',
+    ja: '太陽の色は演出です。宇宙から見た太陽は白色です。',
+    ar: 'لون الشمس تصرّف فني؛ فالشمس تبدو بيضاء من الفضاء.',
+    hi: 'सूर्य का रंग कलात्मक छूट है; अंतरिक्ष से देखने पर सूर्य सफ़ेद है।',
+    id: 'Warna Matahari adalah kebebasan artistik; dilihat dari luar angkasa, Matahari berwarna putih.',
+    ru: 'Цвет Солнца — художественная вольность; из космоса Солнце выглядит белым.',
   },
-  planets: { en: 'Planet textures', es: 'Texturas de los planetas', pt: 'Texturas dos planetas', fr: 'Textures des planètes', de: 'Planetentexturen' },
+  planets: { en: 'Planet textures', es: 'Texturas de los planetas', pt: 'Texturas dos planetas', fr: 'Textures des planètes', de: 'Planetentexturen', zh: '行星纹理', ja: '惑星のテクスチャ', ar: 'خامات الكواكب', hi: 'ग्रहों के टेक्सचर', id: 'Tekstur planet', ru: 'Текстуры планет' },
   planetsBody: {
     en: 'The planets wear the texture maps by Solar System Scope (CC BY 4.0), based on NASA data. As their own page says, some areas are fictional terrain and the colors are adjusted. They were converted to KTX2 for this site; Earth’s day, night-lights, cloud and ocean-shine maps are packed in pairs, and Saturn’s ring strip was averaged down.',
     es: 'Los planetas llevan los mapas de textura de Solar System Scope (CC BY 4.0), basados en datos de la NASA. Como aclara su propia página, algunas zonas son terreno ficticio y los colores están ajustados. Se convirtieron a KTX2 para este sitio; los mapas de día, luces nocturnas, nubes y brillo del océano de la Tierra van empacados en pares, y la tira del anillo de Saturno se promedió.',
     pt: 'Os planetas usam os mapas de textura do Solar System Scope (CC BY 4.0), baseados em dados da NASA. Como a própria página deles esclarece, algumas áreas são terreno fictício e as cores foram ajustadas. Foram convertidos para KTX2 para este site; os mapas de dia, luzes noturnas, nuvens e brilho do oceano da Terra vão empacotados em pares, e a faixa do anel de Saturno foi reduzida por média.',
     fr: 'Les planètes portent les textures de Solar System Scope (CC BY 4.0), basées sur des données de la NASA. Comme le précise leur propre page, certaines zones sont un terrain fictif et les couleurs sont ajustées. Elles ont été converties en KTX2 pour ce site ; les cartes de jour, de lumières nocturnes, de nuages et de reflets de l’océan de la Terre sont regroupées par paires, et la bande de l’anneau de Saturne a été moyennée.',
     de: 'Die Planeten tragen die Texturkarten von Solar System Scope (CC BY 4.0), basierend auf NASA-Daten. Wie deren eigene Seite angibt, sind manche Bereiche fiktives Gelände und die Farben angepasst. Für diese Website wurden sie in KTX2 umgewandelt; die Karten der Erde für Tag, Nachtlichter, Wolken und Meeresglanz sind paarweise gepackt, und der Streifen des Saturnrings wurde gemittelt.',
+    zh: '行星使用 Solar System Scope 的纹理贴图（CC BY 4.0），以 NASA 数据为基础。正如其官方页面所说明的，部分区域是虚构地形，颜色也经过调整。贴图已为本站转换为 KTX2；地球的白昼、夜间灯光、云层和海洋反光贴图两两打包，土星环的条带贴图则经过平均降采样。',
+    ja: '惑星には、NASAのデータに基づくSolar System Scopeのテクスチャマップ（CC BY 4.0）を使っています。同サイトの説明にあるとおり、一部の領域は架空の地形で、色も調整されています。このサイト用にKTX2へ変換し、地球の昼面、夜の灯り、雲、海面の反射のマップは2枚ずつまとめ、土星の環の帯は平均化して縮小しました。',
+    ar: 'تستخدم الكواكب خرائط الخامات من Solar System Scope (برخصة CC BY 4.0)، المبنية على بيانات NASA. وكما توضح صفحتهم، فبعض المناطق تضاريس متخيَّلة والألوان معدّلة. حُوّلت الخرائط إلى KTX2 لهذا الموقع؛ وجُمعت خرائط الأرض للنهار وأضواء الليل والسحب ولمعان المحيط في أزواج، وخُفّضت دقة شريط حلقة زحل بأخذ المتوسط.',
+    hi: 'ग्रहों पर Solar System Scope के टेक्सचर मैप (CC BY 4.0) लगे हैं, जो NASA के डेटा पर आधारित हैं। जैसा उनका अपना पेज बताता है, कुछ इलाके काल्पनिक भू-भाग हैं और रंग समायोजित किए गए हैं। इस साइट के लिए इन्हें KTX2 में बदला गया; पृथ्वी के दिन, रात की रोशनी, बादल और समुद्र की चमक वाले मैप जोड़ों में पैक किए गए हैं, और शनि के वलय की पट्टी को औसत लेकर छोटा किया गया है।',
+    id: 'Planet-planetnya memakai peta tekstur dari Solar System Scope (CC BY 4.0), yang didasarkan pada data NASA. Seperti dijelaskan di halaman mereka, beberapa area merupakan medan fiktif dan warnanya disesuaikan. Tekstur itu dikonversi ke KTX2 untuk situs ini; peta siang, cahaya malam, awan, dan kilau laut Bumi dikemas berpasangan, dan strip cincin Saturnus diperkecil dengan perataan.',
+    ru: 'На планетах использованы карты текстур Solar System Scope (CC BY 4.0), основанные на данных NASA. Как сказано на странице авторов, некоторые области — вымышленный рельеф, а цвета скорректированы. Для этого сайта текстуры преобразованы в KTX2; карты дневной стороны, ночных огней, облаков и бликов океана Земли упакованы попарно, а полоса кольца Сатурна уменьшена усреднением.',
   },
-  table: { en: 'Everything else', es: 'Todo lo demás', pt: 'Todo o resto', fr: 'Tout le reste', de: 'Alles andere' },
+  table: { en: 'Everything else', es: 'Todo lo demás', pt: 'Todo o resto', fr: 'Tout le reste', de: 'Alles andere', zh: '其他所有内容', ja: 'その他すべて', ar: 'كل ما عدا ذلك', hi: 'बाकी सब', id: 'Lainnya', ru: 'Всё остальное' },
   cols: {
     en: ['Asset', 'Author', 'License', 'Source'],
     es: ['Recurso', 'Autor', 'Licencia', 'Fuente'],
     pt: ['Recurso', 'Autor', 'Licença', 'Fonte'],
     fr: ['Ressource', 'Auteur', 'Licence', 'Source'],
     de: ['Ressource', 'Urheber', 'Lizenz', 'Quelle'],
+    zh: ['素材', '作者', '许可', '来源'],
+    ja: ['素材', '作者', 'ライセンス', '出典'],
+    ar: ['المورد', 'المؤلف', 'الرخصة', 'المصدر'],
+    hi: ['एसेट', 'लेखक', 'लाइसेंस', 'स्रोत'],
+    id: ['Aset', 'Pembuat', 'Lisensi', 'Sumber'],
+    ru: ['Материал', 'Автор', 'Лицензия', 'Источник'],
   } as Record<Lang, string[]>,
   basisNotice: {
     en: 'The Basis Universal notice, as its license requires:',
@@ -65,6 +101,12 @@ const T = {
     pt: 'O aviso do Basis Universal, como exige sua licença:',
     fr: 'L’avis de Basis Universal, comme l’exige sa licence :',
     de: 'Der Hinweis von Basis Universal, wie es seine Lizenz verlangt:',
+    zh: '按 Basis Universal 许可要求附上的声明：',
+    ja: 'ライセンスの定めによるBasis Universalの表示：',
+    ar: 'إشعار Basis Universal، كما تشترط رخصته:',
+    hi: 'Basis Universal की सूचना, जैसा उसका लाइसेंस माँगता है:',
+    id: 'Pemberitahuan Basis Universal, sebagaimana disyaratkan lisensinya:',
+    ru: 'Уведомление Basis Universal, как того требует его лицензия:',
   },
   samples: {
     en: 'The sample sites have their own credits page.',
@@ -72,69 +114,87 @@ const T = {
     pt: 'Os sites de exemplo têm sua própria página de créditos.',
     fr: 'Les sites d’exemple ont leur propre page de crédits.',
     de: 'Die Beispielseiten haben eine eigene Seite mit Danksagungen.',
+    zh: '示例网站有各自的来源与许可页面。',
+    ja: 'サンプルサイトには専用のクレジットページがあります。',
+    ar: 'للمواقع التوضيحية صفحة مصادر خاصة بها.',
+    hi: 'नमूना साइटों का अपना अलग क्रेडिट पेज है।',
+    id: 'Situs contoh memiliki halaman kreditnya sendiri.',
+    ru: 'У сайтов-примеров есть собственная страница с источниками и лицензиями.',
   },
 } satisfies Record<string, L | Record<Lang, string[]>>;
 
 const rows: { name: L; author: string; license: string; url: string }[] = [
   {
-    name: { en: 'Gaia DR2 star data (in the sky map)', es: 'Datos de estrellas de Gaia DR2 (en el mapa del cielo)', pt: 'Dados estelares do Gaia DR2 (no mapa do céu)', fr: 'Données stellaires de Gaia DR2 (dans la carte du ciel)', de: 'Sterndaten von Gaia DR2 (in der Himmelskarte)' },
+    name: { en: 'Gaia DR2 star data (in the sky map)', es: 'Datos de estrellas de Gaia DR2 (en el mapa del cielo)', pt: 'Dados estelares do Gaia DR2 (no mapa do céu)', fr: 'Données stellaires de Gaia DR2 (dans la carte du ciel)', de: 'Sterndaten von Gaia DR2 (in der Himmelskarte)', zh: 'Gaia DR2 恒星数据（用于星空图）', ja: 'Gaia DR2の恒星データ（空のマップに使用）', ar: 'بيانات النجوم من Gaia DR2 (في خريطة السماء)', hi: 'Gaia DR2 का तारा डेटा (आकाश के मैप में)', id: 'Data bintang Gaia DR2 (dalam peta langit)', ru: 'Данные о звёздах Gaia DR2 (на карте неба)' },
     author: 'ESA/Gaia/DPAC', license: 'ESA/Gaia/DPAC credit', url: 'https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/',
   },
   {
-    name: { en: 'Planet positions (mean orbital elements)', es: 'Posiciones de los planetas (elementos orbitales medios)', pt: 'Posições dos planetas (elementos orbitais médios)', fr: 'Positions des planètes (éléments orbitaux moyens)', de: 'Planetenpositionen (mittlere Bahnelemente)' },
+    name: { en: 'Planet positions (mean orbital elements)', es: 'Posiciones de los planetas (elementos orbitales medios)', pt: 'Posições dos planetas (elementos orbitais médios)', fr: 'Positions des planètes (éléments orbitaux moyens)', de: 'Planetenpositionen (mittlere Bahnelemente)', zh: '行星位置（平均轨道根数）', ja: '惑星の位置（平均軌道要素）', ar: 'مواقع الكواكب (العناصر المدارية المتوسطة)', hi: 'ग्रहों की स्थिति (माध्य कक्षीय अवयव)', id: 'Posisi planet (elemen orbit rata-rata)', ru: 'Положения планет (средние элементы орбит)' },
     author: 'E. M. Standish, NASA/JPL', license: 'NASA/JPL', url: 'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
   },
   {
-    name: { en: '3D engine', es: 'Motor 3D', pt: 'Motor 3D', fr: 'Moteur 3D', de: '3D-Engine' },
+    name: { en: '3D engine', es: 'Motor 3D', pt: 'Motor 3D', fr: 'Moteur 3D', de: '3D-Engine', zh: '3D 引擎', ja: '3Dエンジン', ar: 'محرك 3D', hi: '3D इंजन', id: 'Mesin 3D', ru: '3D-движок' },
     author: 'three.js authors', license: 'MIT', url: 'https://github.com/mrdoob/three.js',
   },
   {
-    name: { en: 'KTX2 texture transcoder', es: 'Transcodificador de texturas KTX2', pt: 'Transcodificador de texturas KTX2', fr: 'Transcodeur de textures KTX2', de: 'KTX2-Textur-Transcoder' },
+    name: { en: 'KTX2 texture transcoder', es: 'Transcodificador de texturas KTX2', pt: 'Transcodificador de texturas KTX2', fr: 'Transcodeur de textures KTX2', de: 'KTX2-Textur-Transcoder', zh: 'KTX2 纹理转码器', ja: 'KTX2テクスチャのトランスコーダー', ar: 'محوّل ترميز خامات KTX2', hi: 'KTX2 टेक्सचर ट्रांसकोडर', id: 'Transkoder tekstur KTX2', ru: 'Транскодер текстур KTX2' },
     author: 'Binomial LLC (Basis Universal)', license: 'Apache-2.0', url: 'https://github.com/BinomialLLC/basis_universal',
   },
   {
-    name: { en: 'Asteroid models (made in Blender for this site)', es: 'Modelos de asteroides (hechos en Blender para este sitio)', pt: 'Modelos de asteroides (feitos no Blender para este site)', fr: 'Modèles d’astéroïdes (faits avec Blender pour ce site)', de: 'Asteroidenmodelle (für diese Website in Blender erstellt)' },
+    name: { en: 'Asteroid models (made in Blender for this site)', es: 'Modelos de asteroides (hechos en Blender para este sitio)', pt: 'Modelos de asteroides (feitos no Blender para este site)', fr: 'Modèles d’astéroïdes (faits avec Blender pour ce site)', de: 'Asteroidenmodelle (für diese Website in Blender erstellt)', zh: '小行星模型（用 Blender 为本站制作）', ja: '小惑星モデル（このサイトのためにBlenderで制作）', ar: 'نماذج الكويكبات (صُنعت في Blender لهذا الموقع)', hi: 'क्षुद्रग्रह के मॉडल (इस साइट के लिए Blender में बने)', id: 'Model asteroid (dibuat di Blender untuk situs ini)', ru: 'Модели астероидов (сделаны в Blender для этого сайта)' },
     author: 'Jalil Muñoz Robles', license: '—', url: 'https://www.blender.org/',
   },
   {
-    name: { en: 'Mesh decompressor (meshoptimizer)', es: 'Descompresor de mallas (meshoptimizer)', pt: 'Descompressor de malhas (meshoptimizer)', fr: 'Décompresseur de maillages (meshoptimizer)', de: 'Mesh-Dekompressor (meshoptimizer)' },
+    name: { en: 'Mesh decompressor (meshoptimizer)', es: 'Descompresor de mallas (meshoptimizer)', pt: 'Descompressor de malhas (meshoptimizer)', fr: 'Décompresseur de maillages (meshoptimizer)', de: 'Mesh-Dekompressor (meshoptimizer)', zh: '网格解压器（meshoptimizer）', ja: 'メッシュの展開（meshoptimizer）', ar: 'أداة فك ضغط الشبكات (meshoptimizer)', hi: 'मेश डीकंप्रेसर (meshoptimizer)', id: 'Dekompresor mesh (meshoptimizer)', ru: 'Распаковщик полигональных сеток (meshoptimizer)' },
     author: 'Arseny Kapoulkine', license: 'MIT', url: 'https://github.com/zeux/meshoptimizer',
   },
   {
-    name: { en: 'Floor plan of the Inmuebles dinámicos demo (modified)', es: 'Plano de la demo de Inmuebles dinámicos (modificado)', pt: 'Planta da demo de Inmuebles dinámicos (modificada)', fr: 'Plan de la démo d’Inmuebles dinámicos (modifié)', de: 'Grundriss der Demo von Inmuebles dinámicos (geändert)' },
+    name: { en: 'Floor plan of the Inmuebles dinámicos demo (modified)', es: 'Plano de la demo de Inmuebles dinámicos (modificado)', pt: 'Planta da demo de Inmuebles dinámicos (modificada)', fr: 'Plan de la démo d’Inmuebles dinámicos (modifié)', de: 'Grundriss der Demo von Inmuebles dinámicos (geändert)', zh: 'Inmuebles dinámicos 演示的平面图（有修改）', ja: 'Inmuebles dinámicosのデモの間取り図（改変あり）', ar: 'مخطط الشقة في عرض Inmuebles dinámicos (معدّل)', hi: 'Inmuebles dinámicos डेमो का फ़्लोर प्लान (बदलाव के साथ)', id: 'Denah demo Inmuebles dinámicos (dimodifikasi)', ru: 'План квартиры из демо Inmuebles dinámicos (с изменениями)' },
     author: 'Archilyse AG, Swiss Dwellings', license: 'CC BY 4.0', url: 'https://doi.org/10.5281/zenodo.7070952',
   },
   {
-    name: { en: 'Furniture, textures and sky in the Inmuebles dinámicos demo', es: 'Muebles, texturas y cielo de la demo de Inmuebles dinámicos', pt: 'Móveis, texturas e céu da demo de Inmuebles dinámicos', fr: 'Mobilier, textures et ciel de la démo d’Inmuebles dinámicos', de: 'Möbel, Texturen und Himmel der Demo von Inmuebles dinámicos' },
+    name: { en: 'Furniture, textures and sky in the Inmuebles dinámicos demo', es: 'Muebles, texturas y cielo de la demo de Inmuebles dinámicos', pt: 'Móveis, texturas e céu da demo de Inmuebles dinámicos', fr: 'Mobilier, textures et ciel de la démo d’Inmuebles dinámicos', de: 'Möbel, Texturen und Himmel der Demo von Inmuebles dinámicos', zh: 'Inmuebles dinámicos 演示中的家具、纹理和天空', ja: 'Inmuebles dinámicosのデモの家具、テクスチャ、空', ar: 'الأثاث والخامات والسماء في عرض Inmuebles dinámicos', hi: 'Inmuebles dinámicos डेमो का फ़र्नीचर, टेक्सचर और आकाश', id: 'Furnitur, tekstur, dan langit di demo Inmuebles dinámicos', ru: 'Мебель, текстуры и небо в демо Inmuebles dinámicos' },
     author: 'Poly Haven', license: 'CC0', url: 'https://polyhaven.com/',
   },
   {
-    name: { en: 'Editor inside the Inkeleon demo', es: 'Editor dentro de la demo de Inkeleon', pt: 'Editor dentro da demo do Inkeleon', fr: 'Éditeur dans la démo d’Inkeleon', de: 'Editor in der Inkeleon-Demo' },
+    name: { en: 'Editor inside the Inkeleon demo', es: 'Editor dentro de la demo de Inkeleon', pt: 'Editor dentro da demo do Inkeleon', fr: 'Éditeur dans la démo d’Inkeleon', de: 'Editor in der Inkeleon-Demo', zh: 'Inkeleon 演示中的编辑器', ja: 'Inkeleonのデモのエディター', ar: 'المحرر داخل عرض Inkeleon', hi: 'Inkeleon डेमो के अंदर का एडिटर', id: 'Editor di dalam demo Inkeleon', ru: 'Редактор в демо Inkeleon' },
     author: 'Tiptap GmbH, ProseMirror (Marijn Haverbeke)', license: 'MIT', url: 'https://mrjalil.com/inkeleon/v1/THIRD_PARTY_NOTICES.txt',
   },
   {
-    name: { en: 'Equations in the Inkeleon demo', es: 'Ecuaciones de la demo de Inkeleon', pt: 'Equações da demo do Inkeleon', fr: 'Équations de la démo d’Inkeleon', de: 'Formeln in der Inkeleon-Demo' },
+    name: { en: 'Equations in the Inkeleon demo', es: 'Ecuaciones de la demo de Inkeleon', pt: 'Equações da demo do Inkeleon', fr: 'Équations de la démo d’Inkeleon', de: 'Formeln in der Inkeleon-Demo', zh: 'Inkeleon 演示中的公式', ja: 'Inkeleonのデモの数式', ar: 'المعادلات في عرض Inkeleon', hi: 'Inkeleon डेमो के समीकरण', id: 'Persamaan di demo Inkeleon', ru: 'Формулы в демо Inkeleon' },
     author: 'KaTeX', license: 'MIT', url: 'https://github.com/KaTeX/KaTeX',
   },
   {
-    name: { en: 'Fonts in the Inkeleon demo', es: 'Fuentes de la demo de Inkeleon', pt: 'Fontes da demo do Inkeleon', fr: 'Polices de la démo d’Inkeleon', de: 'Schriften der Inkeleon-Demo' },
+    name: { en: 'Fonts in the Inkeleon demo', es: 'Fuentes de la demo de Inkeleon', pt: 'Fontes da demo do Inkeleon', fr: 'Polices de la démo d’Inkeleon', de: 'Schriften der Inkeleon-Demo', zh: 'Inkeleon 演示中的字体', ja: 'Inkeleonのデモのフォント', ar: 'الخطوط في عرض Inkeleon', hi: 'Inkeleon डेमो के फ़ॉन्ट', id: 'Font di demo Inkeleon', ru: 'Шрифты в демо Inkeleon' },
     author: 'Bricolage Grotesque, Source Serif 4 (Adobe), Atkinson Hyperlegible (Braille Institute)', license: 'SIL OFL 1.1', url: 'https://mrjalil.com/inkeleon/v1/THIRD_PARTY_NOTICES.txt',
   },
   {
-    name: { en: 'File import in the Inkeleon demo', es: 'Importar archivos en la demo de Inkeleon', pt: 'Importar arquivos na demo do Inkeleon', fr: 'Import de fichiers dans la démo d’Inkeleon', de: 'Dateiimport in der Inkeleon-Demo' },
+    name: { en: 'File import in the Inkeleon demo', es: 'Importar archivos en la demo de Inkeleon', pt: 'Importar arquivos na demo do Inkeleon', fr: 'Import de fichiers dans la démo d’Inkeleon', de: 'Dateiimport in der Inkeleon-Demo', zh: 'Inkeleon 演示中的文件导入', ja: 'Inkeleonのデモのファイル読み込み', ar: 'استيراد الملفات في عرض Inkeleon', hi: 'Inkeleon डेमो में फ़ाइल इंपोर्ट', id: 'Impor file di demo Inkeleon', ru: 'Импорт файлов в демо Inkeleon' },
     author: 'Mammoth (BSD-2-Clause), markdown-it (MIT)', license: 'BSD-2-Clause, MIT', url: 'https://github.com/mwilliamson/mammoth.js',
   },
   {
-    name: { en: 'Site framework', es: 'Framework del sitio', pt: 'Framework do site', fr: 'Framework du site', de: 'Website-Framework' },
+    name: { en: 'Site framework', es: 'Framework del sitio', pt: 'Framework do site', fr: 'Framework du site', de: 'Website-Framework', zh: '网站框架', ja: 'サイトのフレームワーク', ar: 'إطار عمل الموقع', hi: 'साइट का फ़्रेमवर्क', id: 'Framework situs', ru: 'Фреймворк сайта' },
     author: 'Astro', license: 'MIT', url: 'https://github.com/withastro/astro',
   },
   {
-    name: { en: 'Styles', es: 'Estilos', pt: 'Estilos', fr: 'Styles', de: 'Stile' },
+    name: { en: 'Styles', es: 'Estilos', pt: 'Estilos', fr: 'Styles', de: 'Stile', zh: '样式', ja: 'スタイル', ar: 'الأنماط', hi: 'स्टाइल', id: 'Gaya (CSS)', ru: 'Стили' },
     author: 'Tailwind Labs', license: 'MIT', url: 'https://github.com/tailwindlabs/tailwindcss',
   },
   {
-    name: { en: 'Fonts: Saira and Saira Condensed', es: 'Fuentes: Saira y Saira Condensed', pt: 'Fontes: Saira e Saira Condensed', fr: 'Polices : Saira et Saira Condensed', de: 'Schriften: Saira und Saira Condensed' },
+    name: { en: 'Fonts: Saira and Saira Condensed', es: 'Fuentes: Saira y Saira Condensed', pt: 'Fontes: Saira e Saira Condensed', fr: 'Polices : Saira et Saira Condensed', de: 'Schriften: Saira und Saira Condensed', zh: '字体：Saira 和 Saira Condensed', ja: 'フォント：SairaとSaira Condensed', ar: 'الخطوط: Saira وSaira Condensed', hi: 'फ़ॉन्ट: Saira और Saira Condensed', id: 'Font: Saira dan Saira Condensed', ru: 'Шрифты: Saira и Saira Condensed' },
     author: 'Omnibus-Type (via Fontsource)', license: 'SIL OFL 1.1', url: 'https://fontsource.org/fonts/saira',
+  },
+  {
+    name: { en: 'Fonts: IBM Plex Sans Arabic and Devanagari (Arabic and Hindi)', es: 'Fuentes: IBM Plex Sans Arabic y Devanagari (árabe e hindi)', pt: 'Fontes: IBM Plex Sans Arabic e Devanagari (árabe e hindi)', fr: 'Polices : IBM Plex Sans Arabic et Devanagari (arabe et hindi)', de: 'Schriften: IBM Plex Sans Arabic und Devanagari (Arabisch und Hindi)', zh: '字体：IBM Plex Sans Arabic 和 Devanagari（阿拉伯语和印地语）', ja: 'フォント：IBM Plex Sans ArabicとDevanagari（アラビア語とヒンディー語）', ar: 'الخطوط: IBM Plex Sans Arabic وDevanagari (للعربية والهندية)', hi: 'फ़ॉन्ट: IBM Plex Sans Arabic और Devanagari (अरबी और हिन्दी)', id: 'Font: IBM Plex Sans Arabic dan Devanagari (Arab dan Hindi)', ru: 'Шрифты: IBM Plex Sans Arabic и Devanagari (арабский и хинди)' },
+    author: 'IBM (via Fontsource, Expo Google Fonts)', license: 'SIL OFL 1.1', url: 'https://github.com/IBM/plex',
+  },
+  {
+    name: { en: 'Fonts: Sofia Sans and Sofia Sans Condensed (Russian)', es: 'Fuentes: Sofia Sans y Sofia Sans Condensed (ruso)', pt: 'Fontes: Sofia Sans e Sofia Sans Condensed (russo)', fr: 'Polices : Sofia Sans et Sofia Sans Condensed (russe)', de: 'Schriften: Sofia Sans und Sofia Sans Condensed (Russisch)', zh: '字体：Sofia Sans 和 Sofia Sans Condensed（俄语）', ja: 'フォント：Sofia SansとSofia Sans Condensed（ロシア語）', ar: 'الخطوط: Sofia Sans وSofia Sans Condensed (للروسية)', hi: 'फ़ॉन्ट: Sofia Sans और Sofia Sans Condensed (रूसी)', id: 'Font: Sofia Sans dan Sofia Sans Condensed (Rusia)', ru: 'Шрифты: Sofia Sans и Sofia Sans Condensed (русский)' },
+    author: 'Lettersoup (via Fontsource)', license: 'SIL OFL 1.1', url: 'https://fontsource.org/fonts/sofia-sans',
+  },
+  {
+    name: { en: 'Fonts: Noto Sans SC and JP (Chinese and Japanese share images)', es: 'Fuentes: Noto Sans SC y JP (imágenes para compartir en chino y japonés)', pt: 'Fontes: Noto Sans SC e JP (imagens de compartilhamento em chinês e japonês)', fr: 'Polices : Noto Sans SC et JP (images de partage en chinois et en japonais)', de: 'Schriften: Noto Sans SC und JP (Vorschaubilder auf Chinesisch und Japanisch)', zh: '字体：Noto Sans SC 和 JP（中文和日语的分享图片）', ja: 'フォント：Noto Sans SCとJP（中国語版と日本語版のシェア用画像）', ar: 'الخطوط: Noto Sans SC وJP (صور المشاركة بالصينية واليابانية)', hi: 'फ़ॉन्ट: Noto Sans SC और JP (चीनी और जापानी की शेयर इमेज)', id: 'Font: Noto Sans SC dan JP (gambar berbagi bahasa Mandarin dan Jepang)', ru: 'Шрифты: Noto Sans SC и JP (изображения для соцсетей на китайском и японском)' },
+    author: 'Adobe, Google (via Fontsource)', license: 'SIL OFL 1.1', url: 'https://fontsource.org/fonts/noto-sans-sc',
   },
 ];
 
@@ -202,11 +262,11 @@ const short = (u: string) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
   .lead { margin-top: var(--space-4); font-size: var(--text-lead); color: var(--color-text-2); }
   .block { margin-top: var(--space-12); max-width: var(--measure); }
   .block > * + * { margin-top: var(--space-4); }
-  .credit { margin: var(--space-4) 0 0; padding: var(--space-4) var(--space-6); border-left: 2px solid var(--color-accent); background: var(--color-surface); font-family: var(--font-mono); font-size: 0.875rem; }
+  .credit { margin: var(--space-4) 0 0; padding: var(--space-4) var(--space-6); border-inline-start: 2px solid var(--color-accent); background: var(--color-surface); font-family: var(--font-mono); font-size: 0.875rem; }
   .note { margin-top: var(--space-6); color: var(--color-text-2); }
   .tablewrap { overflow-x: auto; margin-top: var(--space-4); }
   table { border-collapse: collapse; width: 100%; min-width: 36rem; }
-  th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  th, td { text-align: start; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-line); vertical-align: top; }
   thead th { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text-2); }
   a { overflow-wrap: anywhere; }
 </style>

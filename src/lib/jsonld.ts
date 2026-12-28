@@ -8,8 +8,8 @@ export const ORIGIN = 'https://mrjalil.com';
 export const PERSON_ID = `${ORIGIN}/#person`;
 export const WEBSITE_ID = `${ORIGIN}/#website`;
 
-/** Etiquetas BCP 47 de los 5 idiomas del sitio (las mismas de <html lang>). */
-export const SITE_LANGUAGES = ['en', 'es', 'pt-BR', 'fr-FR', 'de-DE'] as const;
+/** Etiquetas BCP 47 de los idiomas del sitio (las mismas de <html lang>). */
+export const SITE_LANGUAGES = ['en', 'es', 'pt-BR', 'fr-FR', 'de-DE', 'zh-CN', 'ja-JP', 'ar', 'hi-IN', 'id-ID', 'ru-RU'] as const;
 
 export type PageKind = 'home' | 'about' | 'page';
 

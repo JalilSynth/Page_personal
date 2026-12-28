@@ -27,7 +27,7 @@ export const TURNSTILE_HOSTNAMES: readonly string[] = [TURNSTILE_HOSTNAME, 'www.
  * Idiomas del formulario. Lista propia (no importa src/i18n) para que el Worker no cargue los textos del sitio;
  * src/lib/contact.test.ts comprueba que coincide con `languages` de ui.ts.
  */
-export const CONTACT_LANGS = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch' } as const;
+export const CONTACT_LANGS = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', zh: '中文', ja: '日本語', ar: 'العربية', hi: 'हिन्दी', id: 'Indonesia', ru: 'Русский' } as const;
 export type ContactLang = keyof typeof CONTACT_LANGS;
 const isContactLang = (v: string): v is ContactLang => Object.hasOwn(CONTACT_LANGS, v);
 

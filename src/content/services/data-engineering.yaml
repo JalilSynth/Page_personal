@@ -1,51 +1,93 @@
 division: data-ai
 order: 4
 draft: false
-title: { en: "Data engineering", es: "Ingeniería de datos", pt: "Engenharia de dados", fr: "Ingénierie des données", de: "Data Engineering" }
+title: { en: "Data engineering", es: "Ingeniería de datos", pt: "Engenharia de dados", fr: "Ingénierie des données", de: "Data Engineering", zh: "数据工程", ja: "データエンジニアリング", ar: "هندسة البيانات", hi: "डेटा इंजीनियरिंग", id: "Rekayasa data", ru: "Инженерия данных" }
 tagline:
   en: "Scheduled pipelines and a documented data stack, from one ETL flow to bronze, silver and gold layers."
   es: "Flujos programados y un data stack documentado, desde un ETL hasta capas bronce, plata y oro."
   pt: "Pipelines agendados e um data stack documentado, de um fluxo de ETL às camadas bronze, silver e gold."
   fr: "Des pipelines planifiés et un data stack documenté, d’un simple flux ETL aux couches bronze, silver et gold."
   de: "Geplante Pipelines und ein dokumentierter Data Stack, von einem ETL-Ablauf bis zu Bronze-, Silver- und Gold-Schichten."
+  zh: "定时运行的数据管道和有文档的数据栈，从单个 ETL 流程到铜牌、银牌和金牌层。"
+  ja: "スケジュール実行のパイプラインと、文書化されたデータスタック。1本のETLフローから、ブロンズ・シルバー・ゴールドの各レイヤーまで対応します。"
+  ar: "خطوط معالجة مجدولة ومنظومة بيانات موثّقة، من مسار ETL واحد إلى طبقات برونزية وفضية وذهبية."
+  hi: "तय समय पर चलने वाली पाइपलाइन और दस्तावेज़ों के साथ डेटा स्टैक, एक ETL फ़्लो से लेकर ब्रॉन्ज़, सिल्वर और गोल्ड लेयर तक।"
+  id: "Pipeline terjadwal dan data stack yang terdokumentasi, dari satu alur ETL hingga lapisan bronze, silver, dan gold."
+  ru: "Пайплайны по расписанию и документированный стек данных: от одного ETL-потока до слоёв bronze, silver и gold."
 problem:
   en: "Data arrives by hand: exports, copy and paste, scripts that only one person can run. When that person is away, nothing updates."
   es: "Los datos llegan a mano: exportaciones, copiar y pegar, scripts que solo una persona sabe correr. Cuando esa persona no está, nada se actualiza."
   pt: "Os dados chegam à mão: exportações, copiar e colar, scripts que só uma pessoa sabe rodar. Quando essa pessoa não está, nada é atualizado."
   fr: "Les données arrivent à la main : exports, copier-coller, scripts que seule une personne sait lancer. Quand cette personne est absente, plus rien ne se met à jour."
   de: "Die Daten kommen von Hand: Exporte, Kopieren und Einfügen, Skripte, die nur eine Person ausführen kann. Wenn diese Person fehlt, wird nichts aktualisiert."
+  zh: "数据靠手工搬运：导出、复制粘贴、只有一个人会跑的脚本。那个人一不在，什么都不会更新。"
+  ja: "データの取り込みが手作業です。エクスポート、コピー＆ペースト、一人しか動かせないスクリプト。その人がいないと、何も更新されません。"
+  ar: "تصل البيانات يدويًا: ملفات مصدَّرة، ونسخ ولصق، ونصوص برمجية لا يعرف تشغيلها سوى شخص واحد. وحين يغيب هذا الشخص لا يُحدَّث شيء."
+  hi: "डेटा हाथ से आता है: एक्सपोर्ट, कॉपी-पेस्ट, और ऐसी स्क्रिप्ट जिन्हें सिर्फ़ एक व्यक्ति चला पाता है। जब वह व्यक्ति नहीं होता, तो कुछ भी अपडेट नहीं होता।"
+  id: "Data masuk secara manual: ekspor, salin-tempel, skrip yang hanya bisa dijalankan satu orang. Saat orang itu tidak ada, tidak ada yang diperbarui."
+  ru: "Данные поступают вручную: выгрузки, копирование и вставка, скрипты, которые умеет запускать только один человек. Когда его нет, ничего не обновляется."
 process:
   - en: "Map sources, destinations and who uses each table."
     es: "Mapeo fuentes, destinos y quién usa cada tabla."
     pt: "Mapeio fontes, destinos e quem usa cada tabela."
     fr: "Je cartographie les sources, les destinations et les utilisateurs de chaque table."
     de: "Ich erfasse Quellen, Ziele und wer jede Tabelle nutzt."
+    zh: "梳理数据来源、去向，以及每张表由谁使用。"
+    ja: "データの取得元と格納先、各テーブルの利用者を整理します。"
+    ar: "أحدد المصادر والوجهات ومن يستخدم كل جدول."
+    hi: "स्रोतों और डेस्टिनेशन का नक्शा बनाता हूँ, और यह भी कि कौन सी टेबल कौन इस्तेमाल करता है।"
+    id: "Memetakan sumber, tujuan, dan siapa yang memakai setiap tabel."
+    ru: "Составляю схему: источники, приёмники и кто какой таблицей пользуется."
   - en: "Build the flow with tests: row counts, nulls and duplicates are checked on every run."
     es: "Construyo el flujo con pruebas: conteo de filas, nulos y duplicados se revisan en cada corrida."
     pt: "Construo o fluxo com testes: contagem de linhas, nulos e duplicados são verificados a cada execução."
     fr: "Je construis le flux avec des tests : nombre de lignes, valeurs nulles et doublons sont vérifiés à chaque exécution."
     de: "Ich baue den Ablauf mit Tests: Zeilenanzahl, Nullwerte und Duplikate werden bei jedem Lauf geprüft."
+    zh: "构建带测试的流程：每次运行都检查行数、空值和重复项。"
+    ja: "テスト付きでフローを構築します。行数、NULL、重複を実行のたびに確認します。"
+    ar: "أبني المسار باختبارات: يُفحص عدد الصفوف والقيم الفارغة والتكرارات في كل تشغيل."
+    hi: "टेस्ट के साथ फ़्लो बनाता हूँ: हर रन में पंक्तियों की गिनती, null और डुप्लिकेट जाँचे जाते हैं।"
+    id: "Membangun alur dengan pengujian: jumlah baris, nilai null, dan duplikat diperiksa pada setiap eksekusi."
+    ru: "Создаю поток с тестами: число строк, пустые значения и дубликаты проверяются при каждом запуске."
   - en: "Schedule it and add failure alerts."
     es: "Lo programo y agrego alertas de falla."
     pt: "Agendo a execução e adiciono alertas de falha."
     fr: "Je le planifie et j’ajoute des alertes en cas d’échec."
     de: "Ich plane die Ausführung ein und richte Fehleralarme ein."
+    zh: "设置定时运行，并添加失败告警。"
+    ja: "スケジュール実行を設定し、失敗時のアラートを追加します。"
+    ar: "أجدوله وأضيف تنبيهات عند الفشل."
+    hi: "इसे शेड्यूल करता हूँ और फ़ेल होने पर अलर्ट जोड़ता हूँ।"
+    id: "Menjadwalkannya dan menambahkan peringatan kegagalan."
+    ru: "Ставлю его на расписание и добавляю оповещения о сбоях."
   - en: "Document every table and hand over the repository."
     es: "Documento cada tabla y te entrego el repositorio."
     pt: "Documento cada tabela e entrego o repositório a você."
     fr: "Je documente chaque table et je vous remets le dépôt."
     de: "Ich dokumentiere jede Tabelle und übergebe Ihnen das Repository."
+    zh: "为每张表编写文档，并移交代码仓库。"
+    ja: "すべてのテーブルを文書化し、リポジトリを引き渡します。"
+    ar: "أوثّق كل جدول وأسلّمك المستودع."
+    hi: "हर टेबल का दस्तावेज़ बनाता हूँ और रिपॉज़िटरी आपको सौंप देता हूँ।"
+    id: "Mendokumentasikan setiap tabel dan menyerahkan repositorinya."
+    ru: "Документирую каждую таблицу и передаю репозиторий."
 metric:
-  label: { en: "Successful scheduled runs", es: "Corridas programadas exitosas", pt: "Execuções agendadas bem-sucedidas", fr: "Exécutions planifiées réussies", de: "Erfolgreiche geplante Läufe" }
+  label: { en: "Successful scheduled runs", es: "Corridas programadas exitosas", pt: "Execuções agendadas bem-sucedidas", fr: "Exécutions planifiées réussies", de: "Erfolgreiche geplante Läufe", zh: "成功的定时运行", ja: "スケジュール実行の成功率", ar: "عمليات التشغيل المجدولة الناجحة", hi: "सफल शेड्यूल्ड रन", id: "Eksekusi terjadwal yang berhasil", ru: "Успешные запуски по расписанию" }
   how:
     en: "Percentage of scheduled runs that finish without failure over the first 30 days, and minutes per run. Reported from the scheduler log."
     es: "Porcentaje de corridas programadas que terminan sin falla en los primeros 30 días y minutos por corrida. Se reporta desde el registro del programador."
     pt: "Percentual de execuções agendadas que terminam sem falha nos primeiros 30 dias e minutos por execução. Reportado a partir do registro do agendador."
     fr: "Pourcentage d’exécutions planifiées qui se terminent sans échec pendant les 30 premiers jours, et minutes par exécution. Relevé dans le journal du planificateur."
     de: "Anteil der geplanten Läufe, die in den ersten 30 Tagen ohne Fehler enden, sowie Minuten pro Lauf. Ausgewertet aus dem Protokoll des Schedulers."
+    zh: "前 30 天内无故障完成的定时运行所占百分比，以及每次运行的分钟数。根据调度器日志汇报。"
+    ja: "最初の30日間に失敗なく完了したスケジュール実行の割合と、1回あたりの所要時間（分）。スケジューラーのログから報告します。"
+    ar: "نسبة عمليات التشغيل المجدولة التي تنتهي دون فشل خلال أول 30 يومًا، وعدد الدقائق لكل تشغيل. وتُستخرج من سجل المجدول."
+    hi: "पहले 30 दिनों में बिना फ़ेल हुए पूरे होने वाले शेड्यूल्ड रन का प्रतिशत, और हर रन में लगे मिनट। रिपोर्ट शेड्यूलर के लॉग से बनती है।"
+    id: "Persentase eksekusi terjadwal yang selesai tanpa kegagalan selama 30 hari pertama, dan durasi per eksekusi dalam menit. Dilaporkan dari log penjadwal."
+    ru: "Процент запусков по расписанию, завершившихся без сбоя за первые 30 дней, и число минут на запуск. Данные берутся из журнала планировщика."
 packages:
   - id: automation
-    name: { en: "Automation", es: "Automatización", pt: "Automação", fr: "Automatisation", de: "Automatisierung" }
+    name: { en: "Automation", es: "Automatización", pt: "Automação", fr: "Automatisation", de: "Automatisierung", zh: "自动化", ja: "自動化", ar: "أتمتة", hi: "ऑटोमेशन", id: "Otomatisasi", ru: "Автоматизация" }
     mxn: { amount: 7900 }
     usd: { amount: 450 }
     deliverables:
@@ -54,8 +96,14 @@ packages:
       pt: ["1 fluxo de ETL agendado"]
       fr: ["1 flux ETL planifié"]
       de: ["1 geplanter ETL-Ablauf"]
+      zh: ["1 个定时 ETL 流程"]
+      ja: ["スケジュール実行のETLフロー1本"]
+      ar: ["مسار ETL مجدول واحد"]
+      hi: ["1 शेड्यूल्ड ETL फ़्लो"]
+      id: ["1 alur ETL terjadwal"]
+      ru: ["1 ETL-поток по расписанию"]
   - id: data-stack
-    name: { en: "Data stack", es: "Data stack", pt: "Data stack", fr: "Data stack", de: "Data Stack" }
+    name: { en: "Data stack", es: "Data stack", pt: "Data stack", fr: "Data stack", de: "Data Stack", zh: "数据栈", ja: "データスタック", ar: "منظومة بيانات", hi: "डेटा स्टैक", id: "Data stack", ru: "Стек данных" }
     mxn: { amount: 24900 }
     usd: { amount: 1400 }
     deliverables:
@@ -64,8 +112,14 @@ packages:
       pt: ["DuckDB + dbt com camadas bronze, silver e gold", "Documentação"]
       fr: ["DuckDB + dbt avec couches bronze, silver et gold", "Documentation"]
       de: ["DuckDB + dbt mit Bronze-, Silver- und Gold-Schichten", "Dokumentation"]
+      zh: ["DuckDB + dbt，含铜牌、银牌和金牌层", "文档"]
+      ja: ["DuckDB + dbt（ブロンズ・シルバー・ゴールドの各レイヤー）", "ドキュメント"]
+      ar: ["DuckDB + dbt بطبقات برونزية وفضية وذهبية", "التوثيق"]
+      hi: ["DuckDB + dbt, ब्रॉन्ज़, सिल्वर और गोल्ड लेयर के साथ", "डॉक्यूमेंटेशन"]
+      id: ["DuckDB + dbt dengan lapisan bronze, silver, dan gold", "Dokumentasi"]
+      ru: ["DuckDB + dbt со слоями bronze, silver и gold", "Документация"]
   - id: snowflake
-    name: { en: "Snowflake", es: "Snowflake", pt: "Snowflake", fr: "Snowflake", de: "Snowflake" }
+    name: { en: "Snowflake", es: "Snowflake", pt: "Snowflake", fr: "Snowflake", de: "Snowflake", zh: "Snowflake", ja: "Snowflake", ar: "Snowflake", hi: "Snowflake", id: "Snowflake", ru: "Snowflake" }
     mxn: { amount: 39900 }
     usd: { amount: 2200 }
     note:
@@ -74,32 +128,62 @@ packages:
       pt: "Você paga o Snowflake diretamente."
       fr: "Vous réglez Snowflake directement."
       de: "Snowflake bezahlen Sie direkt."
+      zh: "Snowflake 费用由你直接支付。"
+      ja: "Snowflakeの利用料は、お客様から直接お支払いいただきます。"
+      ar: "تدفع أنت تكلفة Snowflake مباشرةً."
+      hi: "Snowflake का भुगतान आप सीधे करते हैं।"
+      id: "Biaya Snowflake Anda bayar langsung."
+      ru: "Snowflake вы оплачиваете напрямую."
     deliverables:
       en: ["Medallion architecture", "Role-based access control", "Data masking"]
       es: ["Arquitectura medallón", "RBAC", "Enmascaramiento"]
       pt: ["Arquitetura medallion", "Controle de acesso por papéis (RBAC)", "Mascaramento de dados"]
       fr: ["Architecture en médaillon", "Contrôle d’accès par rôles (RBAC)", "Masquage des données"]
       de: ["Medallion-Architektur", "Rollenbasierte Zugriffskontrolle (RBAC)", "Datenmaskierung"]
+      zh: ["Medallion 架构", "基于角色的访问控制", "数据脱敏"]
+      ja: ["メダリオンアーキテクチャ", "ロールベースのアクセス制御", "データマスキング"]
+      ar: ["معمارية medallion", "التحكم في الوصول حسب الأدوار", "حجب البيانات"]
+      hi: ["मेडैलियन आर्किटेक्चर", "भूमिका-आधारित एक्सेस कंट्रोल", "डेटा मास्किंग"]
+      id: ["Arsitektur medallion", "Kontrol akses berbasis peran", "Masking data"]
+      ru: ["Архитектура medallion", "Ролевое управление доступом", "Маскирование данных"]
 tools: ["Python", "DuckDB", "dbt Core", "Prefect", "Git"]
 faq:
-  - q: { en: "Why DuckDB and not a warehouse?", es: "¿Por qué DuckDB y no un warehouse?", pt: "Por que DuckDB e não um warehouse?", fr: "Pourquoi DuckDB et pas un data warehouse ?", de: "Warum DuckDB und kein Warehouse?" }
+  - q: { en: "Why DuckDB and not a warehouse?", es: "¿Por qué DuckDB y no un warehouse?", pt: "Por que DuckDB e não um warehouse?", fr: "Pourquoi DuckDB et pas un data warehouse ?", de: "Warum DuckDB und kein Warehouse?", zh: "为什么用 DuckDB 而不是数据仓库？", ja: "データウェアハウスではなくDuckDBを使うのはなぜですか？", ar: "لماذا DuckDB وليس مستودع بيانات (warehouse)؟", hi: "डेटा वेयरहाउस के बजाय DuckDB क्यों?", id: "Mengapa DuckDB, bukan warehouse?", ru: "Почему DuckDB, а не хранилище данных?" }
     a:
       en: "For most small and mid-size companies a single file database is faster, cheaper and easier to hand over. Snowflake is offered only if you already pay for it."
       es: "Para la mayoría de las empresas pequeñas y medianas una base de datos de un solo archivo es más rápida, más barata y más fácil de entregar. Snowflake solo se ofrece si ya lo pagas."
       pt: "Para a maioria das empresas pequenas e médias, um banco de dados de um único arquivo é mais rápido, mais barato e mais fácil de entregar. O Snowflake só é oferecido se você já o paga."
       fr: "Pour la plupart des petites et moyennes entreprises, une base de données à fichier unique est plus rapide, moins chère et plus facile à transmettre. Snowflake n’est proposé que si vous le payez déjà."
       de: "Für die meisten kleinen und mittleren Unternehmen ist eine Datenbank in einer einzigen Datei schneller, günstiger und leichter zu übergeben. Snowflake biete ich nur an, wenn Sie es ohnehin schon bezahlen."
-  - q: { en: "Where does it run?", es: "¿Dónde corre?", pt: "Onde roda?", fr: "Où cela s’exécute-t-il ?", de: "Wo läuft es?" }
+      zh: "对大多数中小企业来说，单文件数据库更快、更便宜，也更容易移交。只有在你已经付费使用 Snowflake 时，我才提供 Snowflake 方案。"
+      ja: "ほとんどの中小企業では、単一ファイルのデータベースのほうが速く、安く、引き渡しも簡単だからです。Snowflakeは、すでに契約されている場合にのみ提供します。"
+      ar: "لأن قاعدة البيانات ذات الملف الواحد أسرع وأرخص وأسهل تسليمًا في معظم الشركات الصغيرة والمتوسطة. ولا أعرض Snowflake إلا إذا كنت تدفع مقابله بالفعل."
+      hi: "ज़्यादातर छोटी और मझोली कंपनियों के लिए एक फ़ाइल वाला डेटाबेस तेज़, सस्ता और सौंपने में आसान होता है। Snowflake की पेशकश तभी होती है जब आप पहले से उसका भुगतान कर रहे हों।"
+      id: "Bagi sebagian besar perusahaan kecil dan menengah, basis data satu file lebih cepat, lebih murah, dan lebih mudah diserahterimakan. Snowflake hanya ditawarkan jika Anda sudah berlangganan."
+      ru: "Для большинства малых и средних компаний база данных в одном файле быстрее, дешевле и проще в передаче. Snowflake предлагается, только если вы за него уже платите."
+  - q: { en: "Where does it run?", es: "¿Dónde corre?", pt: "Onde roda?", fr: "Où cela s’exécute-t-il ?", de: "Wo läuft es?", zh: "它在哪里运行？", ja: "どこで実行されますか？", ar: "أين يعمل؟", hi: "यह कहाँ चलता है?", id: "Di mana alurnya berjalan?", ru: "Где это работает?" }
     a:
       en: "On a free scheduler in your own account (for example GitHub Actions) whenever the data size allows it."
       es: "En un programador gratuito en tu propia cuenta (por ejemplo GitHub Actions) siempre que el tamaño de los datos lo permita."
       pt: "Em um agendador gratuito na sua própria conta (por exemplo, GitHub Actions) sempre que o tamanho dos dados permitir."
       fr: "Sur un planificateur gratuit dans votre propre compte (par exemple GitHub Actions) chaque fois que le volume de données le permet."
       de: "Auf einem kostenlosen Scheduler in Ihrem eigenen Konto (zum Beispiel GitHub Actions), sofern die Datenmenge das zulässt."
-  - q: { en: "Do I get the code?", es: "¿Me entregas el código?", pt: "Você me entrega o código?", fr: "Me livrez-vous le code ?", de: "Bekomme ich den Code?" }
+      zh: "只要数据量允许，就在你自己账号下的免费调度器上运行（例如 GitHub Actions）。"
+      ja: "データ量が許すかぎり、お客様自身のアカウントにある無料のスケジューラー（GitHub Actionsなど）で実行します。"
+      ar: "على مجدول مجاني في حسابك أنت (مثل GitHub Actions) متى سمح حجم البيانات بذلك."
+      hi: "आपके अपने अकाउंट में एक मुफ़्त शेड्यूलर पर (जैसे GitHub Actions), जब भी डेटा का आकार इसकी इजाज़त दे।"
+      id: "Di penjadwal gratis pada akun Anda sendiri (misalnya GitHub Actions) selama ukuran datanya memungkinkan."
+      ru: "В бесплатном планировщике в вашем собственном аккаунте (например, GitHub Actions), если позволяет объём данных."
+  - q: { en: "Do I get the code?", es: "¿Me entregas el código?", pt: "Você me entrega o código?", fr: "Me livrez-vous le code ?", de: "Bekomme ich den Code?", zh: "我能拿到代码吗？", ja: "コードは受け取れますか？", ar: "هل أحصل على الشيفرة؟", hi: "क्या कोड मुझे मिलेगा?", id: "Apakah saya mendapat kodenya?", ru: "Я получу код?" }
     a:
       en: "Yes, in a repository you own, with a README that explains how to run and fix each step."
       es: "Sí, en un repositorio tuyo, con un README que explica cómo correr y arreglar cada paso."
       pt: "Sim, em um repositório seu, com um README que explica como rodar e corrigir cada etapa."
       fr: "Oui, dans un dépôt qui vous appartient, avec un README qui explique comment exécuter et corriger chaque étape."
       de: "Ja, in einem Repository, das Ihnen gehört, mit einer README, die erklärt, wie Sie jeden Schritt ausführen und beheben."
+      zh: "能。代码放在归你所有的仓库里，并附有 README，说明如何运行和修复每一步。"
+      ja: "はい。お客様が所有するリポジトリでお渡しします。各ステップの実行方法と修正方法を説明したREADMEも付けます。"
+      ar: "نعم، في مستودع تملكه، مع ملف README يشرح كيفية تشغيل كل خطوة وإصلاحها."
+      hi: "हाँ, आपकी अपनी रिपॉज़िटरी में, एक README के साथ जो बताता है कि हर चरण को कैसे चलाएँ और ठीक करें।"
+      id: "Ya, di repositori milik Anda, dengan README yang menjelaskan cara menjalankan dan memperbaiki setiap langkah."
+      ru: "Да, в репозитории, который принадлежит вам, с README, где объяснено, как запустить и починить каждый шаг."

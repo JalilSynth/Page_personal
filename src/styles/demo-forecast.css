@@ -167,7 +167,7 @@
 .cov tbody th { font-weight: 400; }
 .cov tbody tr > * { border-top: 1px solid var(--line); }
 .cov tr.is-level th, .cov td.is-sel { font-weight: 600; }
-.cov th.num, .cov td.num { text-align: right; }
+.cov th.num, .cov td.num { text-align: end; }
 
 .folds { display: grid; gap: 1.75rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.75rem), 1fr)); }
 @media (min-width: 1000px) { .folds { grid-template-columns: repeat(6, 1fr); } }

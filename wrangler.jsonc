@@ -22,6 +22,7 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/", "/es", "/es/*", "/pt", "/pt/*", "/fr", "/fr/*", "/de", "/de/*",
+      "/zh", "/zh/*", "/ja", "/ja/*", "/ar", "/ar/*", "/hi", "/hi/*", "/id", "/id/*", "/ru", "/ru/*",
       "/about*", "/activities*", "/contact*", "/credits*", "/demos*", "/now*", "/projects*", "/quantum-ai*", "/samples*", "/services*",
       "/muestras*", "/api/*", "/cv/*", "/*.txt", "/*.xml",
       "!/samples/*.webp", "!/samples/*.avif", "!/samples/*.jpg", "!/samples/*.png", "!/samples/*.svg", "!/samples/*.glb",

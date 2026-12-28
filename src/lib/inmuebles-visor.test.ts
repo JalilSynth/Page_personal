@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { approachStep, fill, isDoubleTap, isTap, knobOffset, look, megabytes, nextSpeed, percent, pickTapTarget, pickTarget, roomName, stickVector } from './inmuebles-visor';
 import { service } from './jsonld';
 import { inmuebles } from '../i18n/inmuebles';
+import { LANGS } from '../i18n/ui';
 
 describe('velocidad', () => {
   it('Shift cicla x1 → x2 → x4 → x1', () => {
@@ -98,9 +99,9 @@ function leaves(node: unknown, path = ''): [string, string][] {
   return [];
 }
 
-describe('textos en 5 idiomas', () => {
+describe('textos en todos los idiomas', () => {
   const shape = leaves(inmuebles.es).map(([p]) => p);
-  for (const lang of ['en', 'pt', 'fr', 'de'] as const) {
+  for (const lang of LANGS.filter((l) => l !== 'es')) {
     it(`${lang}: misma forma que el español y sin cadenas vacías`, () => {
       const ls = leaves(inmuebles[lang]);
       expect(ls.map(([p]) => p)).toEqual(shape);
@@ -108,7 +109,7 @@ describe('textos en 5 idiomas', () => {
     });
   }
   it('ningún precio, cliente ni cifra de resultados inventada', () => {
-    for (const lang of ['en', 'es', 'pt', 'fr', 'de'] as const) {
+    for (const lang of LANGS) {
       const all = leaves(inmuebles[lang]).map(([, v]) => v).join('\n');
       expect(all).not.toMatch(/\$|USD|MXN|€|%/);
     }

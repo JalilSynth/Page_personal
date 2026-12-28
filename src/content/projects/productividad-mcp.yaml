@@ -8,29 +8,59 @@ title:
   pt: MCP de produtividade
   fr: MCP de productivité
   de: Produktivitäts-MCP
+  zh: "效率管理 MCP"
+  ja: "生産性MCP"
+  ar: "خادم MCP للإنتاجية"
+  hi: "प्रोडक्टिविटी MCP"
+  id: "MCP Produktivitas"
+  ru: "MCP для продуктивности"
 tagline:
   en: "Local MCP server so any Claude I talk to, in the app or my Telegram bots, knows what is pending, where my time goes and what comes next across all my projects."
   es: "Servidor MCP local para que cualquier Claude con el que hablo, en la app o en mis bots de Telegram, sepa qué tengo pendiente, en qué se me va el tiempo y qué sigue, en todos mis proyectos."
   pt: "Servidor MCP local para que qualquer Claude com quem eu fale, no app ou nos meus bots do Telegram, saiba o que está pendente, para onde vai meu tempo e o que vem a seguir em todos os meus projetos."
   fr: "Serveur MCP local pour que n’importe quel Claude avec qui je parle, dans l’app ou dans mes bots Telegram, sache ce qui est en attente, où passe mon temps et ce qui vient ensuite, dans tous mes projets."
   de: "Lokaler MCP-Server, damit jeder Claude, mit dem ich spreche, in der App oder in meinen Telegram-Bots, weiß, was offen ist, wohin meine Zeit geht und was als Nächstes kommt, über alle Projekte hinweg."
+  zh: "本地 MCP 服务器，让我在应用或 Telegram 机器人中与之对话的任何 Claude，都知道我所有项目中有哪些待办、时间花在哪里、接下来做什么。"
+  ja: "アプリでもTelegramボットでも、私が話すどのClaudeも、全プロジェクトを通じて何が残っているか、時間を何に使っているか、次に何をするかを把握できるようにするローカルMCPサーバー。"
+  ar: "خادم MCP محلي يجعل أي Claude أتحدث إليه، في التطبيق أو في روبوتات Telegram الخاصة بي، يعرف ما المعلّق وأين يذهب وقتي وما التالي في كل مشاريعي."
+  hi: "लोकल MCP सर्वर, ताकि मैं जिस भी Claude से बात करूँ, ऐप में या अपने Telegram बॉट में, उसे पता हो कि मेरे सभी प्रोजेक्ट में क्या बाकी है, मेरा समय कहाँ जाता है और आगे क्या करना है।"
+  id: "Server MCP lokal agar setiap Claude yang saya ajak bicara, di aplikasi atau di bot Telegram saya, tahu apa yang belum selesai, ke mana waktu saya habis, dan apa langkah berikutnya di semua proyek saya."
+  ru: "Локальный MCP-сервер, чтобы любой Claude, с которым я говорю, в приложении или в моих ботах Telegram, знал, что ещё не сделано, на что уходит моё время и что дальше по всем моим проектам."
 problem:
   en: Each assistant session started without knowing my tasks, time or context in other projects.
   es: Cada sesión de un asistente empezaba sin saber mis tareas, mi tiempo ni el contexto de mis otros proyectos.
   pt: "Cada sessão de assistente começava sem saber minhas tarefas, meu tempo nem o contexto dos meus outros projetos."
   fr: "Chaque session d’assistant démarrait sans connaître mes tâches, mon temps ni le contexte de mes autres projets."
   de: "Jede Assistenten-Sitzung begann, ohne meine Aufgaben, meine Zeit oder den Kontext anderer Projekte zu kennen."
+  zh: "每次助手会话开始时，都不知道我的任务、时间安排，也不了解其他项目的上下文。"
+  ja: "これまではアシスタントのセッションを始めるたびに、タスクも、時間の使い方も、ほかのプロジェクトの文脈も伝わっていない状態でした。"
+  ar: "كانت كل جلسة مع المساعد تبدأ دون معرفة مهامي أو وقتي أو سياق مشاريعي الأخرى."
+  hi: "असिस्टेंट का हर सेशन मेरे काम, समय और दूसरे प्रोजेक्ट का संदर्भ जाने बिना शुरू होता था।"
+  id: "Setiap sesi asisten dimulai tanpa mengetahui tugas, waktu, atau konteks saya di proyek lain."
+  ru: "Каждая сессия ассистента начиналась без знания моих задач, моего времени и контекста других проектов."
 approach:
   en: "29 tools for projects, tasks, time tracking, habits, summaries, a day plan built around Google Calendar, shared context between chats and a focus mode that frees RAM after showing its plan. Data is readable YAML per project, with a lock so two bots never write at once."
   es: "29 herramientas para proyectos, tareas, registro de tiempo, hábitos, resúmenes, un plan del día acomodado en Google Calendar, contexto compartido entre chats y un modo enfoque que libera RAM después de mostrar su plan. Los datos son YAML legible por proyecto, con un candado para que dos bots nunca escriban a la vez."
   pt: "29 ferramentas para projetos, tarefas, registro de tempo, hábitos, resumos, um plano do dia encaixado no Google Calendar, contexto compartilhado entre chats e um modo foco que libera RAM depois de mostrar seu plano. Os dados são YAML legível por projeto, com uma trava para que dois bots nunca escrevam ao mesmo tempo."
   fr: "29 outils pour les projets, les tâches, le suivi du temps, les habitudes, les bilans, un plan de journée calé sur Google Calendar, un contexte partagé entre conversations et un mode concentration qui libère de la RAM après avoir montré son plan. Les données sont en YAML lisible par projet, avec un verrou pour que deux bots n’écrivent jamais en même temps."
   de: "29 Werkzeuge für Projekte, Aufgaben, Zeiterfassung, Gewohnheiten, Zusammenfassungen, einen Tagesplan rund um Google Calendar, gemeinsamen Kontext zwischen Chats und einen Fokusmodus, der nach Vorlage seines Plans RAM freigibt. Die Daten sind lesbares YAML pro Projekt, mit einer Sperre, damit nie zwei Bots gleichzeitig schreiben."
+  zh: "29 个工具，涵盖项目、任务、时间记录、习惯、总结、围绕 Google Calendar 安排的每日计划、各对话间共享的上下文，以及先展示方案再释放内存的专注模式。数据按项目存为可读的 YAML，并带有锁，确保两个机器人不会同时写入。"
+  ja: "プロジェクト、タスク、時間記録、習慣、要約、Googleカレンダーに合わせた1日の計画、チャット間で共有するコンテキスト、そして計画を見せてからRAMを解放する集中モードのための、29個のツールがあります。データはプロジェクトごとの読みやすいYAMLで、ロックにより2つのボットが同時に書き込むことはありません。"
+  ar: "يضم 29 أداة للمشاريع والمهام وتتبع الوقت والعادات والملخصات، وخطة يومية مبنية حول Google Calendar، وسياقًا مشتركًا بين المحادثات، ووضع تركيز يحرر ذاكرة RAM بعد عرض خطته. البيانات ملفات YAML مقروءة لكل مشروع، مع قفل يمنع روبوتين من الكتابة في الوقت نفسه."
+  hi: "प्रोजेक्ट, काम, समय की ट्रैकिंग, आदतों, सारांशों, Google Calendar के इर्द-गिर्द बनी दिन की योजना, चैट के बीच साझा संदर्भ और फ़ोकस मोड (जो अपनी योजना दिखाने के बाद RAM खाली करता है) के लिए 29 टूल। डेटा हर प्रोजेक्ट के लिए पढ़ने लायक YAML में है, एक लॉक के साथ, ताकि दो बॉट कभी एक साथ न लिखें।"
+  id: "29 alat untuk proyek, tugas, pencatatan waktu, kebiasaan, ringkasan, rencana harian yang disusun di sekitar Google Calendar, konteks bersama antarchat, dan mode fokus yang membebaskan RAM setelah menampilkan rencananya. Datanya berupa YAML yang mudah dibaca untuk setiap proyek, dengan penguncian agar dua bot tidak pernah menulis bersamaan."
+  ru: "29 инструментов для проектов, задач, учёта времени, привычек, сводок, плана дня вокруг Google Calendar, общего контекста между чатами и режима фокуса, который освобождает оперативную память, сначала показав свой план. Данные хранятся в читаемом YAML по проектам, с блокировкой, чтобы два бота никогда не писали одновременно."
 results:
   en: In daily use from the Claude app and Telegram bots; covered by 94 pytest tests.
   es: Lo uso a diario desde la app de Claude y mis bots de Telegram; lo cubren 94 pruebas con pytest.
   pt: "Uso diariamente no app do Claude e nos bots do Telegram; coberto por 94 testes com pytest."
   fr: "Utilisé au quotidien depuis l’app Claude et mes bots Telegram ; couvert par 94 tests pytest."
   de: "Täglich im Einsatz über die Claude-App und meine Telegram-Bots; abgedeckt von 94 pytest-Tests."
+  zh: "我每天都在 Claude 应用和 Telegram 机器人中使用它；由 94 个 pytest 测试覆盖。"
+  ja: "ClaudeアプリとTelegramボットから毎日使っています。pytestのテストが94件あります。"
+  ar: "أستخدمه يوميًا من تطبيق Claude وروبوتات Telegram؛ ويغطيه 94 اختبارًا بأداة pytest."
+  hi: "Claude ऐप और Telegram बॉट से रोज़ इस्तेमाल में; इस पर pytest के 94 टेस्ट हैं।"
+  id: "Dipakai setiap hari dari aplikasi Claude dan bot Telegram; dicakup oleh 94 pengujian pytest."
+  ru: "Пользуюсь каждый день из приложения Claude и ботов Telegram; покрыто 94 тестами на pytest."
 stack: [Python, MCP, YAML, Google Calendar, pytest]
 links: []

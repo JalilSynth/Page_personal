@@ -3,51 +3,93 @@ order: 1
 draft: false
 geo: true
 samples: true
-title: { en: "Websites", es: "Páginas web", pt: "Sites", fr: "Sites web", de: "Websites" }
+title: { en: "Websites", es: "Páginas web", pt: "Sites", fr: "Sites web", de: "Websites", zh: "网站制作", ja: "ウェブサイト制作", ar: "المواقع الإلكترونية", hi: "वेबसाइट", id: "Situs web", ru: "Сайты" }
 tagline:
   en: "Fast static sites with Lighthouse 90+ on mobile, built in Astro and deployed on Cloudflare."
   es: "Sitios estáticos rápidos con Lighthouse 90+ en móvil, hechos en Astro y desplegados en Cloudflare."
   pt: "Sites estáticos rápidos, com Lighthouse 90+ no celular, feitos em Astro e publicados na Cloudflare."
   fr: "Des sites statiques rapides, avec Lighthouse 90+ sur mobile, réalisés en Astro et déployés sur Cloudflare."
   de: "Schnelle statische Websites mit Lighthouse 90+ auf dem Smartphone, gebaut mit Astro und auf Cloudflare veröffentlicht."
+  zh: "快速的静态网站，移动端 Lighthouse 90+，用 Astro 构建，部署在 Cloudflare 上。"
+  ja: "モバイルでLighthouse 90以上の高速な静的サイト。Astroで構築し、Cloudflareにデプロイします。"
+  ar: "مواقع ثابتة سريعة بدرجة Lighthouse لا تقل عن 90 على الهاتف، مبنية بـ Astro ومنشورة على Cloudflare."
+  hi: "मोबाइल पर Lighthouse 90+ वाली तेज़ स्टैटिक साइटें, Astro में बनीं और Cloudflare पर डिप्लॉय की गईं।"
+  id: "Situs statis yang cepat dengan skor Lighthouse 90+ di perangkat seluler, dibuat dengan Astro dan di-deploy di Cloudflare."
+  ru: "Быстрые статические сайты с оценкой Lighthouse 90+ на мобильных, созданные на Astro и размещённые на Cloudflare."
 problem:
   en: "Your site is slow, looks like everyone else's, or does not exist and customers find you only on social media. Each of those costs you inquiries."
   es: "Tu sitio es lento, se ve como el de todos o no existe y los clientes te encuentran solo en redes. Cada una de esas cosas te cuesta mensajes."
   pt: "Seu site é lento, parece igual ao de todo mundo ou não existe, e os clientes só encontram você nas redes sociais. Cada uma dessas coisas custa mensagens para você."
   fr: "Votre site est lent, ressemble à tous les autres ou n’existe pas, et vos clients ne vous trouvent que sur les réseaux sociaux. Chacun de ces cas vous coûte des messages."
   de: "Ihre Website ist langsam, sieht aus wie alle anderen oder existiert nicht, und Kunden finden Sie nur in den sozialen Netzwerken. Jedes davon kostet Sie Anfragen."
+  zh: "你的网站很慢，或者和别人的长得一样，或者根本没有，客户只能在社交媒体上找到你。每一种情况都会让你流失客户咨询。"
+  ja: "サイトが遅い、どこにでもあるような見た目になっている、あるいはサイトがなく、顧客がSNSでしか見つけられない。そのどれもが、問い合わせの機会を失う原因になります。"
+  ar: "موقعك بطيء، أو يشبه مواقع الجميع، أو غير موجود فلا يجدك العملاء إلا على شبكات التواصل. وكل من ذلك يكلّفك استفسارات."
+  hi: "आपकी साइट धीमी है, बाकी सबकी जैसी दिखती है, या है ही नहीं और ग्राहक आपको सिर्फ़ सोशल मीडिया पर ढूँढ पाते हैं। इनमें से हर वजह से आपके पास कम पूछताछ आती है।"
+  id: "Situs Anda lambat, mirip dengan situs semua orang, atau belum ada sehingga pelanggan hanya menemukan Anda di media sosial. Masing-masing membuat Anda kehilangan calon pelanggan yang ingin bertanya."
+  ru: "Ваш сайт медленный, похож на все остальные или его нет вовсе, и клиенты находят вас только в соцсетях. Каждая из этих проблем лишает вас обращений."
 process:
   - en: "Brief in one call: what you sell, to whom and what a visitor should do."
     es: "Brief en una llamada: qué vendes, a quién y qué debe hacer un visitante."
     pt: "Briefing em uma conversa: o que você vende, para quem e o que o visitante deve fazer."
     fr: "Brief en un appel : ce que vous vendez, à qui et ce que doit faire un visiteur."
     de: "Briefing in einem Gespräch: was Sie verkaufen, an wen und was ein Besucher tun soll."
+    zh: "一次通话理清需求：你卖什么、卖给谁、希望访客做什么。"
+    ja: "1回の打ち合わせで要件を確認します。何を、誰に売り、訪問者に何をしてほしいかを伺います。"
+    ar: "تحديد المتطلبات في مكالمة واحدة: ماذا تبيع، ولمن، وما الذي ينبغي أن يفعله الزائر."
+    hi: "एक कॉल में ब्रीफ़: आप क्या बेचते हैं, किसे बेचते हैं और विज़िटर को क्या करना चाहिए।"
+    id: "Brief dalam satu panggilan: apa yang Anda jual, kepada siapa, dan apa yang sebaiknya dilakukan pengunjung."
+    ru: "Бриф за один звонок: что вы продаёте, кому и что должен сделать посетитель."
   - en: "Copy and structure first, then design with your colors and photos."
     es: "Primero el texto y la estructura, luego el diseño con tus colores y tus fotos."
     pt: "Primeiro o texto e a estrutura, depois o design com as suas cores e as suas fotos."
     fr: "D’abord le texte et la structure, puis le design avec vos couleurs et vos photos."
     de: "Zuerst Text und Struktur, dann das Design mit Ihren Farben und Fotos."
+    zh: "先定文案和结构，再用你的颜色和照片做设计。"
+    ja: "まず文章と構成を固め、次にお客様の色と写真でデザインします。"
+    ar: "النص والبنية أولًا، ثم التصميم بألوانك وصورك."
+    hi: "पहले टेक्स्ट और ढाँचा, फिर आपके रंगों और फ़ोटो के साथ डिज़ाइन।"
+    id: "Teks dan struktur lebih dulu, lalu desain dengan warna dan foto Anda."
+    ru: "Сначала текст и структура, затем дизайн с вашими цветами и фотографиями."
   - en: "Build in Astro with a contact form or WhatsApp button, on-page SEO and accessibility checks."
     es: "Construcción en Astro con formulario o botón de WhatsApp, SEO en página y revisión de accesibilidad."
     pt: "Construção em Astro com formulário ou botão de WhatsApp, SEO na página e revisão de acessibilidade."
     fr: "Réalisation en Astro avec formulaire ou bouton WhatsApp, SEO on-page et contrôle de l’accessibilité."
     de: "Umsetzung in Astro mit Kontaktformular oder WhatsApp-Button, On-Page-SEO und Barrierefreiheitsprüfung."
+    zh: "用 Astro 构建，带联系表单或 WhatsApp 按钮、页面 SEO 和无障碍检查。"
+    ja: "Astroで構築します。お問い合わせフォームまたはWhatsAppボタン、ページ内SEO、アクセシビリティの確認を含みます。"
+    ar: "البناء بـ Astro مع نموذج تواصل أو زر WhatsApp، وSEO داخل الصفحة، وفحوص إمكانية الوصول."
+    hi: "Astro में निर्माण, संपर्क फ़ॉर्म या WhatsApp बटन, ऑन-पेज SEO और एक्सेसिबिलिटी जाँच के साथ।"
+    id: "Pembuatan dengan Astro, lengkap dengan formulir kontak atau tombol WhatsApp, SEO on-page, dan pemeriksaan aksesibilitas."
+    ru: "Сборка на Astro с формой обратной связи или кнопкой WhatsApp, внутренним SEO и проверкой доступности."
   - en: "Deploy on Cloudflare, connect your domain and hand over the repository."
     es: "Despliegue en Cloudflare, conexión de tu dominio y entrega del repositorio."
     pt: "Publicação na Cloudflare, conexão do seu domínio e entrega do repositório."
     fr: "Déploiement sur Cloudflare, connexion de votre domaine et remise du dépôt."
     de: "Veröffentlichung auf Cloudflare, Anbindung Ihrer Domain und Übergabe des Repositorys."
+    zh: "部署到 Cloudflare，绑定你的域名，并移交代码仓库。"
+    ja: "Cloudflareにデプロイし、ドメインを接続して、リポジトリを引き渡します。"
+    ar: "النشر على Cloudflare، وربط نطاقك، وتسليم المستودع."
+    hi: "Cloudflare पर डिप्लॉय करता हूँ, आपका डोमेन जोड़ता हूँ और रिपॉज़िटरी सौंप देता हूँ।"
+    id: "Deploy di Cloudflare, menghubungkan domain Anda, dan menyerahkan repositorinya."
+    ru: "Размещение на Cloudflare, подключение вашего домена и передача репозитория."
 metric:
-  label: { en: "Mobile Lighthouse score and contact rate", es: "Puntaje Lighthouse en móvil y tasa de contacto", pt: "Pontuação Lighthouse no celular e taxa de contato", fr: "Score Lighthouse sur mobile et taux de contact", de: "Lighthouse-Wert auf dem Smartphone und Kontaktquote" }
+  label: { en: "Mobile Lighthouse score and contact rate", es: "Puntaje Lighthouse en móvil y tasa de contacto", pt: "Pontuação Lighthouse no celular e taxa de contato", fr: "Score Lighthouse sur mobile et taux de contact", de: "Lighthouse-Wert auf dem Smartphone und Kontaktquote", zh: "移动端 Lighthouse 得分与联系率", ja: "モバイルのLighthouseスコアと問い合わせ率", ar: "درجة Lighthouse على الهاتف ومعدل التواصل", hi: "मोबाइल Lighthouse स्कोर और संपर्क दर", id: "Skor Lighthouse seluler dan tingkat kontak", ru: "Оценка Lighthouse на мобильных и доля обращений" }
   how:
     en: "Lighthouse performance 90 or higher on mobile at delivery, and the share of visitors who send a message or tap WhatsApp, counted with a cookie-free counter."
     es: "Rendimiento Lighthouse de 90 o más en móvil al entregar, y el porcentaje de visitantes que envía un mensaje o toca WhatsApp, contado con un contador sin cookies."
     pt: "Desempenho Lighthouse de 90 ou mais no celular na entrega, e a porcentagem de visitantes que enviam uma mensagem ou tocam no WhatsApp, medida com um contador sem cookies."
     fr: "Performance Lighthouse de 90 ou plus sur mobile à la livraison, et part des visiteurs qui envoient un message ou touchent WhatsApp, mesurée avec un compteur sans cookies."
     de: "Lighthouse-Performance von 90 oder mehr auf dem Smartphone bei der Übergabe sowie der Anteil der Besucher, die eine Nachricht senden oder auf WhatsApp tippen, gezählt mit einem Zähler ohne Cookies."
+    zh: "交付时移动端 Lighthouse 性能得分达到 90 或以上，以及发送消息或点按 WhatsApp 的访客占比，由不使用 Cookie 的计数器统计。"
+    ja: "納品時のモバイルでのLighthouseパフォーマンススコア90以上と、メッセージを送信した、またはWhatsAppをタップした訪問者の割合。Cookieを使わないカウンターで計測します。"
+    ar: "أداء Lighthouse بدرجة 90 أو أكثر على الهاتف عند التسليم، ونسبة الزوار الذين يرسلون رسالة أو يضغطون زر WhatsApp، محسوبةً بعدّاد لا يستخدم ملفات تعريف الارتباط."
+    hi: "डिलीवरी के समय मोबाइल पर Lighthouse परफ़ॉर्मेंस 90 या उससे ज़्यादा, और उन विज़िटर का हिस्सा जो संदेश भेजते हैं या WhatsApp पर टैप करते हैं, बिना कुकी वाले काउंटर से गिना हुआ।"
+    id: "Performa Lighthouse 90 atau lebih di perangkat seluler saat serah terima, dan porsi pengunjung yang mengirim pesan atau mengetuk WhatsApp, dihitung dengan penghitung tanpa cookie."
+    ru: "Производительность Lighthouse 90 или выше на мобильных при сдаче и доля посетителей, которые отправляют сообщение или нажимают WhatsApp; считается счётчиком без cookie."
 packages:
   - id: landing
-    name: { en: "Landing", es: "Landing", pt: "Landing", fr: "Landing", de: "Landingpage" }
+    name: { en: "Landing", es: "Landing", pt: "Landing", fr: "Landing", de: "Landingpage", zh: "落地页", ja: "ランディングページ", ar: "صفحة هبوط", hi: "लैंडिंग पेज", id: "Landing page", ru: "Лендинг" }
     mxn: { amount: 6900 }
     usd: { amount: 450 }
     deliverables:
@@ -56,8 +98,14 @@ packages:
       pt: ["1 página em Astro", "Copy", "Formulário ou WhatsApp", "SEO na página", "Otimização para buscadores de IA (GEO/AEO)", "Deploy"]
       fr: ["1 page en Astro", "Rédaction", "Formulaire ou WhatsApp", "SEO on-page", "Optimisation pour les moteurs de recherche IA (GEO/AEO)", "Déploiement"]
       de: ["1 Seite in Astro", "Texte", "Formular oder WhatsApp", "On-Page-SEO", "Optimierung für KI-Suchmaschinen (GEO/AEO)", "Deployment"]
+      zh: ["1 个 Astro 页面", "文案撰写", "表单或 WhatsApp 按钮", "页面 SEO", "AI 搜索优化（GEO/AEO）", "部署"]
+      ja: ["Astroで作る1ページ", "文章作成", "フォームまたはWhatsAppボタン", "ページ内SEO", "AI検索への最適化（GEO/AEO）", "デプロイ"]
+      ar: ["صفحة Astro واحدة", "كتابة النصوص", "نموذج تواصل أو زر WhatsApp", "تحسين SEO داخل الصفحة", "التهيئة للبحث بالذكاء الاصطناعي (GEO/AEO)", "النشر"]
+      hi: ["Astro में 1 पेज", "कॉपीराइटिंग", "फ़ॉर्म या WhatsApp बटन", "ऑन-पेज SEO", "AI सर्च के लिए ऑप्टिमाइज़ेशन (GEO/AEO)", "डिप्लॉयमेंट"]
+      id: ["1 halaman Astro", "Copywriting", "Formulir atau tombol WhatsApp", "SEO on-page", "Optimasi pencarian AI (GEO/AEO)", "Deployment"]
+      ru: ["1 страница на Astro", "Написание текстов", "Форма или кнопка WhatsApp", "Внутреннее SEO", "Оптимизация для ИИ-поиска (GEO/AEO)", "Размещение"]
   - id: business
-    name: { en: "Business / restaurant", es: "Negocio / restaurante", pt: "Negócio / restaurante", fr: "Commerce / restaurant", de: "Geschäft / Restaurant" }
+    name: { en: "Business / restaurant", es: "Negocio / restaurante", pt: "Negócio / restaurante", fr: "Commerce / restaurant", de: "Geschäft / Restaurant", zh: "商家 / 餐厅", ja: "企業・レストラン", ar: "نشاط تجاري / مطعم", hi: "कारोबार / रेस्टोरेंट", id: "Bisnis / restoran", ru: "Бизнес / ресторан" }
     mxn: { amount: 14900 }
     usd: { amount: 950 }
     deliverables:
@@ -66,8 +114,14 @@ packages:
       pt: ["Até 6 seções", "Cardápio ou catálogo", "Google Business", "Bilíngue", "Otimização para buscadores de IA (GEO/AEO)"]
       fr: ["Jusqu’à 6 sections", "Menu ou catalogue", "Google Business", "Bilingue", "Optimisation pour les moteurs de recherche IA (GEO/AEO)"]
       de: ["Bis zu 6 Abschnitte", "Speisekarte oder Katalog", "Google Business", "Zweisprachig", "Optimierung für KI-Suchmaschinen (GEO/AEO)"]
+      zh: ["最多 6 个版块", "菜单或商品目录", "Google 商家资料", "双语", "AI 搜索优化（GEO/AEO）"]
+      ja: ["最大6セクション", "メニューまたはカタログ", "Googleビジネスプロフィール", "2言語対応", "AI検索への最適化（GEO/AEO）"]
+      ar: ["حتى 6 أقسام", "قائمة طعام أو كتالوج", "ملف على Google Business", "ثنائي اللغة", "التهيئة للبحث بالذكاء الاصطناعي (GEO/AEO)"]
+      hi: ["अधिकतम 6 सेक्शन", "मेन्यू या कैटलॉग", "Google Business प्रोफ़ाइल", "दो भाषाओं में", "AI सर्च के लिए ऑप्टिमाइज़ेशन (GEO/AEO)"]
+      id: ["Hingga 6 bagian", "Menu atau katalog", "Profil Google Business", "Dwibahasa", "Optimasi pencarian AI (GEO/AEO)"]
+      ru: ["До 6 разделов", "Меню или каталог", "Профиль Google Business", "На двух языках", "Оптимизация для ИИ-поиска (GEO/AEO)"]
   - id: store
-    name: { en: "Store", es: "Tienda", pt: "Loja", fr: "Boutique", de: "Shop" }
+    name: { en: "Store", es: "Tienda", pt: "Loja", fr: "Boutique", de: "Shop", zh: "网店", ja: "オンラインストア", ar: "متجر", hi: "स्टोर", id: "Toko", ru: "Магазин" }
     mxn: { amount: 24900 }
     usd: { amount: 1600 }
     deliverables:
@@ -76,8 +130,14 @@ packages:
       pt: ["Catálogo", "Carrinho", "Checkout com Stripe ou Mercado Pago", "Até 50 produtos", "Otimização para buscadores de IA (GEO/AEO)"]
       fr: ["Catalogue", "Panier", "Checkout Stripe ou Mercado Pago", "Jusqu’à 50 produits", "Optimisation pour les moteurs de recherche IA (GEO/AEO)"]
       de: ["Katalog", "Warenkorb", "Checkout mit Stripe oder Mercado Pago", "Bis zu 50 Produkte", "Optimierung für KI-Suchmaschinen (GEO/AEO)"]
+      zh: ["商品目录", "购物车", "Stripe 或 Mercado Pago 结账", "最多 50 件商品", "AI 搜索优化（GEO/AEO）"]
+      ja: ["カタログ", "カート", "StripeまたはMercado Pagoによる決済", "最大50商品", "AI検索への最適化（GEO/AEO）"]
+      ar: ["كتالوج", "سلة تسوق", "دفع عبر Stripe أو Mercado Pago", "حتى 50 منتجًا", "التهيئة للبحث بالذكاء الاصطناعي (GEO/AEO)"]
+      hi: ["कैटलॉग", "कार्ट", "Stripe या Mercado Pago चेकआउट", "अधिकतम 50 प्रोडक्ट", "AI सर्च के लिए ऑप्टिमाइज़ेशन (GEO/AEO)"]
+      id: ["Katalog", "Keranjang", "Checkout Stripe atau Mercado Pago", "Hingga 50 produk", "Optimasi pencarian AI (GEO/AEO)"]
+      ru: ["Каталог", "Корзина", "Оплата через Stripe или Mercado Pago", "До 50 товаров", "Оптимизация для ИИ-поиска (GEO/AEO)"]
   - id: extras
-    name: { en: "Extras", es: "Extras", pt: "Extras", fr: "Extras", de: "Extras" }
+    name: { en: "Extras", es: "Extras", pt: "Extras", fr: "Extras", de: "Extras", zh: "附加项", ja: "オプション", ar: "إضافات", hi: "अतिरिक्त", id: "Ekstra", ru: "Дополнения" }
     mxn: { amount: 3500, monthly: 790, monthlyJoin: or }
     usd: { amount: 220, monthly: 50, monthlyJoin: or }
     deliverables:
@@ -86,26 +146,50 @@ packages:
       pt: ["Animação técnica Anatomy (pagamento único)", "Manutenção (mensal)"]
       fr: ["Animation technique Anatomy (paiement unique)", "Maintenance (mensuelle)"]
       de: ["Technische Animation Anatomy (Einmalzahlung)", "Wartung (monatlich)"]
+      zh: ["Anatomy 技术动画（一次性付费）", "维护（按月）"]
+      ja: ["テクニカルアニメーション「Anatomy」（一回払い）", "保守（月額）"]
+      ar: ["رسوم متحركة تقنية Anatomy (دفعة واحدة)", "الصيانة (شهرية)"]
+      hi: ["Anatomy टेक्निकल ऐनिमेशन (एक बार का भुगतान)", "रखरखाव (मासिक)"]
+      id: ["Animasi teknis Anatomy (sekali bayar)", "Pemeliharaan (bulanan)"]
+      ru: ["Техническая анимация Anatomy (разовая оплата)", "Поддержка (ежемесячно)"]
 tools: ["Astro", "Cloudflare Workers", "Pagefind", "Lighthouse", "Git"]
 faq:
-  - q: { en: "Who owns the site?", es: "¿De quién es el sitio?", pt: "De quem é o site?", fr: "À qui appartient le site ?", de: "Wem gehört die Website?" }
+  - q: { en: "Who owns the site?", es: "¿De quién es el sitio?", pt: "De quem é o site?", fr: "À qui appartient le site ?", de: "Wem gehört die Website?", zh: "网站归谁所有？", ja: "サイトは誰のものになりますか？", ar: "من يملك الموقع؟", hi: "साइट का मालिक कौन है?", id: "Siapa pemilik situsnya?", ru: "Кому принадлежит сайт?" }
     a:
       en: "You. The code goes to a repository in your account and the domain is registered in your name."
       es: "Tuyo. El código va a un repositorio en tu cuenta y el dominio se registra a tu nombre."
       pt: "Seu. O código vai para um repositório na sua conta e o domínio é registrado em seu nome."
       fr: "À vous. Le code est placé dans un dépôt sur votre compte et le domaine est enregistré à votre nom."
       de: "Ihnen. Der Code geht in ein Repository in Ihrem Konto, und die Domain wird auf Ihren Namen registriert."
-  - q: { en: "What does hosting cost?", es: "¿Cuánto cuesta el hospedaje?", pt: "Quanto custa a hospedagem?", fr: "Combien coûte l’hébergement ?", de: "Was kostet das Hosting?" }
+      zh: "归你。代码放在你账号下的仓库里，域名以你的名义注册。"
+      ja: "お客様のものです。コードはお客様のアカウントのリポジトリに置き、ドメインはお客様の名義で登録します。"
+      ar: "أنت. تُوضع الشيفرة في مستودع في حسابك ويُسجَّل النطاق باسمك."
+      hi: "आप। कोड आपके अकाउंट की रिपॉज़िटरी में जाता है और डोमेन आपके नाम पर रजिस्टर होता है।"
+      id: "Anda. Kodenya disimpan di repositori pada akun Anda dan domainnya didaftarkan atas nama Anda."
+      ru: "Вам. Код размещается в репозитории в вашем аккаунте, а домен регистрируется на ваше имя."
+  - q: { en: "What does hosting cost?", es: "¿Cuánto cuesta el hospedaje?", pt: "Quanto custa a hospedagem?", fr: "Combien coûte l’hébergement ?", de: "Was kostet das Hosting?", zh: "托管要花多少钱？", ja: "ホスティングの費用はいくらですか？", ar: "كم تكلفة الاستضافة؟", hi: "होस्टिंग का खर्च कितना है?", id: "Berapa biaya hosting-nya?", ru: "Сколько стоит хостинг?" }
     a:
       en: "Cloudflare's free plan covers most small sites, so hosting is 0. You only pay for the domain, usually around 15 USD a year."
       es: "El plan gratuito de Cloudflare cubre casi todos los sitios chicos, así que el hospedaje cuesta 0. Solo pagas el dominio, normalmente unos 15 USD al año."
       pt: "O plano gratuito da Cloudflare cobre quase todos os sites pequenos, então a hospedagem custa 0. Você paga só o domínio, normalmente uns 15 USD por ano."
       fr: "Le plan gratuit de Cloudflare couvre presque tous les petits sites, donc l’hébergement coûte 0. Vous ne payez que le domaine, normalement environ 15 USD par an."
       de: "Der kostenlose Plan von Cloudflare deckt fast alle kleinen Websites ab, das Hosting kostet also 0. Sie zahlen nur die Domain, in der Regel etwa 15 USD pro Jahr."
-  - q: { en: "Can I edit it myself?", es: "¿Lo puedo editar yo?", pt: "Posso editar o site eu mesmo?", fr: "Puis-je le modifier moi-même ?", de: "Kann ich sie selbst bearbeiten?" }
+      zh: "Cloudflare 的免费方案足以支持大多数小型网站，因此托管费用为 0。你只需支付域名费，通常每年约 15 USD。"
+      ja: "小規模なサイトのほとんどはCloudflareの無料プランで足りるため、ホスティング費用は0です。かかるのはドメインの費用だけで、通常は年間約15 USDです。"
+      ar: "تغطي خطة Cloudflare المجانية معظم المواقع الصغيرة، فتكون تكلفة الاستضافة 0. ولا تدفع سوى ثمن النطاق، وهو عادةً نحو 15 USD في السنة."
+      hi: "Cloudflare का मुफ़्त प्लान ज़्यादातर छोटी साइटों के लिए काफ़ी है, इसलिए होस्टिंग का खर्च 0 है। आप सिर्फ़ डोमेन का भुगतान करते हैं, आम तौर पर साल का करीब 15 USD।"
+      id: "Paket gratis Cloudflare mencukupi untuk sebagian besar situs kecil, jadi biaya hosting-nya 0. Anda hanya membayar domain, biasanya sekitar 15 USD per tahun."
+      ru: "Бесплатного тарифа Cloudflare хватает большинству небольших сайтов, поэтому хостинг стоит 0. Вы платите только за домен, обычно около 15 USD в год."
+  - q: { en: "Can I edit it myself?", es: "¿Lo puedo editar yo?", pt: "Posso editar o site eu mesmo?", fr: "Puis-je le modifier moi-même ?", de: "Kann ich sie selbst bearbeiten?", zh: "我可以自己编辑吗？", ja: "自分で編集できますか？", ar: "هل يمكنني تعديله بنفسي؟", hi: "क्या मैं इसे खुद एडिट कर सकता हूँ?", id: "Bisakah saya mengeditnya sendiri?", ru: "Можно ли редактировать его самостоятельно?" }
     a:
       en: "Text changes are done in plain files with a short guide. If you prefer not to touch code, the monthly maintenance covers edits."
       es: "Los cambios de texto se hacen en archivos simples con una guía corta. Si prefieres no tocar código, el mantenimiento mensual cubre las ediciones."
       pt: "As alterações de texto são feitas em arquivos simples, com um guia curto. Se você prefere não mexer em código, a manutenção mensal cobre as edições."
       fr: "Les modifications de texte se font dans des fichiers simples, avec un court guide. Si vous préférez ne pas toucher au code, la maintenance mensuelle couvre les modifications."
       de: "Textänderungen erfolgen in einfachen Dateien, mit einer kurzen Anleitung. Wenn Sie lieber keinen Code anfassen, deckt die monatliche Wartung die Änderungen ab."
+      zh: "文字改动在普通文本文件中完成，并附有简短指南。如果你不想碰代码，每月维护服务包含内容修改。"
+      ja: "文章の変更は、短いガイドを見ながらシンプルなファイルを編集して行えます。コードに触れたくない場合は、月額の保守で編集にも対応します。"
+      ar: "تُجرى تغييرات النصوص في ملفات بسيطة مع دليل قصير. وإن كنت تفضّل ألا تتعامل مع الشيفرة، فالصيانة الشهرية تشمل التعديلات."
+      hi: "टेक्स्ट के बदलाव सादी फ़ाइलों में होते हैं, एक छोटी गाइड के साथ। अगर आप कोड नहीं छूना चाहते, तो मासिक रखरखाव में एडिट भी शामिल हैं।"
+      id: "Perubahan teks dilakukan di file biasa dengan panduan singkat. Jika Anda lebih suka tidak menyentuh kode, pemeliharaan bulanan sudah mencakup penyuntingan."
+      ru: "Тексты меняются в обычных файлах по короткой инструкции. Если вы предпочитаете не трогать код, правки входят в ежемесячную поддержку."

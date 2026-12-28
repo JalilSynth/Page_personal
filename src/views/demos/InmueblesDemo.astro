@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import '../../styles/inmuebles-demo.css';
 import { href, stripLang, pageUrl } from '../../i18n/utils';
 import { LANGS, type Lang } from '../../i18n/ui';
-import { htmlLang, intlLocale, ogLocale } from '../../i18n/bundle';
+import { dir as readingDir, htmlLang, intlLocale, ogLocale } from '../../i18n/bundle';
 import { inmuebles, INMUEBLES_ASSETS, INMUEBLES_PAGE, INMUEBLES_SOURCES as SRC } from '../../i18n/inmuebles';
 
 interface Props { lang: Lang }
@@ -30,7 +30,7 @@ const size = (p: string) => statSync(join(dir, p)).size;
 const total = size('modelo.glb') + size('recorrido.json') + size('cielo.jpg') + readdirSync(join(dir, 'lightmaps')).reduce((s, f) => s + size(join('lightmaps', f)), 0);
 ---
 <!doctype html>
-<html lang={htmlLang[lang]}>
+<html lang={htmlLang[lang]} dir={readingDir(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -71,7 +71,7 @@ const total = size('modelo.glb') + size('recorrido.json') + size('cielo.jpg') + 
       <div class="vz-stage" data-v="stage"></div>
 
       <header class="vz-top">
-        <a class="vz-back" href={back} aria-label={V.backLabel}><span aria-hidden="true">←</span> {V.back}</a>
+        <a class="vz-back" href={back} aria-label={V.backLabel}><span class="arrow" aria-hidden="true">←</span> {V.back}</a>
         <h1 class="vz-title">{V.title}</h1>
         <button class="vz-btn vz-menu" type="button" data-v="menu" aria-controls="vz-panel" aria-expanded="false">{V.menu}</button>
       </header>

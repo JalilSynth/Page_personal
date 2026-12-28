@@ -10,30 +10,60 @@ tagline:
   pt: "RAG agêntico sobre relatórios da SEC com a avaliação em primeiro lugar: cada resposta cita a página exata e cada peça do pipeline é medida."
   fr: "RAG agentique sur les rapports SEC, l’évaluation d’abord : chaque réponse cite la page exacte et chaque pièce du pipeline est mesurée."
   de: "Agentisches RAG über SEC-Berichte mit Evaluation zuerst: Jede Antwort zitiert die genaue Seite, jeder Teil der Pipeline wird gemessen."
+  zh: "以评估为先的智能体式 RAG，面向 SEC 申报文件：每个回答都引用确切页码，流程的每个环节都经过测量。"
+  ja: "SEC提出書類を対象とする、評価を最優先にしたエージェント型RAG。すべての回答が正確なページを引用し、パイプラインのすべての部分を測定しています。"
+  ar: "نظام RAG قائم على وكيل (agentic) يعمل على إفصاحات SEC ويضع التقييم أولًا: كل إجابة تذكر الصفحة بدقة، وكل جزء من خط المعالجة يُقاس."
+  hi: "SEC फ़ाइलिंग पर एजेंटिक RAG, जिसमें मूल्यांकन सबसे पहले है: हर जवाब सटीक पेज का हवाला देता है, और पाइपलाइन का हर हिस्सा मापा जाता है।"
+  id: "RAG agentik atas laporan SEC yang mendahulukan evaluasi: setiap jawaban mengutip halaman persisnya, dan setiap bagian pipeline diukur."
+  ru: "Агентный RAG по отчётности SEC, где на первом месте оценка качества: каждый ответ ссылается на точную страницу, и каждая часть пайплайна измеряется."
 problem:
   en: Most RAG demos show one good answer. With hundreds of near-identical financial statements in one index, retrieval quietly picks the wrong year or the wrong company.
   es: La mayoría de las demos de RAG enseñan una buena respuesta. Con cientos de estados financieros casi idénticos en un índice, la búsqueda elige sin avisar el año o la empresa equivocados.
   pt: "A maioria das demos de RAG mostra uma boa resposta. Com centenas de demonstrações financeiras quase idênticas num só índice, a busca escolhe sem avisar o ano ou a empresa errada."
   fr: "La plupart des démos RAG montrent une bonne réponse. Avec des centaines d’états financiers presque identiques dans un seul index, la recherche choisit sans prévenir la mauvaise année ou la mauvaise entreprise."
   de: "Die meisten RAG-Demos zeigen eine gute Antwort. Mit Hunderten fast identischer Abschlüsse in einem Index greift die Suche unbemerkt zum falschen Jahr oder Unternehmen."
+  zh: "大多数 RAG 演示只展示一个漂亮的回答。当一个索引里有数百份几乎相同的财务报表时，检索会在不知不觉中选错年份或公司。"
+  ja: "RAGのデモの多くは、良い回答を1つ見せるだけです。ほぼ同じ形の財務諸表が何百件も1つのインデックスに入っていると、検索は何の警告もなく、別の年度や別の会社を選んでしまいます。"
+  ar: "تعرض معظم عروض RAG إجابة واحدة جيدة. لكن مع مئات القوائم المالية شبه المتطابقة في فهرس واحد، يختار الاسترجاع بصمت السنة الخطأ أو الشركة الخطأ."
+  hi: "ज़्यादातर RAG डेमो एक अच्छा जवाब दिखाते हैं। जब एक ही इंडेक्स में सैकड़ों लगभग एक जैसे वित्तीय विवरण हों, तो रिट्रीवल चुपचाप गलत साल या गलत कंपनी चुन लेता है।"
+  id: "Kebanyakan demo RAG menampilkan satu jawaban yang bagus. Dengan ratusan laporan keuangan yang nyaris identik dalam satu indeks, pencarian diam-diam mengambil tahun atau perusahaan yang salah."
+  ru: "Большинство демо RAG показывают один хороший ответ. Когда в одном индексе лежат сотни почти одинаковых финансовых отчётов, поиск незаметно выбирает не тот год или не ту компанию."
 approach:
   en: "A filing router, hybrid retrieval (BM25, LSA, reciprocal rank fusion) with query rewriting, and a tool-calling agent that cites pages and can abstain. Ablations with bootstrap confidence intervals, a CI gate that blocks a regression, and OpenTelemetry traces."
   es: "Un router de reportes, búsqueda híbrida (BM25, LSA y fusión de rankings) con reescritura de la pregunta, y un agente con herramientas que cita páginas y puede abstenerse. Ablaciones con intervalos de confianza bootstrap, un gate de CI que bloquea una regresión y trazas con OpenTelemetry."
   pt: "Um roteador de relatórios, busca híbrida (BM25, LSA e fusão de rankings) com reescrita da pergunta e um agente com ferramentas que cita páginas e pode se abster. Ablações com intervalos de confiança bootstrap, um gate de CI que bloqueia regressões e traces com OpenTelemetry."
   fr: "Un routeur de rapports, une recherche hybride (BM25, LSA, fusion de classements) avec reformulation de la question, et un agent à outils qui cite les pages et peut s’abstenir. Ablations avec intervalles de confiance bootstrap, un gate de CI qui bloque toute régression et des traces OpenTelemetry."
   de: "Ein Router für Berichte, hybride Suche (BM25, LSA, Rank-Fusion) mit Umformulierung der Frage und ein Agent mit Werkzeugen, der Seiten zitiert und sich enthalten kann. Ablationen mit Bootstrap-Konfidenzintervallen, ein CI-Gate gegen Regressionen und OpenTelemetry-Traces."
+  zh: "一个申报文件路由模块、带查询改写的混合检索（BM25、LSA、倒数排名融合），以及一个会调用工具、引用页码并可以拒绝作答的智能体。包括带 bootstrap 置信区间的消融实验、可拦截性能回退的 CI 门禁，以及 OpenTelemetry 追踪。"
+  ja: "提出書類のルーター、クエリの書き換えを伴うハイブリッド検索（BM25、LSA、Reciprocal Rank Fusion）、そしてページを引用し、回答を控えることもできるツール呼び出し型エージェントで構成しています。ブートストラップ信頼区間付きのアブレーション、性能の後退を止めるCIゲート、OpenTelemetryのトレースも備えています。"
+  ar: "موجِّه للتقارير، واسترجاع هجين (BM25 وLSA ودمج الرتب التبادلي) مع إعادة صياغة السؤال، ووكيل يستدعي الأدوات ويستشهد بالصفحات ويمكنه الامتناع عن الإجابة. دراسات حذف المكونات (ablation) مع فترات ثقة bootstrap، وبوابة في CI تمنع أي تراجع، وتتبّع عبر OpenTelemetry."
+  hi: "फ़ाइलिंग राउटर, सवाल को दोबारा लिखने के साथ हाइब्रिड रिट्रीवल (BM25, LSA, रेसिप्रोकल रैंक फ़्यूज़न), और टूल चलाने वाला एजेंट जो पेज का हवाला देता है और जवाब देने से मना भी कर सकता है। बूटस्ट्रैप कॉन्फ़िडेंस इंटरवल के साथ एब्लेशन, प्रदर्शन गिरने पर रोक देने वाला CI गेट, और OpenTelemetry ट्रेस।"
+  id: "Router laporan, pencarian hibrida (BM25, LSA, reciprocal rank fusion) dengan penulisan ulang kueri, dan agen pemanggil alat yang mengutip halaman dan bisa memilih tidak menjawab. Ablasi dengan interval kepercayaan bootstrap, gerbang CI yang memblokir regresi, dan trace OpenTelemetry."
+  ru: "Маршрутизатор отчётов, гибридный поиск (BM25, LSA, reciprocal rank fusion) с переписыванием запроса и агент с инструментами, который ссылается на страницы и может воздержаться от ответа. Абляционные эксперименты с доверительными интервалами, полученными бутстрепом, проверка в CI, которая блокирует ухудшение, и трассировки OpenTelemetry."
 results:
   en: "On FinanceBench (150 questions, 360 filings, 53,399 pages), the gold page is in the top 5 for 58.7% of questions (95% CI 0.51–0.67), versus 10.7% for BM25 over one shared index."
   es: "En FinanceBench (150 preguntas, 360 reportes, 53,399 páginas), la página correcta queda entre las 5 primeras en el 58.7% de las preguntas (IC 95% 0.51–0.67), contra 10.7% de BM25 con un solo índice."
   pt: "No FinanceBench (150 perguntas, 360 relatórios, 53.399 páginas), a página correta fica entre as 5 primeiras em 58,7% das perguntas (IC 95% 0,51–0,67), contra 10,7% do BM25 com um índice único."
   fr: "Sur FinanceBench (150 questions, 360 rapports, 53 399 pages), la bonne page est dans le top 5 pour 58,7 % des questions (IC 95 % 0,51–0,67), contre 10,7 % pour BM25 sur un index unique."
   de: "Auf FinanceBench (150 Fragen, 360 Berichte, 53.399 Seiten) liegt die richtige Seite bei 58,7 % der Fragen unter den Top 5 (95-%-KI 0,51–0,67), gegenüber 10,7 % mit BM25 über einen gemeinsamen Index."
+  zh: "在 FinanceBench 上（150 个问题、360 份申报文件、53,399 页），58.7% 的问题其正确页面位于前 5 名（95% 置信区间 0.51–0.67），而使用单一共享索引的 BM25 为 10.7%。"
+  ja: "FinanceBench（150問、提出書類360件、53,399ページ）で、正解ページが上位5件に入った質問は58.7%でした（95%信頼区間0.51–0.67）。単一の共有インデックスに対するBM25では10.7%です。"
+  ar: "على FinanceBench (150 سؤالًا و360 تقريرًا و53,399 صفحة)، تقع الصفحة الصحيحة ضمن أول 5 نتائج في 58.7% من الأسئلة (فترة الثقة 95%: من 0.51 إلى 0.67)، مقابل 10.7% لطريقة BM25 على فهرس مشترك واحد."
+  hi: "FinanceBench (150 सवाल, 360 फ़ाइलिंग, 53,399 पेज) पर, 58.7% सवालों में सही पेज पहले 5 में आता है (95% CI 0.51–0.67), जबकि एक साझा इंडेक्स पर BM25 का आँकड़ा 10.7% है।"
+  id: "Di FinanceBench (150 pertanyaan, 360 laporan, 53.399 halaman), halaman yang benar masuk 5 teratas untuk 58,7% pertanyaan (IK 95% 0,51–0,67), dibanding 10,7% untuk BM25 dengan satu indeks bersama."
+  ru: "На FinanceBench (150 вопросов, 360 отчётов, 53 399 страниц) нужная страница попадает в первые 5 для 58,7 % вопросов (95 % ДИ 0,51–0,67) против 10,7 % у BM25 с одним общим индексом."
 state:
   en: "Retrieval is measured. Answer quality (agent vs single-shot) is next, with a local model."
   es: "La búsqueda ya está medida. Sigue medir la calidad de las respuestas (agente contra una sola llamada) con un modelo local."
   pt: "A busca já está medida. Em seguida, a qualidade das respostas (agente contra uma única chamada) com um modelo local."
   fr: "La recherche est mesurée. Prochaine étape : la qualité des réponses (agent contre appel unique) avec un modèle local."
   de: "Die Suche ist gemessen. Als Nächstes die Antwortqualität (Agent gegen einen einzelnen Aufruf) mit einem lokalen Modell."
+  zh: "检索部分已完成测量。下一步是用本地模型测量回答质量（智能体与单次调用对比）。"
+  ja: "検索の測定は完了しています。次は、ローカルモデルで回答の質を測定します（エージェントと1回だけの呼び出しの比較）。"
+  ar: "جرى قياس الاسترجاع. والخطوة التالية قياس جودة الإجابات (الوكيل مقابل استدعاء واحد) بنموذج محلي."
+  hi: "रिट्रीवल मापा जा चुका है। आगे जवाबों की गुणवत्ता (एजेंट बनाम एक ही कॉल) मापनी है, एक लोकल मॉडल के साथ।"
+  id: "Pencarian sudah diukur. Berikutnya kualitas jawaban (agen vs satu kali panggilan), dengan model lokal."
+  ru: "Качество поиска уже измерено. Следующий шаг — качество ответов (агент против одного вызова модели) с локальной моделью."
 stack: [Python, BM25, Hybrid retrieval, Tool-calling agent, OpenTelemetry, Streamlit, GitHub Actions]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/footnote-financial-rag' }
@@ -45,14 +75,26 @@ evidence:
     pt: Hit@5 no FinanceBench
     fr: Hit@5 sur FinanceBench
     de: Hit@5 auf FinanceBench
+    zh: "FinanceBench 上的 Hit@5"
+    ja: "FinanceBenchでのHit@5"
+    ar: "مقياس Hit@5 على FinanceBench"
+    hi: "FinanceBench पर Hit@5"
+    id: "Hit@5 di FinanceBench"
+    ru: "Hit@5 на FinanceBench"
   bars:
-    - { label: { en: "BM25, one index", es: "BM25, un índice", pt: "BM25, um índice", fr: "BM25, un index", de: "BM25, ein Index" }, value: 0.107 }
-    - { label: { en: BM25 + router, es: BM25 + router, pt: BM25 + roteador, fr: BM25 + routeur, de: BM25 + Router }, value: 0.187 }
-    - { label: { en: + query rewrite, es: + reescritura, pt: + reescrita, fr: + reformulation, de: + Umformulierung }, value: 0.393 }
-    - { label: { en: Footnote full, es: Footnote completo, pt: Footnote completo, fr: Footnote complet, de: Footnote komplett }, value: 0.587, ours: true }
+    - { label: { en: "BM25, one index", es: "BM25, un índice", pt: "BM25, um índice", fr: "BM25, un index", de: "BM25, ein Index", zh: "BM25，单一索引", ja: "BM25、単一インデックス", ar: "BM25 بفهرس واحد", hi: "BM25, एक इंडेक्स", id: "BM25, satu indeks", ru: "BM25, один индекс" }, value: 0.107 }
+    - { label: { en: BM25 + router, es: BM25 + router, pt: BM25 + roteador, fr: BM25 + routeur, de: BM25 + Router, zh: "BM25 + 路由", ja: "BM25 + ルーター", ar: "BM25 + موجِّه", hi: "BM25 + राउटर", id: "BM25 + router", ru: "BM25 + маршрутизатор" }, value: 0.187 }
+    - { label: { en: + query rewrite, es: + reescritura, pt: + reescrita, fr: + reformulation, de: + Umformulierung, zh: "+ 查询改写", ja: "+ クエリ書き換え", ar: "+ إعادة صياغة", hi: "+ क्वेरी रीराइट", id: "+ tulis ulang kueri", ru: "+ переписывание запроса" }, value: 0.393 }
+    - { label: { en: Footnote full, es: Footnote completo, pt: Footnote completo, fr: Footnote complet, de: Footnote komplett, zh: "完整 Footnote", ja: "Footnote（全構成）", ar: "نظام Footnote كاملًا", hi: "पूरा Footnote", id: "Footnote lengkap", ru: "Footnote целиком" }, value: 0.587, ours: true }
   source:
     en: "FinanceBench open split: 150 questions with page-level ground truth over 360 filings. 95% CI 0.51–0.67. Repo README."
     es: "FinanceBench, partición abierta: 150 preguntas con la página correcta marcada sobre 360 reportes. IC 95% 0.51–0.67. README del repo."
     pt: "FinanceBench, partição aberta: 150 perguntas com a página correta marcada sobre 360 relatórios. IC 95% 0,51–0,67. README do repo."
     fr: "FinanceBench, partie ouverte : 150 questions avec la bonne page annotée sur 360 rapports. IC 95 % 0,51–0,67. README du dépôt."
     de: "FinanceBench, offener Teil: 150 Fragen mit annotierter Seite über 360 Berichte. 95-%-KI 0,51–0,67. README des Repos."
+    zh: "FinanceBench 公开子集：150 个带页级标准答案的问题，覆盖 360 份申报文件。95% 置信区间 0.51–0.67。仓库 README。"
+    ja: "FinanceBenchの公開分割：提出書類360件に対する、正解ページ付きの150問。95%信頼区間0.51–0.67。リポジトリのREADME。"
+    ar: "القسم المفتوح من FinanceBench ويضم 150 سؤالًا مع تحديد الصفحة الصحيحة على 360 تقريرًا. فترة الثقة 95%: من 0.51 إلى 0.67. ملف README في المستودع."
+    hi: "FinanceBench का ओपन स्प्लिट: 360 फ़ाइलिंग पर 150 सवाल, जिनके सही पेज पहले से चिह्नित हैं। 95% CI 0.51–0.67। रिपॉज़िटरी का README।"
+    id: "FinanceBench, bagian terbuka: 150 pertanyaan dengan halaman jawaban yang sudah ditandai atas 360 laporan. IK 95% 0,51–0,67. README repositori."
+    ru: "Открытая часть FinanceBench: 150 вопросов с размеченной правильной страницей по 360 отчётам. 95 % ДИ 0,51–0,67. README репозитория."

@@ -51,8 +51,8 @@ const local = (u: string) => (own(u) ? href(lang, '/' + u.slice(SITE.length).rep
   {d.links.length > 0 && (
     <p class="links">
       {d.links.map((l) => own(l.url)
-        ? <a href={local(l.url)}>{t(`link.${l.kind}`)} <span aria-hidden="true">→</span></a>
-        : <a href={l.url} rel="noopener">{t(`link.${l.kind}`)} <span aria-hidden="true">↗</span></a>)}
+        ? <a href={local(l.url)}>{t(`link.${l.kind}`)} <span class="arrow" aria-hidden="true">→</span></a>
+        : <a href={l.url} rel="noopener">{t(`link.${l.kind}`)} <span class="arrow" aria-hidden="true">↗</span></a>)}
     </p>
   )}
 </article>
@@ -69,7 +69,7 @@ const local = (u: string) => (own(u) ? href(lang, '/' + u.slice(SITE.length).rep
   .chip--archived { color: var(--color-text-2); }
   dl { display: grid; gap: var(--space-1); }
   .res { color: var(--color-text); font-weight: 600; }
-  .res--short { margin: 0; padding-left: var(--space-3); border-left: 2px solid var(--color-accent); font-size: 0.9375rem; }
+  .res--short { margin: 0; padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--color-accent); font-size: 0.9375rem; }
   dd { margin: 0 0 var(--space-3); }
   .stack { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: auto 0 0; }
   .stack li { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-2); background: var(--color-surface-2); padding: 2px 8px; }

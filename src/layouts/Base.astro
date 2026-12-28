@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import Backdrop from '../components/Backdrop.astro';
 import { useT, stripLang, href, pageUrl } from '../i18n/utils';
 import { LANGS, type Lang } from '../i18n/ui';
-import { htmlLang, ogLocale } from '../i18n/bundle';
+import { dir, htmlLang, ogLocale } from '../i18n/bundle';
 import { graph, type PageKind } from '../lib/jsonld';
 import { ogKey, ogType, ogUrl } from '../lib/og';
 import { allOgCards } from '../lib/og-data';
@@ -14,6 +14,14 @@ import { allOgCards } from '../lib/og-data';
 import fontDisplay from '@fontsource/saira-condensed/files/saira-condensed-latin-700-normal.woff2?url';
 import fontBody from '@fontsource/saira/files/saira-latin-400-normal.woff2?url';
 import fontBodyBold from '@fontsource/saira/files/saira-latin-600-normal.woff2?url';
+// Letras de los otros alfabetos (src/styles/idiomas.css); chino y japonés usan las del sistema.
+import ruDisplay from '@fontsource/sofia-sans-condensed/files/sofia-sans-condensed-cyrillic-700-normal.woff2?url';
+import ruBody from '@fontsource/sofia-sans/files/sofia-sans-cyrillic-400-normal.woff2?url';
+import ruBodyBold from '@fontsource/sofia-sans/files/sofia-sans-cyrillic-600-normal.woff2?url';
+import arBold from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
+import arBody from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
+import hiBold from '@fontsource/ibm-plex-sans-devanagari/files/ibm-plex-sans-devanagari-devanagari-700-normal.woff2?url';
+import hiBody from '@fontsource/ibm-plex-sans-devanagari/files/ibm-plex-sans-devanagari-devanagari-400-normal.woff2?url';
 
 /**
  * `paths`: rutas por idioma cuando no siguen /<lang>/<ruta>. Si se da, el hreflang solo lista los
@@ -36,6 +44,7 @@ interface Props {
 }
 const { lang, title, description, noindex = false, paths, kind = 'page', image, graphExtra = [] } = Astro.props;
 const t = useT(lang);
+const fonts = lang === 'ru' ? [ruDisplay, ruBody, ruBodyBold] : lang === 'ar' ? [arBold, arBody] : lang === 'hi' ? [hiBold, hiBody] : [fontDisplay, fontBody, fontBodyBold];
 const fullTitle = title ? `${title} · Jalil Muñoz Robles` : t('meta.title');
 const desc = description ?? t('meta.description');
 const path = stripLang(Astro.url.pathname);
@@ -61,12 +70,12 @@ const jsonld = graph({
 const alternates = LANGS.filter((l) => !paths || paths[l]).map((l) => ({ l, url: pageUrl(paths?.[l] ?? href(l, path), site) }));
 ---
 <!doctype html>
-<html lang={htmlLang[lang]}>
+<html lang={htmlLang[lang]} dir={dir(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    {[fontDisplay, fontBody, fontBodyBold].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {alternates.map(({ l, url }) => <link rel="alternate" hreflang={htmlLang[l]} href={url} />)}

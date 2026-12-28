@@ -2,51 +2,93 @@ division: web
 order: 3
 draft: false
 geo: true
-title: { en: "Digital products", es: "Productos digitales", pt: "Produtos digitais", fr: "Produits numériques", de: "Digitale Produkte" }
+title: { en: "Digital products", es: "Productos digitales", pt: "Produtos digitais", fr: "Produits numériques", de: "Digitale Produkte", zh: "数字产品", ja: "デジタル商品", ar: "المنتجات الرقمية", hi: "डिजिटल प्रोडक्ट", id: "Produk digital", ru: "Цифровые продукты" }
 tagline:
   en: "From a 15 to 25 page lead magnet to a 5-module course with checkout and members area."
   es: "Desde un lead magnet de 15 a 25 páginas hasta un curso de 5 módulos con checkout y área de miembros."
   pt: "De um lead magnet de 15 a 25 páginas a um curso de 5 módulos com checkout e área de membros."
   fr: "D’un lead magnet de 15 à 25 pages à un cours de 5 modules avec checkout et espace membres."
   de: "Von einem Lead Magnet mit 15 bis 25 Seiten bis zu einem Kurs mit 5 Modulen, Checkout und Mitgliederbereich."
+  zh: "从 15 至 25 页的引流资料，到包含 5 个模块、带结账和会员区的课程。"
+  ja: "15〜25ページのリードマグネットから、決済と会員エリアを備えた全5モジュールの講座まで。"
+  ar: "من مادة مجانية لجذب العملاء (lead magnet) من 15 إلى 25 صفحة، إلى دورة من 5 وحدات بصفحة دفع ومنطقة أعضاء."
+  hi: "15 से 25 पेज के लीड मैगनेट से लेकर चेकआउट और मेंबर एरिया वाले 5 मॉड्यूल के कोर्स तक।"
+  id: "Dari lead magnet 15 sampai 25 halaman hingga kursus 5 modul dengan checkout dan area anggota."
+  ru: "От лид-магнита на 15–25 страниц до курса из 5 модулей с оплатой и личным кабинетом."
 problem:
   en: "You have knowledge people would pay for, but turning it into a product, a page that sells it and a way to charge feels like three separate jobs."
   es: "Tienes conocimiento que la gente pagaría, pero convertirlo en producto, en una página que lo venda y en una forma de cobrar se siente como tres trabajos distintos."
   pt: "Você tem um conhecimento pelo qual as pessoas pagariam, mas transformá-lo em produto, em uma página que o venda e em uma forma de cobrar parece três trabalhos separados."
   fr: "Vous avez un savoir pour lequel les gens paieraient, mais en faire un produit, une page qui le vende et un moyen d’encaisser ressemble à trois chantiers distincts."
   de: "Sie haben Wissen, für das Menschen zahlen würden, aber es in ein Produkt, eine Verkaufsseite und eine Bezahlmöglichkeit zu verwandeln, fühlt sich wie drei getrennte Aufgaben an."
+  zh: "你拥有别人愿意付费的知识，但要把它做成产品、搭建销售页面、再接入收款方式，感觉像是三份不同的工作。"
+  ja: "お金を払ってでも知りたいと思われる知識があっても、それを商品にし、販売ページを作り、代金を受け取る仕組みを整えるとなると、別々の3つの仕事のように感じられます。"
+  ar: "لديك معرفة يدفع الناس مقابلها، لكن تحويلها إلى منتج، وإلى صفحة تبيعه، وإلى طريقة لتحصيل المال يبدو كأنه ثلاث مهام منفصلة."
+  hi: "आपके पास ऐसा ज्ञान है जिसके लिए लोग पैसे देंगे, लेकिन उसे प्रोडक्ट में बदलना, उसे बेचने वाला पेज बनाना और पैसे लेने का तरीका तय करना तीन अलग-अलग काम लगते हैं।"
+  id: "Orang bersedia membayar untuk pengetahuan Anda, tetapi mengubahnya menjadi produk, halaman yang menjualnya, dan cara menerima pembayaran terasa seperti tiga pekerjaan terpisah."
+  ru: "У вас есть знания, за которые люди готовы платить, но превратить их в продукт, в страницу, которая его продаёт, и в способ принимать оплату — это будто три отдельные работы."
 process:
   - en: "Define the promise and the buyer: one sentence each."
     es: "Defino la promesa y el comprador: una frase para cada uno."
     pt: "Defino a promessa e o comprador: uma frase para cada um."
     fr: "Je définis la promesse et l’acheteur : une phrase pour chacun."
     de: "Ich definiere das Versprechen und den Käufer: je ein Satz."
+    zh: "明确产品承诺和目标买家：各用一句话说清。"
+    ja: "商品が約束する価値と購入者像を、それぞれ1文で定義します。"
+    ar: "أحدد الوعد والمشتري: جملة واحدة لكل منهما."
+    hi: "वादा और खरीदार तय करता हूँ: दोनों के लिए एक-एक वाक्य।"
+    id: "Merumuskan janji produk dan calon pembelinya: masing-masing satu kalimat."
+    ru: "Формулирую обещание продукта и портрет покупателя: по одной фразе."
   - en: "Produce the product: ebook or template, or the 5 modules with exercises."
     es: "Produzco el producto: ebook o plantilla, o los 5 módulos con ejercicios."
     pt: "Produzo o produto: ebook ou template, ou os 5 módulos com exercícios."
     fr: "Je produis le produit : ebook ou modèle, ou les 5 modules avec exercices."
     de: "Ich erstelle das Produkt: E-Book oder Vorlage, oder die 5 Module mit Übungen."
+    zh: "制作产品：电子书或模板，或者带练习的 5 个模块。"
+    ja: "商品を制作します。電子書籍またはテンプレート、あるいは演習付きの5つのモジュールです。"
+    ar: "أُعدّ المنتج: كتاب إلكتروني أو قالب، أو الوحدات الـ5 مع تمارين."
+    hi: "प्रोडक्ट तैयार करता हूँ: ईबुक या टेम्पलेट, या अभ्यासों के साथ 5 मॉड्यूल।"
+    id: "Membuat produknya: ebook atau templat, atau 5 modul lengkap dengan latihan."
+    ru: "Создаю продукт: электронную книгу или шаблон либо 5 модулей с упражнениями."
   - en: "Landing page, checkout with Stripe or Mercado Pago and automatic delivery."
     es: "Landing, checkout con Stripe o Mercado Pago y entrega automática."
     pt: "Landing page, checkout com Stripe ou Mercado Pago e entrega automática."
     fr: "Landing page, checkout avec Stripe ou Mercado Pago et livraison automatique."
     de: "Landingpage, Checkout mit Stripe oder Mercado Pago und automatische Auslieferung."
+    zh: "落地页、使用 Stripe 或 Mercado Pago 的结账，以及自动交付。"
+    ja: "ランディングページ、StripeまたはMercado Pagoによる決済、自動配信を用意します。"
+    ar: "صفحة هبوط، ودفع عبر Stripe أو Mercado Pago، وتسليم تلقائي."
+    hi: "लैंडिंग पेज, Stripe या Mercado Pago से चेकआउट और ऑटोमैटिक डिलीवरी।"
+    id: "Landing page, checkout dengan Stripe atau Mercado Pago, dan pengiriman otomatis."
+    ru: "Лендинг, оплата через Stripe или Mercado Pago и автоматическая выдача."
   - en: "Launch: email funnel and campaign, with the sales numbers tracked."
     es: "Lanzamiento: embudo de correo y campaña, con las cifras de venta medidas."
     pt: "Lançamento: funil de e-mail e campanha, com os números de venda acompanhados."
     fr: "Lancement : tunnel d’e-mails et campagne, avec suivi des chiffres de vente."
     de: "Launch: E-Mail-Funnel und Kampagne, mit nachverfolgten Verkaufszahlen."
+    zh: "发布：邮件漏斗和推广活动，并跟踪销售数字。"
+    ja: "ローンチ：メールファネルとキャンペーンを実施し、販売の数値を追跡します。"
+    ar: "الإطلاق: مسار رسائل بريدية وحملة، مع تتبّع أرقام المبيعات."
+    hi: "लॉन्च: ईमेल फ़नल और कैंपेन, बिक्री के आँकड़ों की ट्रैकिंग के साथ।"
+    id: "Peluncuran: funnel email dan kampanye, dengan angka penjualan yang dipantau."
+    ru: "Запуск: email-воронка и кампания с отслеживанием продаж."
 metric:
-  label: { en: "Landing-to-purchase conversion", es: "Conversión de landing a compra", pt: "Conversão da landing page até a compra", fr: "Conversion de la landing page à l’achat", de: "Conversion von der Landingpage bis zum Kauf" }
+  label: { en: "Landing-to-purchase conversion", es: "Conversión de landing a compra", pt: "Conversão da landing page até a compra", fr: "Conversion de la landing page à l’achat", de: "Conversion von der Landingpage bis zum Kauf", zh: "落地页到购买的转化率", ja: "ランディングページから購入へのコンバージョン率", ar: "معدل التحويل من صفحة الهبوط إلى الشراء", hi: "लैंडिंग पेज से खरीद तक कन्वर्ज़न", id: "Konversi dari landing page ke pembelian", ru: "Конверсия из лендинга в покупку" }
   how:
     en: "Visitors, checkouts started and paid orders, from the payment provider and a cookie-free counter. The ratio is reported at day 14 and day 30."
     es: "Visitas, checkouts iniciados y pedidos pagados, desde el proveedor de pagos y un contador sin cookies. La proporción se reporta al día 14 y al día 30."
     pt: "Visitas, checkouts iniciados e pedidos pagos, a partir do provedor de pagamentos e de um contador sem cookies. A proporção é reportada no dia 14 e no dia 30."
     fr: "Visites, checkouts lancés et commandes payées, à partir du prestataire de paiement et d’un compteur sans cookies. Le ratio est communiqué au jour 14 et au jour 30."
     de: "Besuche, gestartete Checkouts und bezahlte Bestellungen, aus dem Zahlungsanbieter und einem cookiefreien Zähler. Das Verhältnis wird an Tag 14 und Tag 30 berichtet."
+    zh: "访客数、发起结账数和已付款订单数，数据来自支付服务商和一个不使用 Cookie 的计数器。在第 14 天和第 30 天汇报该比率。"
+    ja: "訪問者数、決済の開始数、支払い済みの注文数を、決済サービスとCookieを使わないカウンターから取得します。コンバージョン率は14日目と30日目に報告します。"
+    ar: "الزوار وعمليات الدفع التي بدأت والطلبات المدفوعة، من مزوّد الدفع وعدّاد لا يستخدم ملفات تعريف الارتباط. وتُذكر النسبة في اليوم 14 واليوم 30."
+    hi: "विज़िटर, शुरू हुए चेकआउट और भुगतान किए गए ऑर्डर, पेमेंट प्रोवाइडर और बिना कुकी वाले काउंटर से। अनुपात की रिपोर्ट 14वें और 30वें दिन मिलती है।"
+    id: "Pengunjung, checkout yang dimulai, dan pesanan terbayar, dari penyedia pembayaran dan penghitung tanpa cookie. Rasionya dilaporkan pada hari ke-14 dan ke-30."
+    ru: "Посетители, начатые оформления и оплаченные заказы — по данным платёжного сервиса и счётчика без cookie. Соотношение приводится в отчёте на 14-й и 30-й день."
 packages:
   - id: lead-magnet
-    name: { en: "Lead magnet", es: "Lead magnet", pt: "Lead magnet", fr: "Lead magnet", de: "Lead Magnet" }
+    name: { en: "Lead magnet", es: "Lead magnet", pt: "Lead magnet", fr: "Lead magnet", de: "Lead Magnet", zh: "引流资料", ja: "リードマグネット", ar: "مادة جذب", hi: "लीड मैगनेट", id: "Lead magnet", ru: "Лид-магнит" }
     mxn: { amount: 3900 }
     usd: { amount: 250 }
     deliverables:
@@ -55,8 +97,14 @@ packages:
       pt: ["Ebook ou template de 15 a 25 páginas", "Entrega automática"]
       fr: ["Ebook ou modèle de 15 à 25 pages", "Livraison automatique"]
       de: ["E-Book oder Vorlage mit 15 bis 25 Seiten", "Automatische Auslieferung"]
+      zh: ["15 至 25 页的电子书或模板", "自动交付"]
+      ja: ["15〜25ページの電子書籍またはテンプレート", "自動配信"]
+      ar: ["كتاب إلكتروني أو قالب من 15 إلى 25 صفحة", "تسليم تلقائي"]
+      hi: ["15 से 25 पेज की ईबुक या टेम्पलेट", "ऑटोमैटिक डिलीवरी"]
+      id: ["Ebook atau templat 15 sampai 25 halaman", "Pengiriman otomatis"]
+      ru: ["Электронная книга или шаблон на 15–25 страниц", "Автоматическая выдача"]
   - id: infoproduct
-    name: { en: "Infoproduct", es: "Infoproducto", pt: "Infoproduto", fr: "Infoproduit", de: "Infoprodukt" }
+    name: { en: "Infoproduct", es: "Infoproducto", pt: "Infoproduto", fr: "Infoproduit", de: "Infoprodukt", zh: "知识产品", ja: "デジタル教材", ar: "منتج معرفي", hi: "इन्फ़ोप्रोडक्ट", id: "Infoproduk", ru: "Инфопродукт" }
     mxn: { amount: 14900 }
     usd: { amount: 900 }
     deliverables:
@@ -65,8 +113,14 @@ packages:
       pt: ["Curso de 5 módulos", "Landing page", "Checkout", "Área de membros"]
       fr: ["Cours de 5 modules", "Landing page", "Checkout", "Espace membres"]
       de: ["Kurs mit 5 Modulen", "Landingpage", "Checkout", "Mitgliederbereich"]
+      zh: ["含 5 个模块的课程", "落地页", "结账", "会员区"]
+      ja: ["全5モジュールの講座", "ランディングページ", "決済", "会員エリア"]
+      ar: ["دورة من 5 وحدات", "صفحة هبوط", "صفحة دفع", "منطقة أعضاء"]
+      hi: ["5 मॉड्यूल का कोर्स", "लैंडिंग पेज", "चेकआउट", "मेंबर एरिया"]
+      id: ["Kursus 5 modul", "Landing page", "Checkout", "Area anggota"]
+      ru: ["Курс из 5 модулей", "Лендинг", "Оформление и оплата", "Личный кабинет"]
   - id: launch
-    name: { en: "Launch", es: "Lanzamiento", pt: "Lançamento", fr: "Lancement", de: "Launch" }
+    name: { en: "Launch", es: "Lanzamiento", pt: "Lançamento", fr: "Lancement", de: "Launch", zh: "产品发布", ja: "ローンチ", ar: "إطلاق", hi: "लॉन्च", id: "Peluncuran", ru: "Запуск" }
     mxn: { amount: 14900 }
     usd: { amount: 900 }
     deliverables:
@@ -75,19 +129,37 @@ packages:
       pt: ["Tudo do Infoproduto", "Funil de e-mail", "Campanha"]
       fr: ["Tout ce qui figure dans Infoproduit", "Tunnel d’e-mails", "Campagne"]
       de: ["Alles aus Infoprodukt", "E-Mail-Funnel", "Kampagne"]
+      zh: ["包含“知识产品”的全部内容", "邮件漏斗", "推广活动"]
+      ja: ["「デジタル教材」プランの全内容", "メールファネル", "キャンペーン"]
+      ar: ["كل ما في باقة المنتج المعرفي", "مسار رسائل بريدية", "حملة"]
+      hi: ["इन्फ़ोप्रोडक्ट का सब कुछ", "ईमेल फ़नल", "कैंपेन"]
+      id: ["Semua isi paket Infoproduk", "Funnel email", "Kampanye"]
+      ru: ["Всё из пакета «Инфопродукт»", "Email-воронка", "Кампания"]
 tools: ["Astro", "Cloudflare Workers", "Stripe", "Mercado Pago", "Google Sheets"]
 faq:
-  - q: { en: "What do payment providers charge?", es: "¿Qué cobran los proveedores de pago?", pt: "O que os provedores de pagamento cobram?", fr: "Que facturent les prestataires de paiement ?", de: "Was berechnen die Zahlungsanbieter?" }
+  - q: { en: "What do payment providers charge?", es: "¿Qué cobran los proveedores de pago?", pt: "O que os provedores de pagamento cobram?", fr: "Que facturent les prestataires de paiement ?", de: "Was berechnen die Zahlungsanbieter?", zh: "支付服务商如何收费？", ja: "決済サービスの手数料はどうなりますか？", ar: "كم يتقاضى مزوّدو الدفع؟", hi: "पेमेंट प्रोवाइडर कितना शुल्क लेते हैं?", id: "Berapa biaya yang dikenakan penyedia pembayaran?", ru: "Сколько берут платёжные сервисы?" }
     a:
       en: "Stripe and Mercado Pago charge a fee per sale and nothing per month. Those fees are paid by you to them."
       es: "Stripe y Mercado Pago cobran una comisión por venta y nada mensual. Esas comisiones las pagas tú a ellos."
       pt: "Stripe e Mercado Pago cobram uma comissão por venda e nada por mês. Essas comissões são pagas por você a eles."
       fr: "Stripe et Mercado Pago prélèvent une commission par vente et rien par mois. Ces commissions sont à votre charge."
       de: "Stripe und Mercado Pago berechnen eine Gebühr pro Verkauf und nichts pro Monat. Diese Gebühren zahlen Sie direkt an sie."
-  - q: { en: "Who writes the course content?", es: "¿Quién escribe el contenido del curso?", pt: "Quem escreve o conteúdo do curso?", fr: "Qui rédige le contenu du cours ?", de: "Wer schreibt die Kursinhalte?" }
+      zh: "Stripe 和 Mercado Pago 按每笔销售收取手续费，没有月费。这些费用由你付给它们。"
+      ja: "StripeとMercado Pagoでは、販売1件ごとに手数料がかかり、月額料金はありません。手数料はお客様から各社へお支払いいただきます。"
+      ar: "يتقاضى كل من Stripe وMercado Pago عمولة على كل عملية بيع ولا يتقاضيان شيئًا شهريًا. وتدفع أنت هذه العمولات لهما."
+      hi: "Stripe और Mercado Pago हर बिक्री पर शुल्क लेते हैं, कोई मासिक शुल्क नहीं। यह शुल्क आप सीधे उन्हें देते हैं।"
+      id: "Stripe dan Mercado Pago mengenakan biaya per penjualan dan tanpa biaya bulanan. Biaya itu Anda bayarkan langsung kepada mereka."
+      ru: "Stripe и Mercado Pago берут комиссию с каждой продажи, без ежемесячной платы. Эти комиссии вы платите им напрямую."
+  - q: { en: "Who writes the course content?", es: "¿Quién escribe el contenido del curso?", pt: "Quem escreve o conteúdo do curso?", fr: "Qui rédige le contenu du cours ?", de: "Wer schreibt die Kursinhalte?", zh: "课程内容由谁来写？", ja: "講座の内容は誰が書きますか？", ar: "من يكتب محتوى الدورة؟", hi: "कोर्स का कंटेंट कौन लिखता है?", id: "Siapa yang menulis isi kursusnya?", ru: "Кто пишет содержание курса?" }
     a:
       en: "You bring the expertise; I structure it, write the modules from interviews and your notes, and you approve each one."
       es: "Tú pones el conocimiento; yo lo estructuro, redacto los módulos a partir de entrevistas y tus notas, y tú apruebas cada uno."
       pt: "Você traz o conhecimento; eu estruturo, redijo os módulos a partir de entrevistas e das suas anotações, e você aprova cada um."
       fr: "Vous apportez l’expertise ; je la structure, je rédige les modules à partir d’entretiens et de vos notes, et vous approuvez chacun d’eux."
       de: "Sie bringen das Fachwissen mit; ich strukturiere es, schreibe die Module auf Grundlage von Interviews und Ihren Notizen, und Sie genehmigen jedes einzelne."
+      zh: "你提供专业知识；我来梳理结构，根据访谈和你的笔记撰写各个模块，每个模块都由你审定。"
+      ja: "専門知識はお客様からご提供いただきます。私が構成を組み立て、インタビューとお手元のメモをもとに各モジュールを執筆し、1つずつ承認をいただきます。"
+      ar: "أنت تقدّم المعرفة؛ وأنا أنظمها وأكتب الوحدات انطلاقًا من المقابلات وملاحظاتك، وأنت توافق على كل وحدة."
+      hi: "विषय की जानकारी आपकी होती है; मैं उसे व्यवस्थित करता हूँ, इंटरव्यू और आपके नोट्स से मॉड्यूल लिखता हूँ, और हर मॉड्यूल को आप मंज़ूरी देते हैं।"
+      id: "Keahliannya dari Anda; saya yang menyusun strukturnya dan menulis modulnya dari wawancara serta catatan Anda, lalu Anda menyetujui setiap modul."
+      ru: "Знания ваши; я структурирую их, пишу модули по интервью и вашим заметкам, а вы утверждаете каждый."

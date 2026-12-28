@@ -81,7 +81,7 @@ test('escritorio: la disponibilidad también se ve sin scroll (inglés)', async 
 });
 
 test.describe('línea hacia Servicios en el inicio', () => {
-  for (const lang of ['en', 'es', 'pt', 'fr', 'de'] as const) {
+  for (const lang of LANGS) {
     test(`${lang}: texto traducido y enlace a /services`, async ({ page }) => {
       await page.goto(lang === 'en' ? '/' : `/${lang}/`);
       const line = page.locator('[data-services-line]');

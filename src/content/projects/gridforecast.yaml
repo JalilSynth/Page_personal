@@ -9,24 +9,48 @@ tagline:
   pt: "Previsão probabilística de demanda elétrica e geração renovável."
   fr: "Prévision probabiliste de la demande d’électricité et de la production renouvelable."
   de: "Probabilistische Prognosen für Strombedarf und erneuerbare Erzeugung."
+  zh: "电力需求与可再生能源发电的概率预测。"
+  ja: "電力需要と再生可能エネルギー発電量の確率的予測。"
+  ar: "تنبؤ احتمالي بالطلب على الكهرباء وبتوليد الطاقة المتجددة."
+  hi: "बिजली की माँग और नवीकरणीय उत्पादन का प्रायिकता-आधारित पूर्वानुमान।"
+  id: "Peramalan probabilistik permintaan listrik dan pembangkitan energi terbarukan."
+  ru: "Вероятностное прогнозирование спроса на электроэнергию и возобновляемой генерации."
 problem:
   en: Grid operators need forecasts that say how sure they are, not just a single number, and models that keep working when the data shifts.
   es: Los operadores de red necesitan pronósticos que digan qué tan seguros están, no solo un número, y modelos que sigan funcionando cuando cambian los datos.
   pt: "Operadores de rede precisam de previsões que digam o quão seguras são, não só um número, e de modelos que continuem funcionando quando os dados mudam."
   fr: "Les gestionnaires de réseau ont besoin de prévisions qui indiquent leur degré de confiance, pas seulement un chiffre, et de modèles qui continuent de fonctionner quand les données évoluent."
   de: "Netzbetreiber brauchen Prognosen, die angeben, wie sicher sie sind, und nicht nur eine einzelne Zahl, sowie Modelle, die weiter funktionieren, wenn sich die Daten verschieben."
+  zh: "电网运营商需要的预测不只是一个数字，还要说明把握有多大；模型也要在数据发生变化时继续有效。"
+  ja: "系統運用者に必要なのは、1つの数値だけでなくその確からしさも示す予測と、データの傾向が変わっても機能し続けるモデルです。"
+  ar: "يحتاج مشغّلو الشبكات إلى تنبؤات تبيّن مدى يقينها، لا إلى رقم واحد فقط، وإلى نماذج تستمر في العمل حين تتغير البيانات."
+  hi: "ग्रिड ऑपरेटरों को ऐसे पूर्वानुमान चाहिए जो सिर्फ़ एक संख्या न दें बल्कि यह भी बताएँ कि वे कितने पक्के हैं, और ऐसे मॉडल जो डेटा बदलने पर भी काम करते रहें।"
+  id: "Operator jaringan listrik membutuhkan prakiraan yang menyatakan tingkat kepastiannya, bukan hanya satu angka, serta model yang tetap bekerja ketika datanya bergeser."
+  ru: "Операторам энергосистем нужны прогнозы, которые говорят, насколько они надёжны, а не просто одно число, и модели, которые продолжают работать, когда данные меняются."
 approach:
   en: Live ingestion from ENTSO-E, calibrated prediction intervals with conformal prediction, backtesting, drift monitoring, automatic retraining, a dashboard and an LLM reporting layer.
   es: Ingesta en vivo de ENTSO-E, intervalos de predicción calibrados con conformal prediction, backtesting, monitoreo de drift, reentrenamiento automático, dashboard y una capa de reportes con LLM.
   pt: "Ingestão ao vivo do ENTSO-E, intervalos de previsão calibrados com conformal prediction, backtesting, monitoramento de drift, retreinamento automático, dashboard e uma camada de relatórios com LLM."
   fr: "Ingestion en direct depuis ENTSO-E, intervalles de prévision calibrés par conformal prediction, backtesting, suivi du drift, réentraînement automatique, dashboard et une couche de rapports par LLM."
   de: "Live-Datenabruf von ENTSO-E, kalibrierte Prognoseintervalle mit Conformal Prediction, Backtesting, Drift-Monitoring, automatisches Nachtrainieren, ein Dashboard und eine Berichtsebene mit LLM."
+  zh: "从 ENTSO-E 实时采集数据、用共形预测校准的预测区间、回测、漂移监控、自动重新训练、仪表盘，以及一个 LLM 报告层。"
+  ja: "ENTSO-Eからのリアルタイムなデータ取り込み、コンフォーマル予測で較正した予測区間、バックテスト、ドリフト監視、自動再学習、ダッシュボード、LLMによるレポート層で構成しています。"
+  ar: "جلب مباشر للبيانات من ENTSO-E، وفترات تنبؤ معايَرة بالتنبؤ المطابق (conformal)، واختبار رجعي، ومراقبة لانحراف البيانات، وإعادة تدريب تلقائية، ولوحة معلومات، وطبقة تقارير بنموذج LLM."
+  hi: "ENTSO-E से लाइव डेटा इनजेशन, कॉन्फ़ॉर्मल प्रेडिक्शन से कैलिब्रेट किए गए पूर्वानुमान अंतराल, बैकटेस्टिंग, ड्रिफ़्ट की निगरानी, ऑटोमैटिक रीट्रेनिंग, डैशबोर्ड और LLM रिपोर्टिंग लेयर।"
+  id: "Pengambilan data langsung dari ENTSO-E, interval prediksi terkalibrasi dengan conformal prediction, backtest, pemantauan pergeseran data (data drift), pelatihan ulang otomatis, dasbor, dan lapisan pelaporan berbasis LLM."
+  ru: "Загрузка данных ENTSO-E в реальном времени, прогнозные интервалы, откалиброванные методом конформного предсказания (conformal prediction), бэктестинг, мониторинг дрейфа, автоматическое переобучение, дашборд и слой отчётов на LLM."
 role:
   en: Team of three. I lead Data & Infrastructure and Modeling, and I own the budget. Two-week sprints on a GitHub Kanban board.
   es: Equipo de tres. Llevo Datos e Infraestructura y Modelado, y soy dueño del presupuesto. Sprints de dos semanas en un Kanban de GitHub.
   pt: "Equipe de três. Cuido de Dados e Infraestrutura e de Modelagem, e sou responsável pelo orçamento. Sprints de duas semanas em um Kanban do GitHub."
   fr: "Équipe de trois. Je pilote les données et l’infrastructure ainsi que la modélisation, et je gère le budget. Sprints de deux semaines sur un Kanban GitHub."
   de: "Dreierteam. Ich leite Daten und Infrastruktur sowie Modellierung und verantworte das Budget. Zweiwöchige Sprints auf einem GitHub-Kanban-Board."
+  zh: "三人团队。我主导数据与基础设施以及建模，并负责预算。在 GitHub 看板上以两周为一个冲刺推进。"
+  ja: "3人のチームです。私はデータ・インフラとモデリングを率い、予算の責任も負っています。GitHubのカンバンボードを使い、2週間のスプリントで進めています。"
+  ar: "فريق من ثلاثة أشخاص. أقود مسارَي البيانات والبنية التحتية والنمذجة، وأتولى مسؤولية الميزانية. دورات عمل من أسبوعين على لوحة Kanban في GitHub."
+  hi: "तीन लोगों की टीम। मैं डेटा व इन्फ़्रास्ट्रक्चर और मॉडलिंग का नेतृत्व करता हूँ, और बजट मेरी ज़िम्मेदारी है। GitHub के Kanban बोर्ड पर दो-दो सप्ताह के स्प्रिंट।"
+  id: "Tim beranggotakan tiga orang. Saya memimpin Data & Infrastruktur serta Pemodelan, dan bertanggung jawab atas anggaran. Sprint dua mingguan di papan Kanban GitHub."
+  ru: "Команда из трёх человек. Я веду направления «Данные и инфраструктура» и «Моделирование» и отвечаю за бюджет. Двухнедельные спринты на канбан-доске GitHub."
 stack: [Python, Conformal prediction, ENTSO-E, Backtesting, Drift monitoring, LLM reports]
 links:
   - { kind: repo, url: 'https://github.com/GridForecast/GridForecast' }

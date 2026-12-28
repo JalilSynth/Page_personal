@@ -6,7 +6,7 @@
  *     (p. ej. POST /api/contact) para que el navegador repita el método y el cuerpo;
  *   - /muestras y /muestras/* → 301 a /es/muestras/* (atajo en español);
  *   - POST /api/contact (fase 1c);
- *   - página 404 en el idioma de la ruta (/es/, /pt/, /fr/, /de/; sin prefijo, inglés).
+ *   - página 404 en el idioma de la ruta (/es/, /pt/, /fr/, /de/, /zh/, /ja/, /ar/, /hi/, /id/, /ru/; sin prefijo, inglés).
  * Lo demás lo sirven los assets estáticos. Las URLs de vista previa de versiones
  * (<alias>-personal.jalilsynth.workers.dev) no se redirigen.
  */
@@ -36,7 +36,7 @@ export function muestrasRedirect(url: URL): Response | null {
 
 /** Prefijo de idioma de una ruta, para elegir la página 404. */
 export function notFoundPath(pathname: string): string {
-  const m = pathname.match(/^\/(es|pt|fr|de)(\/|$)/);
+  const m = pathname.match(/^\/(es|pt|fr|de|zh|ja|ar|hi|id|ru)(\/|$)/);
   return m ? `/${m[1]}/404/` : '/404';
 }
 

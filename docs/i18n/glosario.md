@@ -1,5 +1,7 @@
 # Glosario de traducción (pt-BR, fr-FR, de-DE)
 
+Para mandarín, japonés, árabe, hindi, indonesio y ruso: [glosario-zh-ja-ar-hi-id-ru.md](glosario-zh-ja-ar-hi-id-ru.md).
+
 Es la regla para todo texto del sitio en portugués, francés y alemán. Fuente: el inglés; cuando el español
 dice algo más preciso, manda el español. Si un término no está aquí, se agrega antes de usarlo.
 

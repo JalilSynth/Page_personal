@@ -36,11 +36,11 @@ export default defineConfig({
       // lastmod: fecha del build (cada deploy reconstruye todo el sitio).
       lastmod: new Date(),
       // hreflang del sitemap: las mismas etiquetas que <html lang> (src/i18n/bundle.ts).
-      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' } },
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE', zh: 'zh-CN', ja: 'ja-JP', ar: 'ar', hi: 'hi-IN', id: 'id-ID', ru: 'ru-RU' } },
     }),
   ],
   i18n: {
-    locales: ['en', 'es', 'pt', 'fr', 'de'],
+    locales: ['en', 'es', 'pt', 'fr', 'de', 'zh', 'ja', 'ar', 'hi', 'id', 'ru'],
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },

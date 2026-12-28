@@ -10,30 +10,60 @@ tagline:
   pt: "Analista causal agêntico: um agente de IA que faz testes A/B e uplift modeling para decidir, por exemplo, para quem enviar um cupom."
   fr: "Analyste causal agentique : un agent IA qui mène des tests A/B et de l’uplift modeling pour décider, par exemple, à qui envoyer un coupon."
   de: "Agentischer Kausalanalyst: ein KI-Agent, der A/B-Tests und Uplift-Modeling durchführt, um etwa zu entscheiden, wer einen Gutschein bekommt."
+  zh: "智能体式因果分析师：一个运行 A/B 测试和增益建模（uplift modeling）的 AI 智能体，用于决定例如该把优惠券发给谁。"
+  ja: "エージェント型の因果分析ツール。AIエージェントがA/Bテストとアップリフトモデリングを行い、たとえば誰にクーポンを送るべきかを判断します。"
+  ar: "محلل سببي قائم على وكيل (agentic): وكيل ذكاء اصطناعي يُجري اختبارات A/B ونمذجة الأثر الإضافي (uplift) ليقرر مثلًا من ينبغي أن يحصل على قسيمة."
+  hi: "एजेंटिक कारणात्मक विश्लेषक: एक AI एजेंट जो A/B टेस्ट और अपलिफ़्ट मॉडलिंग से तय करता है, उदाहरण के लिए, कि कूपन किसे मिलना चाहिए।"
+  id: "Analis kausal agentik: agen AI yang menjalankan uji A/B dan uplift modeling untuk memutuskan, misalnya, siapa yang sebaiknya mendapat kupon."
+  ru: "Агентный причинный аналитик: ИИ-агент, который проводит A/B-тесты и uplift-моделирование, чтобы решить, например, кому дать купон."
 problem:
   en: Deciding who to target needs the causal effect of an action, not just a correlation, and the answer depends on which variables you control for.
   es: Decidir a quién dirigirse requiere el efecto causal de una acción, no solo una correlación, y la respuesta depende de con qué variables controlas.
   pt: "Decidir a quem se dirigir exige o efeito causal de uma ação, não só uma correlação, e a resposta depende das variáveis que você controla."
   fr: "Choisir qui cibler demande l’effet causal d’une action, pas une simple corrélation, et la réponse dépend des variables que l’on contrôle."
   de: "Wen man ansprechen soll, hängt vom kausalen Effekt einer Maßnahme ab, nicht von einer bloßen Korrelation, und die Antwort hängt davon ab, für welche Variablen man kontrolliert."
+  zh: "决定面向哪些人，需要的是某项行动的因果效应，而不只是相关性；而答案取决于你控制了哪些变量。"
+  ja: "誰を対象にするかを決めるには、単なる相関ではなく、施策の因果効果を知る必要があります。そして、その答えはどの変数を統制するかによって変わります。"
+  ar: "تحديد من ينبغي استهدافه يحتاج إلى الأثر السببي للإجراء، لا إلى مجرد ارتباط، وتتوقف الإجابة على المتغيرات التي تضبطها."
+  hi: "किसे टारगेट करना है, यह तय करने के लिए किसी कदम का कारणात्मक प्रभाव चाहिए, सिर्फ़ सहसंबंध नहीं, और जवाब इस पर निर्भर करता है कि आप किन वेरिएबल को कंट्रोल करते हैं।"
+  id: "Memutuskan siapa yang disasar memerlukan efek kausal suatu tindakan, bukan sekadar korelasi, dan jawabannya bergantung pada variabel mana yang dikontrol."
+  ru: "Чтобы решить, на кого направить действие, нужен его причинный эффект, а не просто корреляция, и ответ зависит от того, какие переменные вы контролируете."
 approach:
   en: The agent chooses which variables to control for, estimates the effect, tests itself and recommends who to target. It is evaluated on synthetic data where the true effect is known.
   es: El agente elige con qué variables controlar, estima el efecto, se pone a prueba a sí mismo y recomienda a quién dirigirse. Se evalúa con datos sintéticos donde se conoce el efecto real.
   pt: "O agente escolhe com quais variáveis controlar, estima o efeito, testa a si mesmo e recomenda a quem se dirigir. É avaliado com dados sintéticos em que o efeito real é conhecido."
   fr: "L’agent choisit les variables à contrôler, estime l’effet, se met lui-même à l’épreuve et recommande qui cibler. Il est évalué sur des données synthétiques dont l’effet réel est connu."
   de: "Der Agent wählt die Kontrollvariablen, schätzt den Effekt, prüft sich selbst und empfiehlt, wen man ansprechen sollte. Bewertet wird er mit synthetischen Daten, deren wahrer Effekt bekannt ist."
+  zh: "智能体选择要控制的变量，估计效应，自我检验，并建议面向哪些人。评估使用真实效应已知的合成数据。"
+  ja: "エージェントは、統制する変数を選び、効果を推定し、自らの結果を検証して、対象とすべき人を提案します。評価には、真の効果がわかっている合成データを使っています。"
+  ar: "يختار الوكيل المتغيرات التي ينبغي ضبطها، ويقدّر الأثر، ويختبر نفسه، ويوصي بمن ينبغي استهدافه. ويُقيَّم على بيانات اصطناعية أثرها الحقيقي معروف."
+  hi: "एजेंट चुनता है कि किन वेरिएबल को कंट्रोल करना है, प्रभाव का अनुमान लगाता है, खुद को परखता है और सुझाता है कि किसे टारगेट करें। इसका मूल्यांकन ऐसे सिंथेटिक डेटा पर होता है जहाँ असली प्रभाव पहले से पता है।"
+  id: "Agen memilih variabel mana yang dikontrol, menaksir efeknya, menguji dirinya sendiri, dan merekomendasikan siapa yang disasar. Agen dievaluasi pada data sintetis yang efek sebenarnya diketahui."
+  ru: "Агент выбирает контрольные переменные, оценивает эффект, проверяет сам себя и рекомендует целевую группу. Его оценивают на синтетических данных, где истинный эффект известен."
 results:
   en: "On LeverBench (14 scenarios, 8,000 customers each), the heuristic planner's error on the effect is 0.099, versus 0.862 when adjusting for every column, which is worse than no controls (0.464). The LLM planner is evaluated next."
   es: "En LeverBench (14 escenarios de 8,000 clientes), el planner heurístico se equivoca 0.099 al estimar el efecto, contra 0.862 de ajustar por todas las columnas, que sale peor que no controlar nada (0.464). El planner con LLM es la siguiente evaluación."
   pt: "No LeverBench (14 cenários de 8.000 clientes), o erro do planner heurístico no efeito é de 0,099, contra 0,862 ao ajustar por todas as colunas, pior do que não controlar nada (0,464). O planner com LLM é a próxima avaliação."
   fr: "Sur LeverBench (14 scénarios de 8 000 clients), l’erreur du planner heuristique sur l’effet est de 0,099, contre 0,862 en ajustant sur toutes les colonnes, ce qui est pire que de ne rien contrôler (0,464). Le planner LLM est la prochaine évaluation."
   de: "Auf LeverBench (14 Szenarien mit je 8.000 Kunden) liegt der Fehler des heuristischen Planners beim Effekt bei 0,099, gegenüber 0,862 bei Adjustierung für alle Spalten, schlechter als gar keine Kontrolle (0,464). Als Nächstes wird der LLM-Planner bewertet."
+  zh: "在 LeverBench 上（14 个场景，每个 8,000 名客户），启发式规划器对效应的估计误差为 0.099；对所有列都作调整时误差为 0.862，比不加任何控制（0.464）还差。接下来将评估 LLM 规划器。"
+  ja: "LeverBench（14シナリオ、各8,000人の顧客）で、ヒューリスティックなプランナーの効果の推定誤差は0.099でした。すべての列で調整した場合は0.862で、何も統制しない場合（0.464）よりも悪い結果です。次はLLMプランナーを評価します。"
+  ar: "على LeverBench (14 سيناريو، في كل منها 8,000 عميل)، يبلغ خطأ مكوّن التخطيط القائم على قواعد استدلالية (heuristic) في تقدير الأثر 0.099، مقابل 0.862 عند الضبط بكل الأعمدة، وهو أسوأ من عدم الضبط إطلاقًا (0.464). والخطوة التالية تقييم مكوّن التخطيط المبني على LLM."
+  hi: "LeverBench (14 परिदृश्य, हर एक में 8,000 ग्राहक) पर, प्रभाव के अनुमान में ह्यूरिस्टिक प्लानर की त्रुटि 0.099 है, जबकि हर कॉलम के लिए एडजस्ट करने पर 0.862, जो कोई कंट्रोल न रखने (0.464) से भी खराब है। आगे LLM प्लानर का मूल्यांकन होगा।"
+  id: "Di LeverBench (14 skenario, masing-masing 8.000 pelanggan), galat planner heuristik dalam menaksir efek adalah 0,099, dibanding 0,862 jika mengontrol semua kolom, yang lebih buruk daripada tanpa kontrol (0,464). Planner berbasis LLM akan dievaluasi berikutnya."
+  ru: "На LeverBench (14 сценариев по 8000 клиентов) ошибка эвристического планировщика в оценке эффекта составляет 0,099 против 0,862, если контролировать все столбцы, что хуже, чем вообще без контрольных переменных (0,464). Следующим будет оценён планировщик на LLM."
 state:
   en: "v0.1 is published. Round 2 of the benchmark is on its way: ambiguous scenarios, a replay mode and sensitivity analysis."
   es: "La v0.1 está publicada. La ronda 2 del benchmark va en camino, con escenarios ambiguos, modo replay y análisis de sensibilidad."
   pt: "A v0.1 está publicada. A rodada 2 do benchmark está a caminho, com cenários ambíguos, modo replay e análise de sensibilidade."
   fr: "La v0.1 est publiée. La deuxième manche du benchmark est en route : scénarios ambigus, mode replay et analyse de sensibilité."
   de: "v0.1 ist veröffentlicht. Runde 2 des Benchmarks ist unterwegs: mehrdeutige Szenarien, ein Replay-Modus und Sensitivitätsanalyse."
+  zh: "v0.1 已发布。基准测试第 2 轮正在准备中：模糊场景、回放模式和敏感性分析。"
+  ja: "v0.1を公開しています。ベンチマークのラウンド2を準備中で、曖昧なシナリオ、リプレイモード、感度分析を加えます。"
+  ar: "الإصدار v0.1 منشور. والجولة 2 من الاختبار المعياري في الطريق: سيناريوهات ملتبسة ووضع لإعادة التشغيل وتحليل للحساسية."
+  hi: "v0.1 प्रकाशित है। बेंचमार्क का राउंड 2 आने वाला है: अस्पष्ट परिदृश्य, रीप्ले मोड और सेंसिटिविटी एनालिसिस।"
+  id: "v0.1 sudah dirilis. Putaran 2 benchmark sedang disiapkan: skenario ambigu, mode replay, dan analisis sensitivitas."
+  ru: "Опубликована v0.1. Готовится 2-й раунд бенчмарка: неоднозначные сценарии, режим воспроизведения и анализ чувствительности."
 stack: [Python, LangGraph, Causal inference, Uplift modeling]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/lever-causal-agent' }
@@ -45,14 +75,26 @@ evidence:
     pt: Erro do efeito contra a verdade
     fr: Erreur sur l’effet vs vérité
     de: Fehler beim Effekt vs. Wahrheit
+    zh: "ATE 误差（相对真实值）"
+    ja: "ATEの誤差（真の値との差）"
+    ar: "خطأ ATE مقارنةً بالقيمة الحقيقية"
+    hi: "असली मान के मुकाबले ATE की त्रुटि"
+    id: "Galat ATE terhadap nilai sebenarnya"
+    ru: "Ошибка ATE относительно истинного эффекта"
   lowerBetter: true
   bars:
-    - { label: { en: Every column, es: Todas las columnas, pt: Todas as colunas, fr: Toutes les colonnes, de: Alle Spalten }, value: 0.862 }
-    - { label: { en: No controls, es: Sin controles, pt: Sem controles, fr: Sans contrôle, de: Ohne Kontrollen }, value: 0.464 }
-    - { label: { en: Lever planner, es: Planner de Lever, pt: Planner do Lever, fr: Planner de Lever, de: Lever-Planner }, value: 0.099, ours: true }
+    - { label: { en: Every column, es: Todas las columnas, pt: Todas as colunas, fr: Toutes les colonnes, de: Alle Spalten, zh: "所有列", ja: "すべての列", ar: "كل الأعمدة", hi: "हर कॉलम", id: "Semua kolom", ru: "Все столбцы" }, value: 0.862 }
+    - { label: { en: No controls, es: Sin controles, pt: Sem controles, fr: Sans contrôle, de: Ohne Kontrollen, zh: "不加控制", ja: "統制なし", ar: "دون ضبط", hi: "कोई कंट्रोल नहीं", id: "Tanpa kontrol", ru: "Без контроля" }, value: 0.464 }
+    - { label: { en: Lever planner, es: Planner de Lever, pt: Planner do Lever, fr: Planner de Lever, de: Lever-Planner, zh: "Lever 规划器", ja: "Leverのプランナー", ar: "تخطيط Lever", hi: "Lever का प्लानर", id: "Planner Lever", ru: "Планировщик Lever" }, value: 0.099, ours: true }
   source:
     en: LeverBench, 14 synthetic scenarios × 8,000 customers with a known true effect. Repo README.
     es: LeverBench, 14 escenarios sintéticos × 8,000 clientes con efecto real conocido. README del repo.
     pt: LeverBench, 14 cenários sintéticos × 8.000 clientes com efeito real conhecido. README do repo.
     fr: LeverBench, 14 scénarios synthétiques × 8 000 clients à effet réel connu. README du dépôt.
     de: LeverBench, 14 synthetische Szenarien × 8.000 Kunden mit bekanntem wahrem Effekt. README des Repos.
+    zh: "LeverBench，14 个合成场景 × 8,000 名客户，真实效应已知。仓库 README。"
+    ja: "LeverBench。真の効果がわかっている14の合成シナリオ × 8,000人の顧客。リポジトリのREADME。"
+    ar: "اختبار LeverBench المعياري، 14 سيناريو اصطناعيًا × 8,000 عميل بأثر حقيقي معروف. ملف README في المستودع."
+    hi: "LeverBench, 14 सिंथेटिक परिदृश्य × 8,000 ग्राहक, जिनका असली प्रभाव पता है। रिपॉज़िटरी का README।"
+    id: "LeverBench, 14 skenario sintetis × 8.000 pelanggan dengan efek sebenarnya yang diketahui. README repositori."
+    ru: "LeverBench, 14 синтетических сценариев × 8000 клиентов с известным истинным эффектом. README репозитория."

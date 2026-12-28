@@ -51,9 +51,9 @@ const items = [
   @media (max-width: 767px) { nav a { font-size: 0.75rem; letter-spacing: 0.08em; } }
   nav a:hover { color: var(--color-text); }
   nav a[aria-current] { color: var(--color-primary); box-shadow: inset 0 -2px 0 var(--color-primary); }
-  .lang { margin-left: auto; flex-shrink: 0; }
+  .lang { margin-inline-start: auto; flex-shrink: 0; }
   @media (min-width: 768px) {
-    nav { order: 0; width: auto; margin-left: auto; }
-    .lang { margin-left: 0; }
+    nav { order: 0; width: auto; margin-inline-start: auto; }
+    .lang { margin-inline-start: 0; }
   }
 </style>

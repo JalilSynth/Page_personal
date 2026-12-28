@@ -10,30 +10,60 @@ tagline:
   pt: "Detecção de fraude agêntica: o machine learning marca as transações suspeitas, agentes de IA investigam e um humano aprova."
   fr: "Détection de fraude agentique : le machine learning signale les transactions suspectes, des agents IA enquêtent et un humain valide."
   de: "Agentische Betrugserkennung: Machine Learning markiert verdächtige Transaktionen, KI-Agenten ermitteln und ein Mensch gibt frei."
+  zh: "智能体式欺诈检测：机器学习标记可疑交易，AI 智能体展开调查，由人工批准。"
+  ja: "エージェント型の不正検知。機械学習が疑わしい取引を検出し、AIエージェントが調査し、人間が承認します。"
+  ar: "كشف الاحتيال بنظام قائم على الوكلاء (agentic): يحدد تعلّم الآلة المعاملات المشبوهة، ويحقق فيها وكلاء ذكاء اصطناعي، ويوافق إنسان."
+  hi: "एजेंटिक फ़्रॉड डिटेक्शन: मशीन लर्निंग संदिग्ध लेन-देन को फ़्लैग करता है, AI एजेंट जाँच करते हैं और इंसान मंज़ूरी देता है।"
+  id: "Deteksi penipuan agentik: machine learning menandai transaksi mencurigakan, agen AI menyelidiki, dan manusia menyetujui."
+  ru: "Агентное обнаружение мошенничества: машинное обучение отмечает подозрительные транзакции, ИИ-агенты проводят расследование, а решение одобряет человек."
 problem:
   en: Flagging a suspicious transaction is only the start; someone has to investigate each doubtful case and decide before blocking it.
   es: Marcar una transacción sospechosa es solo el principio; alguien tiene que investigar cada caso dudoso y decidir antes de bloquearla.
   pt: "Marcar uma transação suspeita é só o começo; alguém precisa investigar cada caso duvidoso e decidir antes de bloqueá-la."
   fr: "Signaler une transaction suspecte n’est que le début ; il faut enquêter sur chaque cas douteux et décider avant de la bloquer."
   de: "Eine verdächtige Transaktion zu markieren ist nur der Anfang; jeder zweifelhafte Fall muss untersucht und vor dem Sperren entschieden werden."
+  zh: "标记可疑交易只是开始；还得有人逐一调查存疑的案件，并在拦截交易之前作出决定。"
+  ja: "疑わしい取引の検出は、始まりにすぎません。判断の難しい案件を誰かが1件ずつ調査し、止めるかどうかを決める必要があります。"
+  ar: "تمييز معاملة مشبوهة ليس سوى البداية؛ إذ يجب أن يحقق شخص ما في كل حالة مشكوك فيها ويقرر قبل حظرها."
+  hi: "संदिग्ध लेन-देन को फ़्लैग करना सिर्फ़ शुरुआत है; किसी को हर संदेह वाले मामले की जाँच करके ब्लॉक करने से पहले फ़ैसला लेना होता है।"
+  id: "Menandai transaksi mencurigakan baru langkah awal; seseorang harus menyelidiki setiap kasus yang meragukan dan mengambil keputusan sebelum memblokirnya."
+  ru: "Отметить подозрительную транзакцию — это только начало; кто-то должен расследовать каждый сомнительный случай и принять решение до блокировки."
 approach:
   en: A tabular model and a graph neural network (GNN) flag suspicious transactions. LangGraph agents then investigate the doubtful cases with 12 tools exposed by an MCP server and write a report. A human analyst approves before anything is blocked. It ships with a Streamlit console, monitoring with Prometheus and Grafana, and a fairness evaluation.
   es: Un modelo tabular y una red neuronal de grafos (GNN) marcan las transacciones sospechosas. Luego unos agentes en LangGraph investigan los casos dudosos con 12 herramientas expuestas por un servidor MCP y redactan un reporte. Un analista humano aprueba antes de bloquear. Trae una consola en Streamlit, monitoreo con Prometheus y Grafana, y evaluación de fairness.
   pt: "Um modelo tabular e uma rede neural de grafos (GNN) marcam as transações suspeitas. Depois, agentes em LangGraph investigam os casos duvidosos com 12 ferramentas expostas por um servidor MCP e redigem um relatório. Um analista humano aprova antes de bloquear. Inclui um console em Streamlit, monitoramento com Prometheus e Grafana e avaliação de fairness."
   fr: "Un modèle tabulaire et un réseau de neurones sur graphes (GNN) signalent les transactions suspectes. Des agents LangGraph enquêtent ensuite sur les cas douteux avec 12 outils exposés par un serveur MCP et rédigent un rapport. Un analyste humain valide avant tout blocage. Le tout inclut une console Streamlit, un suivi avec Prometheus et Grafana et une évaluation de l’équité (fairness)."
   de: "Ein tabellarisches Modell und ein Graph Neural Network (GNN) markieren verdächtige Transaktionen. Danach untersuchen LangGraph-Agenten die zweifelhaften Fälle mit 12 Werkzeugen eines MCP-Servers und schreiben einen Bericht. Ein menschlicher Analyst gibt frei, bevor gesperrt wird. Dazu gehören eine Streamlit-Konsole, Monitoring mit Prometheus und Grafana sowie eine Fairness-Bewertung."
+  zh: "由一个表格模型和一个图神经网络（GNN）标记可疑交易。随后，LangGraph 智能体使用 MCP 服务器提供的 12 个工具调查存疑案件并撰写报告。任何拦截操作都须先经人工分析师批准。附带 Streamlit 控制台、Prometheus 与 Grafana 监控，以及公平性评估。"
+  ja: "表形式データのモデルとグラフニューラルネットワーク（GNN）が、疑わしい取引を検出します。続いてLangGraphのエージェントが、MCPサーバーの提供する12個のツールで判断の難しい案件を調査し、報告書を書きます。何かを止める前に、必ず人間のアナリストが承認します。Streamlitのコンソール、PrometheusとGrafanaによる監視、公平性の評価も備えています。"
+  ar: "يحدد نموذج جدولي وشبكة عصبية بيانية (GNN) المعاملات المشبوهة. ثم يحقق وكلاء LangGraph في الحالات المشكوك فيها باستخدام 12 أداة يتيحها خادم MCP ويكتبون تقريرًا. ويوافق محلل بشري قبل حظر أي شيء. ويتضمن المشروع وحدة تحكم مبنية على Streamlit، ومراقبة عبر Prometheus وGrafana، وتقييمًا للإنصاف."
+  hi: "एक टैब्युलर मॉडल और एक ग्राफ़ न्यूरल नेटवर्क (GNN) संदिग्ध लेन-देन को फ़्लैग करते हैं। फिर LangGraph एजेंट MCP सर्वर से मिले 12 टूल के साथ संदेह वाले मामलों की जाँच करते हैं और रिपोर्ट लिखते हैं। कुछ भी ब्लॉक होने से पहले एक इंसान विश्लेषक मंज़ूरी देता है। इसके साथ Streamlit कंसोल, Prometheus और Grafana से मॉनिटरिंग, और फ़ेयरनेस का मूल्यांकन भी मिलता है।"
+  id: "Model tabular dan jaringan saraf graf (GNN) menandai transaksi mencurigakan. Agen LangGraph kemudian menyelidiki kasus yang meragukan dengan 12 alat yang disediakan server MCP dan menulis laporan. Analis manusia memberi persetujuan sebelum apa pun diblokir. Dilengkapi konsol Streamlit, pemantauan dengan Prometheus dan Grafana, serta evaluasi keadilan (fairness)."
+  ru: "Табличная модель и графовая нейросеть (GNN) отмечают подозрительные транзакции. Затем агенты на LangGraph расследуют сомнительные случаи с помощью 12 инструментов, доступных через MCP-сервер, и пишут отчёт. Аналитик-человек даёт одобрение, прежде чем что-либо будет заблокировано. В комплекте консоль на Streamlit, мониторинг в Prometheus и Grafana и оценка справедливости модели (fairness)."
 results:
   en: PR-AUC of 0.56 on IEEE-CIS, and 0.726 with the GNN on AMLworld (money laundering).
   es: PR-AUC de 0.56 en IEEE-CIS y de 0.726 con la GNN en AMLworld (lavado de dinero).
   pt: "PR-AUC de 0,56 no IEEE-CIS e de 0,726 com a GNN no AMLworld (lavagem de dinheiro)."
   fr: "PR-AUC de 0,56 sur IEEE-CIS, et de 0,726 avec le GNN sur AMLworld (blanchiment d’argent)."
   de: "PR-AUC von 0,56 auf IEEE-CIS und 0,726 mit dem GNN auf AMLworld (Geldwäsche)."
+  zh: "在 IEEE-CIS 上 PR-AUC 为 0.56；在 AMLworld（洗钱）上，GNN 的 PR-AUC 为 0.726。"
+  ja: "PR-AUCは、IEEE-CISで0.56、AMLworld（マネーロンダリング）ではGNNを使って0.726です。"
+  ar: "بلغ مقياس PR-AUC قيمة 0.56 على IEEE-CIS، و0.726 بشبكة GNN على AMLworld (غسل الأموال)."
+  hi: "IEEE-CIS पर PR-AUC 0.56, और AMLworld (मनी लॉन्ड्रिंग) पर GNN के साथ 0.726।"
+  id: "PR-AUC 0,56 pada IEEE-CIS, dan 0,726 dengan GNN pada AMLworld (pencucian uang)."
+  ru: "PR-AUC 0,56 на IEEE-CIS и 0,726 с GNN на AMLworld (отмывание денег)."
 state:
   en: All four phases are finished. The online demo and the video are still to come.
   es: Las cuatro fases están terminadas. Faltan el demo en línea y el video.
   pt: "As quatro fases estão concluídas. Faltam a demo online e o vídeo."
   fr: "Les quatre phases sont terminées. La démo en ligne et la vidéo restent à faire."
   de: "Alle vier Phasen sind abgeschlossen. Online-Demo und Video folgen noch."
+  zh: "四个阶段均已完成。在线演示和视频尚待推出。"
+  ja: "4つのフェーズはすべて完了しています。オンラインデモと動画はこれからです。"
+  ar: "اكتملت المراحل الأربع كلها. ويبقى العرض على الإنترنت والفيديو."
+  hi: "चारों चरण पूरे हो चुके हैं। ऑनलाइन डेमो और वीडियो अभी बाकी हैं।"
+  id: "Keempat fase sudah selesai. Demo online dan videonya masih menyusul."
+  ru: "Все четыре этапа завершены. Онлайн-демо и видео ещё впереди."
 stack: [Python, LangGraph, MCP, PyTorch Geometric, Streamlit, Prometheus, Grafana, Ollama, Groq, Gemini]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/sentinel-fraud-detection' }
@@ -45,13 +75,25 @@ evidence:
     pt: PR-AUC em fraude de cartão (IEEE-CIS)
     fr: PR-AUC sur la fraude carte (IEEE-CIS)
     de: PR-AUC bei Kartenbetrug (IEEE-CIS)
+    zh: "IEEE-CIS 银行卡欺诈 PR-AUC"
+    ja: "カード不正利用（IEEE-CIS）でのPR-AUC"
+    ar: "قيمة PR-AUC في احتيال البطاقات (IEEE-CIS)"
+    hi: "IEEE-CIS कार्ड फ़्रॉड पर PR-AUC"
+    id: "PR-AUC pada penipuan kartu IEEE-CIS"
+    ru: "PR-AUC, карточное мошенничество (IEEE-CIS)"
   bars:
-    - { label: { en: Random ranking, es: Orden al azar, pt: Ordem aleatória, fr: Classement aléatoire, de: Zufällige Reihung }, value: 0.035 }
-    - { label: { en: Logistic baseline, es: Baseline logístico, pt: Baseline logístico, fr: Baseline logistique, de: Logistische Baseline }, value: 0.160, base: true }
-    - { label: { en: Sentinel LightGBM, es: LightGBM de Sentinel, pt: LightGBM do Sentinel, fr: LightGBM de Sentinel, de: Sentinel-LightGBM }, value: 0.560, ours: true }
+    - { label: { en: Random ranking, es: Orden al azar, pt: Ordem aleatória, fr: Classement aléatoire, de: Zufällige Reihung, zh: "随机排序", ja: "ランダムな順位付け", ar: "ترتيب عشوائي", hi: "रैंडम रैंकिंग", id: "Urutan acak", ru: "Случайный порядок" }, value: 0.035 }
+    - { label: { en: Logistic baseline, es: Baseline logístico, pt: Baseline logístico, fr: Baseline logistique, de: Logistische Baseline, zh: "逻辑回归基线", ja: "ロジスティック回帰（ベースライン）", ar: "خط أساس لوجستي", hi: "लॉजिस्टिक बेसलाइन", id: "Baseline logistik", ru: "Логистическая модель (база)" }, value: 0.160, base: true }
+    - { label: { en: Sentinel LightGBM, es: LightGBM de Sentinel, pt: LightGBM do Sentinel, fr: LightGBM de Sentinel, de: Sentinel-LightGBM, zh: "Sentinel LightGBM", ja: "SentinelのLightGBM", ar: "نموذج LightGBM في Sentinel", hi: "Sentinel का LightGBM", id: "LightGBM Sentinel", ru: "LightGBM в Sentinel" }, value: 0.560, ours: true }
   source:
     en: "IEEE-CIS, out-of-time split. On AMLworld (money laundering) the GNN reaches PR-AUC 0.726. Repo README."
     es: "IEEE-CIS, partición por tiempo. En AMLworld (lavado de dinero) la GNN llega a PR-AUC 0.726. README del repo."
     pt: "IEEE-CIS, divisão temporal. No AMLworld (lavagem de dinheiro) a GNN chega a PR-AUC 0,726. README do repo."
     fr: "IEEE-CIS, découpage temporel. Sur AMLworld (blanchiment) le GNN atteint une PR-AUC de 0,726. README du dépôt."
     de: "IEEE-CIS, zeitlicher Split. Auf AMLworld (Geldwäsche) erreicht das GNN eine PR-AUC von 0,726. README des Repos."
+    zh: "IEEE-CIS，按时间划分（out-of-time）。在 AMLworld（洗钱）上，GNN 的 PR-AUC 达到 0.726。仓库 README。"
+    ja: "IEEE-CIS、時系列に沿ったデータ分割。AMLworld（マネーロンダリング）では、GNNのPR-AUCが0.726。リポジトリのREADME。"
+    ar: "بيانات IEEE-CIS، بتقسيم زمني. وعلى AMLworld (غسل الأموال) تبلغ شبكة GNN قيمة PR-AUC قدرها 0.726. ملف README في المستودع."
+    hi: "IEEE-CIS, समय के आधार पर किया गया स्प्लिट। AMLworld (मनी लॉन्ड्रिंग) पर GNN का PR-AUC 0.726 तक पहुँचता है। रिपॉज़िटरी का README।"
+    id: "IEEE-CIS, pembagian data menurut waktu. Pada AMLworld (pencucian uang), GNN mencapai PR-AUC 0,726. README repositori."
+    ru: "IEEE-CIS, разбиение по времени. На AMLworld (отмывание денег) GNN достигает PR-AUC 0,726. README репозитория."
