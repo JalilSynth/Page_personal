@@ -17,7 +17,7 @@ for (const [dev, o] of [['pc', { viewport: { width: 1280, height: 800 }, deviceS
     await pg.goto(url);
     await pg.evaluate(() => document.fonts.ready);
     if (p === '' && dev === 'cel') await pg.touchscreen.tap(200, 150);
-    await pg.waitForTimeout(p === '' ? 6000 : 900);
+    await pg.waitForTimeout(p === '' ? 6000 : p.includes('inmuebles') ? 15000 : 900);
     await sharp(await pg.screenshot()).webp({ quality: 72 }).toFile(`${name}.webp`);
     if (p === '/about') {
       await pg.locator('header details[data-langsel] summary').first().click();
