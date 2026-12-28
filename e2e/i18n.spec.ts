@@ -94,7 +94,13 @@ test('hindi y japonés: «desde» va después del precio', async ({ page }) => {
   }
 });
 
-test('el CV sin versión en el idioma lleva al de inglés y lo declara', async ({ page }) => {
-  await page.goto('/ja/about');
-  await expect(page.locator('a[href$="_CV_EN.pdf"]')).toHaveAttribute('hreflang', 'en');
+test('cada idioma enlaza a su propio CV, y el PDF existe', async ({ page, request }) => {
+  for (const [l, hreflang] of Object.entries({ zh: 'zh', ja: 'ja', ar: 'ar', hi: 'hi', id: 'id', ru: 'ru', es: 'es' })) {
+    await page.goto(`/${l}/about`);
+    const link = page.locator(`a[href="/cv/Jalil_Munoz_Robles_CV_${l.toUpperCase()}.pdf"]`);
+    await expect(link).toHaveAttribute('hreflang', new RegExp(`^${hreflang}`));
+    const pdf = await request.get((await link.getAttribute('href'))!);
+    expect(pdf.status()).toBe(200);
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  }
 });

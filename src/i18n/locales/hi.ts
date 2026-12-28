@@ -123,7 +123,7 @@ export const hi: LocaleBundle = {
     "about.stack.engineering": "इंजीनियरिंग",
     "about.languages": "भाषाएँ",
     "about.languages.body": "स्पेनिश (मातृभाषा) · अंग्रेज़ी (C1) · जर्मन (B1)",
-    "about.cv": "मेरा CV डाउनलोड करें (PDF, अंग्रेज़ी में)",
+    "about.cv": "मेरा CV डाउनलोड करें (PDF)",
     "projects.title": "प्रोजेक्ट",
     "projects.lead": "AI इंजीनियरिंग, डेटा साइंस और जोखिम: हर प्रोजेक्ट की समस्या, तरीका, नतीजे और कोड। क्वांटम कंप्यूटिंग और पोस्ट-क्वांटम सुरक्षा के काम का अपना अलग सेक्शन है।",
     "projects.problem": "समस्या",

@@ -123,7 +123,7 @@ export const ja: LocaleBundle = {
     "about.stack.engineering": "エンジニアリング",
     "about.languages": "言語",
     "about.languages.body": "スペイン語（母語） · 英語（C1） · ドイツ語（B1）",
-    "about.cv": "CVをダウンロード（PDF、英語）",
+    "about.cv": "CVをダウンロード（PDF）",
     "projects.title": "プロジェクト",
     "projects.lead": "AIエンジニアリング、データサイエンス、リスク。プロジェクトごとに、課題、アプローチ、結果、コードをまとめています。量子コンピューティングと耐量子セキュリティは専用のセクションにあります。",
     "projects.problem": "課題",

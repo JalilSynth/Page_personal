@@ -12,7 +12,8 @@ Jalil lo pidió el 27 de diciembre de 2026.
 
 ## Qué se traduce y qué no
 - Sí: todas las páginas, servicios, proyectos, actividades, demos de KPI, pronóstico e inmuebles, títulos y descripciones para buscadores, datos estructurados, tarjetas para redes, textos alternativos, errores y selector de idioma.
-- No: los ocho sitios de muestra (solo en español, como en todos los idiomas), el editor de Inkeleon (en inglés), los videos, el cuerpo de `llms.txt` (en y es), y el CV en PDF: los seis idiomas enlazan al de inglés y lo dicen en la etiqueta.
+- No: los ocho sitios de muestra (solo en español, como en todos los idiomas), el editor de Inkeleon (en inglés), los videos y el cuerpo de `llms.txt` (en y es).
+- CV en PDF: desde el 2026-12-28 cada idioma enlaza al suyo (`public/cv/`). En árabe e hindi, cada código del PDF equivale a un carácter, para que el texto se copie y lo lean los programas de selección (`wpfix.py`, junto a la fuente de los CV).
 
 ## Cómo funciona
 - `src/i18n/ui.ts` lista los idiomas; `EXTRA_LANGS` genera las rutas de `src/pages/[lang]/`. Los textos van en `src/i18n/locales/<idioma>.ts`, con la forma del inglés, y en `src/i18n/features/`. Los de servicios, proyectos y actividades van en sus YAML.

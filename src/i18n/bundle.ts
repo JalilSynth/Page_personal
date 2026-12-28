@@ -74,9 +74,8 @@ const COMMA: ReadonlySet<Lang> = new Set(['pt', 'fr', 'de', 'id', 'ru']);
 /** Cifra copiada de un README («0.587») con el separador decimal del idioma. */
 export const decimal = (value: string, lang: Lang): string => (COMMA.has(lang) ? value.replace('.', ',') : value);
 
-/** CV en PDF: solo existe en estos idiomas; en los demás se ofrece el de inglés (el texto del enlace lo dice). */
-const CV: ReadonlySet<Lang> = new Set(['en', 'es', 'pt', 'fr', 'de']);
-export const cv = (lang: Lang): { href: string; hreflang: string } => {
-  const l = CV.has(lang) ? lang : 'en';
-  return { href: `/cv/Jalil_Munoz_Robles_CV_${l.toUpperCase()}.pdf`, hreflang: htmlLang[l] };
-};
+/** CV en PDF: uno por idioma en public/cv/. */
+export const cv = (lang: Lang): { href: string; hreflang: string } => ({
+  href: `/cv/Jalil_Munoz_Robles_CV_${lang.toUpperCase()}.pdf`,
+  hreflang: htmlLang[lang],
+});

@@ -123,7 +123,7 @@ export const zh: LocaleBundle = {
     "about.stack.engineering": "工程",
     "about.languages": "语言",
     "about.languages.body": "西班牙语（母语）· 英语（C1）· 德语（B1）",
-    "about.cv": "下载我的简历（PDF，英文版）",
+    "about.cv": "下载我的简历（PDF）",
     "projects.title": "项目",
     "projects.lead": "AI 工程、数据科学与风险：每个项目都列出问题、方法、结果和代码。量子计算和后量子安全方面的工作另有专门板块。",
     "projects.problem": "问题",

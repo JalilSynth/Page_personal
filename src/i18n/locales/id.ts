@@ -123,7 +123,7 @@ export const id: LocaleBundle = {
     "about.stack.engineering": "Rekayasa",
     "about.languages": "Bahasa",
     "about.languages.body": "Spanyol (bahasa ibu) · Inggris (C1) · Jerman (B1)",
-    "about.cv": "Unduh CV saya (PDF, dalam bahasa Inggris)",
+    "about.cv": "Unduh CV saya (PDF)",
     "projects.title": "Proyek",
     "projects.lead": "Rekayasa AI, ilmu data, dan risiko: masalah, pendekatan, hasil, dan kode setiap proyek. Proyek komputasi kuantum dan keamanan pascakuantum memiliki bagian tersendiri.",
     "projects.problem": "Masalah",

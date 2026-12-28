@@ -49,7 +49,7 @@ Jalil Muñoz Robles: físico (UAEMex, materias concluidas, título pendiente) e 
 - **Servidores MCP** (filtro propio): sentinel-mcp (dentro del repo de Sentinel), Brave Connector y MCP de productividad (`sistema-productividad`, privado: sin enlace).
 - **Redline** (`redline-ple-harness`, harness de agentes para PLE, sin puntajes aún), **Brave Connector** (`brave-connector-mcp`), **Quantum Canary** (v0.1, en Quantum + AI) e **Inmuebles dinámicos** (demo 3D en producción).
 - **Inkeleon** (`inkeleon`): editor para equipos pequeños; corre completo dentro del sitio en `/demos/inkeleon` (2026-12-23). También **sismo-forecast-mx** y **pausas-activas**, con tarjeta.
-- CV en PDF en los 5 idiomas en `public/cv/` (sin teléfono ni correo; fuente desde 2026-12-28: `cv/fuente/cv_*.html` en los archivos del canal principal de Claude, con `generar.py`).
+- CV en PDF en los 11 idiomas en `public/cv/` (sin teléfono ni correo; fuente desde 2026-12-28: `cv/fuente/cv_*.html` en los archivos del canal principal de Claude, con `generar.py`; faltan lecturas de nativos en zh, ja, ar, hi, id y ru).
 
 ### GridForecast
 
