@@ -2,51 +2,93 @@ division: data-ai
 order: 2
 draft: false
 demo: kpi-dashboard
-title: { en: "Dashboards and KPIs", es: "Dashboards y KPI", pt: "Dashboards e KPIs", fr: "Dashboards et KPI", de: "Dashboards und KPIs" }
+title: { en: "Dashboards and KPIs", es: "Dashboards y KPI", pt: "Dashboards e KPIs", fr: "Dashboards et KPI", de: "Dashboards und KPIs", zh: "仪表盘与 KPI", ja: "ダッシュボードとKPI", ar: "لوحات المعلومات ومؤشرات KPI", hi: "डैशबोर्ड और KPI", id: "Dasbor dan KPI", ru: "Дашборды и KPI" }
 tagline:
   en: "One screen with the 10 numbers that run your business, refreshed without anyone copying and pasting."
   es: "Una pantalla con los 10 números que mueven tu negocio, actualizada sin que nadie copie y pegue."
   pt: "Uma tela com os 10 números que movem o seu negócio, atualizada sem que ninguém copie e cole."
   fr: "Un seul écran avec les 10 chiffres qui font avancer votre entreprise, mis à jour sans que personne ne copie-colle."
   de: "Ein Bildschirm mit den 10 Zahlen, die Ihr Geschäft bewegen, aktualisiert, ohne dass jemand kopieren und einfügen muss."
+  zh: "一屏看清驱动你生意运转的 10 个数字，自动刷新，无需任何人复制粘贴。"
+  ja: "事業を動かす10個の数値を1つの画面に。誰もコピー＆ペーストしなくても更新されます。"
+  ar: "شاشة واحدة فيها الأرقام الـ10 التي تقوم عليها إدارة نشاطك التجاري، تُحدَّث دون أن ينسخ أحد أو يلصق."
+  hi: "एक स्क्रीन पर आपका कारोबार चलाने वाले 10 आँकड़े, जो बिना किसी के कॉपी-पेस्ट किए अपडेट होते हैं।"
+  id: "Satu layar berisi 10 angka yang menggerakkan bisnis Anda, diperbarui tanpa ada yang perlu menyalin dan menempel."
+  ru: "Один экран с 10 показателями, которые движут вашим бизнесом; он обновляется без ручного копирования."
 problem:
   en: "Your numbers live in spreadsheets, an ads panel and a payment app. Someone spends hours each month stitching them together, and two people still quote different totals."
   es: "Tus cifras viven en hojas de cálculo, un panel de anuncios y una app de cobros. Alguien gasta horas cada mes juntándolas y aun así dos personas dicen totales distintos."
   pt: "Seus números vivem em planilhas, um painel de anúncios e um app de cobrança. Alguém gasta horas todo mês juntando tudo, e ainda assim duas pessoas citam totais diferentes."
   fr: "Vos chiffres vivent dans des feuilles de calcul, un tableau de bord publicitaire et une application de paiement. Quelqu’un passe des heures chaque mois à les assembler, et deux personnes annoncent quand même des totaux différents."
   de: "Ihre Zahlen liegen in Tabellen, einem Werbe-Panel und einer Zahlungs-App. Jemand verbringt jeden Monat Stunden damit, sie zusammenzuführen, und trotzdem nennen zwei Personen unterschiedliche Summen."
+  zh: "你的数字分散在电子表格、广告后台和收款应用里。每个月都有人花好几个小时把它们拼到一起，结果两个人报出的总数还是不一样。"
+  ja: "数値が、スプレッドシート、広告の管理画面、決済アプリに散らばっています。誰かが毎月何時間もかけてまとめているのに、担当者によって合計が食い違います。"
+  ar: "أرقامك موزعة بين جداول البيانات ولوحة إعلانات وتطبيق مدفوعات. ويقضي شخص ما ساعات كل شهر في جمعها، ومع ذلك يذكر شخصان إجماليين مختلفين."
+  hi: "आपके आँकड़े स्प्रेडशीट, विज्ञापन पैनल और पेमेंट ऐप में बिखरे हैं। कोई हर महीने घंटों लगाकर उन्हें जोड़ता है, और फिर भी दो लोग अलग-अलग कुल बताते हैं।"
+  id: "Angka Anda tersebar di spreadsheet, panel iklan, dan aplikasi pembayaran. Seseorang menghabiskan berjam-jam setiap bulan untuk menyatukannya, dan dua orang tetap menyebut total yang berbeda."
+  ru: "Ваши цифры разбросаны по таблицам, рекламному кабинету и платёжному приложению. Кто-то каждый месяц часами сводит их вместе, и всё равно два человека называют разные итоги."
 process:
   - en: "Data audit: where each number comes from, what is missing and what is double-counted."
     es: "Auditoría de datos: de dónde sale cada número, qué falta y qué se cuenta doble."
     pt: "Auditoria de dados: de onde vem cada número, o que falta e o que é contado em dobro."
     fr: "Audit des données : d’où vient chaque chiffre, ce qui manque et ce qui est compté en double."
     de: "Datenaudit: Woher jede Zahl stammt, was fehlt und was doppelt gezählt wird."
+    zh: "数据审计：每个数字从哪里来，缺了什么，哪些被重复计算。"
+    ja: "データの点検：各数値の出所、足りないもの、二重に数えているものを調べます。"
+    ar: "تدقيق البيانات: من أين يأتي كل رقم، وما الناقص، وما الذي يُحسب مرتين."
+    hi: "डेटा ऑडिट: हर आँकड़ा कहाँ से आता है, क्या छूटा है और क्या दो बार गिना गया है।"
+    id: "Audit data: dari mana setiap angka berasal, apa yang kurang, dan apa yang terhitung ganda."
+    ru: "Аудит данных: откуда берётся каждая цифра, чего не хватает и что посчитано дважды."
   - en: "Agree on 10 KPIs with one written definition each."
     es: "Acordamos 10 KPIs con una definición escrita para cada uno."
     pt: "Definimos 10 KPIs, cada um com uma definição escrita."
     fr: "Nous convenons de 10 KPI, chacun avec une définition écrite."
     de: "Wir legen 10 KPIs fest, jeweils mit einer schriftlichen Definition."
+    zh: "共同确定 10 个 KPI，每个都有一条书面定义。"
+    ja: "10個のKPIについて合意し、それぞれに1つの定義を文書で定めます。"
+    ar: "نتفق على 10 مؤشرات KPI، لكل منها تعريف مكتوب واحد."
+    hi: "आपके साथ 10 KPI तय करता हूँ, हर एक की एक लिखित परिभाषा के साथ।"
+    id: "Menyepakati 10 KPI, masing-masing dengan satu definisi tertulis."
+    ru: "Согласуем 10 KPI, у каждого одно письменное определение."
   - en: "Build the dashboard in Looker Studio or Evidence, from 1 source up to 3."
     es: "Construyo el tablero en Looker Studio o Evidence, de 1 hasta 3 fuentes."
     pt: "Construo o dashboard no Looker Studio ou no Evidence, de 1 até 3 fontes."
     fr: "Je construis le dashboard dans Looker Studio ou Evidence, à partir de 1 à 3 sources."
     de: "Ich baue das Dashboard in Looker Studio oder Evidence, aus 1 bis zu 3 Quellen."
+    zh: "用 Looker Studio 或 Evidence 搭建仪表盘，接入 1 至 3 个数据源。"
+    ja: "Looker StudioまたはEvidenceでダッシュボードを構築します。データソースは1つから3つまでです。"
+    ar: "أبني لوحة المعلومات في Looker Studio أو Evidence، من 1 إلى 3 مصادر."
+    hi: "Looker Studio या Evidence में डैशबोर्ड बनाता हूँ, 1 से लेकर 3 स्रोतों तक।"
+    id: "Membangun dasbor di Looker Studio atau Evidence, dari 1 hingga 3 sumber."
+    ru: "Строю дашборд в Looker Studio или Evidence, с подключением от 1 до 3 источников."
   - en: "Automatic refresh and alerts, plus a walkthrough so your team can read it alone."
     es: "Actualización automática y alertas, más una explicación para que tu equipo lo lea solo."
     pt: "Atualização automática e alertas, mais uma explicação para que a sua equipe consiga ler sozinha."
     fr: "Actualisation automatique et alertes, plus une présentation pour que votre équipe sache le lire seule."
     de: "Automatische Aktualisierung und Alerts, dazu eine Einführung, damit Ihr Team es selbstständig lesen kann."
+    zh: "自动刷新与告警，并做一次讲解，让你的团队能独立看懂。"
+    ja: "自動更新とアラートを設定し、チームだけで読み解けるように使い方を説明します。"
+    ar: "تحديث تلقائي وتنبيهات، مع شرح يتيح لفريقك قراءتها وحده."
+    hi: "ऑटोमैटिक अपडेट और अलर्ट, और एक वॉकथ्रू ताकि आपकी टीम इसे खुद पढ़ सके।"
+    id: "Pembaruan dan peringatan otomatis, ditambah sesi penjelasan agar tim Anda bisa membacanya sendiri."
+    ru: "Автоматическое обновление и оповещения, а также объяснение, чтобы ваша команда могла читать дашборд сама."
 metric:
-  label: { en: "Hours per month spent building reports", es: "Horas al mes dedicadas a armar reportes", pt: "Horas por mês gastas montando relatórios", fr: "Heures par mois consacrées à produire des rapports", de: "Stunden pro Monat für die Erstellung von Berichten" }
+  label: { en: "Hours per month spent building reports", es: "Horas al mes dedicadas a armar reportes", pt: "Horas por mês gastas montando relatórios", fr: "Heures par mois consacrées à produire des rapports", de: "Stunden pro Monat für die Erstellung von Berichten", zh: "每月制作报表所花的小时数", ja: "レポート作成にかかる月あたりの時間", ar: "ساعات إعداد التقارير في الشهر", hi: "रिपोर्ट बनाने में हर महीने लगने वाले घंटे", id: "Jam per bulan untuk menyusun laporan", ru: "Часы в месяц на подготовку отчётов" }
   how:
     en: "We write down the hours before the project and measure again 30 days after delivery. The difference is in the final note."
     es: "Anotamos las horas antes del proyecto y volvemos a medir 30 días después de la entrega. La diferencia va en la nota final."
     pt: "Anotamos as horas antes do projeto e medimos de novo 30 dias após a entrega. A diferença vai na nota final."
     fr: "Nous notons les heures avant le projet et nous mesurons de nouveau 30 jours après la livraison. La différence figure dans la note finale."
     de: "Wir halten die Stunden vor dem Projekt fest und messen 30 Tage nach der Übergabe erneut. Die Differenz steht in der Abschlussnotiz."
+    zh: "项目开始前先记下所花的小时数，交付 30 天后再测一次。差值写入最终说明。"
+    ja: "プロジェクト開始前にかかっていた時間を記録し、納品の30日後にもう一度測定します。その差を最終報告に記載します。"
+    ar: "تُسجَّل الساعات قبل المشروع وتُقاس مجددًا بعد 30 يومًا من التسليم. ويُذكر الفرق في المذكرة النهائية."
+    hi: "प्रोजेक्ट से पहले के घंटे लिख लिए जाते हैं और डिलीवरी के 30 दिन बाद फिर मापे जाते हैं। अंतर अंतिम नोट में होता है।"
+    id: "Jumlah jam dicatat sebelum proyek dan diukur lagi 30 hari setelah serah terima. Selisihnya ada di catatan akhir."
+    ru: "Записываем, сколько часов уходило до проекта, и измеряем снова через 30 дней после сдачи. Разница указывается в итоговой записке."
 packages:
   - id: diagnostic
-    name: { en: "Diagnostic", es: "Diagnóstico", pt: "Diagnóstico", fr: "Diagnostic", de: "Diagnose" }
+    name: { en: "Diagnostic", es: "Diagnóstico", pt: "Diagnóstico", fr: "Diagnostic", de: "Diagnose", zh: "诊断", ja: "診断", ar: "تشخيص", hi: "डायग्नोस्टिक", id: "Diagnostik", ru: "Диагностика" }
     mxn: { amount: 4900 }
     usd: { amount: 290 }
     deliverables:
@@ -55,8 +97,14 @@ packages:
       pt: ["Auditoria de dados", "10 KPIs propostos", "Relatório"]
       fr: ["Audit des données", "10 KPI proposés", "Rapport"]
       de: ["Datenaudit", "10 vorgeschlagene KPIs", "Bericht"]
+      zh: ["数据审计", "10 个建议的 KPI", "报告"]
+      ja: ["データの点検", "10個のKPIの提案", "報告書"]
+      ar: ["تدقيق البيانات", "10 مؤشرات KPI مقترحة", "تقرير"]
+      hi: ["डेटा ऑडिट", "10 प्रस्तावित KPI", "रिपोर्ट"]
+      id: ["Audit data", "10 usulan KPI", "Laporan"]
+      ru: ["Аудит данных", "10 предложенных KPI", "Отчёт"]
   - id: dashboard
-    name: { en: "Dashboard", es: "Tablero", pt: "Dashboard", fr: "Dashboard", de: "Dashboard" }
+    name: { en: "Dashboard", es: "Tablero", pt: "Dashboard", fr: "Dashboard", de: "Dashboard", zh: "仪表盘", ja: "ダッシュボード", ar: "لوحة معلومات", hi: "डैशबोर्ड", id: "Dasbor", ru: "Дашборд" }
     mxn: { amount: 6900 }
     usd: { amount: 400 }
     deliverables:
@@ -65,8 +113,14 @@ packages:
       pt: ["1 dashboard (Looker Studio ou Evidence)", "Até 10 KPIs", "1 fonte"]
       fr: ["1 dashboard (Looker Studio ou Evidence)", "Jusqu’à 10 KPI", "1 source"]
       de: ["1 Dashboard (Looker Studio oder Evidence)", "Bis zu 10 KPIs", "1 Quelle"]
+      zh: ["1 个仪表盘（Looker Studio 或 Evidence）", "最多 10 个 KPI", "1 个数据源"]
+      ja: ["ダッシュボード1件（Looker StudioまたはEvidence）", "KPIは最大10個", "データソース1つ"]
+      ar: ["لوحة معلومات واحدة (Looker Studio أو Evidence)", "حتى 10 مؤشرات KPI", "مصدر بيانات واحد"]
+      hi: ["1 डैशबोर्ड (Looker Studio या Evidence)", "अधिकतम 10 KPI", "1 डेटा स्रोत"]
+      id: ["1 dasbor (Looker Studio atau Evidence)", "Hingga 10 KPI", "1 sumber data"]
+      ru: ["1 дашборд (Looker Studio или Evidence)", "До 10 KPI", "1 источник данных"]
   - id: connected
-    name: { en: "Connected dashboard", es: "Tablero conectado", pt: "Dashboard conectado", fr: "Dashboard connecté", de: "Angebundenes Dashboard" }
+    name: { en: "Connected dashboard", es: "Tablero conectado", pt: "Dashboard conectado", fr: "Dashboard connecté", de: "Angebundenes Dashboard", zh: "多源仪表盘", ja: "連携ダッシュボード", ar: "لوحة معلومات متصلة", hi: "कनेक्टेड डैशबोर्ड", id: "Dasbor terhubung", ru: "Подключённый дашборд" }
     mxn: { amount: 14900 }
     usd: { amount: 850 }
     deliverables:
@@ -75,8 +129,14 @@ packages:
       pt: ["Até 3 fontes", "Atualização automática", "Alertas"]
       fr: ["Jusqu’à 3 sources", "Actualisation automatique", "Alertes"]
       de: ["Bis zu 3 Quellen", "Automatische Aktualisierung", "Alerts"]
+      zh: ["最多 3 个数据源", "自动刷新", "告警"]
+      ja: ["データソースは最大3つ", "自動更新", "アラート"]
+      ar: ["حتى 3 مصادر", "تحديث تلقائي", "تنبيهات"]
+      hi: ["अधिकतम 3 स्रोत", "ऑटोमैटिक अपडेट", "अलर्ट"]
+      id: ["Hingga 3 sumber", "Pembaruan otomatis", "Peringatan"]
+      ru: ["До 3 источников", "Автоматическое обновление", "Оповещения"]
   - id: monitoring
-    name: { en: "Monitoring", es: "Monitoreo", pt: "Monitoramento", fr: "Suivi", de: "Monitoring" }
+    name: { en: "Monitoring", es: "Monitoreo", pt: "Monitoramento", fr: "Suivi", de: "Monitoring", zh: "监控", ja: "モニタリング", ar: "مراقبة", hi: "मॉनिटरिंग", id: "Pemantauan", ru: "Сопровождение" }
     addon: true
     mxn: { amount: 3500, per: month }
     usd: { amount: 210, per: month }
@@ -86,26 +146,50 @@ packages:
       pt: ["Manutenção", "Leitura mensal dos números"]
       fr: ["Maintenance", "Lecture mensuelle des chiffres"]
       de: ["Wartung", "Monatliche Auswertung der Zahlen"]
+      zh: ["维护", "每月数据解读"]
+      ja: ["保守", "数値の月次解説"]
+      ar: ["الصيانة", "قراءة شهرية للأرقام"]
+      hi: ["रखरखाव", "हर महीने आँकड़ों का विश्लेषण"]
+      id: ["Pemeliharaan", "Pembacaan angka setiap bulan"]
+      ru: ["Поддержка", "Ежемесячный разбор показателей"]
 tools: ["Looker Studio", "Evidence", "Metabase OSS", "DuckDB", "Google Sheets"]
 faq:
-  - q: { en: "Which sources can you connect?", es: "¿Qué fuentes puedes conectar?", pt: "Quais fontes você consegue conectar?", fr: "Quelles sources pouvez-vous connecter ?", de: "Welche Quellen können Sie anbinden?" }
+  - q: { en: "Which sources can you connect?", es: "¿Qué fuentes puedes conectar?", pt: "Quais fontes você consegue conectar?", fr: "Quelles sources pouvez-vous connecter ?", de: "Welche Quellen können Sie anbinden?", zh: "你能接入哪些数据源？", ja: "どのようなデータソースに接続できますか？", ar: "ما المصادر التي يمكنك ربطها؟", hi: "आप किन स्रोतों को जोड़ सकते हैं?", id: "Sumber apa saja yang bisa Anda hubungkan?", ru: "Какие источники вы можете подключить?" }
     a:
       en: "Google Sheets, CSV, databases with read access, Google Analytics, Meta Ads and Google Ads. If your source has an API I check it in the diagnostic before quoting the connected package."
       es: "Google Sheets, CSV, bases de datos con acceso de lectura, Google Analytics, Meta Ads y Google Ads. Si tu fuente tiene API la reviso en el diagnóstico antes de cotizar el tablero conectado."
       pt: "Google Sheets, CSV, bancos de dados com acesso de leitura, Google Analytics, Meta Ads e Google Ads. Se a sua fonte tem API, eu verifico no diagnóstico antes de orçar o dashboard conectado."
       fr: "Google Sheets, CSV, bases de données avec accès en lecture, Google Analytics, Meta Ads et Google Ads. Si votre source a une API, je la vérifie lors du diagnostic avant de chiffrer le dashboard connecté."
       de: "Google Sheets, CSV, Datenbanken mit Lesezugriff, Google Analytics, Meta Ads und Google Ads. Hat Ihre Quelle eine API, prüfe ich sie bei der Diagnose, bevor ich das angebundene Dashboard kalkuliere."
-  - q: { en: "Can I start with only the diagnostic?", es: "¿Puedo empezar solo con el diagnóstico?", pt: "Posso começar só com o diagnóstico?", fr: "Puis-je commencer uniquement par le diagnostic ?", de: "Kann ich nur mit der Diagnose beginnen?" }
+      zh: "Google Sheets、CSV、有读取权限的数据库、Google Analytics、Meta Ads 和 Google Ads。如果你的数据源有 API，我会在诊断阶段检查它，再为多源仪表盘套餐报价。"
+      ja: "Googleスプレッドシート、CSV、読み取り権限のあるデータベース、Google Analytics、Meta Ads、Google Adsに接続できます。お使いのデータソースにAPIがある場合は、診断の段階で確認してから、連携ダッシュボードの見積もりを出します。"
+      ar: "يمكنني ربط Google Sheets وCSV وقواعد البيانات بصلاحية قراءة وGoogle Analytics وMeta Ads وGoogle Ads. وإذا كان لمصدرك API فأفحصه في مرحلة التشخيص قبل تسعير باقة اللوحة المتصلة."
+      hi: "Google Sheets, CSV, रीड एक्सेस वाले डेटाबेस, Google Analytics, Meta Ads और Google Ads। अगर आपके स्रोत का API है, तो कनेक्टेड पैकेज का कोटेशन देने से पहले मैं उसे डायग्नोस्टिक में जाँचता हूँ।"
+      id: "Google Sheets, CSV, basis data dengan akses baca, Google Analytics, Meta Ads, dan Google Ads. Jika sumber Anda memiliki API, saya memeriksanya pada tahap diagnostik sebelum memberi penawaran untuk paket dasbor terhubung."
+      ru: "Google Sheets, CSV, базы данных с доступом на чтение, Google Analytics, Meta Ads и Google Ads. Если у вашего источника есть API, я проверяю его на этапе диагностики, прежде чем назвать цену подключённого дашборда."
+  - q: { en: "Can I start with only the diagnostic?", es: "¿Puedo empezar solo con el diagnóstico?", pt: "Posso começar só com o diagnóstico?", fr: "Puis-je commencer uniquement par le diagnostic ?", de: "Kann ich nur mit der Diagnose beginnen?", zh: "可以只从诊断开始吗？", ja: "診断だけを先に依頼できますか？", ar: "هل يمكنني البدء بالتشخيص فقط؟", hi: "क्या मैं सिर्फ़ डायग्नोस्टिक से शुरू कर सकता हूँ?", id: "Bisakah saya mulai dari diagnostik saja?", ru: "Можно ли начать только с диагностики?" }
     a:
       en: "Yes. It is a standalone deliverable and you keep the KPI definitions even if you build the dashboard elsewhere."
       es: "Sí. Es un entregable independiente y te quedas con las definiciones de los KPIs aunque construyas el tablero en otro lado."
       pt: "Sim. É uma entrega independente e você fica com as definições dos KPIs mesmo que construa o dashboard em outro lugar."
       fr: "Oui. C’est un livrable autonome et vous conservez les définitions des KPI même si vous construisez le dashboard ailleurs."
       de: "Ja. Es ist eine eigenständige Leistung, und Sie behalten die KPI-Definitionen, auch wenn Sie das Dashboard anderswo aufbauen."
-  - q: { en: "Who owns the dashboard?", es: "¿De quién es el tablero?", pt: "De quem é o dashboard?", fr: "À qui appartient le dashboard ?", de: "Wem gehört das Dashboard?" }
+      zh: "可以。它是一项独立的交付成果，即使你在别处搭建仪表盘，KPI 定义也归你所有。"
+      ja: "はい。診断は単独の納品物です。ダッシュボードを別のところで構築する場合でも、KPIの定義はそのままお使いいただけます。"
+      ar: "نعم. فهو مُخرَج مستقل، وتحتفظ بتعريفات مؤشرات KPI حتى لو بنيت لوحة المعلومات في مكان آخر."
+      hi: "हाँ। यह अपने आप में पूरा काम है, और डैशबोर्ड कहीं और बनवाएँ तब भी KPI की परिभाषाएँ आपके पास रहती हैं।"
+      id: "Bisa. Diagnostik adalah hasil kerja yang berdiri sendiri, dan definisi KPI-nya tetap milik Anda meskipun dasbornya Anda bangun di tempat lain."
+      ru: "Да. Это самостоятельный результат, и определения KPI остаются у вас, даже если дашборд вы закажете в другом месте."
+  - q: { en: "Who owns the dashboard?", es: "¿De quién es el tablero?", pt: "De quem é o dashboard?", fr: "À qui appartient le dashboard ?", de: "Wem gehört das Dashboard?", zh: "仪表盘归谁所有？", ja: "ダッシュボードは誰のものになりますか？", ar: "من يملك لوحة المعلومات؟", hi: "डैशबोर्ड का मालिक कौन है?", id: "Siapa pemilik dasbornya?", ru: "Кому принадлежит дашборд?" }
     a:
       en: "You do. It lives in your Google account or your repository, not in mine."
       es: "Tuyo. Vive en tu cuenta de Google o en tu repositorio, no en el mío."
       pt: "Seu. Ele fica na sua conta do Google ou no seu repositório, não no meu."
       fr: "À vous. Il se trouve dans votre compte Google ou dans votre dépôt, pas dans le mien."
       de: "Ihnen. Es liegt in Ihrem Google-Konto oder in Ihrem Repository, nicht in meinem."
+      zh: "归你。它放在你的 Google 账号或你的代码仓库里，而不是我的。"
+      ja: "お客様のものです。私のアカウントではなく、お客様のGoogleアカウントまたはリポジトリに置かれます。"
+      ar: "أنت. فهي موجودة في حسابك على Google أو في مستودعك، لا في حسابي أو مستودعي."
+      hi: "आप। यह आपके Google अकाउंट या आपकी रिपॉज़िटरी में रहता है, मेरे पास नहीं।"
+      id: "Anda. Dasbor itu berada di akun Google atau repositori Anda, bukan di tempat saya."
+      ru: "Вам. Он находится в вашем аккаунте Google или вашем репозитории, а не в моём."

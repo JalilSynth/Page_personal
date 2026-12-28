@@ -20,9 +20,11 @@ export interface OgCard {
   footer: string;
   /** Texto alternativo (og:image:alt / twitter:image:alt). */
   alt: string;
+  /** Idioma del texto: decide las fuentes (og-assets.ts). */
+  lang: Lang;
 }
 
-/** Páginas con tarjeta propia en los 5 idiomas. El inicio usa la clave del idioma (`en`, `es`…). */
+/** Páginas con tarjeta propia en todos los idiomas. El inicio usa la clave del idioma (`en`, `es`…). */
 export const OG_PAGES = ['about', 'quantum-ai', 'activities', 'projects', 'services', 'contact', 'samples'] as const;
 export type OgPage = (typeof OG_PAGES)[number];
 
@@ -54,8 +56,8 @@ export function ogKey(lang: Lang, pathname: string): string {
   return lang;
 }
 
-/** Primera frase de un texto (hasta «:», «.» o «;»), para que la tarjeta no cargue párrafos. */
-export const firstClause = (s: string): string => s.split(/[:.;]\s/)[0]!.replace(/[:.;]$/, '').trim();
+/** Primera frase de un texto (hasta «:», «.» o «;», o sus equivalentes en cada escritura), para que la tarjeta no cargue párrafos. */
+export const firstClause = (s: string): string => s.split(/[:.;؛]\s|[：。；।]/)[0]!.replace(/[:.;؛]$/, '').trim();
 
 /**
  * Todas las tarjetas, por clave. `featured`: títulos de los proyectos destacados en cada idioma,
@@ -66,22 +68,22 @@ export function ogCards(featured: Record<Lang, string[]>): Record<string, OgCard
   for (const lang of LANGS) {
     const t = ui[lang];
     const url = (p: string) => domain(href(lang, p));
-    cards[lang] = { eyebrow: 'mrjalil', title: NAME_LINES, subtitle: t['home.subtitle'], footer: 'mrjalil.com', alt: `${NAME} · ${t['home.subtitle']}` };
-    cards[`${lang}/about`] = { eyebrow: t['nav.about'], title: NAME_LINES, subtitle: t['about.roles'], footer: url('/about'), alt: `${t['nav.about']} · ${NAME} · ${t['about.roles']}` };
-    cards[`${lang}/quantum-ai`] = { eyebrow: NAME, title: t['quantum.title'], subtitle: t['quantum.lead'], footer: url('/quantum-ai'), alt: `${t['quantum.title']} · ${NAME}: ${t['quantum.lead']}` };
-    cards[`${lang}/activities`] = { eyebrow: NAME, title: t['activities.title'], subtitle: t['activities.lead'], footer: url('/activities'), alt: `${t['activities.title']} · ${NAME}: ${t['activities.lead']}` };
+    cards[lang] = { lang, eyebrow: 'mrjalil', title: NAME_LINES, subtitle: t['home.subtitle'], footer: 'mrjalil.com', alt: `${NAME} · ${t['home.subtitle']}` };
+    cards[`${lang}/about`] = { lang, eyebrow: t['nav.about'], title: NAME_LINES, subtitle: t['about.roles'], footer: url('/about'), alt: `${t['nav.about']} · ${NAME} · ${t['about.roles']}` };
+    cards[`${lang}/quantum-ai`] = { lang, eyebrow: NAME, title: t['quantum.title'], subtitle: t['quantum.lead'], footer: url('/quantum-ai'), alt: `${t['quantum.title']} · ${NAME}: ${t['quantum.lead']}` };
+    cards[`${lang}/activities`] = { lang, eyebrow: NAME, title: t['activities.title'], subtitle: t['activities.lead'], footer: url('/activities'), alt: `${t['activities.title']} · ${NAME}: ${t['activities.lead']}` };
     const list = featured[lang].join(' · ');
-    cards[`${lang}/projects`] = { eyebrow: NAME, title: t['nav.projects'], subtitle: list, footer: url('/projects'), alt: `${t['nav.projects']} · ${NAME}: ${list}` };
+    cards[`${lang}/projects`] = { lang, eyebrow: NAME, title: t['nav.projects'], subtitle: list, footer: url('/projects'), alt: `${t['nav.projects']} · ${NAME}: ${list}` };
     const divs = `${t['services.div.data-ai']} · ${t['services.div.web']}`;
-    cards[`${lang}/services`] = { eyebrow: NAME, title: t['nav.services'], subtitle: divs, footer: url('/services'), alt: `${t['nav.services']} · ${NAME}: ${divs}` };
-    cards[`${lang}/contact`] = { eyebrow: NAME, title: t['nav.contact'], subtitle: t['contact.lead'], footer: url('/contact'), alt: `${t['nav.contact']} · ${NAME}: ${t['contact.lead']}` };
+    cards[`${lang}/services`] = { lang, eyebrow: NAME, title: t['nav.services'], subtitle: divs, footer: url('/services'), alt: `${t['nav.services']} · ${NAME}: ${divs}` };
+    cards[`${lang}/contact`] = { lang, eyebrow: NAME, title: t['nav.contact'], subtitle: t['contact.lead'], footer: url('/contact'), alt: `${t['nav.contact']} · ${NAME}: ${t['contact.lead']}` };
     const S = samplesIndexT(lang);
     const lead = firstClause(S.lead);
-    cards[`${lang}/samples`] = { eyebrow: S.eyebrow, title: S.title, subtitle: lead, footer: domain(samplesPath(lang)), alt: `${S.title} · ${NAME}: ${lead}` };
+    cards[`${lang}/samples`] = { lang, eyebrow: S.eyebrow, title: S.title, subtitle: lead, footer: domain(samplesPath(lang)), alt: `${S.title} · ${NAME}: ${lead}` };
   }
   const by = sampleBarT('es').by;
   for (const s of samples) {
-    cards[ogSampleKey(s.slug)] = { eyebrow: by, title: s.name, subtitle: s.sector.es, footer: domain(s.url), alt: `${s.name} · ${s.sector.es} · ${by}` };
+    cards[ogSampleKey(s.slug)] = { lang: 'es', eyebrow: by, title: s.name, subtitle: s.sector.es, footer: domain(s.url), alt: `${s.name} · ${s.sector.es} · ${by}` };
   }
   return cards;
 }

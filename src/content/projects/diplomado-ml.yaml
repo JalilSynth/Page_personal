@@ -7,24 +7,48 @@ title:
   pt: "Diplomado en Machine Learning · UAEMex"
   fr: "Diplomado en Machine Learning · UAEMex"
   de: "Diplomado en Machine Learning · UAEMex"
+  zh: "Diplomado en Machine Learning（机器学习文凭课程）· UAEMex"
+  ja: "Diplomado en Machine Learning · UAEMex"
+  ar: "دبلوم تعلّم الآلة · UAEMex"
+  hi: "मशीन लर्निंग डिप्लोमा (Diplomado en Machine Learning) · UAEMex"
+  id: "Diplomado en Machine Learning · UAEMex"
+  ru: "Программа «Diplomado en Machine Learning» · UAEMex"
 tagline:
   en: Coursework and labs from the Machine Learning diploma at UAEMex (completed 2026).
   es: Trabajos y prácticas del Diplomado en Machine Learning de la UAEMex (concluido en 2026).
   pt: "Trabalhos e práticas do Diplomado en Machine Learning da UAEMex (concluído em 2026)."
   fr: "Travaux et exercices pratiques du Diplomado en Machine Learning de l’UAEMex (terminé en 2026)."
   de: "Arbeiten und Übungen aus dem Diplomado en Machine Learning der UAEMex (2026 abgeschlossen)."
+  zh: "UAEMex 机器学习文凭课程的作业与实验（2026 年完成）。"
+  ja: "UAEMexの「Diplomado en Machine Learning」（機械学習の専門講座、2026年修了）の課題と実習。"
+  ar: "أعمال وتطبيقات عملية من دبلوم تعلّم الآلة (Diplomado en Machine Learning) في UAEMex (أُنجز عام 2026)."
+  hi: "UAEMex के मशीन लर्निंग डिप्लोमा का कोर्सवर्क और लैब (2026 में पूरा)।"
+  id: "Tugas dan praktikum dari Diplomado en Machine Learning di UAEMex (selesai 2026)."
+  ru: "Учебные и лабораторные работы программы по машинному обучению «Diplomado en Machine Learning» в UAEMex (окончена в 2026 году)."
 problem:
   en: A structured record of the methods covered, from classical models to neural networks.
   es: Un registro ordenado de los métodos vistos, de modelos clásicos a redes neuronales.
   pt: "Um registro organizado dos métodos estudados, de modelos clássicos a redes neurais."
   fr: "Un relevé ordonné des méthodes étudiées, des modèles classiques aux réseaux de neurones."
   de: "Eine geordnete Übersicht der behandelten Methoden, von klassischen Modellen bis zu neuronalen Netzen."
+  zh: "系统记录所学方法，从经典模型到神经网络。"
+  ja: "古典的なモデルからニューラルネットワークまで、学んだ手法を整理した記録です。"
+  ar: "سجل منظم للطرق التي شملها الدبلوم، من النماذج الكلاسيكية إلى الشبكات العصبية."
+  hi: "पढ़ी गई विधियों का व्यवस्थित रिकॉर्ड, क्लासिकल मॉडल से न्यूरल नेटवर्क तक।"
+  id: "Catatan terstruktur tentang metode yang dipelajari, dari model klasik hingga jaringan saraf."
+  ru: "Упорядоченное собрание изученных методов, от классических моделей до нейросетей."
 approach:
   en: One notebook or script per lab, versioned on GitHub.
   es: Un notebook o script por práctica, versionado en GitHub.
   pt: "Um notebook ou script por prática, versionado no GitHub."
   fr: "Un notebook ou un script par exercice, versionné sur GitHub."
   de: "Pro Übung ein Notebook oder Skript, versioniert auf GitHub."
+  zh: "每个实验对应一个 notebook 或脚本，在 GitHub 上进行版本管理。"
+  ja: "実習ごとにノートブックまたはスクリプトを1つ作成し、GitHubでバージョン管理しています。"
+  ar: "دفتر (notebook) أو نص برمجي لكل تطبيق عملي، بإصدارات محفوظة على GitHub."
+  hi: "हर लैब के लिए एक नोटबुक या स्क्रिप्ट, GitHub पर वर्शन के साथ।"
+  id: "Satu notebook atau skrip per praktikum, dengan versi yang dikelola di GitHub."
+  ru: "Один ноутбук (notebook) или скрипт на каждую лабораторную, с версиями на GitHub."
 stack: [Python, pandas, scikit-learn]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/diplomado-machine-learning-uaemex' }

@@ -1,0 +1,70 @@
+/*
+ * Escrituras no latinas y lectura de derecha a izquierda (2026-12-27).
+ * Solo reglas atadas al idioma o a dir="rtl": en inglés, español, portugués, francés y alemán no aplica nada.
+ * Saira no trae cirílico, árabe ni devanagari. Cada fuente se descarga solo en las páginas que usan esas letras
+ * (unicode-range). Chino y japonés usan las del sistema: una fuente web completa pesaría varios MB.
+ */
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource/ibm-plex-sans-devanagari/devanagari-400.css';
+@import '@fontsource/ibm-plex-sans-devanagari/devanagari-600.css';
+@import '@fontsource/ibm-plex-sans-devanagari/devanagari-700.css';
+@import '@fontsource/sofia-sans/latin-400.css';
+@import '@fontsource/sofia-sans/latin-600.css';
+@import '@fontsource/sofia-sans/cyrillic-400.css';
+@import '@fontsource/sofia-sans/cyrillic-600.css';
+@import '@fontsource/sofia-sans-condensed/latin-600.css';
+@import '@fontsource/sofia-sans-condensed/latin-700.css';
+@import '@fontsource/sofia-sans-condensed/cyrillic-600.css';
+@import '@fontsource/sofia-sans-condensed/cyrillic-700.css';
+
+/* ---------- letras ---------- */
+html:lang(ar) { --script: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma; }
+html:lang(hi) { --script: 'IBM Plex Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari'; }
+html:lang(zh) { --script: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC'; }
+html:lang(ja) { --script: 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', 'Source Han Sans JP'; }
+html:is(:lang(ar), :lang(hi), :lang(zh), :lang(ja)) {
+  --font-display: 'Saira Condensed', 'Arial Narrow', var(--script), system-ui, sans-serif;
+  --font-sans: 'Saira', var(--script), system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Consolas', var(--script), monospace;
+  --text-hud: 0.8125rem;
+}
+/* En árabe y devanagari la fuente va primero también en las etiquetas: solo cubre sus letras, el latín sigue en mono. */
+html:is(:lang(ar), :lang(hi)) { --font-mono: var(--script), ui-monospace, 'Cascadia Mono', 'Consolas', monospace; }
+html:lang(ru) {
+  --font-display: 'Sofia Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Sofia Sans', system-ui, sans-serif;
+}
+/* Demos con identidad propia (demo-kpi.css, demo-forecast.css). */
+html:is(:lang(ar), :lang(hi), :lang(zh), :lang(ja)) .demo--kpi { --font: 'Bricolage Grotesque', var(--script), system-ui, sans-serif; }
+html:is(:lang(ar), :lang(hi), :lang(zh), :lang(ja)) .demo--forecast { --font: 'Schibsted Grotesk', var(--script), system-ui, sans-serif; }
+html:lang(ru) .demo { --font: 'Sofia Sans', system-ui, sans-serif; }
+
+/* El árabe se escribe ligado y el devanagari lleva la línea superior continua: el espaciado entre letras los rompe. */
+html:is(:lang(ar), :lang(hi)) body, html:is(:lang(ar), :lang(hi)) body * { letter-spacing: 0 !important; }
+html:is(:lang(zh), :lang(ja)) .demo * { letter-spacing: 0 !important; }
+/* Trazos por arriba y por abajo de la línea: más aire entre renglones en los títulos. */
+html:is(:lang(ar), :lang(hi)) :is(h1, h2, h3) { line-height: 1.35 !important; }
+html:is(:lang(zh), :lang(ja)) :is(h1, h2, h3) { line-height: 1.25 !important; }
+html:lang(ja) { line-break: strict; }
+html:lang(ja) :is(h1, h2, h3, a, button, summary, .subtitle) { word-break: auto-phrase; }
+
+/* ---------- de derecha a izquierda ---------- */
+/* El destello de los botones espera del lado donde empieza el texto: del otro, ensancharía la página. */
+html[dir='rtl'] { --sweep: -1; }
+/* Flechas de «ir a» y «volver»: apuntan al sentido de lectura. */
+html[dir='rtl'] :is(.arrow, .qlink__all > span, .repo > span) { display: inline-block; transform: scaleX(-1); }
+/* Gráficas, escenas, deslizadores y mandos: no se voltean (el tiempo corre de izquierda a derecha en los ejes). */
+html[dir='rtl'] :is(svg, input[type='range'], .ctl__pad, .ctl__row) { direction: ltr; }
+html[dir='rtl'] svg text { unicode-bidi: plaintext; }
+/* Barras de comparación: crecen desde el borde donde empieza el texto. */
+html[dir='rtl'] :is(.track, .ev__bars, svg.bar, svg.hbar, svg.rule) { transform: scaleX(-1); }
+html[dir='rtl'] svg.bar { margin-inline: 0.6rem 0; }
+/* Cifras sueltas («35 / 36», «+12.3 %», «10–15»): en su orden, sin que el árabe de al lado las voltee. */
+html[dir='rtl'] :is(.qcard__num, .qf__num, .ev-mini__num, .ev__num, .big .num, .val, .hero__hud b, [data-r]) { direction: ltr; unicode-bidi: isolate; }
+html[dir='rtl'] :is(.qcard__num, .qf__num, .ev__num, .big .num) { text-align: right; }
+/* Hero: la escena no se voltea (el Sol va a la derecha), así que la placa se queda a la izquierda. El texto sí corre al revés. */
+html[dir='rtl'] :is(.hero__inner, .hero__side, .hero__base, .hero__tools) { direction: ltr; }
+html[dir='rtl'] :is(.hero__plate, .ev-mini, .hero__hud, .hero__tools > *) { direction: rtl; }
+/* Recorrido 3D: el lienzo y sus mandos quedan igual; los textos, de derecha a izquierda. */

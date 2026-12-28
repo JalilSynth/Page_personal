@@ -6,12 +6,24 @@ question:
   pt: Se quatro conjuntos de dados dão a mesma reta, eles contam a mesma história?
   fr: Si quatre jeux de données donnent la même droite, racontent-ils la même histoire ?
   de: Wenn vier Datensätze dieselbe Gerade ergeben, erzählen sie dann dieselbe Geschichte?
+  zh: "四个数据集得出同一条直线，它们讲的是同一个故事吗？"
+  ja: "4つのデータセットから同じ直線が得られたら、どれも同じことを語っているのでしょうか？"
+  ar: "إذا أعطت أربع مجموعات بيانات الخط نفسه، فهل تروي القصة نفسها؟"
+  hi: "अगर चार डेटासेट एक ही रेखा दें, तो क्या वे एक ही कहानी कहते हैं?"
+  id: "Jika empat dataset menghasilkan garis yang sama, apakah ceritanya juga sama?"
+  ru: "Если четыре набора данных дают одну и ту же прямую, рассказывают ли они одну и ту же историю?"
 summary:
   en: Linear regression draws the straight line that stays as close as possible to your points. Here you find out when that line can be trusted.
   es: La regresión lineal traza la recta que queda lo más cerca posible de tus puntos. Aquí descubres cuándo se puede confiar en ella.
   pt: A regressão linear traça a reta que fica o mais perto possível dos seus pontos. Aqui você descobre quando dá para confiar nela.
   fr: La régression linéaire trace la droite qui passe au plus près de vos points. Ici, vous découvrez quand on peut s’y fier.
   de: Die lineare Regression zieht die Gerade, die den Punkten so nahe wie möglich kommt. Hier finden Sie heraus, wann man ihr trauen kann.
+  zh: "线性回归画出一条尽可能贴近各个数据点的直线。在这里，你会弄清这条直线什么时候可信。"
+  ja: "線形回帰は、データの点にできるだけ近い直線を引きます。ここでは、その直線をいつ信頼できるのかを調べます。"
+  ar: "يرسم الانحدار الخطي الخط المستقيم الذي يبقى أقرب ما يمكن إلى نقاطك. وهنا تكتشف متى يمكن الوثوق بهذا الخط."
+  hi: "लीनियर रिग्रेशन वह सीधी रेखा खींचता है जो आपके बिंदुओं के सबसे पास रहे। यहाँ आप जानेंगे कि उस रेखा पर कब भरोसा किया जा सकता है।"
+  id: "Regresi linear menarik garis lurus yang sedekat mungkin dengan titik-titik Anda. Di sini Anda mencari tahu kapan garis itu bisa dipercaya."
+  ru: "Линейная регрессия проводит прямую, которая проходит как можно ближе к вашим точкам. Здесь вы узнаете, когда этой прямой можно доверять."
 ready: true
 name: Four datasets, one line
 minutes: 10–15
@@ -21,3 +33,9 @@ task:
   pt: Você mesmo escreve o ajuste da reta e depois procura o ponto que a inclina.
   fr: Vous écrivez vous-même l’ajustement de la droite, puis vous cherchez le point qui la fait pencher.
   de: Sie schreiben die Anpassung der Geraden selbst und suchen dann den Punkt, der sie kippt.
+  zh: "自己写出直线拟合，然后找出让它倾斜的那个点。"
+  ja: "直線の当てはめを自分で書き、次に、その直線を傾けている点を探します。"
+  ar: "تكتب بنفسك شيفرة ملاءمة الخط، ثم تبحث عن النقطة التي تُميله."
+  hi: "आप रेखा फ़िट करने का कोड खुद लिखते हैं, फिर वह बिंदु ढूँढते हैं जो उसे झुका देता है।"
+  id: "Anda menulis sendiri kode pencocokan garisnya, lalu mencari titik yang mengubah kemiringannya."
+  ru: "Вы сами пишете подбор прямой, а затем ищете точку, которая её наклоняет."

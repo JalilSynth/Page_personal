@@ -8,12 +8,13 @@ import { tx, txs } from '../lib/services-schema';
 import type { CollectionEntry } from 'astro:content';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { intlLocale } from '../i18n/bundle';
 
 interface Props { ev: NonNullable<CollectionEntry<'projects'>['data']['evidence']>; lang: Lang }
 const { ev, lang } = Astro.props;
 const t = useT(lang);
 const max = Math.max(...ev.bars.map((b) => b.value));
-const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const fmt = new Intl.NumberFormat(intlLocale(lang), { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const dec = (v: number) => (lang === 'en' || lang === 'es' ? v.toFixed(3) : fmt.format(v));
 ---
 <figure class="ev">

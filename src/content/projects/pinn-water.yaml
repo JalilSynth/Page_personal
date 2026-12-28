@@ -8,24 +8,48 @@ title:
   pt: "Captação de água atmosférica com PINNs"
   fr: "Captage de l’eau atmosphérique avec des PINN"
   de: "Atmosphärische Wassergewinnung mit PINNs"
+  zh: "用 PINN 研究大气集水"
+  ja: "PINNによる大気水捕集"
+  ar: "حصاد المياه من الغلاف الجوي باستخدام PINN"
+  hi: "PINN से वायुमंडल से पानी जुटाना"
+  id: "Pemanenan air dari atmosfer dengan PINN"
+  ru: "Сбор воды из атмосферы с помощью PINN"
 tagline:
   en: Physics-informed neural networks for capturing water from the air. UAEMex research seedbed grant, 2026.
   es: Redes neuronales informadas por física para captar agua del aire. Beca Semillero de Investigación UAEMex, 2026.
   pt: "Redes neurais informadas pela física para captar água do ar. Bolsa Semillero de Investigación da UAEMex, 2026."
   fr: "Réseaux de neurones informés par la physique pour capter l’eau de l’air. Bourse Semillero de Investigación de l’UAEMex, 2026."
   de: "Physikinformierte neuronale Netze zur Gewinnung von Wasser aus der Luft. Stipendium Semillero de Investigación der UAEMex, 2026."
+  zh: "用于从空气中收集水分的物理信息神经网络。UAEMex 科研培育资助（Beca Semillero de Investigación），2026。"
+  ja: "空気中から水を集めるための、物理法則に基づくニューラルネットワーク（PINN）。UAEMexの研究助成「Beca Semillero de Investigación」、2026年。"
+  ar: "شبكات عصبية مستنيرة بالفيزياء لالتقاط المياه من الهواء. منحة UAEMex لحاضنة البحث العلمي، 2026."
+  hi: "हवा से पानी जुटाने के लिए फ़िज़िक्स-इन्फ़ॉर्म्ड न्यूरल नेटवर्क। UAEMex की Semillero de Investigación रिसर्च ग्रांट, 2026।"
+  id: "Jaringan saraf berbasis fisika (PINN) untuk menangkap air dari udara. Hibah Semillero de Investigación UAEMex, 2026."
+  ru: "Физически информированные нейросети для получения воды из воздуха. Исследовательский грант UAEMex «Semillero de Investigación», 2026."
 problem:
   en: Modeling how a surface collects water from humid air involves capillarity and transport equations that are expensive to solve and hard to fit to sparse measurements.
   es: Modelar cómo una superficie capta agua del aire húmedo implica capilaridad y ecuaciones de transporte costosas de resolver y difíciles de ajustar a mediciones escasas.
   pt: "Modelar como uma superfície capta água do ar úmido envolve capilaridade e equações de transporte caras de resolver e difíceis de ajustar a medições escassas."
   fr: "Modéliser la façon dont une surface capte l’eau de l’air humide fait intervenir la capillarité et des équations de transport coûteuses à résoudre et difficiles à ajuster à des mesures rares."
   de: "Die Modellierung, wie eine Oberfläche Wasser aus feuchter Luft aufnimmt, umfasst Kapillarität und Transportgleichungen, die aufwendig zu lösen und schwer an spärliche Messungen anzupassen sind."
+  zh: "要对表面如何从潮湿空气中收集水分建模，会涉及毛细作用和输运方程，这些方程求解代价高，又难以用稀疏的测量数据来拟合。"
+  ja: "表面が湿った空気から水を集める仕組みをモデル化するには、毛細管現象と輸送方程式を扱う必要があります。これらは解くのに計算コストがかかり、少ない測定データに当てはめるのも困難です。"
+  ar: "نمذجة التقاط سطح ما للماء من الهواء الرطب تشمل الخاصية الشعرية ومعادلات نقل يكلّف حلها كثيرًا وتصعب ملاءمتها مع قياسات قليلة."
+  hi: "कोई सतह नम हवा से पानी कैसे जुटाती है, इसकी मॉडलिंग में केशिकात्व और ट्रांसपोर्ट के समीकरण आते हैं, जिन्हें हल करना महँगा है और गिने-चुने मापों पर फ़िट करना मुश्किल।"
+  id: "Memodelkan cara suatu permukaan mengumpulkan air dari udara lembap melibatkan kapilaritas dan persamaan transpor yang mahal untuk diselesaikan dan sulit dicocokkan dengan pengukuran yang jarang."
+  ru: "Чтобы смоделировать, как поверхность собирает воду из влажного воздуха, приходится учитывать капиллярность и решать уравнения переноса: это вычислительно дорого, а подогнать их под редкие измерения трудно."
 approach:
   en: A neural network trained on data and on the physical equations at the same time, so the prediction respects the physics. Explained in the video «From capillarity to inference».
   es: Una red neuronal entrenada con datos y con las ecuaciones físicas a la vez, para que la predicción respete la física. Explicado en el video «De la capilaridad a la inferencia».
   pt: "Uma rede neural treinada com dados e com as equações físicas ao mesmo tempo, para que a previsão respeite a física. Explicado no vídeo «Da capilaridade à inferência»."
   fr: "Un réseau de neurones entraîné à la fois sur des données et sur les équations physiques, afin que la prédiction respecte la physique. Expliqué dans la vidéo « De la capillarité à l’inférence »."
   de: "Ein neuronales Netz, das gleichzeitig mit Daten und mit den physikalischen Gleichungen trainiert wird, damit die Vorhersage die Physik respektiert. Erklärt im Video „Von der Kapillarität zur Inferenz“."
+  zh: "同时用数据和物理方程训练的神经网络，使预测符合物理规律。视频“从毛细作用到推断”中有讲解。"
+  ja: "データと物理方程式を同時に使ってニューラルネットワークを学習させ、予測が物理法則に従うようにしています。動画「毛細管現象から推論へ」で解説しています。"
+  ar: "شبكة عصبية تُدرَّب على البيانات وعلى المعادلات الفيزيائية معًا، فيحترم التنبؤ قوانين الفيزياء. والشرح في الفيديو «من الخاصية الشعرية إلى الاستدلال»."
+  hi: "एक न्यूरल नेटवर्क जिसे डेटा और भौतिकी के समीकरणों पर एक साथ ट्रेन किया जाता है, ताकि पूर्वानुमान भौतिकी के नियमों का पालन करे। इसकी व्याख्या “केशिकात्व से इन्फ़रेंस तक” वीडियो में है।"
+  id: "Jaringan saraf yang dilatih dengan data dan persamaan fisika sekaligus, sehingga prediksinya mematuhi hukum fisika. Dijelaskan dalam video “Dari kapilaritas ke inferensi”."
+  ru: "Нейросеть, которая обучается одновременно на данных и на физических уравнениях, чтобы предсказание не нарушало физику. Объясняется в видео «От капиллярности к инференсу»."
 stack: [Python, PINN, Scientific ML]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/captacion-agua-atmosferica-pinn' }

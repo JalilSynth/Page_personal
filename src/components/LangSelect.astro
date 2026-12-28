@@ -1,6 +1,6 @@
 ---
 /**
- * Selector de idioma: los 5 idiomas, cada uno en su propio nombre. Lleva a la misma página en el
+ * Selector de idioma: todos los idiomas, cada uno en su propio nombre. Lleva a la misma página en el
  * otro idioma. <details>/<summary>: funciona sin JS y con teclado (Enter/Espacio abre y cierra).
  * El script agrega Escape (cierra y devuelve el foco), clic fuera y salida del foco.
  * Sin redirección automática por Accept-Language: el visitante elige.
@@ -70,7 +70,7 @@ const code = lang.toUpperCase();
   .chev { transition: transform 160ms ease-out; }
   .langsel[open] .chev { transform: rotate(180deg); }
   ul {
-    position: absolute; right: 0; top: calc(100% + 4px); z-index: 60; min-width: 11rem;
+    position: absolute; inset-inline-end: 0; top: calc(100% + 4px); z-index: 60; min-width: 11rem;
     list-style: none; margin: 0; padding: 4px;
   }
   a { display: flex; align-items: center; min-height: 44px; padding-inline: 0.75rem; text-decoration: none; white-space: nowrap; }
@@ -86,7 +86,7 @@ const code = lang.toUpperCase();
   .langsel--unsc a { color: var(--color-text-2); letter-spacing: 0.04em; }
   .langsel--unsc a:hover { color: var(--color-text); background: color-mix(in oklab, var(--color-primary) 10%, transparent); }
   .langsel--unsc a[aria-current] { color: var(--color-primary); }
-  a[aria-current]::after { content: '✓'; margin-left: auto; padding-left: 1rem; }
+  a[aria-current]::after { content: '✓'; margin-inline-start: auto; padding-inline-start: 1rem; }
 
   /* Barra fija de las demos: colores de la página (--banner-*). */
   .langsel--bar summary { min-height: var(--samplebar-h, 2.25rem); color: var(--banner-link, #fff); font-weight: 600; letter-spacing: 0.06em; padding-inline: 0.5rem; }

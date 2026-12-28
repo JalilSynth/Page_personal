@@ -1,10 +1,11 @@
 /**
  * Textos de «Inmuebles dinámicos»: ficha (/services/inmuebles-dinamicos), tarjeta del índice de servicios
- * y visor de la demo (/demos/inmuebles-dinamicos). Los 5 idiomas viven aquí; el español (México) es el
+ * y visor de la demo (/demos/inmuebles-dinamicos). Los 5 primeros idiomas viven aquí y los demás en src/i18n/features/; el español (México) es el
  * original y los demás siguen su forma (lo revisa src/i18n/inmuebles.test.ts).
  * Nada de clientes, precios ni métricas: la demo usa un plano público (Swiss Dwellings, CC BY 4.0).
  */
 import type { Lang } from './ui';
+import { feature } from './features';
 
 const es = {
   meta: {
@@ -828,7 +829,7 @@ const de: InmueblesCopy = {
   },
 };
 
-export const inmuebles: Record<Lang, InmueblesCopy> = { en, es, pt, fr, de };
+export const inmuebles: Record<Lang, InmueblesCopy> = { en, es, pt, fr, de, ...feature('inmuebles') };
 
 /** Ruta de la ficha y de la demo, sin prefijo de idioma. */
 export const INMUEBLES_SLUG = 'inmuebles-dinamicos';

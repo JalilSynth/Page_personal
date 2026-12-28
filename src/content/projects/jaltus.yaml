@@ -8,24 +8,48 @@ tagline:
   pt: "Canal de GTA 6 no YouTube com um pipeline automatizado de clipes."
   fr: "Chaîne YouTube consacrée à GTA 6, avec un pipeline automatisé de clips."
   de: "YouTube-Kanal zu GTA 6 mit automatisierter Clip-Pipeline."
+  zh: "GTA 6 主题的 YouTube 频道，配有自动化剪辑流程。"
+  ja: "クリップ制作パイプラインを自動化した、GTA 6のYouTubeチャンネル。"
+  ar: "قناة على YouTube عن GTA 6 بخط معالجة آلي للمقاطع."
+  hi: "GTA 6 का YouTube चैनल, क्लिप बनाने की ऑटोमेटेड पाइपलाइन के साथ।"
+  id: "Kanal YouTube tentang GTA 6 dengan pipeline klip otomatis."
+  ru: "YouTube-канал о GTA 6 с автоматизированным пайплайном нарезки клипов."
 problem:
   en: Publishing consistently takes hours of cutting and formatting footage by hand.
   es: Publicar con constancia exige horas de cortar y formatear clips a mano.
   pt: "Publicar com constância exige horas cortando e formatando clipes à mão."
   fr: "Publier régulièrement exige des heures à découper et formater des clips à la main."
   de: "Regelmäßig zu veröffentlichen kostet Stunden, in denen Clips von Hand geschnitten und formatiert werden."
+  zh: "要保持稳定更新，就得花上好几个小时手工剪切素材和调整格式。"
+  ja: "定期的に投稿するには、映像の切り出しと整形に何時間もの手作業が必要です。"
+  ar: "يتطلب النشر المنتظم ساعات من قص اللقطات وتنسيقها يدويًا."
+  hi: "नियमित रूप से प्रकाशित करने में फ़ुटेज को हाथ से काटने और फ़ॉर्मैट करने के कई घंटे लगते हैं।"
+  id: "Publikasi yang konsisten menghabiskan berjam-jam untuk memotong dan memformat rekaman secara manual."
+  ru: "Регулярная публикация требует часов ручной нарезки и форматирования записей."
 approach:
   en: "A Python pipeline turns long gameplay sessions into vertical clips for Shorts, TikTok and Reels: local transcription, key-moment detection and automatic cutting with FFmpeg."
   es: "Un pipeline en Python convierte sesiones largas de gameplay en clips verticales para Shorts, TikTok y Reels: transcripción local, detección de momentos clave y corte automático con FFmpeg."
   pt: "Um pipeline em Python transforma longas sessões de gameplay em clipes verticais para Shorts, TikTok e Reels: transcrição local, detecção de momentos-chave e corte automático com FFmpeg."
   fr: "Un pipeline Python transforme de longues sessions de jeu en clips verticaux pour Shorts, TikTok et Reels : transcription locale, détection des moments clés et découpe automatique avec FFmpeg."
   de: "Eine Python-Pipeline macht aus langen Gameplay-Sessions vertikale Clips für Shorts, TikTok und Reels: lokale Transkription, Erkennung von Schlüsselmomenten und automatischer Schnitt mit FFmpeg."
+  zh: "用 Python 编写的流程把长时间的游戏录像变成用于 Shorts、TikTok 和 Reels 的竖屏片段：本地转写、关键时刻检测，并用 FFmpeg 自动剪切。"
+  ja: "Pythonのパイプラインが、長いゲームプレイ映像をShorts、TikTok、Reels向けの縦型クリップに変換します。ローカルでの文字起こし、見どころの検出、FFmpegによる自動カットを行います。"
+  ar: "يحوّل خط معالجة بلغة Python جلسات اللعب الطويلة إلى مقاطع عمودية لـ Shorts وTikTok وReels: تفريغ نصي محلي، وكشف اللحظات المهمة، وقص تلقائي باستخدام FFmpeg."
+  hi: "एक Python पाइपलाइन लंबे गेमप्ले सेशन को Shorts, TikTok और Reels के लिए वर्टिकल क्लिप में बदलती है: लोकल ट्रांसक्रिप्शन, खास पलों की पहचान और FFmpeg से अपने आप कटिंग।"
+  id: "Pipeline Python mengubah sesi gameplay panjang menjadi klip vertikal untuk Shorts, TikTok, dan Reels: transkripsi lokal, deteksi momen penting, dan pemotongan otomatis dengan FFmpeg."
+  ru: "Пайплайн на Python превращает длинные игровые сессии в вертикальные клипы для Shorts, TikTok и Reels: локальная расшифровка речи, поиск ключевых моментов и автоматическая нарезка через FFmpeg."
 results:
   en: "Whisper on GPU transcribes 16× faster: 77 minutes of footage in about 9. Covered by 68 pytest tests."
   es: "Whisper en GPU transcribe 16 veces más rápido: 77 minutos de video en unos 9. Lo cubren 68 pruebas con pytest."
   pt: "Whisper na GPU transcreve 16 vezes mais rápido: 77 minutos de vídeo em cerca de 9. Coberto por 68 testes com pytest."
   fr: "Whisper sur GPU transcrit 16 fois plus vite : 77 minutes de vidéo en 9 environ. Couvert par 68 tests pytest."
   de: "Whisper auf der GPU transkribiert 16-mal schneller: 77 Minuten Material in etwa 9. Abgedeckt von 68 pytest-Tests."
+  zh: "在 GPU 上运行的 Whisper 转写速度快 16 倍：77 分钟的素材约需 9 分钟。由 68 个 pytest 测试覆盖。"
+  ja: "GPU上のWhisperにより、文字起こしが16倍速くなりました。77分の映像を約9分で処理します。pytestのテストが68件あります。"
+  ar: "يعمل التفريغ النصي بنموذج Whisper على GPU أسرع 16 مرة: 77 دقيقة من اللقطات في نحو 9 دقائق. ويغطيه 68 اختبارًا بأداة pytest."
+  hi: "GPU पर Whisper 16× तेज़ ट्रांसक्राइब करता है: 77 मिनट की फ़ुटेज करीब 9 मिनट में। इस पर pytest के 68 टेस्ट हैं।"
+  id: "Whisper di GPU mentranskripsi 16× lebih cepat: rekaman 77 menit selesai dalam sekitar 9 menit. Dicakup oleh 68 pengujian pytest."
+  ru: "Whisper на GPU расшифровывает в 16 раз быстрее: 77 минут записи примерно за 9. Покрыто 68 тестами на pytest."
 stack: [Python, FFmpeg, Whisper, pytest, YouTube]
 # Enlace al canal pendiente (src/lib/site.ts → links.jaltus).
 links:

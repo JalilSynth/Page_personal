@@ -8,14 +8,14 @@ import { z } from 'astro/zod';
 import type { Lang } from '../i18n/ui';
 
 /**
- * Texto en varios idiomas. en/es son obligatorios; pt/fr/de son opcionales en el esquema para que los
+ * Texto en varios idiomas. en/es son obligatorios; los demás son opcionales en el esquema para que los
  * borradores no tengan que traducirse, pero src/lib/i18n-content.test.ts los exige en todo lo publicado.
  */
 const str = z.string().min(1);
-export const bilingual = z.object({ en: str, es: str, pt: str.optional(), fr: str.optional(), de: str.optional() });
+export const bilingual = z.object({ en: str, es: str, pt: str.optional(), fr: str.optional(), de: str.optional(), zh: str.optional(), ja: str.optional(), ar: str.optional(), hi: str.optional(), id: str.optional(), ru: str.optional() });
 const list = z.array(str).min(1);
-const bilingualList = z.object({ en: list, es: list, pt: list.optional(), fr: list.optional(), de: list.optional() });
-export type Multi<T> = { en: T; es: T; pt?: T | undefined; fr?: T | undefined; de?: T | undefined };
+const bilingualList = z.object({ en: list, es: list, pt: list.optional(), fr: list.optional(), de: list.optional(), zh: list.optional(), ja: list.optional(), ar: list.optional(), hi: list.optional(), id: list.optional(), ru: list.optional() });
+export type Multi<T> = { en: T; es: T } & { [K in Exclude<Lang, 'en' | 'es'>]?: T | undefined };
 
 /** Campo en el idioma pedido; si faltara (solo en borradores), cae al inglés. */
 export const tx = <T>(field: Multi<T>, lang: Lang): T => field[lang] ?? field.en;

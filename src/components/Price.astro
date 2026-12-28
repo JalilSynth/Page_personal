@@ -14,6 +14,8 @@ const quote: Money = { amount: 0, quote: true, monthlyJoin: 'plus' };
 const mxn = mxnIn ?? quote;
 const usd = usdIn ?? quote;
 const t = useT(lang);
+/** En hindi y japonés «desde» va después de la cifra («USD 500 से शुरू», «USD 500 から»). */
+const after = lang === 'hi' || lang === 'ja';
 /** Cotización sin piso: una sola etiqueta, igual en las dos monedas. */
 const bareQuote = (m: Money) => !!m.quote && !isQuoteFrom(m);
 ---
@@ -26,14 +28,16 @@ const bareQuote = (m: Money) => !!m.quote && !isQuoteFrom(m);
   ) : (<>
   <span class="cur" data-cur="mxn">
     {label && <span class="from">{label}</span>}
-    {from && !mxn.quote && <span class="from">{t('services.from')}</span>}
+    {from && !after && !mxn.quote && <span class="from">{t('services.from')}</span>}
     <b class="amt">{formatMoney(mxn, 'mxn', lang)}</b>
+    {from && after && !mxn.quote && <span class="from">{t('services.from')}</span>}
     {!bareQuote(mxn) && <span class="vat">{t('services.vat')}</span>}
   </span>
   <span class="cur" data-cur="usd">
     {label && <span class="from">{label}</span>}
-    {from && !usd.quote && <span class="from">{t('services.from')}</span>}
+    {from && !after && !usd.quote && <span class="from">{t('services.from')}</span>}
     <b class="amt">{formatMoney(usd, 'usd', lang)}</b>
+    {from && after && !usd.quote && <span class="from">{t('services.from')}</span>}
   </span>
   </>)}
 </p>

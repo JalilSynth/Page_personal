@@ -9,30 +9,60 @@ tagline:
   pt: "ML quântico, híbrido e clássico com uma única API, comparados com os mesmos dados, sementes e partições, de simuladores sem ruído ao modelo de ruído de um equipamento da IBM e ao Amazon Braket."
   fr: "ML quantique, hybride et classique derrière une seule API, comparés sur les mêmes données, graines et découpages, des simulateurs sans bruit au modèle de bruit d’une machine IBM et à Amazon Braket."
   de: "Quanten-, hybrides und klassisches ML hinter einer API, verglichen mit denselben Daten, Seeds und Splits, von rauschfreien Simulatoren bis zum Rauschmodell eines IBM-Geräts und Amazon Braket."
+  zh: "用同一套 API 封装量子、混合与经典机器学习，在相同的数据、随机种子和划分上做基准测试，从无噪声模拟器到 IBM 设备噪声模型和 Amazon Braket。"
+  ja: "量子、ハイブリッド、古典の機械学習を1つのAPIにまとめ、同じデータ、シード値、データ分割で比較するベンチマーク。ノイズなしのシミュレーターから、IBMデバイスのノイズモデル、Amazon Braketまでを対象としています。"
+  ar: "نماذج تعلّم آلة كمّية وهجينة وكلاسيكية خلف API واحد، تُقارن على البيانات والبذور والتقسيمات نفسها، من محاكيات بلا ضوضاء إلى نموذج ضوضاء لجهاز من IBM، وإلى Amazon Braket."
+  hi: "क्वांटम, हाइब्रिड और क्लासिकल ML एक ही API में, एक जैसे डेटा, सीड और स्प्लिट पर बेंचमार्क किए गए: बिना नॉइज़ वाले सिम्युलेटर से लेकर IBM डिवाइस के नॉइज़ मॉडल और Amazon Braket तक।"
+  id: "ML kuantum, hibrida, dan klasik di balik satu API, dibandingkan dengan data, seed, dan pembagian data yang sama, dari simulator tanpa derau hingga model derau (noise) perangkat IBM dan Amazon Braket."
+  ru: "Квантовое, гибридное и классическое ML через единый API, сравнение на одних и тех же данных, начальных значениях (seed) и разбиениях: от симуляторов без шума до модели шума устройства IBM и Amazon Braket."
 problem:
   en: "On small problems, what do quantum kernels, variational quantum classifiers (VQC) and quantum reservoirs actually buy you over classical baselines, what do they cost in qubits, depth and shots, and how fast do they break under noise?"
   es: "En problemas pequeños, ¿qué ganan de verdad los kernels cuánticos, los clasificadores cuánticos variacionales (VQC) y los reservorios cuánticos frente a los baselines clásicos, cuánto cuestan en qubits, profundidad y shots, y qué tan rápido se rompen con ruido?"
   pt: "Em problemas pequenos, o que kernels quânticos, classificadores quânticos variacionais (VQC) e reservatórios quânticos ganham de fato sobre os baselines clássicos, quanto custam em qubits, profundidade e shots, e com que rapidez quebram com ruído?"
   fr: "Sur de petits problèmes, qu’apportent vraiment les noyaux quantiques, les classifieurs quantiques variationnels (VQC) et les réservoirs quantiques face aux baselines classiques, que coûtent-ils en qubits, profondeur et shots, et à quelle vitesse cassent-ils sous le bruit ?"
   de: "Was bringen Quantenkernel, variationelle Quantenklassifikatoren (VQC) und Quantenreservoirs bei kleinen Problemen wirklich gegenüber klassischen Baselines, was kosten sie an Qubits, Tiefe und Shots, und wie schnell brechen sie unter Rauschen ein?"
+  zh: "在小规模问题上，量子核、变分量子分类器（VQC）和量子储备池相对于经典基线究竟能带来什么好处，在量子比特数、线路深度和测量次数（shots）上要付出多少代价，又会多快被噪声击垮？"
+  ja: "小規模な問題で、量子カーネル、変分量子分類器（VQC）、量子リザバーは、古典的なベースラインに比べて実際に何をもたらすのでしょうか。量子ビット数、回路の深さ、ショット数のコストはどれくらいで、ノイズがあるとどれほど早く性能が崩れるのでしょうか。"
+  ar: "في المسائل الصغيرة، ما الذي تضيفه فعلًا النوى الكمّية والمصنّفات الكمّية التغايرية (VQC) والخزانات الكمّية (quantum reservoirs) مقارنةً بخطوط الأساس الكلاسيكية؟ وكم تكلّف من الكيوبتات والعمق والقياسات (shots)؟ وبأي سرعة تنهار تحت الضوضاء؟"
+  hi: "छोटी समस्याओं पर क्वांटम कर्नेल, वेरिएशनल क्वांटम क्लासिफ़ायर (VQC) और क्वांटम रिज़र्वॉयर क्लासिकल बेसलाइन के मुकाबले असल में क्या फ़ायदा देते हैं, क्यूबिट, डेप्थ और शॉट में उनकी कीमत क्या है, और नॉइज़ में वे कितनी जल्दी टूटते हैं?"
+  id: "Pada masalah kecil, apa keuntungan nyata kernel kuantum, pengklasifikasi kuantum variasional (VQC), dan reservoir kuantum dibanding baseline klasik, berapa biayanya dalam qubit, kedalaman sirkuit, dan shot, dan seberapa cepat kinerjanya runtuh akibat derau?"
+  ru: "Что на небольших задачах реально дают квантовые ядра, вариационные квантовые классификаторы (VQC) и квантовые резервуары по сравнению с классическими базовыми моделями, сколько кубитов, глубины схемы и измерений (shots) они требуют и как быстро перестают работать под действием шума?"
 approach:
   en: "An installable Python library with a CLI: Dataset, Encoder, Model, Backend and Runner share one API, driven by YAML configs with fixed seeds. Classical models (logistic regression, RBF-SVM, PyTorch MLP), quantum-kernel SVMs (angle, IQP), a hybrid VQC (a PennyLane circuit as a PyTorch layer) and quantum reservoir computing, on make_moons, Iris and real daily electricity demand in Spain (ENTSO-E). The same trained weights run on default.qubit, depolarizing noise, Qiskit Aer with IBM FakeManilaV2 noise and the Braket local simulator. 35 tests, CI and Docker."
   es: "Una librería de Python instalable con CLI: Dataset, Encoder, Model, Backend y Runner comparten una API, con configs YAML y semillas fijas. Modelos clásicos (regresión logística, SVM RBF, MLP en PyTorch), SVM con kernel cuántico (angle e IQP), una VQC híbrida (circuito de PennyLane como capa de PyTorch) y quantum reservoir computing, sobre make_moons, Iris y la demanda eléctrica diaria real de España (ENTSO-E). Los mismos pesos entrenados corren en default.qubit, con ruido despolarizante, en Qiskit Aer con el ruido de FakeManilaV2 de IBM y en el simulador local de Braket. 35 pruebas, CI y Docker."
   pt: "Uma biblioteca Python instalável com CLI: Dataset, Encoder, Model, Backend e Runner compartilham uma API, com configs YAML e sementes fixas. Modelos clássicos (regressão logística, SVM RBF, MLP em PyTorch), SVM com kernel quântico (angle e IQP), uma VQC híbrida (circuito do PennyLane como camada do PyTorch) e quantum reservoir computing, sobre make_moons, Iris e a demanda elétrica diária real da Espanha (ENTSO-E). Os mesmos pesos treinados rodam em default.qubit, com ruído despolarizante, no Qiskit Aer com o ruído do FakeManilaV2 da IBM e no simulador local do Braket. 35 testes, CI e Docker."
   fr: "Une bibliothèque Python installable avec CLI : Dataset, Encoder, Model, Backend et Runner partagent une API, pilotée par des configs YAML à graines fixes. Modèles classiques (régression logistique, SVM RBF, MLP PyTorch), SVM à noyau quantique (angle, IQP), une VQC hybride (circuit PennyLane comme couche PyTorch) et du quantum reservoir computing, sur make_moons, Iris et la demande électrique journalière réelle de l’Espagne (ENTSO-E). Les mêmes poids entraînés tournent sur default.qubit, avec bruit dépolarisant, sur Qiskit Aer avec le bruit de FakeManilaV2 d’IBM et sur le simulateur local de Braket. 35 tests, CI et Docker."
   de: "Eine installierbare Python-Bibliothek mit CLI: Dataset, Encoder, Model, Backend und Runner teilen eine API, gesteuert über YAML-Configs mit festen Seeds. Klassische Modelle (logistische Regression, RBF-SVM, PyTorch-MLP), SVMs mit Quantenkernel (Angle, IQP), ein hybrider VQC (PennyLane-Schaltkreis als PyTorch-Layer) und Quantum Reservoir Computing, auf make_moons, Iris und dem realen täglichen Stromverbrauch Spaniens (ENTSO-E). Dieselben trainierten Gewichte laufen auf default.qubit, mit depolarisierendem Rauschen, auf Qiskit Aer mit dem Rauschen von IBMs FakeManilaV2 und auf dem lokalen Braket-Simulator. 35 Tests, CI und Docker."
+  zh: "一个可安装的 Python 库，带 CLI：Dataset、Encoder、Model、Backend 和 Runner 共用一套 API，由固定随机种子的 YAML 配置驱动。包括经典模型（逻辑回归、RBF-SVM、PyTorch MLP）、量子核 SVM（angle、IQP）、混合 VQC（把 PennyLane 线路作为 PyTorch 层）和量子储备池计算，数据为 make_moons、Iris 以及西班牙的真实日用电需求（ENTSO-E）。同一组训练好的权重分别在 default.qubit、去极化噪声、带 IBM FakeManilaV2 噪声的 Qiskit Aer 以及 Braket 本地模拟器上运行。35 个测试、CI 和 Docker。"
+  ja: "CLI付きの、インストール可能なPythonライブラリです。Dataset、Encoder、Model、Backend、Runnerが1つのAPIを共有し、シード値を固定したYAML設定で動作します。古典モデル（ロジスティック回帰、RBF-SVM、PyTorchのMLP）、量子カーネルSVM（angle、IQP）、ハイブリッドVQC（PennyLaneの回路をPyTorchの層として使用）、量子リザバーコンピューティングを、make_moons、Iris、スペインの実際の日次電力需要（ENTSO-E）で評価します。学習済みの同じ重みを、default.qubit、脱分極ノイズ、IBM FakeManilaV2のノイズを使ったQiskit Aer、Braketのローカルシミュレーターで実行します。35件のテスト、CI、Dockerを備えています。"
+  ar: "مكتبة Python قابلة للتثبيت مع واجهة سطر أوامر: تتشارك Dataset وEncoder وModel وBackend وRunner واجهة API واحدة، تقودها ملفات إعداد YAML ببذور ثابتة. نماذج كلاسيكية (الانحدار اللوجستي وRBF-SVM وPyTorch MLP)، ونماذج SVM بنواة كمّية (angle وIQP)، ونموذج VQC هجين (دارة PennyLane كطبقة في PyTorch)، وحوسبة الخزان الكمّي، على make_moons وIris والطلب اليومي الحقيقي على الكهرباء في إسبانيا (ENTSO-E). وتعمل الأوزان المدرَّبة نفسها على default.qubit، ومع ضوضاء إزالة الاستقطاب، وعلى Qiskit Aer بضوضاء FakeManilaV2 من IBM، وعلى المحاكي المحلي من Braket. ويضم المشروع 35 اختبارًا وCI وDocker."
+  hi: "CLI के साथ इंस्टॉल की जा सकने वाली Python लाइब्रेरी: Dataset, Encoder, Model, Backend और Runner एक ही API साझा करते हैं और तय सीड वाली YAML कॉन्फ़िग से चलते हैं। क्लासिकल मॉडल (लॉजिस्टिक रिग्रेशन, RBF-SVM, PyTorch MLP), क्वांटम कर्नेल वाले SVM (angle, IQP), एक हाइब्रिड VQC (PennyLane सर्किट, PyTorch लेयर के रूप में) और क्वांटम रिज़र्वॉयर कंप्यूटिंग; डेटा make_moons, Iris और स्पेन की असली दैनिक बिजली माँग (ENTSO-E)। ट्रेन किए गए वही वेट default.qubit पर, डीपोलराइज़िंग नॉइज़ के साथ, IBM FakeManilaV2 नॉइज़ वाले Qiskit Aer पर और Braket के लोकल सिम्युलेटर पर चलते हैं। 35 टेस्ट, CI और Docker।"
+  id: "Pustaka Python yang bisa diinstal, lengkap dengan CLI: Dataset, Encoder, Model, Backend, dan Runner berbagi satu API, dikendalikan konfigurasi YAML dengan seed tetap. Model klasik (regresi logistik, RBF-SVM, MLP PyTorch), SVM dengan kernel kuantum (angle, IQP), VQC hibrida (sirkuit PennyLane sebagai lapisan PyTorch), dan quantum reservoir computing, pada make_moons, Iris, dan data nyata permintaan listrik harian di Spanyol (ENTSO-E). Bobot terlatih yang sama dijalankan di default.qubit, dengan derau depolarisasi, di Qiskit Aer dengan derau IBM FakeManilaV2, dan di simulator lokal Braket. 35 pengujian, CI, dan Docker."
+  ru: "Устанавливаемая библиотека Python с CLI: Dataset, Encoder, Model, Backend и Runner используют один API и управляются YAML-конфигурациями с фиксированными seed. Классические модели (логистическая регрессия, RBF-SVM, MLP на PyTorch), SVM с квантовыми ядрами (angle, IQP), гибридный VQC (схема PennyLane как слой PyTorch) и квантовые резервуарные вычисления — на make_moons, Iris и реальном суточном спросе на электроэнергию в Испании (ENTSO-E). Одни и те же обученные веса запускаются на default.qubit, с деполяризующим шумом, в Qiskit Aer с шумом IBM FakeManilaV2 и на локальном симуляторе Braket. 35 тестов, CI и Docker."
 results:
   en: "On make_moons (3 seeds), a 2-qubit, 24-parameter hybrid VQC reaches 0.950 ± 0.017, tying a tuned RBF-SVM (0.950 ± 0.029); the PyTorch MLP gets 0.961 ± 0.025. No quantum model beats the best classical baseline on any dataset. With the IBM FakeManilaV2 noise model the VQC holds 0.950. The IQP kernel seemed to improve with noise (0.889 → 0.944), but a noiseless bandwidth sweep gives the same 0.944 at b = 0.5: it was the bandwidth, not the hardware."
   es: "En make_moons (3 semillas), una VQC híbrida de 2 qubits y 24 parámetros llega a 0.950 ± 0.017 y empata con una SVM RBF ajustada (0.950 ± 0.029); el MLP en PyTorch saca 0.961 ± 0.025. Ningún modelo cuántico supera al mejor baseline clásico en ningún dataset. Con el modelo de ruido FakeManilaV2 de IBM la VQC se mantiene en 0.950. El kernel IQP parecía mejorar con ruido (0.889 → 0.944), pero sin ruido y con bandwidth b = 0.5 da el mismo 0.944: era el bandwidth, no el hardware."
   pt: "No make_moons (3 sementes), uma VQC híbrida de 2 qubits e 24 parâmetros chega a 0,950 ± 0,017 e empata com uma SVM RBF ajustada (0,950 ± 0,029); o MLP em PyTorch tem 0,961 ± 0,025. Nenhum modelo quântico supera o melhor baseline clássico em nenhum dataset. Com o modelo de ruído FakeManilaV2 da IBM a VQC se mantém em 0,950. O kernel IQP parecia melhorar com ruído (0,889 → 0,944), mas sem ruído e com bandwidth b = 0,5 dá os mesmos 0,944: era o bandwidth, não o hardware."
   fr: "Sur make_moons (3 graines), une VQC hybride à 2 qubits et 24 paramètres atteint 0,950 ± 0,017, à égalité avec un SVM RBF réglé (0,950 ± 0,029) ; le MLP PyTorch obtient 0,961 ± 0,025. Aucun modèle quantique ne bat la meilleure baseline classique, sur aucun jeu de données. Avec le modèle de bruit FakeManilaV2 d’IBM, la VQC reste à 0,950. Le noyau IQP semblait s’améliorer avec le bruit (0,889 → 0,944), mais sans bruit avec une bandwidth b = 0,5 il donne le même 0,944 : c’était la bandwidth, pas le matériel."
   de: "Auf make_moons (3 Seeds) erreicht ein hybrider VQC mit 2 Qubits und 24 Parametern 0,950 ± 0,017 und liegt gleichauf mit einer abgestimmten RBF-SVM (0,950 ± 0,029); das PyTorch-MLP kommt auf 0,961 ± 0,025. Kein Quantenmodell schlägt auf irgendeinem Datensatz die beste klassische Baseline. Mit dem Rauschmodell FakeManilaV2 von IBM hält der VQC 0,950. Der IQP-Kernel schien sich mit Rauschen zu verbessern (0,889 → 0,944), doch rauschfrei mit Bandbreite b = 0,5 ergibt er dieselben 0,944: Es lag an der Bandbreite, nicht an der Hardware."
+  zh: "在 make_moons 上（3 个随机种子），一个有 2 个量子比特、24 个参数的混合 VQC 达到 0.950 ± 0.017，与调优后的 RBF-SVM（0.950 ± 0.029）打平；PyTorch MLP 为 0.961 ± 0.025。在任何数据集上，都没有量子模型胜过最好的经典基线。使用 IBM FakeManilaV2 噪声模型时，VQC 保持在 0.950。IQP 核看似随噪声而变好（0.889 → 0.944），但无噪声的带宽扫描在 b = 0.5 时得到同样的 0.944：起作用的是带宽，不是硬件。"
+  ja: "make_moons（シード3種）で、2量子ビット、24パラメーターのハイブリッドVQCは0.950 ± 0.017に達し、調整済みのRBF-SVM（0.950 ± 0.029）と並びました。PyTorchのMLPは0.961 ± 0.025です。どのデータセットでも、最良の古典的ベースラインを上回った量子モデルはありません。IBM FakeManilaV2のノイズモデルでも、VQCは0.950を保ちます。IQPカーネルはノイズで改善するように見えましたが（0.889 → 0.944）、ノイズなしでバンド幅を変えて調べると、b = 0.5で同じ0.944になりました。要因はハードウェアではなく、バンド幅でした。"
+  ar: "على make_moons (3 بذور)، يبلغ نموذج VQC هجين بكيوبتين و24 معاملًا 0.950±0.017، فيتعادل مع RBF-SVM مضبوط (0.950±0.029)؛ ويبلغ PyTorch MLP قيمة 0.961±0.025. لا يتفوق أي نموذج كمّي على أفضل خط أساس كلاسيكي في أي مجموعة بيانات. ومع نموذج الضوضاء FakeManilaV2 من IBM يحافظ VQC على 0.950. وبدا أن نواة IQP تتحسن مع الضوضاء (من 0.889 إلى 0.944)، لكن مسحًا لمعامل عرض النطاق (bandwidth) بلا ضوضاء يعطي القيمة نفسها 0.944 عند b = 0.5: كان السبب عرض النطاق لا العتاد."
+  hi: "make_moons (3 सीड) पर 2 क्यूबिट और 24 पैरामीटर वाला हाइब्रिड VQC 0.950 ± 0.017 तक पहुँचता है और ट्यून किए गए RBF-SVM (0.950 ± 0.029) के बराबर रहता है; PyTorch MLP को 0.961 ± 0.025 मिलता है। कोई भी क्वांटम मॉडल किसी भी डेटासेट पर सबसे अच्छी क्लासिकल बेसलाइन से बेहतर नहीं है। IBM FakeManilaV2 नॉइज़ मॉडल के साथ VQC 0.950 पर बना रहता है। IQP कर्नेल नॉइज़ के साथ सुधरता लगा (0.889 → 0.944), लेकिन बिना नॉइज़ के बैंडविड्थ स्वीप में b = 0.5 पर वही 0.944 मिलता है: वजह बैंडविड्थ थी, हार्डवेयर नहीं।"
+  id: "Pada make_moons (3 seed), VQC hibrida dengan 2 qubit dan 24 parameter mencapai 0,950 ± 0,017, seri dengan RBF-SVM yang sudah disetel (0,950 ± 0,029); MLP PyTorch memperoleh 0,961 ± 0,025. Tidak ada model kuantum yang mengungguli baseline klasik terbaik di dataset mana pun. Dengan model derau IBM FakeManilaV2, VQC bertahan di 0,950. Kernel IQP tampak membaik dengan derau (0,889 → 0,944), tetapi pengujian berbagai nilai bandwidth tanpa derau memberi 0,944 yang sama pada b = 0,5: penyebabnya bandwidth, bukan perangkat kerasnya."
+  ru: "На make_moons (3 разных seed) гибридный VQC с 2 кубитами и 24 параметрами достигает 0,950 ± 0,017 — столько же, сколько настроенная RBF-SVM (0,950 ± 0,029); MLP на PyTorch получает 0,961 ± 0,025. Ни одна квантовая модель не превосходит лучшую классическую базовую модель ни на одном наборе данных. С моделью шума IBM FakeManilaV2 VQC удерживает 0,950. Казалось, что ядро IQP улучшается от шума (0,889 → 0,944), но перебор ширины ядра (bandwidth) без шума даёт те же 0,944 при b = 0,5: дело было в ширине ядра, а не в оборудовании."
 state:
   en: "Published with green CI. A manual GitHub Actions workflow to run inference on real IBM Quantum hardware (free Open plan) is ready; there are no hardware results yet. Paid targets (Braket SV1) stay blocked."
   es: "Publicado con CI en verde. Ya está listo un flujo manual en GitHub Actions para correr la inferencia en hardware real de IBM Quantum (plan gratuito Open); aún no hay resultados en hardware. Los destinos de pago (Braket SV1) siguen bloqueados."
   pt: "Publicado com CI verde. Já está pronto um fluxo manual no GitHub Actions para rodar a inferência em hardware real da IBM Quantum (plano gratuito Open); ainda não há resultados em hardware. Os destinos pagos (Braket SV1) seguem bloqueados."
   fr: "Publié avec une CI au vert. Un workflow manuel GitHub Actions pour lancer l’inférence sur du vrai matériel IBM Quantum (plan gratuit Open) est prêt ; pas encore de résultats sur matériel. Les cibles payantes (Braket SV1) restent bloquées."
   de: "Veröffentlicht mit grüner CI. Ein manueller GitHub-Actions-Workflow für Inferenz auf echter IBM-Quantum-Hardware (kostenloser Open-Plan) ist bereit; Hardware-Ergebnisse gibt es noch nicht. Kostenpflichtige Ziele (Braket SV1) bleiben gesperrt."
+  zh: "已发布，CI 全部通过。用于在真实 IBM Quantum 硬件（免费 Open 计划）上运行推理的手动 GitHub Actions 工作流已经就绪；目前还没有硬件结果。付费后端（Braket SV1）仍处于禁用状态。"
+  ja: "公開済みで、CIはすべて通っています。IBM Quantumの実機（無料のOpenプラン）で推論を実行するための、手動起動のGitHub Actionsワークフローを用意していますが、実機での結果はまだありません。有料の実行先（Braket SV1）は引き続きブロックしています。"
+  ar: "منشور مع نجاح CI. ومسار العمل اليدوي في GitHub Actions لتشغيل الاستدلال على عتاد IBM Quantum الحقيقي (الخطة المجانية Open) جاهز؛ ولا توجد نتائج على العتاد بعد. وتبقى الوجهات المدفوعة (Braket SV1) محظورة."
+  hi: "प्रकाशित, CI पास। असली IBM Quantum हार्डवेयर (मुफ़्त Open प्लान) पर इन्फ़रेंस चलाने का मैनुअल GitHub Actions वर्कफ़्लो तैयार है; हार्डवेयर के नतीजे अभी नहीं हैं। पैसे वाले टारगेट (Braket SV1) ब्लॉक ही रखे गए हैं।"
+  id: "Sudah dirilis dengan CI hijau. Workflow manual GitHub Actions untuk menjalankan inferensi di perangkat keras IBM Quantum sungguhan (paket gratis Open) sudah siap; belum ada hasil dari perangkat keras. Target berbayar (Braket SV1) tetap diblokir."
+  ru: "Опубликовано, CI проходит. Готов ручной процесс GitHub Actions для запуска инференса на реальном оборудовании IBM Quantum (бесплатный план Open); результатов на оборудовании пока нет. Платные цели (Braket SV1) остаются заблокированными."
 stack: [Python, PennyLane, PyTorch, Qiskit Aer, Amazon Braket, Docker, GitHub Actions]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/qml-bench' }
@@ -44,18 +74,30 @@ evidence:
     pt: Acurácia de teste no make_moons
     fr: Exactitude de test sur make_moons
     de: Testgenauigkeit auf make_moons
+    zh: "make_moons 测试准确率"
+    ja: "make_moonsでのテスト正解率"
+    ar: "دقة الاختبار (accuracy) على make_moons"
+    hi: "make_moons पर टेस्ट एक्यूरेसी"
+    id: "Akurasi uji pada make_moons"
+    ru: "Доля верных ответов на тесте (make_moons)"
   bars:
-    - { label: { en: Logistic regression, es: Regresión logística, pt: Regressão logística, fr: Régression logistique, de: Logistische Regression }, value: 0.872 }
-    - { label: { en: "Quantum kernel SVM, IQP", es: "SVM con kernel cuántico IQP", pt: "SVM com kernel quântico IQP", fr: "SVM à noyau quantique IQP", de: "SVM mit Quantenkernel IQP" }, value: 0.889 }
-    - { label: { en: RBF-SVM (tuned), es: SVM RBF (ajustada), pt: SVM RBF (ajustada), fr: SVM RBF (réglé), de: RBF-SVM (abgestimmt) }, value: 0.950 }
-    - { label: { en: "MLP (PyTorch), best", es: "MLP (PyTorch), el mejor", pt: "MLP (PyTorch), o melhor", fr: "MLP (PyTorch), le meilleur", de: "MLP (PyTorch), das beste" }, value: 0.961, base: true }
-    - { label: { en: "Hybrid VQC, 2 qubits", es: "VQC híbrida, 2 qubits", pt: "VQC híbrida, 2 qubits", fr: "VQC hybride, 2 qubits", de: "Hybrider VQC, 2 Qubits" }, value: 0.950, ours: true }
+    - { label: { en: Logistic regression, es: Regresión logística, pt: Regressão logística, fr: Régression logistique, de: Logistische Regression, zh: "逻辑回归", ja: "ロジスティック回帰", ar: "انحدار لوجستي", hi: "लॉजिस्टिक रिग्रेशन", id: "Regresi logistik", ru: "Логистическая регрессия" }, value: 0.872 }
+    - { label: { en: "Quantum kernel SVM, IQP", es: "SVM con kernel cuántico IQP", pt: "SVM com kernel quântico IQP", fr: "SVM à noyau quantique IQP", de: "SVM mit Quantenkernel IQP", zh: "量子核 SVM，IQP", ja: "量子カーネルSVM、IQP", ar: "SVM بنواة كمّية IQP", hi: "क्वांटम कर्नेल SVM, IQP", id: "SVM kernel kuantum, IQP", ru: "SVM с квантовым ядром, IQP" }, value: 0.889 }
+    - { label: { en: RBF-SVM (tuned), es: SVM RBF (ajustada), pt: SVM RBF (ajustada), fr: SVM RBF (réglé), de: RBF-SVM (abgestimmt), zh: "RBF-SVM（已调优）", ja: "RBF-SVM（調整済み）", ar: "RBF-SVM (مضبوط)", hi: "RBF-SVM (ट्यून किया हुआ)", id: "RBF-SVM (disetel)", ru: "RBF-SVM (настроенная)" }, value: 0.950 }
+    - { label: { en: "MLP (PyTorch), best", es: "MLP (PyTorch), el mejor", pt: "MLP (PyTorch), o melhor", fr: "MLP (PyTorch), le meilleur", de: "MLP (PyTorch), das beste", zh: "MLP（PyTorch），最佳", ja: "MLP（PyTorch）、最良", ar: "MLP (PyTorch)، الأفضل", hi: "MLP (PyTorch), सबसे अच्छा", id: "MLP (PyTorch), terbaik", ru: "MLP (PyTorch), лучшая" }, value: 0.961, base: true }
+    - { label: { en: "Hybrid VQC, 2 qubits", es: "VQC híbrida, 2 qubits", pt: "VQC híbrida, 2 qubits", fr: "VQC hybride, 2 qubits", de: "Hybrider VQC, 2 Qubits", zh: "混合 VQC，2 个量子比特", ja: "ハイブリッドVQC、2量子ビット", ar: "VQC هجين بكيوبتين", hi: "हाइब्रिड VQC, 2 क्यूबिट", id: "VQC hibrida, 2 qubit", ru: "Гибридный VQC, 2 кубита" }, value: 0.950, ours: true }
   source:
     en: "make_moons, mean test accuracy over 3 seeds, same splits for every model. No quantum model beats the best classical baseline. Repo README."
     es: "make_moons, exactitud media de prueba con 3 semillas y las mismas particiones para todos. Ningún modelo cuántico supera al mejor baseline clásico. README del repo."
     pt: "make_moons, acurácia média de teste com 3 sementes e as mesmas partições para todos. Nenhum modelo quântico supera o melhor baseline clássico. README do repo."
     fr: "make_moons, exactitude moyenne de test sur 3 graines, mêmes découpages pour tous. Aucun modèle quantique ne bat la meilleure baseline classique. README du dépôt."
     de: "make_moons, mittlere Testgenauigkeit über 3 Seeds, gleiche Splits für alle. Kein Quantenmodell schlägt die beste klassische Baseline. README des Repos."
+    zh: "make_moons，3 个随机种子的平均测试准确率，所有模型使用相同的划分。没有量子模型胜过最好的经典基线。仓库 README。"
+    ja: "make_moons、シード3種の平均テスト正解率。データ分割は全モデル共通。最良の古典的ベースラインを上回った量子モデルはありません。リポジトリのREADME。"
+    ar: "على make_moons، متوسط دقة الاختبار على 3 بذور، بالتقسيمات نفسها لكل النماذج. لا يتفوق أي نموذج كمّي على أفضل خط أساس كلاسيكي. ملف README في المستودع."
+    hi: "make_moons, 3 सीड पर औसत टेस्ट एक्यूरेसी, हर मॉडल के लिए वही स्प्लिट। कोई भी क्वांटम मॉडल सबसे अच्छी क्लासिकल बेसलाइन से बेहतर नहीं है। रिपॉज़िटरी का README।"
+    id: "make_moons, rata-rata akurasi uji dari 3 seed, dengan pembagian data yang sama untuk setiap model. Tidak ada model kuantum yang mengungguli baseline klasik terbaik. README repositori."
+    ru: "make_moons, средняя доля верных ответов на тесте по 3 разным seed, одинаковые разбиения для всех моделей. Ни одна квантовая модель не превосходит лучшую классическую базовую модель. README репозитория."
 quantum:
   group: qml
   question:
@@ -64,6 +106,12 @@ quantum:
     pt: "O que os modelos quânticos acrescentam aos clássicos em problemas pequenos?"
     fr: "Qu’apportent les modèles quantiques face aux classiques sur de petits problèmes ?"
     de: "Was bringen Quantenmodelle gegenüber klassischen bei kleinen Problemen?"
+    zh: "在小规模问题上，量子模型比经典模型多带来了什么？"
+    ja: "小規模な問題で、量子モデルは古典モデルと比べて何をもたらすのでしょうか？"
+    ar: "ماذا تضيف النماذج الكمّية إلى النماذج الكلاسيكية في المسائل الصغيرة؟"
+    hi: "छोटी समस्याओं पर क्वांटम मॉडल क्लासिकल मॉडलों से ज़्यादा क्या देते हैं?"
+    id: "Apa nilai tambah model kuantum dibanding model klasik pada masalah kecil?"
+    ru: "Что квантовые модели добавляют к классическим на небольших задачах?"
   value: "0.950"
   metric:
     en: "accuracy of the hybrid classifier; best classical: 0.961"
@@ -71,18 +119,36 @@ quantum:
     pt: "de acurácia do classificador híbrido; melhor clássico: 0,961"
     fr: "d’exactitude pour le classifieur hybride ; meilleur classique : 0,961"
     de: "Genauigkeit des hybriden Klassifikators; bestes klassisches Modell: 0,961"
+    zh: "混合分类器的准确率；最好的经典模型：0.961"
+    ja: "ハイブリッド分類器の正解率。古典モデルの最良は0.961"
+    ar: "دقة المصنّف الهجين؛ أفضل نموذج كلاسيكي: 0.961"
+    hi: "हाइब्रिड क्लासिफ़ायर की एक्यूरेसी; सबसे अच्छा क्लासिकल: 0.961"
+    id: "akurasi pengklasifikasi hibrida; klasik terbaik: 0,961"
+    ru: "доля верных ответов гибридного классификатора; у лучшей классической модели: 0,961"
   result:
     en: "On the moons dataset, a hybrid classifier with 2 qubits and 24 parameters tied with a tuned SVM (0.950 accuracy). The best classical model reached 0.961. No quantum model beat the best classical one."
     es: "En el dataset moons, un clasificador híbrido de 2 qubits y 24 parámetros empató con un SVM ajustado (0.950 de exactitud). El mejor clásico llegó a 0.961. Ningún modelo cuántico superó al mejor clásico."
     pt: "No dataset moons, um classificador híbrido de 2 qubits e 24 parâmetros empatou com um SVM ajustado (0,950 de acurácia). O melhor clássico chegou a 0,961. Nenhum modelo quântico superou o melhor clássico."
     fr: "Sur le jeu de données moons, un classifieur hybride à 2 qubits et 24 paramètres fait jeu égal avec un SVM réglé (exactitude de 0,950). Le meilleur modèle classique atteint 0,961. Aucun modèle quantique ne bat le meilleur classique."
     de: "Auf dem Datensatz moons liegt ein hybrider Klassifikator mit 2 Qubits und 24 Parametern gleichauf mit einer abgestimmten SVM (Genauigkeit 0,950). Das beste klassische Modell erreicht 0,961. Kein Quantenmodell schlägt das beste klassische."
+    zh: "在 moons 数据集上，一个有 2 个量子比特、24 个参数的混合分类器与调优后的 SVM 打平（准确率 0.950）。最好的经典模型达到 0.961。没有量子模型胜过最好的经典模型。"
+    ja: "moonsデータセットで、2量子ビット、24パラメーターのハイブリッド分類器は、調整済みのSVMと並びました（正解率0.950）。最良の古典モデルは0.961に達しました。最良の古典モデルを上回った量子モデルはありません。"
+    ar: "على مجموعة بيانات moons، تعادل مصنّف هجين بكيوبتين و24 معاملًا مع SVM مضبوط (بدقة 0.950). وبلغ أفضل نموذج كلاسيكي 0.961. ولم يتفوق أي نموذج كمّي على أفضل نموذج كلاسيكي."
+    hi: "moons डेटासेट पर 2 क्यूबिट और 24 पैरामीटर वाला हाइब्रिड क्लासिफ़ायर ट्यून किए गए SVM के बराबर रहा (0.950 एक्यूरेसी)। सबसे अच्छा क्लासिकल मॉडल 0.961 तक पहुँचा। कोई भी क्वांटम मॉडल सबसे अच्छे क्लासिकल मॉडल से बेहतर नहीं रहा।"
+    id: "Pada dataset moons, pengklasifikasi hibrida dengan 2 qubit dan 24 parameter seri dengan SVM yang sudah disetel (akurasi 0,950). Model klasik terbaik mencapai 0,961. Tidak ada model kuantum yang mengungguli model klasik terbaik."
+    ru: "На наборе данных moons гибридный классификатор с 2 кубитами и 24 параметрами сравнялся с настроенной SVM (доля верных ответов 0,950). Лучшая классическая модель достигла 0,961. Ни одна квантовая модель не превзошла лучшую классическую."
   limits:
     en: "Simulators only, including one with the noise of an IBM device: there are no results on real hardware. The data is small (2 features in classification) and the circuits use 2 to 7 qubits."
     es: "Solo simuladores, incluido uno con el ruido de un equipo de IBM: no hay resultados en hardware real. Los datos son pequeños (2 variables en clasificación) y los circuitos usan de 2 a 7 qubits."
     pt: "Só simuladores, incluindo um com o ruído de um equipamento da IBM: não há resultados em hardware real. Os dados são pequenos (2 variáveis na classificação) e os circuitos usam de 2 a 7 qubits."
     fr: "Simulateurs uniquement, dont un avec le bruit d’une machine IBM : aucun résultat sur du vrai matériel. Les données sont petites (2 variables en classification) et les circuits utilisent de 2 à 7 qubits."
     de: "Nur Simulatoren, darunter einer mit dem Rauschen eines IBM-Geräts: Ergebnisse auf echter Hardware gibt es nicht. Die Daten sind klein (2 Merkmale bei der Klassifikation), und die Schaltkreise nutzen 2 bis 7 Qubits."
+    zh: "仅使用模拟器，其中一个带有 IBM 设备的噪声：没有真实硬件上的结果。数据规模小（分类任务只有 2 个特征），线路使用 2 至 7 个量子比特。"
+    ja: "IBMデバイスのノイズを再現したものも含め、使ったのはシミュレーターだけで、実機での結果はありません。データは小規模（分類では特徴量2つ）で、回路の規模は2〜7量子ビットです。"
+    ar: "محاكيات فقط، منها واحد بضوضاء جهاز من IBM: لا توجد نتائج على عتاد حقيقي. البيانات صغيرة (متغيران في التصنيف) وتستخدم الدارات من 2 إلى 7 كيوبتات."
+    hi: "सिर्फ़ सिम्युलेटर, जिनमें से एक में IBM डिवाइस का नॉइज़ है: असली हार्डवेयर के कोई नतीजे नहीं हैं। डेटा छोटा है (क्लासिफ़िकेशन में 2 फ़ीचर) और सर्किट 2 से 7 क्यूबिट इस्तेमाल करते हैं।"
+    id: "Hanya simulator, termasuk satu dengan derau perangkat IBM: tidak ada hasil dari perangkat keras sungguhan. Datanya kecil (2 fitur dalam klasifikasi) dan sirkuitnya memakai 2 sampai 7 qubit."
+    ru: "Только симуляторы, включая один с шумом устройства IBM: результатов на реальном оборудовании нет. Данные небольшие (2 признака в классификации), а схемы используют от 2 до 7 кубитов."
   figures:
     - src: ../../assets/quantum/qml-bench-accuracy.png
       alt:
@@ -91,6 +157,12 @@ quantum:
         pt: "Gráfico de barras: acurácia de teste de modelos clássicos, quânticos e híbridos em Iris e moons, média de 3 sementes. Em moons, um MLP clássico fica em primeiro."
         fr: "Graphique à barres : exactitude de test des modèles classiques, quantiques et hybrides sur Iris et moons, moyenne de 3 graines. Sur moons, un MLP classique arrive en tête."
         de: "Balkendiagramm: Testgenauigkeit klassischer, quantenbasierter und hybrider Modelle auf Iris und moons, Mittel über 3 Seeds. Auf moons führt ein klassisches MLP."
+        zh: "柱状图：经典、量子和混合模型在 Iris 和 moons 上的测试准确率，取 3 个随机种子的平均值。在 moons 上，经典 MLP 领先。"
+        ja: "棒グラフ。Irisとmoonsでの古典、量子、ハイブリッドの各モデルのテスト正解率（シード3種の平均）。moonsでは古典的なMLPが首位。"
+        ar: "رسم بياني بالأعمدة: دقة الاختبار لنماذج كلاسيكية وكمّية وهجينة على Iris وmoons، بمتوسط 3 بذور. يتصدر نموذج MLP كلاسيكي على moons."
+        hi: "बार चार्ट: Iris और moons पर क्लासिकल, क्वांटम और हाइब्रिड मॉडलों की टेस्ट एक्यूरेसी, 3 सीड का औसत। moons पर एक क्लासिकल MLP सबसे आगे है।"
+        id: "Grafik batang: akurasi uji model klasik, kuantum, dan hibrida pada Iris dan moons, rata-rata 3 seed. Sebuah MLP klasik memimpin pada moons."
+        ru: "Столбчатая диаграмма: доля верных ответов на тесте у классических, квантовых и гибридных моделей на Iris и moons, среднее по 3 разным seed. На moons лидирует классическая MLP."
     - src: ../../assets/quantum/qml-bench-noise.png
       alt:
         en: "Line chart: accuracy of four quantum models as gate noise grows. The hybrid classifiers collapse between 0.02 and 0.1."
@@ -98,3 +170,9 @@ quantum:
         pt: "Gráfico de linhas: acurácia de quatro modelos quânticos conforme aumenta o ruído por porta. Os classificadores híbridos despencam entre 0,02 e 0,1."
         fr: "Courbes : exactitude de quatre modèles quantiques quand le bruit par porte augmente. Les classifieurs hybrides s’effondrent entre 0,02 et 0,1."
         de: "Liniendiagramm: Genauigkeit von vier Quantenmodellen bei wachsendem Gatterrauschen. Die hybriden Klassifikatoren brechen zwischen 0,02 und 0,1 ein."
+        zh: "折线图：随着门噪声增大，四个量子模型的准确率变化。混合分类器在 0.02 与 0.1 之间急剧下降。"
+        ja: "折れ線グラフ。ゲートノイズの増加に伴う4つの量子モデルの正解率。ハイブリッド分類器は0.02から0.1の間で急激に低下する。"
+        ar: "رسم بياني خطي: دقة أربعة نماذج كمّية مع ازدياد ضوضاء البوابات. تنهار المصنّفات الهجينة بين 0.02 و0.1."
+        hi: "लाइन चार्ट: गेट नॉइज़ बढ़ने के साथ चार क्वांटम मॉडलों की एक्यूरेसी। हाइब्रिड क्लासिफ़ायर 0.02 और 0.1 के बीच ढह जाते हैं।"
+        id: "Grafik garis: akurasi empat model kuantum seiring naiknya derau gerbang. Pengklasifikasi hibrida anjlok antara 0,02 dan 0,1."
+        ru: "Линейный график: доля верных ответов четырёх квантовых моделей при росте шума вентилей. Гибридные классификаторы резко проваливаются между 0,02 и 0,1."

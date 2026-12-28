@@ -104,6 +104,7 @@ Minijuegos en el navegador, sin servidor, como islas que solo cargan al abrir la
    - Interfaz y páginas fijas (Inicio, Sobre mí, Proyectos, Contacto) en los 5 idiomas.
    - Publicaciones en inglés (y español cuando aplique); en los demás idiomas se muestra el original con aviso, sin traducción forzada.
    - Lanzamiento por fases: v1 en/es (Jalil revisa ambos), luego de (Jalil B1 revisa), al final pt/fr (traducción asistida, marcar «machine-assisted» hasta revisión).
+   - 2026-12-27: Jalil pidió seis idiomas más, mandarín (`/zh/`), japonés (`/ja/`), árabe estándar (`/ar/`, de derecha a izquierda), hindi (`/hi/`), indonesio (`/id/`) y ruso (`/ru/`): 11 en total. Falta revisión nativa. Ficha `docs/features/2026-12-27-seis-idiomas.md`.
 3. **Identidad visual propia**, distinta de Ciencia que Fluye; se reutilizan componentes (carrusel, posts, Pagefind) pero no el look.
 4. **Contacto con formulario** (Cloudflare Worker + Turnstile; correo personal oculto) y **CV descargable en PDF** (uno por idioma disponible; al inicio en/es).
 

@@ -25,7 +25,7 @@ const contact = (pkgId?: string) => {
 ---
 <Base lang={lang} title={tx(d.title, lang)} description={tx(d.tagline, lang)}>
   <div class="wrap page">
-    <p class="crumb"><a href={href(lang, '/services')}>← {t('services.back')}</a></p>
+    <p class="crumb"><a href={href(lang, '/services')}><span><span class="arrow">←</span> {t('services.back')}</span></a></p>
     <p class="eyebrow">{t(`services.div.${d.division}`)}</p>
     <h1>{tx(d.title, lang)}</h1>
     <p class="lead prose-ui">{tx(d.tagline, lang)}</p>
@@ -139,7 +139,7 @@ const contact = (pkgId?: string) => {
   .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: var(--space-4); max-width: var(--measure); }
   .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-3); }
   .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); color: var(--color-accent); }
-  .metric { padding: var(--space-6); max-width: 44rem; border-left: 3px solid var(--color-accent); }
+  .metric { padding: var(--space-6); max-width: 44rem; border-inline-start: 3px solid var(--color-accent); }
   .metric p { margin: 0; }
   .metric__label { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.1; margin-top: var(--space-2) !important; }
   .metric__how { margin-top: var(--space-3) !important; color: var(--color-text-2); max-width: var(--measure); }
@@ -153,7 +153,7 @@ const contact = (pkgId?: string) => {
   .pkg { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); height: 100%; }
   .pkg h3 { margin: 0; font-size: 1.5rem; }
   .pkg__note { margin: 0; color: var(--color-text-2); font-size: 0.9375rem; }
-  .list { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--space-1); }
+  .list { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: var(--space-1); }
   .pkg__cta { margin-top: auto; padding-top: var(--space-4); }
   .tools { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .tools li { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text-2); background: var(--color-surface-2); padding: var(--space-1) var(--space-3); }

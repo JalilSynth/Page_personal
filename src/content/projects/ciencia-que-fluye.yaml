@@ -8,18 +8,36 @@ tagline:
   pt: "Site de laboratórios de pesquisa da Faculdade de Ciências da UAEMex, construído com um fluxo de agentes de IA."
   fr: "Site web des laboratoires de recherche de la Faculté des sciences de l’UAEMex, construit avec un flux d’agents d’IA."
   de: "Website der Forschungslabore der Naturwissenschaftlichen Fakultät der UAEMex, aufgebaut mit einem Workflow aus KI-Agenten."
+  zh: "UAEMex 理学院研究实验室的网站，借助 AI 智能体工作流构建。"
+  ja: "UAEMex理学部の研究室のウェブサイト。AIエージェントのワークフローで構築しました。"
+  ar: "موقع لمختبرات بحثية في كلية العلوم بجامعة UAEMex، بُني بسير عمل من وكلاء الذكاء الاصطناعي."
+  hi: "UAEMex के विज्ञान संकाय की रिसर्च प्रयोगशालाओं की वेबसाइट, AI एजेंटों के वर्कफ़्लो से बनी।"
+  id: "Situs web untuk laboratorium riset di Fakultas Sains UAEMex, dibangun dengan alur kerja agen AI."
+  ru: "Сайт исследовательских лабораторий факультета наук UAEMex, созданный в рабочем процессе с ИИ-агентами."
 problem:
   en: The labs needed a place to publish news, videos and calls for students without depending on a dedicated web team.
   es: Los laboratorios necesitaban un lugar para publicar noticias, videos y convocatorias sin depender de un equipo web dedicado.
   pt: "Os laboratórios precisavam de um lugar para publicar notícias, vídeos e chamadas para estudantes sem depender de uma equipe web dedicada."
   fr: "Les laboratoires avaient besoin d’un endroit où publier actualités, vidéos et appels à candidatures destinés aux étudiants, sans dépendre d’une équipe web dédiée."
   de: "Die Labore brauchten einen Ort, um Neuigkeiten, Videos und Ausschreibungen für Studierende zu veröffentlichen, ohne von einem eigenen Web-Team abhängig zu sein."
+  zh: "各实验室需要一个地方发布新闻、视频和面向学生的招募信息，而不必依赖专门的网站团队。"
+  ja: "研究室には、専任のウェブチームに頼らずに、ニュース、動画、学生向けの募集を掲載できる場所が必要でした。"
+  ar: "احتاجت المختبرات إلى مكان لنشر الأخبار ومقاطع الفيديو والدعوات الموجهة إلى الطلاب دون الاعتماد على فريق ويب متفرغ."
+  hi: "प्रयोगशालाओं को खबरें, वीडियो और छात्रों के लिए सूचनाएँ प्रकाशित करने की जगह चाहिए थी, किसी अलग वेब टीम पर निर्भर हुए बिना।"
+  id: "Laboratorium membutuhkan tempat untuk memublikasikan berita, video, dan pengumuman bagi mahasiswa tanpa bergantung pada tim web khusus."
+  ru: "Лабораториям нужно было место, где публиковать новости, видео и объявления о наборе студентов, не завися от отдельной веб-команды."
 approach:
   en: A static Astro site with a typed post system, featured carousel and static search, developed by specialized AI agents with human review at every merge.
   es: Un sitio estático en Astro con sistema de posts tipado, carrusel de destacados y búsqueda estática, desarrollado por agentes de IA especializados con revisión humana en cada merge.
   pt: "Um site estático em Astro com sistema de posts tipado, carrossel de destaques e busca estática, desenvolvido por agentes de IA especializados com revisão humana a cada merge."
   fr: "Un site statique en Astro avec un système de posts typé, un carrousel de contenus à la une et une recherche statique, développé par des agents d’IA spécialisés avec relecture humaine à chaque merge."
   de: "Eine statische Astro-Website mit typisiertem Post-System, Karussell für Highlights und statischer Suche, entwickelt von spezialisierten KI-Agenten mit menschlicher Prüfung bei jedem Merge."
+  zh: "基于 Astro 的静态网站，带有类型化的文章系统、精选轮播和静态搜索，由各司其职的 AI 智能体开发，每次合并都经过人工审核。"
+  ja: "Astroで作った静的サイトです。型付きの投稿システム、注目記事のカルーセル、静的検索を備えています。専門化したAIエージェントが開発し、マージのたびに人間がレビューしています。"
+  ar: "موقع ثابت مبني بـ Astro، بنظام منشورات محدد الأنواع وعرض دوّار للمحتوى المميز وبحث ثابت، طوّره وكلاء ذكاء اصطناعي متخصصون مع مراجعة بشرية عند كل دمج."
+  hi: "Astro में बनी स्टैटिक साइट, टाइप्ड पोस्ट सिस्टम, चुनिंदा पोस्ट के कैरोसेल और स्टैटिक सर्च के साथ; विशेषज्ञ AI एजेंटों ने इसे विकसित किया और हर मर्ज पर इंसान ने समीक्षा की।"
+  id: "Situs statis Astro dengan sistem pos bertipe (typed), carousel konten unggulan, dan pencarian statis, dikembangkan oleh agen AI terspesialisasi dengan tinjauan manusia pada setiap merge."
+  ru: "Статический сайт на Astro с типизированной системой публикаций, каруселью избранного и статическим поиском; его разрабатывали специализированные ИИ-агенты, а человек проверял каждое слияние (merge)."
 stack: [Astro, TypeScript, MDX, Pagefind, Claude agents]
 # Enlace al sitio pendiente: se agrega cuando termine la migración a Cloudflare.
 links: []

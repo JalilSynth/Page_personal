@@ -1,13 +1,14 @@
 /**
- * Todo lo publicado tiene los 5 idiomas: servicios no borrador, todas las actividades y todos los proyectos. Recorre el YAML
- * y, en cada objeto de texto multilingüe (tiene `en` y `es`), exige `pt`, `fr` y `de` no vacíos y,
+ * Todo lo publicado tiene todos los idiomas: servicios no borrador, todas las actividades y todos los proyectos. Recorre el YAML
+ * y, en cada objeto de texto multilingüe (tiene `en` y `es`), exige los demás idiomas (EXTRA_LANGS) no vacíos y,
  * en listas, con el mismo número de elementos que el inglés.
  */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
+import { EXTRA_LANGS } from '../i18n/ui';
 
-const EXTRA = ['pt', 'fr', 'de'] as const;
+const EXTRA = EXTRA_LANGS;
 
 function missing(node: unknown, path: string, out: string[]): void {
   if (Array.isArray(node)) return node.forEach((n, i) => missing(n, `${path}[${i}]`, out));
@@ -31,7 +32,7 @@ const load = (dir: string) =>
     .filter((f) => f.endsWith('.yaml'))
     .map((f) => ({ file: f, data: parse(readFileSync(`${dir}/${f}`, 'utf8')) as Record<string, unknown> }));
 
-describe('contenido traducido (pt, fr, de)', () => {
+describe('contenido traducido (todos los idiomas añadidos)', () => {
   for (const { file, data } of load('src/content/services').filter((x) => !x.data.draft)) {
     it(`servicio publicado ${file}`, () => {
       const out: string[] = [];

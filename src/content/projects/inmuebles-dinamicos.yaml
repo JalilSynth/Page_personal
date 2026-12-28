@@ -9,18 +9,36 @@ tagline:
   pt: "Plantas do AutoCAD (DXF) transformadas em tours 3D para percorrer no navegador, no computador ou no celular, sem instalar nada."
   fr: "Des plans AutoCAD (DXF) transformés en visites 3D que l’on parcourt dans le navigateur, sur ordinateur ou sur mobile, sans rien installer."
   de: "AutoCAD-Grundrisse (DXF) als 3D-Rundgänge, die man im Browser begehen kann, am Computer oder auf dem Smartphone, ohne etwas zu installieren."
+  zh: "把 AutoCAD 平面图（DXF）变成可以在浏览器中行走的 3D 漫游，电脑和手机都能用，无需安装任何东西。"
+  ja: "AutoCADの間取り図（DXF）を、ブラウザ上で歩いて回れる3Dツアーに。パソコンでもスマートフォンでも、インストールなしで利用できます。"
+  ar: "مخططات AutoCAD المعمارية (DXF) تتحول إلى جولات 3D يمكن السير فيها داخل المتصفح، على الحاسوب أو الهاتف، دون تثبيت أي شيء."
+  hi: "AutoCAD फ़्लोर प्लान (DXF) से बने 3D टूर, जिनमें आप ब्राउज़र में ही चल सकते हैं, कंप्यूटर पर या फ़ोन पर, बिना कुछ इंस्टॉल किए।"
+  id: "Denah AutoCAD (DXF) yang diubah menjadi tur 3D yang bisa dijelajahi di peramban, di komputer maupun ponsel, tanpa menginstal apa pun."
+  ru: "Планы AutoCAD (DXF), превращённые в 3D-туры, по которым можно пройтись в браузере, на компьютере или телефоне, без установки программ."
 problem:
   en: A floor plan is hard to imagine for someone who is not an architect; a 3D tour lets them walk the space before it exists.
   es: Un plano es difícil de imaginar para quien no es arquitecto; un recorrido 3D deja caminar el espacio antes de que exista.
   pt: "Uma planta é difícil de imaginar para quem não é arquiteto; um tour 3D permite percorrer o espaço antes de ele existir."
   fr: "Un plan est difficile à imaginer quand on n’est pas architecte ; une visite 3D permet de parcourir l’espace avant qu’il n’existe."
   de: "Ein Grundriss ist für Nicht-Architekten schwer vorstellbar; ein 3D-Rundgang lässt den Raum begehen, bevor es ihn gibt."
+  zh: "对非建筑师来说，平面图很难想象；3D 漫游让人在空间建成之前就能走进去。"
+  ja: "建築の専門家でない人にとって、間取り図から空間を想像するのは難しいものです。3Dツアーなら、完成する前に空間の中を歩いて確認できます。"
+  ar: "يصعب على غير المعماري أن يتخيل المكان من مخططه؛ أما الجولة ثلاثية الأبعاد فتتيح له السير فيه قبل أن يوجد."
+  hi: "जो आर्किटेक्ट नहीं है, उसके लिए फ़्लोर प्लान देखकर जगह की कल्पना करना मुश्किल है; 3D टूर से वह जगह के बनने से पहले ही उसमें चल सकता है।"
+  id: "Denah sulit dibayangkan oleh orang yang bukan arsitek; tur 3D memungkinkan mereka menjelajahi ruang sebelum ruang itu ada."
+  ru: "Тому, кто не архитектор, трудно представить помещение по плану; 3D-тур позволяет пройтись по нему ещё до того, как оно появится."
 approach:
   en: "The plan becomes a Blender model with furniture and baked lighting, exported compressed and drawn with three.js. The public demo is a 75 m² apartment from the Swiss Dwellings dataset (CC BY 4.0): day and night, lights per room, doors and a TV. Double tap on a phone or double-click on a computer to walk and to switch things on; whatever can be used glows."
   es: "El plano se vuelve un modelo de Blender con muebles e iluminación horneada, que se exporta comprimido y se dibuja con three.js. La demo pública es un departamento de 75 m² del conjunto Swiss Dwellings (CC BY 4.0): día y noche, luces por habitación, puertas y TV. Con doble toque en el celular o doble clic en la computadora se camina y se enciende; lo que se puede usar brilla."
   pt: "A planta vira um modelo do Blender com móveis e iluminação pré-calculada, exportado comprimido e desenhado com three.js. A demo pública é um apartamento de 75 m² do conjunto Swiss Dwellings (CC BY 4.0): dia e noite, luzes por cômodo, portas e TV. Com toque duplo no celular ou clique duplo no computador, você caminha e acende; o que pode ser usado brilha."
   fr: "Le plan devient un modèle Blender avec mobilier et éclairage précalculé, exporté compressé et affiché avec three.js. La démo publique est un appartement de 75 m² du jeu de données Swiss Dwellings (CC BY 4.0) : jour et nuit, lumières par pièce, portes et télévision. Un double appui sur mobile ou un double-clic sur ordinateur permet de marcher et d’allumer ; ce qui peut être utilisé s’illumine."
   de: "Der Grundriss wird zu einem Blender-Modell mit Möbeln und vorberechnetem Licht, komprimiert exportiert und mit three.js gezeichnet. Die öffentliche Demo ist eine 75-m²-Wohnung aus dem Datensatz Swiss Dwellings (CC BY 4.0): Tag und Nacht, Licht pro Raum, Türen und Fernseher. Mit Doppeltippen am Smartphone oder Doppelklick am Computer geht man und schaltet ein; was sich bedienen lässt, leuchtet auf."
+  zh: "平面图先变成带家具和烘焙光照的 Blender 模型，压缩导出后用 three.js 绘制。公开演示是 Swiss Dwellings 数据集（CC BY 4.0）中的一套 75 m² 公寓：白天与夜晚、逐个房间的灯光、门和电视。在手机或电脑上双击即可行走和开关物品；凡是可以操作的物体都会发光。"
+  ja: "図面をもとに、家具とベイク済みのライティングを備えたBlenderモデルを作り、圧縮して書き出し、three.jsで描画します。公開デモは、Swiss Dwellingsデータセット（CC BY 4.0）にある75 m²のアパートメントです。昼と夜、部屋ごとの照明、ドア、テレビを備えています。スマートフォンではダブルタップ、パソコンではダブルクリックで、歩いたりスイッチを入れたりできます。操作できるものは光ります。"
+  ar: "يتحول المخطط إلى نموذج Blender بأثاث وإضاءة محسوبة مسبقًا (baked)، يُصدَّر مضغوطًا ويُرسم باستخدام three.js. العرض العام شقة مساحتها 75 م² من مجموعة البيانات Swiss Dwellings (برخصة CC BY 4.0): نهار وليل، وأضواء لكل غرفة، وأبواب، وتلفاز. بنقر مزدوج على الهاتف أو الحاسوب يكون السير وتشغيل الأشياء، ويتوهج كل ما يمكن استخدامه."
+  hi: "प्लान से फ़र्नीचर और बेक की गई लाइटिंग वाला Blender मॉडल बनता है, जिसे कंप्रेस करके एक्सपोर्ट किया जाता है और three.js से दिखाया जाता है। सार्वजनिक डेमो Swiss Dwellings डेटासेट (CC BY 4.0) का 75 m² का अपार्टमेंट है: दिन और रात, हर कमरे की लाइटें, दरवाज़े और TV। चलने और चीज़ें चालू करने के लिए फ़ोन पर डबल टैप या कंप्यूटर पर डबल-क्लिक करें; जो इस्तेमाल हो सकता है, वह चमकता है।"
+  id: "Denah menjadi model Blender dengan furnitur dan pencahayaan yang di-bake, diekspor dalam bentuk terkompresi, lalu digambar dengan three.js. Demo publiknya adalah apartemen 75 m² dari dataset Swiss Dwellings (CC BY 4.0): siang dan malam, lampu per ruangan, pintu, dan TV. Ketuk dua kali di ponsel atau klik dua kali di komputer untuk berjalan dan menyalakan sesuatu; apa pun yang bisa dipakai tampak berpendar."
+  ru: "План становится моделью в Blender с мебелью и запечённым освещением, которая экспортируется в сжатом виде и отображается через three.js. Публичное демо — квартира площадью 75 м² из набора данных Swiss Dwellings (CC BY 4.0): день и ночь, свет по комнатам, двери и телевизор. Двойное касание на телефоне или двойной щелчок на компьютере — чтобы ходить и включать предметы; всё, чем можно воспользоваться, светится."
 stack: [Python, Blender, three.js, glTF, WebGL]
 links:
   - { kind: demo, url: 'https://mrjalil.com/demos/inmuebles-dinamicos/' }

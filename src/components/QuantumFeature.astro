@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Button3D from './Button3D.astro';
 import { href, useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { decimal } from '../i18n/bundle';
 import { tx, txs } from '../lib/services-schema';
 import { quantumFirst } from '../lib/quantum';
 interface Props { lang: Lang }
@@ -11,7 +12,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const page = href(lang, '/quantum-ai');
 const items = (await getCollection('projects')).filter((p) => p.data.quantum).sort(quantumFirst);
-const loc = (v: string) => (lang === 'en' || lang === 'es' ? v : v.replace('.', ','));
+const loc = (v: string) => decimal(v, lang);
 ---
 <div class="qf plate" data-feature="quantum-ai">
   <div class="qf__head">

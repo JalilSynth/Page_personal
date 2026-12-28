@@ -158,12 +158,12 @@ h2 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); font-weight: 800; lette
 .tablewrap { background: var(--surface); border-radius: 1.25rem; padding: 0.5rem 0.75rem; }
 .card .tablewrap { padding-inline: 0; border-radius: 0; }
 .tablewrap thead th { font-size: 0.875rem; font-weight: 600; color: var(--ink-2); background: var(--surface); position: sticky; top: 0; }
-.tablewrap thead th.num, .tablewrap td.num { text-align: right; }
+.tablewrap thead th.num, .tablewrap td.num { text-align: end; }
 .tablewrap tbody th { font-weight: 600; }
-.tablewrap tbody th .dot { margin-right: 0.6rem; vertical-align: -0.05em; }
+.tablewrap tbody th .dot { margin-inline-end: 0.6rem; vertical-align: -0.05em; }
 .tablewrap tbody tr > * { border-top: 1px solid var(--line); }
 .share { white-space: nowrap; }
-.bar { margin-right: 0.6rem; vertical-align: middle; }
+.bar { margin-inline-end: 0.6rem; vertical-align: middle; }
 .bar__bg { fill: var(--line); }
 .bar__fg--organic { fill: var(--organic); }
 .bar__fg--search { fill: var(--search); }

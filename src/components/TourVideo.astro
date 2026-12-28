@@ -15,8 +15,8 @@ const t = useT(lang);
     <h2 id="home-tour">{t('home.tour')}</h2>
     <p class="tour__lead">{t('home.tourLead')}</p>
     <p class="tour__note">{t('home.tourNote')}</p>
-    <a class="tour__channel" href={href(lang, '/activities')}>{t('home.tourActivities')} <span aria-hidden="true">→</span></a>
-    {links.youtube && <a class="tour__channel" href={links.youtube} rel="me noopener">{t('home.tourChannel')} <span aria-hidden="true">↗</span></a>}
+    <a class="tour__channel" href={href(lang, '/activities')}>{t('home.tourActivities')} <span class="arrow" aria-hidden="true">→</span></a>
+    {links.youtube && <a class="tour__channel" href={links.youtube} rel="me noopener">{t('home.tourChannel')} <span class="arrow" aria-hidden="true">↗</span></a>}
   </div>
   <YouTubeBox lang={lang} id={TOUR_VIDEO} cover={cover} play={t('home.tourPlay')} title={t('home.tourFrame')} sizes="(min-width: 1100px) 700px, 92vw" />
 </div>

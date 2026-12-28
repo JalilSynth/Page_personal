@@ -1,51 +1,93 @@
 division: data-ai
 order: 5
 draft: false
-title: { en: "Marketing measurement", es: "Medición de marketing", pt: "Mensuração de marketing", fr: "Mesure marketing", de: "Marketing-Messung" }
+title: { en: "Marketing measurement", es: "Medición de marketing", pt: "Mensuração de marketing", fr: "Mesure marketing", de: "Marketing-Messung", zh: "营销效果衡量", ja: "マーケティング効果測定", ar: "قياس التسويق", hi: "मार्केटिंग मेज़रमेंट", id: "Pengukuran pemasaran", ru: "Оценка эффективности маркетинга" }
 tagline:
   en: "A marketing mix model that says which channel earns its budget and where to move the next peso."
   es: "Un modelo de mezcla de marketing que dice qué canal se gana su presupuesto y a dónde mover el siguiente peso."
   pt: "Um marketing mix model que diz qual canal merece o orçamento que recebe e para onde levar o próximo peso."
   fr: "Un marketing mix model qui dit quel canal mérite son budget et où déplacer le prochain peso."
   de: "Ein Marketing-Mix-Modell, das zeigt, welcher Kanal sein Budget verdient und wohin der nächste Peso fließen sollte."
+  zh: "一个营销组合模型，告诉你哪个渠道对得起它的预算，下一个比索该投向哪里。"
+  ja: "どのチャネルが予算に見合う成果を上げているか、次の1ペソをどこに回すべきかを示すマーケティングミックスモデル。"
+  ar: "نموذج للمزيج التسويقي يبيّن أي قناة تستحق ميزانيتها وأين يُنفق البيزو التالي."
+  hi: "एक मार्केटिंग मिक्स मॉडल जो बताता है कि कौन सा चैनल अपने बजट के लायक है और अगला पेसो कहाँ लगाना चाहिए।"
+  id: "Model bauran pemasaran (marketing mix model) yang menunjukkan kanal mana yang sepadan dengan anggarannya dan ke mana peso berikutnya sebaiknya dialihkan."
+  ru: "Модель маркетингового микса, которая показывает, какой канал оправдывает свой бюджет и куда вложить следующие деньги."
 problem:
   en: "Every channel's dashboard claims credit for the same sale. You cannot tell which spend actually moved revenue, so budgets follow habit."
   es: "El panel de cada canal se atribuye la misma venta. No sabes qué gasto movió realmente los ingresos y el presupuesto sigue la costumbre."
   pt: "O dashboard de cada canal leva o crédito pela mesma venda. Você não sabe qual investimento realmente moveu a receita, e o orçamento segue o hábito."
   fr: "Le dashboard de chaque canal s’attribue la même vente. Vous ne savez pas quelle dépense a réellement fait bouger le chiffre d’affaires, et le budget suit l’habitude."
   de: "Das Dashboard jedes Kanals schreibt sich denselben Verkauf zu. Sie wissen nicht, welche Ausgabe den Umsatz tatsächlich bewegt hat, und das Budget folgt der Gewohnheit."
+  zh: "每个渠道的后台都把同一笔销售算作自己的功劳。你看不出哪笔花费真正带动了收入，预算也就只能照习惯来定。"
+  ja: "どのチャネルの管理画面も、同じ売上を自分の成果として計上します。どの支出が実際に売上を動かしたのかがわからないため、予算配分は慣習で決まってしまいます。"
+  ar: "تنسب لوحة كل قناة عملية البيع نفسها إليها. فلا يمكنك معرفة أي إنفاق حرّك الإيرادات فعلًا، وتبقى الميزانيات رهينة العادة."
+  hi: "हर चैनल का डैशबोर्ड उसी बिक्री का श्रेय खुद लेता है। आप नहीं जान पाते कि किस खर्च से सच में रेवेन्यू बढ़ा, इसलिए बजट आदत के हिसाब से चलता है।"
+  id: "Dasbor setiap kanal mengklaim penjualan yang sama. Anda tidak bisa tahu pengeluaran mana yang benar-benar menggerakkan pendapatan, sehingga anggaran hanya mengikuti kebiasaan."
+  ru: "Дашборд каждого канала приписывает себе одну и ту же продажу. Непонятно, какие расходы действительно повлияли на выручку, и бюджет распределяется по привычке."
 process:
   - en: "Collect weekly spend and sales per channel, at least 2 years if available."
     es: "Reúno gasto y ventas semanales por canal, mínimo 2 años si existen."
     pt: "Reúno o investimento e as vendas semanais por canal, no mínimo 2 anos, se existirem."
     fr: "Je rassemble les dépenses et les ventes hebdomadaires par canal, au moins 2 ans s’ils existent."
     de: "Ich sammle die wöchentlichen Ausgaben und Verkäufe je Kanal, mindestens 2 Jahre, sofern vorhanden."
+    zh: "收集各渠道每周的花费和销售数据，如果有，至少 2 年。"
+    ja: "チャネル別の週次の支出と売上を集めます。可能であれば2年分以上を使います。"
+    ar: "أجمع الإنفاق والمبيعات الأسبوعية لكل قناة، لمدة سنتين على الأقل إن توفرت."
+    hi: "हर चैनल का साप्ताहिक खर्च और बिक्री इकट्ठा करता हूँ, उपलब्ध हो तो कम से कम 2 साल का।"
+    id: "Mengumpulkan data pengeluaran dan penjualan mingguan per kanal, minimal 2 tahun jika tersedia."
+    ru: "Собираю еженедельные расходы и продажи по каналам, не менее чем за 2 года, если данные есть."
   - en: "Fit a Bayesian marketing mix model with PyMC-Marketing or Meridian."
     es: "Ajusto un modelo bayesiano de mezcla de marketing con PyMC-Marketing o Meridian."
     pt: "Ajusto um marketing mix model bayesiano com PyMC-Marketing ou Meridian."
     fr: "J’ajuste un marketing mix model bayésien avec PyMC-Marketing ou Meridian."
     de: "Ich passe ein bayesianisches Marketing-Mix-Modell mit PyMC-Marketing oder Meridian an."
+    zh: "用 PyMC-Marketing 或 Meridian 拟合贝叶斯营销组合模型。"
+    ja: "PyMC-MarketingまたはMeridianで、ベイズ型のマーケティングミックスモデルを当てはめます。"
+    ar: "أُلائم نموذجًا بايزيًا للمزيج التسويقي باستخدام PyMC-Marketing أو Meridian."
+    hi: "PyMC-Marketing या Meridian से बेज़ियन मार्केटिंग मिक्स मॉडल फ़िट करता हूँ।"
+    id: "Membangun model bauran pemasaran Bayesian dengan PyMC-Marketing atau Meridian."
+    ru: "Строю байесовскую модель маркетингового микса в PyMC-Marketing или Meridian."
   - en: "Validate out of sample and show the uncertainty of each channel's return."
     es: "Valido fuera de muestra y muestro la incertidumbre del retorno de cada canal."
     pt: "Valido fora da amostra e mostro a incerteza do retorno de cada canal."
     fr: "Je valide hors échantillon et je montre l’incertitude du retour de chaque canal."
     de: "Ich validiere außerhalb der Stichprobe und zeige die Unsicherheit des Ertrags jedes Kanals."
+    zh: "在样本外验证，并展示每个渠道回报的不确定性。"
+    ja: "サンプル外データで検証し、各チャネルのリターンの不確実性を示します。"
+    ar: "أتحقق منه خارج العينة وأبيّن عدم اليقين في عائد كل قناة."
+    hi: "आउट-ऑफ़-सैंपल वैलिडेट करता हूँ और हर चैनल के रिटर्न की अनिश्चितता दिखाता हूँ।"
+    id: "Memvalidasi di luar sampel dan menunjukkan ketidakpastian imbal hasil setiap kanal."
+    ru: "Проверяю вне обучающей выборки и показываю неопределённость отдачи каждого канала."
   - en: "Budget reallocation: a table with the proposed split and the expected change."
     es: "Reasignación de presupuesto: una tabla con el reparto propuesto y el cambio esperado."
     pt: "Realocação de orçamento: uma tabela com a divisão proposta e a mudança esperada."
     fr: "Réaffectation du budget : un tableau avec la répartition proposée et le changement attendu."
     de: "Budgetumverteilung: eine Tabelle mit der vorgeschlagenen Aufteilung und der erwarteten Veränderung."
+    zh: "预算重新分配：一张表格，列出建议的分配方案和预期变化。"
+    ja: "予算の再配分：提案する配分と、見込まれる変化を表で示します。"
+    ar: "إعادة توزيع الميزانية: جدول بالتوزيع المقترح والتغيير المتوقع."
+    hi: "बजट का नया बँटवारा: प्रस्तावित हिस्सों और अपेक्षित बदलाव वाली टेबल।"
+    id: "Realokasi anggaran: tabel berisi usulan pembagian dan perkiraan perubahannya."
+    ru: "Перераспределение бюджета: таблица с предлагаемым разбиением и ожидаемым изменением."
 metric:
-  label: { en: "Out-of-sample error of the model", es: "Error fuera de muestra del modelo", pt: "Erro do modelo fora da amostra", fr: "Erreur du modèle hors échantillon", de: "Fehler des Modells außerhalb der Stichprobe" }
+  label: { en: "Out-of-sample error of the model", es: "Error fuera de muestra del modelo", pt: "Erro do modelo fora da amostra", fr: "Erreur du modèle hors échantillon", de: "Fehler des Modells außerhalb der Stichprobe", zh: "模型的样本外误差", ja: "モデルのサンプル外誤差", ar: "خطأ النموذج خارج العينة", hi: "मॉडल की आउट-ऑफ़-सैंपल त्रुटि", id: "Galat model di luar sampel", ru: "Вневыборочная ошибка модели" }
   how:
     en: "MAPE on the last 8 weeks held out, and the 90 % interval of each channel's return. If the model cannot predict held-out weeks, the report says not to trust it."
     es: "MAPE en las últimas 8 semanas reservadas y el intervalo de 90 % del retorno de cada canal. Si el modelo no predice las semanas reservadas, el informe dice que no se le crea."
     pt: "MAPE nas últimas 8 semanas reservadas e o intervalo de 90 % do retorno de cada canal. Se o modelo não prevê as semanas reservadas, o relatório diz para não confiar nele."
     fr: "MAPE sur les 8 dernières semaines mises de côté et intervalle à 90 % du retour de chaque canal. Si le modèle ne prédit pas les semaines mises de côté, le rapport dit de ne pas lui faire confiance."
     de: "MAPE auf den letzten 8 zurückgehaltenen Wochen und das 90-%-Intervall des Ertrags jedes Kanals. Kann das Modell die zurückgehaltenen Wochen nicht vorhersagen, rät der Bericht davon ab, ihm zu vertrauen."
+    zh: "留出的最后 8 周的 MAPE，以及每个渠道回报的 90% 区间。如果模型无法预测留出的几周，报告会写明不要相信它。"
+    ja: "ホールドアウトした直近8週間のMAPEと、各チャネルのリターンの90%区間。ホールドアウトした週を予測できない場合、報告書にはモデルを信頼しないよう明記します。"
+    ar: "قيمة MAPE على آخر 8 أسابيع محجوزة للاختبار، والفترة الاحتمالية 90% لعائد كل قناة. وإذا لم يستطع النموذج التنبؤ بالأسابيع المحجوزة، نصّ التقرير على عدم الوثوق به."
+    hi: "अलग रखे गए आखिरी 8 सप्ताह पर MAPE, और हर चैनल के रिटर्न का 90 % अंतराल। अगर मॉडल अलग रखे गए सप्ताहों का पूर्वानुमान नहीं लगा पाता, तो रिपोर्ट कहती है कि उस पर भरोसा न करें।"
+    id: "MAPE pada 8 minggu terakhir yang disisihkan, dan interval 90% dari imbal hasil setiap kanal. Jika model tidak dapat memprediksi minggu-minggu yang disisihkan, laporannya menyatakan agar model itu tidak dipercaya."
+    ru: "MAPE на последних 8 отложенных неделях и интервал 90 % для отдачи каждого канала. Если модель не может предсказать отложенные недели, в отчёте сказано, что доверять ей не стоит."
 packages:
   - id: attribution-mmm
-    name: { en: "Attribution / MMM", es: "Atribución / MMM", pt: "Atribuição / MMM", fr: "Attribution / MMM", de: "Attribution / MMM" }
+    name: { en: "Attribution / MMM", es: "Atribución / MMM", pt: "Atribuição / MMM", fr: "Attribution / MMM", de: "Attribution / MMM", zh: "归因 / MMM", ja: "アトリビューション / MMM", ar: "الإسناد / MMM", hi: "एट्रिब्यूशन / MMM", id: "Atribusi / MMM", ru: "Атрибуция / MMM" }
     mxn: { amount: 19900 }
     usd: { amount: 1150 }
     deliverables:
@@ -54,19 +96,37 @@ packages:
       pt: ["Marketing mix model (PyMC-Marketing ou Meridian)", "Realocação de orçamento"]
       fr: ["Marketing mix model (PyMC-Marketing ou Meridian)", "Réaffectation du budget"]
       de: ["Marketing-Mix-Modell (PyMC-Marketing oder Meridian)", "Budgetumverteilung"]
+      zh: ["营销组合模型（PyMC-Marketing 或 Meridian）", "预算重新分配"]
+      ja: ["マーケティングミックスモデル（PyMC-MarketingまたはMeridian）", "予算の再配分"]
+      ar: ["نموذج للمزيج التسويقي (PyMC-Marketing أو Meridian)", "إعادة توزيع الميزانية"]
+      hi: ["मार्केटिंग मिक्स मॉडल (PyMC-Marketing या Meridian)", "बजट का नया बँटवारा"]
+      id: ["Model bauran pemasaran (PyMC-Marketing atau Meridian)", "Realokasi anggaran"]
+      ru: ["Модель маркетингового микса (PyMC-Marketing или Meridian)", "Перераспределение бюджета"]
 tools: ["Python", "PyMC-Marketing", "Google Meridian", "Robyn", "Looker Studio"]
 faq:
-  - q: { en: "How much ad spend do I need for this to make sense?", es: "¿Cuánta inversión necesito para que tenga sentido?", pt: "Quanto de investimento em anúncios preciso para isso fazer sentido?", fr: "Quel budget publicitaire me faut-il pour que cela ait du sens ?", de: "Wie viel Werbeausgaben brauche ich, damit das sinnvoll ist?" }
+  - q: { en: "How much ad spend do I need for this to make sense?", es: "¿Cuánta inversión necesito para que tenga sentido?", pt: "Quanto de investimento em anúncios preciso para isso fazer sentido?", fr: "Quel budget publicitaire me faut-il pour que cela ait du sens ?", de: "Wie viel Werbeausgaben brauche ich, damit das sinnvoll ist?", zh: "广告花费达到多少，做这个才有意义？", ja: "意味のある分析には、どれくらいの広告費が必要ですか？", ar: "كم يجب أن أنفق على الإعلانات ليكون هذا مجديًا؟", hi: "इसका फ़ायदा होने के लिए विज्ञापन पर कितना खर्च होना चाहिए?", id: "Berapa belanja iklan yang saya perlukan agar ini layak dilakukan?", ru: "Какие рекламные расходы нужны, чтобы это имело смысл?" }
     a:
       en: "The model needs variation across weeks and at least two channels. In the first call I check your data and tell you if it will not work."
       es: "El modelo necesita variación entre semanas y al menos dos canales. En la primera llamada reviso tus datos y te digo si no va a funcionar."
       pt: "O modelo precisa de variação entre as semanas e de pelo menos dois canais. Na primeira conversa, reviso seus dados e aviso se não vai funcionar."
       fr: "Le modèle a besoin de variations d’une semaine à l’autre et d’au moins deux canaux. Lors du premier appel, j’examine vos données et je vous dis si cela ne fonctionnera pas."
       de: "Das Modell braucht Schwankungen zwischen den Wochen und mindestens zwei Kanäle. Im ersten Gespräch prüfe ich Ihre Daten und sage Ihnen, wenn es nicht funktionieren wird."
-  - q: { en: "Does it replace platform attribution?", es: "¿Reemplaza la atribución de las plataformas?", pt: "Isso substitui a atribuição das plataformas?", fr: "Cela remplace-t-il l’attribution des plateformes ?", de: "Ersetzt es die Attribution der Plattformen?" }
+      zh: "模型需要各周之间有波动，并且至少有两个渠道。在第一次通话中，我会查看你的数据，如果行不通会直接告诉你。"
+      ja: "モデルには、週ごとの支出の変動と、少なくとも2つのチャネルが必要です。最初の打ち合わせでデータを確認し、うまくいかない場合はその場でお伝えします。"
+      ar: "يحتاج النموذج إلى تباين بين الأسابيع وإلى قناتين على الأقل. في المكالمة الأولى أفحص بياناتك وأخبرك إن كان لن ينجح."
+      hi: "मॉडल को अलग-अलग सप्ताहों में उतार-चढ़ाव और कम से कम दो चैनल चाहिए। पहली कॉल में मैं आपका डेटा देखता हूँ और अगर यह काम नहीं करेगा तो बता देता हूँ।"
+      id: "Model ini membutuhkan variasi antarminggu dan setidaknya dua kanal. Pada panggilan pertama saya memeriksa data Anda dan memberi tahu jika ini tidak akan berhasil."
+      ru: "Модели нужны колебания между неделями и не менее двух каналов. На первом звонке я проверю ваши данные и скажу, если ничего не получится."
+  - q: { en: "Does it replace platform attribution?", es: "¿Reemplaza la atribución de las plataformas?", pt: "Isso substitui a atribuição das plataformas?", fr: "Cela remplace-t-il l’attribution des plateformes ?", de: "Ersetzt es die Attribution der Plattformen?", zh: "它会取代平台自带的归因吗？", ja: "広告プラットフォームのアトリビューションの代わりになりますか？", ar: "هل يحل محل الإسناد الذي تقدمه المنصات؟", hi: "क्या यह प्लेटफ़ॉर्म के एट्रिब्यूशन की जगह लेता है?", id: "Apakah ini menggantikan atribusi dari platform?", ru: "Заменяет ли это атрибуцию рекламных платформ?" }
     a:
       en: "No. It is a second opinion built from your own sales, not from clicks."
       es: "No. Es una segunda opinión construida con tus ventas, no con clics."
       pt: "Não. É uma segunda opinião construída com as suas vendas, não com cliques."
       fr: "Non. C’est un deuxième avis construit à partir de vos ventes, pas de clics."
       de: "Nein. Es ist eine zweite Meinung, die auf Ihren eigenen Verkäufen beruht, nicht auf Klicks."
+      zh: "不会。它是基于你自己的销售数据、而非点击量得出的另一份参考意见。"
+      ja: "いいえ。クリックではなく、お客様自身の売上から作るセカンドオピニオンです。"
+      ar: "لا. إنه رأي ثانٍ مبني على مبيعاتك أنت، لا على النقرات."
+      hi: "नहीं। यह एक दूसरी राय है जो क्लिक से नहीं, आपकी अपनी बिक्री से बनती है।"
+      id: "Tidak. Ini adalah opini kedua yang dibangun dari penjualan Anda sendiri, bukan dari klik."
+      ru: "Нет. Это второе мнение, построенное на ваших собственных продажах, а не на кликах."

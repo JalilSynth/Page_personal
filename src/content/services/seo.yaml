@@ -1,51 +1,93 @@
 division: web
 order: 2
 draft: false
-title: { en: "SEO", es: "SEO", pt: "SEO", fr: "SEO", de: "SEO" }
+title: { en: "SEO", es: "SEO", pt: "SEO", fr: "SEO", de: "SEO", zh: "SEO", ja: "SEO", ar: "تحسين الظهور في محركات البحث (SEO)", hi: "SEO", id: "SEO", ru: "SEO" }
 tagline:
   en: "Technical audit, local SEO and content that shows up in Google and in AI answers."
   es: "Auditoría técnica, SEO local y contenido que aparece en Google y en las respuestas de IA."
   pt: "Auditoria técnica, SEO local e conteúdo que aparece no Google e nas respostas de IA."
   fr: "Audit technique, SEO local et contenu qui apparaît dans Google et dans les réponses des IA."
   de: "Technisches Audit, lokales SEO und Inhalte, die in Google und in KI-Antworten auftauchen."
+  zh: "技术审计、本地 SEO，以及能出现在 Google 和 AI 回答中的内容。"
+  ja: "テクニカル診断、ローカルSEO、そしてGoogleとAIの回答に表示されるコンテンツ。"
+  ar: "تدقيق تقني وSEO محلي ومحتوى يظهر في Google وفي إجابات الذكاء الاصطناعي."
+  hi: "टेक्निकल ऑडिट, लोकल SEO और ऐसा कंटेंट जो Google पर और AI के जवाबों में दिखता है।"
+  id: "Audit teknis, SEO lokal, dan konten yang muncul di Google dan di jawaban AI."
+  ru: "Технический аудит, локальное SEO и контент, который появляется в Google и в ответах ИИ."
 problem:
   en: "People search for what you sell and find your competitors. Often the cause is technical (slow pages, missing schema, no Google Business profile) and fixable."
   es: "La gente busca lo que vendes y encuentra a tu competencia. Muchas veces la causa es técnica (páginas lentas, sin schema, sin perfil de Google Business) y tiene arreglo."
   pt: "As pessoas procuram o que você vende e encontram a concorrência. Muitas vezes a causa é técnica (páginas lentas, sem schema, sem perfil no Google Business) e tem solução."
   fr: "Les gens cherchent ce que vous vendez et tombent sur vos concurrents. Souvent, la cause est technique (pages lentes, pas de schema, pas de fiche Google Business) et se corrige."
   de: "Die Leute suchen nach dem, was Sie verkaufen, und finden Ihre Konkurrenz. Oft ist die Ursache technischer Art (langsame Seiten, fehlendes Schema, kein Google-Business-Profil) und behebbar."
+  zh: "人们搜索你卖的东西，找到的却是你的竞争对手。原因往往是技术性的（页面缓慢、缺少 schema、没有 Google 商家资料），而且可以修复。"
+  ja: "お客様の商品を検索した人が、競合他社を見つけています。原因は多くの場合、技術的なもの（遅いページ、スキーマの欠如、Googleビジネスプロフィールの未登録）で、直すことができます。"
+  ar: "يبحث الناس عمّا تبيعه فيجدون منافسيك. وكثيرًا ما يكون السبب تقنيًا (صفحات بطيئة، أو غياب ترميز schema، أو عدم وجود ملف على Google Business) ويمكن إصلاحه."
+  hi: "लोग वही खोजते हैं जो आप बेचते हैं, और उन्हें आपके प्रतिस्पर्धी मिलते हैं। अक्सर कारण तकनीकी होता है (धीमे पेज, schema का न होना, Google Business प्रोफ़ाइल न होना) और ठीक किया जा सकता है।"
+  id: "Orang mencari apa yang Anda jual dan malah menemukan pesaing Anda. Sering kali penyebabnya teknis (halaman lambat, tanpa schema, tanpa profil Google Business) dan bisa diperbaiki."
+  ru: "Люди ищут то, что вы продаёте, и находят ваших конкурентов. Часто причина техническая (медленные страницы, нет разметки schema, нет профиля Google Business), и её можно устранить."
 process:
   - en: "Audit: crawl, Core Web Vitals, indexing and Search Console data."
     es: "Auditoría: rastreo, Core Web Vitals, indexación y datos de Search Console."
     pt: "Auditoria: rastreamento, Core Web Vitals, indexação e dados do Search Console."
     fr: "Audit : exploration, Core Web Vitals, indexation et données de Search Console."
     de: "Audit: Crawling, Core Web Vitals, Indexierung und Daten aus der Search Console."
+    zh: "审计：抓取、Core Web Vitals、索引收录和 Search Console 数据。"
+    ja: "診断：クロール、Core Web Vitals、インデックス登録、Search Consoleのデータを調べます。"
+    ar: "التدقيق: الزحف وCore Web Vitals والفهرسة وبيانات Search Console."
+    hi: "ऑडिट: क्रॉल, Core Web Vitals, इंडेक्सिंग और Search Console का डेटा।"
+    id: "Audit: perayapan, Core Web Vitals, pengindeksan, dan data Search Console."
+    ru: "Аудит: сканирование сайта, Core Web Vitals, индексация и данные Search Console."
   - en: "A 90-day plan ordered by expected impact and effort."
     es: "Un plan de 90 días ordenado por impacto esperado y esfuerzo."
     pt: "Um plano de 90 dias ordenado por impacto esperado e esforço."
     fr: "Un plan sur 90 jours classé par impact attendu et effort."
     de: "Ein 90-Tage-Plan, geordnet nach erwarteter Wirkung und Aufwand."
+    zh: "一份 90 天计划，按预期影响和工作量排序。"
+    ja: "見込まれる効果と労力の順に並べた90日間の計画を作ります。"
+    ar: "خطة لمدة 90 يومًا مرتبة حسب الأثر المتوقع والجهد."
+    hi: "अपेक्षित असर और मेहनत के क्रम में 90 दिनों का प्लान।"
+    id: "Rencana 90 hari yang diurutkan menurut perkiraan dampak dan upaya."
+    ru: "План на 90 дней, упорядоченный по ожидаемому эффекту и трудозатратам."
   - en: "Monthly: Google Business, schema, articles and local citations."
     es: "Cada mes: Google Business, schema, artículos y citas locales."
     pt: "Todo mês: Google Business, schema, artigos e citações locais."
     fr: "Chaque mois : Google Business, schema, articles et citations locales."
     de: "Jeden Monat: Google Business, Schema, Artikel und lokale Einträge."
+    zh: "每月：Google 商家资料、schema、文章和本地名录收录。"
+    ja: "毎月の作業：Googleビジネスプロフィール、スキーマ、記事、ローカルサイテーション。"
+    ar: "شهريًا: Google Business وschema ومقالات وإشارات محلية."
+    hi: "हर महीने: Google Business, schema, लेख और लोकल साइटेशन।"
+    id: "Setiap bulan: Google Business, schema, artikel, dan sitasi lokal."
+    ru: "Каждый месяц: Google Business, schema, статьи и упоминания в местных каталогах."
   - en: "Monthly report with clicks, impressions and positions from Search Console."
     es: "Reporte mensual con clics, impresiones y posiciones desde Search Console."
     pt: "Relatório mensal com cliques, impressões e posições do Search Console."
     fr: "Rapport mensuel avec clics, impressions et positions issus de Search Console."
     de: "Monatlicher Bericht mit Klicks, Impressionen und Positionen aus der Search Console."
+    zh: "每月报告，包含来自 Search Console 的点击、展示和排名数据。"
+    ja: "Search Consoleのクリック数、表示回数、掲載順位をまとめた月次報告書を提出します。"
+    ar: "تقرير شهري بالنقرات ومرات الظهور والترتيب من Search Console."
+    hi: "Search Console के क्लिक, इंप्रेशन और पोज़िशन वाली मासिक रिपोर्ट।"
+    id: "Laporan bulanan berisi klik, tayangan, dan posisi dari Search Console."
+    ru: "Ежемесячный отчёт с кликами, показами и позициями из Search Console."
 metric:
-  label: { en: "Organic clicks per month", es: "Clics orgánicos por mes", pt: "Cliques orgânicos por mês", fr: "Clics organiques par mois", de: "Organische Klicks pro Monat" }
+  label: { en: "Organic clicks per month", es: "Clics orgánicos por mes", pt: "Cliques orgânicos por mês", fr: "Clics organiques par mois", de: "Organische Klicks pro Monat", zh: "每月自然搜索点击量", ja: "月間の自然検索クリック数", ar: "النقرات غير المدفوعة في الشهر", hi: "हर महीने के ऑर्गेनिक क्लिक", id: "Klik organik per bulan", ru: "Клики из органического поиска в месяц" }
   how:
     en: "Clicks and average position for your target queries in Google Search Console, compared month over month against the month before we started."
     es: "Clics y posición promedio de tus búsquedas objetivo en Google Search Console, comparados mes contra mes con el mes previo al inicio."
     pt: "Cliques e posição média das suas buscas-alvo no Google Search Console, comparados mês a mês com o mês anterior ao início."
     fr: "Clics et position moyenne de vos requêtes cibles dans Google Search Console, comparés d’un mois à l’autre avec le mois précédant le début."
     de: "Klicks und durchschnittliche Position Ihrer Ziel-Suchanfragen in der Google Search Console, verglichen von Monat zu Monat mit dem Monat vor Projektbeginn."
+    zh: "你的目标查询词在 Google Search Console 中的点击量和平均排名，逐月与合作开始前的那个月对比。"
+    ja: "Google Search Consoleでの対象検索キーワードのクリック数と平均掲載順位。開始前の月を基準に、毎月比較します。"
+    ar: "النقرات ومتوسط الترتيب لعمليات البحث المستهدفة في Google Search Console، مقارنةً كل شهر بالشهر الذي سبق بدء العمل."
+    hi: "Google Search Console में आपकी टारगेट क्वेरी के क्लिक और औसत पोज़िशन, जिनकी तुलना हर महीने काम शुरू होने से पहले वाले महीने से होती है।"
+    id: "Klik dan posisi rata-rata untuk kueri target Anda di Google Search Console, dibandingkan bulan demi bulan dengan bulan sebelum kerja sama dimulai."
+    ru: "Клики и средняя позиция по вашим целевым запросам в Google Search Console: каждый месяц сравнивается с месяцем до начала работы."
 packages:
   - id: audit
-    name: { en: "Audit", es: "Auditoría", pt: "Auditoria", fr: "Audit", de: "Audit" }
+    name: { en: "Audit", es: "Auditoría", pt: "Auditoria", fr: "Audit", de: "Audit", zh: "审计", ja: "診断", ar: "تدقيق", hi: "ऑडिट", id: "Audit", ru: "Аудит" }
     mxn: { amount: 4900 }
     usd: { amount: 300 }
     deliverables:
@@ -54,8 +96,14 @@ packages:
       pt: ["Técnica", "Core Web Vitals", "Plano de 90 dias"]
       fr: ["Technique", "Core Web Vitals", "Plan sur 90 jours"]
       de: ["Technisch", "Core Web Vitals", "90-Tage-Plan"]
+      zh: ["技术审计", "Core Web Vitals", "90 天计划"]
+      ja: ["テクニカル診断", "Core Web Vitals", "90日間の計画"]
+      ar: ["تدقيق تقني", "Core Web Vitals", "خطة 90 يومًا"]
+      hi: ["टेक्निकल ऑडिट", "Core Web Vitals", "90 दिनों का प्लान"]
+      id: ["Audit teknis", "Core Web Vitals", "Rencana 90 hari"]
+      ru: ["Технический аудит", "Core Web Vitals", "План на 90 дней"]
   - id: local
-    name: { en: "Local", es: "Local", pt: "Local", fr: "Local", de: "Lokal" }
+    name: { en: "Local", es: "Local", pt: "Local", fr: "Local", de: "Lokal", zh: "本地版", ja: "ローカル", ar: "محلية", hi: "लोकल", id: "Lokal", ru: "Локальный" }
     mxn: { amount: 7900, per: month }
     usd: { amount: 480, per: month }
     deliverables:
@@ -64,8 +112,14 @@ packages:
       pt: ["Google Business", "4 artigos", "Schema", "Citações locais"]
       fr: ["Google Business", "4 articles", "Schema", "Citations locales"]
       de: ["Google Business", "4 Artikel", "Schema", "Lokale Einträge"]
+      zh: ["Google 商家资料", "4 篇文章", "Schema 标记", "本地名录收录"]
+      ja: ["Googleビジネスプロフィール", "記事4本", "スキーママークアップ", "ローカルサイテーション"]
+      ar: ["Google Business", "4 مقالات", "ترميز schema", "إشارات محلية"]
+      hi: ["Google Business", "4 लेख", "Schema मार्कअप", "लोकल साइटेशन"]
+      id: ["Google Business", "4 artikel", "Markup schema", "Sitasi lokal"]
+      ru: ["Google Business", "4 статьи", "Разметка schema", "Упоминания в местных каталогах"]
   - id: growth
-    name: { en: "Growth", es: "Crecimiento", pt: "Crescimento", fr: "Croissance", de: "Wachstum" }
+    name: { en: "Growth", es: "Crecimiento", pt: "Crescimento", fr: "Croissance", de: "Wachstum", zh: "增长版", ja: "グロース", ar: "نمو", hi: "ग्रोथ", id: "Pertumbuhan", ru: "Рост" }
     mxn: { amount: 14900, per: month }
     usd: { amount: 900, per: month }
     deliverables:
@@ -74,26 +128,50 @@ packages:
       pt: ["8 artigos", "Links", "Análise no Search Console", "Respostas de IA"]
       fr: ["8 articles", "Liens", "Analyse dans Search Console", "Réponses des IA"]
       de: ["8 Artikel", "Backlinks", "Analyse in der Search Console", "KI-Antworten"]
+      zh: ["8 篇文章", "外链建设", "Search Console 分析", "AI 回答可见度"]
+      ja: ["記事8本", "被リンク獲得", "Search Consoleの分析", "AIの回答での可視性"]
+      ar: ["8 مقالات", "بناء الروابط", "تحليل Search Console", "الظهور في إجابات الذكاء الاصطناعي"]
+      hi: ["8 लेख", "लिंक बिल्डिंग", "Search Console विश्लेषण", "AI के जवाबों में विज़िबिलिटी"]
+      id: ["8 artikel", "Link building", "Analisis Search Console", "Visibilitas di jawaban AI"]
+      ru: ["8 статей", "Линкбилдинг", "Анализ Search Console", "Видимость в ответах ИИ"]
 tools: ["Google Search Console", "PageSpeed Insights", "Screaming Frog (free up to 500 URLs)", "Lighthouse"]
 faq:
-  - q: { en: "How long until I see results?", es: "¿Cuánto tarda en verse algo?", pt: "Quanto tempo leva para aparecer algum resultado?", fr: "Combien de temps faut-il pour voir des résultats ?", de: "Wie lange dauert es, bis man etwas sieht?" }
+  - q: { en: "How long until I see results?", es: "¿Cuánto tarda en verse algo?", pt: "Quanto tempo leva para aparecer algum resultado?", fr: "Combien de temps faut-il pour voir des résultats ?", de: "Wie lange dauert es, bis man etwas sieht?", zh: "多久能看到效果？", ja: "成果が出るまでどれくらいかかりますか？", ar: "متى أرى النتائج؟", hi: "नतीजे दिखने में कितना समय लगेगा?", id: "Berapa lama sampai hasilnya terlihat?", ru: "Когда я увижу результаты?" }
     a:
       en: "Technical fixes can move Search Console numbers in 4 to 8 weeks. New content usually takes 3 to 6 months to rank. I do not promise a position."
       es: "Los arreglos técnicos pueden mover los números de Search Console en 4 a 8 semanas. El contenido nuevo suele tardar de 3 a 6 meses en posicionar. No prometo una posición."
       pt: "Correções técnicas podem mexer nos números do Search Console em 4 a 8 semanas. Conteúdo novo costuma levar de 3 a 6 meses para ranquear. Não prometo uma posição."
       fr: "Les correctifs techniques peuvent faire bouger les chiffres de Search Console en 4 à 8 semaines. Un nouveau contenu met en général de 3 à 6 mois à se positionner. Je ne promets aucune position."
       de: "Technische Korrekturen können die Zahlen der Search Console in 4 bis 8 Wochen bewegen. Neue Inhalte brauchen in der Regel 3 bis 6 Monate, um zu ranken. Eine bestimmte Position verspreche ich nicht."
-  - q: { en: "Do you write the articles?", es: "¿Tú escribes los artículos?", pt: "Você escreve os artigos?", fr: "Rédigez-vous les articles ?", de: "Schreiben Sie die Artikel selbst?" }
+      zh: "技术修复可能在 4 至 8 周内让 Search Console 的数字发生变化。新内容通常需要 3 至 6 个月才能获得排名。我不承诺具体名次。"
+      ja: "技術的な修正であれば、4〜8週間でSearch Consoleの数値に変化が出ることがあります。新しいコンテンツが順位に反映されるまでには、通常3〜6か月かかります。特定の順位はお約束しません。"
+      ar: "يمكن للإصلاحات التقنية أن تحرّك أرقام Search Console خلال 4 إلى 8 أسابيع. أما المحتوى الجديد فيحتاج عادةً من 3 إلى 6 أشهر ليظهر في الترتيب. ولا أعد بمركز محدد."
+      hi: "तकनीकी सुधारों से Search Console के आँकड़े 4 से 8 सप्ताह में बदल सकते हैं। नए कंटेंट को रैंक होने में आम तौर पर 3 से 6 महीने लगते हैं। मैं किसी पोज़िशन का वादा नहीं करता।"
+      id: "Perbaikan teknis bisa menggerakkan angka Search Console dalam 4 sampai 8 minggu. Konten baru biasanya butuh 3 sampai 6 bulan untuk mendapat peringkat. Saya tidak menjanjikan posisi tertentu."
+      ru: "Технические исправления могут изменить цифры в Search Console за 4–8 недель. Новому контенту обычно нужно от 3 до 6 месяцев, чтобы занять позиции. Конкретную позицию я не обещаю."
+  - q: { en: "Do you write the articles?", es: "¿Tú escribes los artículos?", pt: "Você escreve os artigos?", fr: "Rédigez-vous les articles ?", de: "Schreiben Sie die Artikel selbst?", zh: "文章由你来写吗？", ja: "記事も書いてもらえますか？", ar: "هل تكتب المقالات؟", hi: "क्या लेख आप लिखते हैं?", id: "Apakah artikelnya Anda yang menulis?", ru: "Вы сами пишете статьи?" }
     a:
       en: "Yes, from your own expertise and customer questions, and you approve each one before it goes live."
       es: "Sí, a partir de tu experiencia y las preguntas de tus clientes, y tú apruebas cada uno antes de publicarlo."
       pt: "Sim, a partir da sua experiência e das perguntas dos seus clientes, e você aprova cada um antes de publicar."
       fr: "Oui, à partir de votre expertise et des questions de vos clients, et vous approuvez chaque article avant sa publication."
       de: "Ja, auf Grundlage Ihrer Erfahrung und der Fragen Ihrer Kunden, und Sie genehmigen jeden Artikel, bevor er veröffentlicht wird."
-  - q: { en: "Do I need a new website?", es: "¿Necesito un sitio nuevo?", pt: "Preciso de um site novo?", fr: "Ai-je besoin d’un nouveau site ?", de: "Brauche ich eine neue Website?" }
+      zh: "是的，依据你自己的专业知识和客户提出的问题来写，每篇发布前都由你审定。"
+      ja: "はい。お客様の専門知識と、顧客から寄せられる質問をもとに書きます。公開前に1本ずつ承認をいただきます。"
+      ar: "نعم، انطلاقًا من خبرتك وأسئلة عملائك، وأنت توافق على كل مقال قبل نشره."
+      hi: "हाँ, आपके अपने अनुभव और ग्राहकों के सवालों से, और लाइव होने से पहले हर लेख को आप मंज़ूरी देते हैं।"
+      id: "Ya, berdasarkan keahlian Anda dan pertanyaan pelanggan Anda, dan Anda menyetujui setiap artikel sebelum tayang."
+      ru: "Да, на основе вашей экспертизы и вопросов клиентов, и вы утверждаете каждую перед публикацией."
+  - q: { en: "Do I need a new website?", es: "¿Necesito un sitio nuevo?", pt: "Preciso de um site novo?", fr: "Ai-je besoin d’un nouveau site ?", de: "Brauche ich eine neue Website?", zh: "我需要做新网站吗？", ja: "新しいウェブサイトが必要ですか？", ar: "هل أحتاج إلى موقع جديد؟", hi: "क्या मुझे नई वेबसाइट चाहिए?", id: "Apakah saya perlu situs web baru?", ru: "Нужен ли мне новый сайт?" }
     a:
       en: "Not necessarily. The audit tells you whether your current site can be fixed or is the bottleneck."
       es: "No necesariamente. La auditoría te dice si tu sitio actual se puede arreglar o si es el cuello de botella."
       pt: "Não necessariamente. A auditoria mostra se o seu site atual pode ser corrigido ou se ele é o gargalo."
       fr: "Pas forcément. L’audit vous dit si votre site actuel peut être corrigé ou s’il est le goulot d’étranglement."
       de: "Nicht unbedingt. Das Audit zeigt Ihnen, ob sich Ihre aktuelle Website beheben lässt oder ob sie der Engpass ist."
+      zh: "不一定。审计会告诉你，现有网站是可以修复，还是本身就是瓶颈。"
+      ja: "必ずしも必要ではありません。現在のサイトを直せば済むのか、サイト自体がボトルネックなのかは、診断でわかります。"
+      ar: "ليس بالضرورة. يبيّن لك التدقيق هل يمكن إصلاح موقعك الحالي أم أنه هو العائق."
+      hi: "ज़रूरी नहीं। ऑडिट बताता है कि आपकी मौजूदा साइट ठीक की जा सकती है या वही रुकावट है।"
+      id: "Belum tentu. Audit akan menunjukkan apakah situs Anda saat ini bisa diperbaiki atau justru menjadi penghambatnya."
+      ru: "Не обязательно. Аудит покажет, можно ли исправить ваш нынешний сайт или он и есть узкое место."

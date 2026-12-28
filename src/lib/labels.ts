@@ -7,7 +7,9 @@ import type { Rect } from './orbits';
 
 /** Ancho de un carácter mono en em (ui-monospace, Cascadia Mono y Consolas rondan 0.55–0.6). */
 export const MONO_EM = 0.62;
-export const labelWidth = (text: string, px: number, tracking = 0.08) => text.length * px * (MONO_EM + tracking);
+/** Ideogramas y kana ocupan un em completo. */
+const em = (ch: string) => (/[\u3040-\u30ff\u3400-\u9fff]/.test(ch) ? 1 : MONO_EM);
+export const labelWidth = (text: string, px: number, tracking = 0.08) => [...text].reduce((w, ch) => w + px * (em(ch) + tracking), 0);
 
 export interface LabelIn {
   id: string;

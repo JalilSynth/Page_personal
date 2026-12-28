@@ -8,13 +8,14 @@ import type { CollectionEntry } from 'astro:content';
 import EvidenceBars from './EvidenceBars.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { decimal } from '../i18n/bundle';
 
 interface Props { p: CollectionEntry<'projects'>; lang: Lang; index: number }
 const { p, lang, index } = Astro.props;
 const d = p.data;
 const ev = d.evidence!;
 const t = useT(lang);
-const big = lang === 'en' || lang === 'es' ? ev.value : ev.value.replace('.', ',');
+const big = decimal(ev.value, lang);
 ---
 <article class="case plate glow reveal" id={p.id} data-glow>
   <div class="side">
@@ -34,7 +35,7 @@ const big = lang === 'en' || lang === 'es' ? ev.value : ev.value.replace('.', ',
     </dl>
     <ul class="stack" aria-label={t('projects.stack')}>{d.stack.map((s) => <li>{s}</li>)}</ul>
     <p class="links">
-      {d.links.map((l) => <a href={l.url} rel="noopener">{t(`link.${l.kind}`)} <span aria-hidden="true">↗</span></a>)}
+      {d.links.map((l) => <a href={l.url} rel="noopener">{t(`link.${l.kind}`)} <span class="arrow" aria-hidden="true">↗</span></a>)}
     </p>
   </div>
 </article>
@@ -51,7 +52,7 @@ const big = lang === 'en' || lang === 'es' ? ev.value : ev.value.replace('.', ',
   .tag { font-size: var(--text-lead); color: var(--color-text); margin: 0 0 var(--space-6); }
   dl { display: grid; gap: var(--space-1); margin: 0; }
   dd { margin: 0 0 var(--space-4); color: var(--color-text-2); }
-  .res { color: var(--color-text); font-weight: 600; padding-left: var(--space-3); border-left: 2px solid var(--color-accent); }
+  .res { color: var(--color-text); font-weight: 600; padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--color-accent); }
   .chip { font-family: var(--font-mono); font-size: var(--text-hud); letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border: 1px solid currentColor; }
   .chip--building { color: var(--color-accent); border-style: dashed; }
   .chip--active { color: var(--color-primary); }

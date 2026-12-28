@@ -11,9 +11,21 @@ question:
   pt: Por que um computador quântico precisa de silêncio?
   fr: Pourquoi un ordinateur quantique a-t-il besoin de silence ?
   de: Warum braucht ein Quantencomputer Stille?
+  zh: "量子计算机为什么需要安静？"
+  ja: "量子コンピューターには、なぜ静けさが必要なのでしょうか？"
+  ar: "لماذا يحتاج الحاسوب الكمّي إلى الصمت؟"
+  hi: "क्वांटम कंप्यूटर को खामोशी क्यों चाहिए?"
+  id: "Mengapa komputer kuantum butuh keheningan?"
+  ru: "Почему квантовому компьютеру нужна тишина?"
 summary:
   en: Heat and radiation can make a qubit lose its state. The reel goes 350 feet underground, to a lab where the rock blocks much of the cosmic radiation.
   es: El calor y la radiación pueden hacer que un qubit pierda su estado. El reel baja a 107 metros bajo tierra, a un laboratorio donde la roca frena buena parte de la radiación cósmica.
   pt: O calor e a radiação podem fazer um qubit perder seu estado. O reel desce a 107 metros de profundidade, até um laboratório onde a rocha barra boa parte da radiação cósmica.
   fr: La chaleur et le rayonnement peuvent faire perdre son état à un qubit. Le reel descend à 107 mètres sous terre, dans un laboratoire où la roche arrête une bonne partie du rayonnement cosmique.
   de: Wärme und Strahlung können den Zustand eines Qubits zerstören. Das Reel führt 107 Meter unter die Erde, in ein Labor, in dem das Gestein einen großen Teil der kosmischen Strahlung abhält.
+  zh: "热和辐射可能使量子比特丢失其状态。这个短视频深入地下 107 米，来到一座实验室，那里的岩石挡住了相当一部分宇宙辐射。"
+  ja: "熱や放射線によって、量子ビットは状態を失うことがあります。このリール動画では、岩盤が宇宙線の多くを遮る地下107 mの研究所を訪ねます。"
+  ar: "يمكن للحرارة والإشعاع أن يُفقدا الكيوبت حالته. ينزل المقطع إلى عمق 107 أمتار تحت الأرض، إلى مختبر يحجب فيه الصخر جزءًا كبيرًا من الإشعاع الكوني."
+  hi: "गर्मी और विकिरण से क्यूबिट अपनी अवस्था खो सकता है। यह रील ज़मीन से 107 मीटर नीचे एक लैब में जाती है, जहाँ चट्टान कॉस्मिक विकिरण का बड़ा हिस्सा रोक लेती है।"
+  id: "Panas dan radiasi dapat membuat qubit kehilangan keadaan kuantumnya. Reel ini turun 107 meter ke bawah tanah, ke laboratorium tempat batuan menahan banyak radiasi kosmik."
+  ru: "Из-за тепла и излучения кубит может потерять своё состояние. Видео спускается на 107 метров под землю, в лабораторию, где порода задерживает значительную часть космического излучения."

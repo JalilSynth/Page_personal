@@ -1,6 +1,6 @@
 /**
  * SEO de nombre propio y visibilidad en LLMs (plan docs/plans/2026-12-04-seo-persona.md):
- * títulos, JSON-LD (Person / WebSite / WebPage), og:image y twitter:card en los 5 idiomas,
+ * títulos, JSON-LD (Person / WebSite / WebPage), og:image y twitter:card en todos los idiomas,
  * Sobre mí con el nombre en el H1, robots.txt, llms.txt y sitemap con lastmod.
  */
 import { expect, test, type Page } from '@playwright/test';
@@ -8,7 +8,7 @@ import { htmlLang } from '../src/i18n/bundle';
 import { LANGS, ui, type Lang } from '../src/i18n/ui';
 import { samples } from '../src/lib/samples';
 
-const CITY: Record<Lang, string> = { en: 'Mexico City', es: 'Ciudad de México', pt: 'Cidade do México', fr: 'Mexico', de: 'Mexiko-Stadt' };
+const CITY: Record<Lang, string> = { en: 'Mexico City', es: 'Ciudad de México', pt: 'Cidade do México', fr: 'Mexico', de: 'Mexiko-Stadt', zh: '墨西哥城', ja: 'メキシコシティ', ar: 'مكسيكو', hi: 'मेक्सिको सिटी', id: 'Mexico City', ru: 'Мехико' };
 const pre = (l: Lang) => (l === 'en' ? '' : `/${l}`);
 type Node = { '@type': string; '@id': string; [k: string]: unknown };
 const graphOf = async (page: Page) => {
@@ -28,7 +28,7 @@ for (const lang of LANGS) {
     expect(person['@id']).toBe('https://mrjalil.com/#person');
     expect(person.jobTitle).toBe(ui[lang]['meta.role']);
     expect(person.description).toBe(ui[lang]['meta.description']);
-    expect(site.inLanguage).toEqual(['en', 'es', 'pt-BR', 'fr-FR', 'de-DE']);
+    expect(site.inLanguage).toEqual(LANGS.map((l) => htmlLang[l]));
     expect(web.inLanguage).toBe(htmlLang[lang]);
     expect(web.mainEntity).toEqual({ '@id': 'https://mrjalil.com/#person' });
 

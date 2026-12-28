@@ -8,12 +8,13 @@
 import { CONTROLS, TRUE_EFFECT, allEstimates, type Control } from '../lib/lever-explainer';
 import { leverText } from '../i18n/lever';
 import type { Lang } from '../i18n/ui';
+import { decimal } from '../i18n/bundle';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = leverText[lang];
 const est = allEstimates();
-const comma = !(lang === 'en' || lang === 'es');
+const comma = decimal('.', lang) === ',';
 const fmt = (v: number) => { const s = v.toFixed(2).replace('-', '−'); return comma ? s.replace('.', ',') : s; };
 const initial: Control[] = ['C', 'M', 'K'];
 const key = (cs: readonly Control[]) => cs.join('') || 'none';
@@ -85,7 +86,7 @@ const edges = [edge('C', 'T'), edge('C', 'Y'), edge('T', 'M'), edge('M', 'Y'), e
     </div>
   </div>
   <p class="lx__note">{L.note}</p>
-  <p class="lx__bench">{L.bench} <a href="https://github.com/JalilSynth/lever-causal-agent" rel="noopener">{L.repo} <span aria-hidden="true">↗</span></a></p>
+  <p class="lx__bench">{L.bench} <a href="https://github.com/JalilSynth/lever-causal-agent" rel="noopener">{L.repo} <span class="arrow" aria-hidden="true">↗</span></a></p>
 </section>
 
 <script>
@@ -144,11 +145,11 @@ const edges = [edge('C', 'T'), edge('C', 'Y'), edge('T', 'M'), edge('M', 'Y'), e
   .lx__role { display: block; font-size: 0.8125rem; color: var(--color-text-2); }
   .lx__out { margin-top: var(--space-6); }
   .lx__nums { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; align-items: baseline; }
-  .lx__nums .hud { margin-right: var(--space-1); }
+  .lx__nums .hud { margin-inline-end: var(--space-1); }
   .lx__nums b { font-family: var(--font-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
   .lx__est { color: var(--color-primary); }
-  .lx__verdict { margin: var(--space-3) 0 0; padding-left: var(--space-3); border-left: 2px solid var(--color-error); font-weight: 600; }
-  .lx__verdict[data-ok='1'] { border-left-color: var(--color-success); }
+  .lx__verdict { margin: var(--space-3) 0 0; padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--color-error); font-weight: 600; }
+  .lx__verdict[data-ok='1'] { border-inline-start-color: var(--color-success); }
   .lx__line { width: 100%; height: auto; display: block; margin-top: var(--space-4); overflow: visible; }
   .lx__line text { fill: var(--color-text-2); font-family: var(--font-mono); font-size: 11px; }
   .lx__axis { stroke: var(--color-line-strong); stroke-width: 1; }
@@ -157,5 +158,5 @@ const edges = [edge('C', 'T'), edge('C', 'Y'), edge('T', 'M'), edge('M', 'Y'), e
   .lx__dot { fill: var(--color-primary); stroke: var(--color-bg); stroke-width: 2; }
   .lx__note { margin-top: var(--space-8); font-size: 0.875rem; color: var(--color-text-2); }
   .lx__bench { margin-top: var(--space-2); font-size: 0.875rem; }
-  .lx__bench a { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; margin-left: var(--space-2); }
+  .lx__bench a { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; margin-inline-start: var(--space-2); }
 </style>

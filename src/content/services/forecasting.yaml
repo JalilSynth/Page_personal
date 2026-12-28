@@ -2,51 +2,93 @@ division: data-ai
 order: 1
 draft: false
 demo: forecast-lab
-title: { en: "Forecasting", es: "Forecasting: pronóstico de demanda y ventas", pt: "Forecasting: previsão de demanda e vendas", fr: "Forecasting : prévision de la demande et des ventes", de: "Forecasting: Prognosen für Nachfrage und Umsatz" }
+title: { en: "Forecasting", es: "Forecasting: pronóstico de demanda y ventas", pt: "Forecasting: previsão de demanda e vendas", fr: "Forecasting : prévision de la demande et des ventes", de: "Forecasting: Prognosen für Nachfrage und Umsatz", zh: "需求与销售预测", ja: "需要・売上の予測", ar: "التنبؤ بالطلب والمبيعات", hi: "पूर्वानुमान", id: "Peramalan", ru: "Прогнозирование спроса и продаж" }
 tagline:
   en: "Probabilistic forecasts for demand, sales or load, with an interval you can plan around."
   es: "Pronósticos probabilísticos de demanda, ventas o carga, con un intervalo con el que sí se puede planear."
   pt: "Previsões probabilísticas de demanda, vendas ou carga, com um intervalo em que você realmente consegue se basear para planejar."
   fr: "Prévisions probabilistes de la demande, des ventes ou de la charge, avec un intervalle sur lequel vous pouvez réellement planifier."
   de: "Probabilistische Prognosen für Nachfrage, Umsatz oder Last, mit einem Intervall, auf dessen Basis sich tatsächlich planen lässt."
+  zh: "针对需求、销售或负荷的概率预测，附带可以据此做计划的区间。"
+  ja: "需要、売上、負荷の確率的予測。計画に使える予測区間を付けて提供します。"
+  ar: "تنبؤات احتمالية بالطلب أو المبيعات أو الأحمال، بفترة تنبؤ يمكنك التخطيط على أساسها."
+  hi: "माँग, बिक्री या लोड के प्रायिकता-आधारित पूर्वानुमान, ऐसे अंतराल के साथ जिसके आधार पर आप योजना बना सकें।"
+  id: "Prakiraan probabilistik untuk permintaan, penjualan, atau beban, dengan interval yang bisa dijadikan dasar perencanaan."
+  ru: "Вероятностные прогнозы спроса, продаж или нагрузки с интервалом, на который можно опираться при планировании."
 problem:
   en: "You order stock, schedule staff or set budgets from a single guess. When the guess is off there is no way to know by how much, so you either over-buy or run out."
   es: "Compras inventario, programas personal o fijas presupuesto con una sola cifra adivinada. Cuando falla no sabes por cuánto, y terminas comprando de más o quedándote sin producto."
   pt: "Você compra estoque, escala pessoal ou define orçamento com um único número chutado. Quando ele erra, você não sabe por quanto, e acaba comprando demais ou ficando sem produto."
   fr: "Vous commandez du stock, planifiez le personnel ou fixez des budgets à partir d’un seul chiffre deviné. Quand il se trompe, vous ne savez pas de combien, et vous finissez par acheter trop ou par tomber en rupture."
   de: "Sie bestellen Ware, planen Personal oder legen Budgets fest, und das auf Basis einer einzigen geschätzten Zahl. Liegt sie daneben, wissen Sie nicht, um wie viel. Am Ende kaufen Sie zu viel ein oder haben nichts mehr auf Lager."
+  zh: "你凭一个猜测的数字来订货、排班或制定预算。一旦猜错，你无从知道会差多少，结果不是进多了货，就是断了货。"
+  ja: "在庫の発注、人員の配置、予算の設定を、勘で出した1つの数字だけで決めています。外れたときにどれだけ外れたかを知る方法がなく、仕入れすぎるか、品切れになってしまいます。"
+  ar: "تطلب المخزون أو تجدول الموظفين أو تحدد الميزانيات بناءً على تخمين واحد. وحين يخطئ التخمين لا سبيل إلى معرفة مقدار الخطأ، فتشتري أكثر من اللازم أو ينفد ما لديك."
+  hi: "आप एक ही अंदाज़े पर स्टॉक मँगाते हैं, स्टाफ़ का शेड्यूल बनाते हैं या बजट तय करते हैं। अंदाज़ा गलत निकले तो पता नहीं चलता कि कितना गलत था, इसलिए या तो ज़्यादा खरीद लेते हैं या माल खत्म हो जाता है।"
+  id: "Anda memesan stok, menjadwalkan staf, atau menetapkan anggaran dari satu tebakan. Ketika tebakan itu meleset, tidak ada cara untuk tahu seberapa jauh, sehingga Anda membeli terlalu banyak atau justru kehabisan."
+  ru: "Вы закупаете товар, составляете графики персонала или бюджет по одной угаданной цифре. Когда она неверна, непонятно, насколько, и в итоге вы либо закупаете лишнее, либо остаётесь без товара."
 process:
   - en: "Audit your history: gaps, outliers, holidays and promotions. You get a short data-quality note."
     es: "Auditoría de tu historial: huecos, atípicos, festivos y promociones. Recibes una nota breve de calidad de datos."
     pt: "Auditoria do seu histórico: lacunas, valores atípicos, feriados e promoções. Você recebe uma nota curta sobre a qualidade dos dados."
     fr: "Audit de votre historique : trous, valeurs aberrantes, jours fériés et promotions. Vous recevez une courte note sur la qualité des données."
     de: "Prüfung Ihrer Historie: Lücken, Ausreißer, Feiertage und Aktionen. Sie erhalten eine kurze Notiz zur Datenqualität."
+    zh: "检查你的历史数据：缺口、异常值、节假日和促销。你会收到一份简短的数据质量说明。"
+    ja: "過去のデータを点検します。欠損、外れ値、祝日、販促を調べ、データ品質についての短い報告をお渡しします。"
+    ar: "تدقيق سجلك التاريخي: الفجوات والقيم الشاذة والعطلات والعروض الترويجية. وتحصل على مذكرة قصيرة عن جودة البيانات."
+    hi: "आपके पुराने डेटा का ऑडिट: खाली जगहें, आउटलायर, छुट्टियाँ और प्रमोशन। आपको डेटा की गुणवत्ता पर एक छोटा नोट मिलता है।"
+    id: "Mengaudit data historis Anda: data kosong, pencilan, hari libur, dan promosi. Anda menerima catatan singkat tentang kualitas data."
+    ru: "Аудит вашей истории: пропуски, выбросы, праздники и акции. Вы получаете краткую записку о качестве данных."
   - en: "Baseline first (naive and seasonal), then Prophet or gradient boosting, so every model has to beat something."
     es: "Primero una línea base (ingenua y estacional) y luego Prophet o gradient boosting, para que cada modelo tenga que ganarle a algo."
     pt: "Primeiro uma linha de base (ingênua e sazonal) e depois Prophet ou gradient boosting, para que cada modelo precise superar alguma coisa."
     fr: "D’abord un modèle de référence (naïf et saisonnier), puis Prophet ou gradient boosting, pour que chaque modèle ait quelque chose à battre."
     de: "Zuerst eine Baseline (naiv und saisonal), dann Prophet oder Gradient Boosting, damit jedes Modell sich an etwas messen muss."
+    zh: "先建立基线（朴素法和季节性朴素法），再用 Prophet 或梯度提升，这样每个模型都必须胜过某个对照。"
+    ja: "まずベースライン（ナイーブと季節ナイーブ）を作り、次にProphetまたは勾配ブースティングを使います。どのモデルにも、超えるべき基準を設けるためです。"
+    ar: "خط أساس أولًا (بالطريقة الساذجة والساذجة الموسمية)، ثم Prophet أو gradient boosting، فيكون على كل نموذج أن يتفوق على شيء ما."
+    hi: "पहले बेसलाइन (नाइव और सीज़नल), फिर Prophet या ग्रेडिएंट बूस्टिंग, ताकि हर मॉडल को किसी से बेहतर साबित होना पड़े।"
+    id: "Baseline lebih dulu (naif dan musiman), lalu Prophet atau gradient boosting, sehingga setiap model harus mengungguli sesuatu."
+    ru: "Сначала базовая модель (наивная и сезонная), затем Prophet или градиентный бустинг, чтобы каждой модели было что превзойти."
   - en: "Backtesting on rolling windows with error and interval coverage reported per series."
     es: "Backtesting en ventanas móviles, con el error y la cobertura del intervalo reportados por serie."
     pt: "Backtesting em janelas móveis, com o erro e a cobertura do intervalo reportados por série."
     fr: "Backtesting sur fenêtres glissantes, avec l’erreur et la couverture de l’intervalle rapportées par série."
     de: "Backtesting auf rollierenden Zeitfenstern, mit Fehler und Intervallabdeckung je Zeitreihe."
+    zh: "在滚动窗口上回测，按每个序列汇报误差和区间覆盖率。"
+    ja: "ローリングウィンドウでバックテストを行い、誤差と区間のカバレッジを系列ごとに報告します。"
+    ar: "اختبار رجعي على نوافذ متحركة، مع ذكر الخطأ ونسبة تغطية فترة التنبؤ لكل سلسلة."
+    hi: "रोलिंग विंडो पर बैकटेस्टिंग, जिसमें हर सीरीज़ की त्रुटि और अंतराल का कवरेज बताया जाता है।"
+    id: "Backtest pada jendela bergulir, dengan galat dan cakupan interval yang dilaporkan per deret."
+    ru: "Бэктестинг на скользящих окнах; ошибка и покрытие интервала указываются по каждому ряду."
   - en: "Delivery: report, code and, from the Standard package, a dashboard. Operativo adds the automatic pipeline."
     es: "Entrega: informe, código y, desde el paquete Estándar, un tablero. Operativo agrega el pipeline automático."
     pt: "Entrega: relatório, código e, a partir do pacote Padrão, um dashboard. O Operativo acrescenta o pipeline automático."
     fr: "Livraison : rapport, code et, à partir de la formule Standard, un dashboard. Operativo ajoute le pipeline automatique."
     de: "Lieferung: Bericht, Code und, ab dem Paket Standard, ein Dashboard. Operativo ergänzt die automatische Pipeline."
+    zh: "交付：报告、代码，从标准版起还包括仪表盘。运营版另加自动化数据管道。"
+    ja: "納品：報告書とコード。スタンダードプラン以上ではダッシュボードも含まれます。運用プランでは自動パイプラインが加わります。"
+    ar: "التسليم: تقرير وشيفرة، ولوحة معلومات ابتداءً من الباقة القياسية. وتضيف الباقة التشغيلية خط المعالجة التلقائي."
+    hi: "डिलीवरी: रिपोर्ट, कोड और, स्टैंडर्ड पैकेज से, एक डैशबोर्ड। ऑपरेशनल में ऑटोमैटिक पाइपलाइन भी जुड़ जाती है।"
+    id: "Serah terima: laporan, kode, dan, mulai paket Standar, dasbor. Paket Operasional menambahkan pipeline otomatis."
+    ru: "Результат: отчёт, код и, начиная с пакета «Стандартный», дашборд. «Операционный» добавляет автоматический пайплайн."
 metric:
-  label: { en: "Error against the naive baseline", es: "Error contra la línea base ingenua", pt: "Erro em relação à linha de base ingênua", fr: "Erreur par rapport au modèle de référence naïf", de: "Fehler gegenüber der naiven Baseline" }
+  label: { en: "Error against the naive baseline", es: "Error contra la línea base ingenua", pt: "Erro em relação à linha de base ingênua", fr: "Erreur par rapport au modèle de référence naïf", de: "Fehler gegenüber der naiven Baseline", zh: "相对朴素基线的误差", ja: "ナイーブなベースラインと比べた誤差", ar: "الخطأ مقارنةً بخط أساس الطريقة الساذجة", hi: "नाइव बेसलाइन के मुकाबले त्रुटि", id: "Galat terhadap baseline naif", ru: "Ошибка относительно наивной базовой модели" }
   how:
     en: "WAPE on rolling backtests versus a seasonal-naive forecast, plus the share of real values that fall inside the 80 % and 95 % intervals. Both numbers go in the report."
     es: "WAPE en backtests móviles contra un pronóstico estacional ingenuo, más el porcentaje de valores reales que cae dentro de los intervalos de 80 % y 95 %. Los dos números van en el informe."
     pt: "WAPE em backtests móveis contra uma previsão sazonal ingênua, mais a porcentagem de valores reais que cai dentro dos intervalos de 80 % e 95 %. Os dois números vão no relatório."
     fr: "WAPE sur des backtests glissants face à une prévision saisonnière naïve, plus la part des valeurs réelles qui tombe dans les intervalles à 80 % et 95 %. Les deux chiffres figurent dans le rapport."
     de: "WAPE in rollierenden Backtests gegenüber einer saisonal-naiven Prognose, dazu der Anteil der tatsächlichen Werte, der innerhalb der 80-%- und 95-%-Intervalle liegt. Beide Zahlen stehen im Bericht."
+    zh: "滚动回测的 WAPE 与季节性朴素预测对比，另加落在 80% 和 95% 区间内的真实值占比。两个数字都写入报告。"
+    ja: "ローリングバックテストでのWAPEを季節ナイーブ予測と比較し、さらに実績値が80%区間と95%区間に収まった割合を示します。どちらの数値も報告書に記載します。"
+    ar: "قيمة WAPE في اختبارات رجعية بنوافذ متحركة مقابل تنبؤ بالطريقة الساذجة الموسمية، إضافةً إلى نسبة القيم الفعلية التي تقع داخل فترتي التنبؤ 80% و95%. ويُذكر الرقمان في التقرير."
+    hi: "रोलिंग बैकटेस्ट पर सीज़नल नाइव पूर्वानुमान के मुकाबले WAPE, और वास्तविक मानों का वह हिस्सा जो 80 % और 95 % अंतरालों के भीतर आता है। दोनों आँकड़े रिपोर्ट में होते हैं।"
+    id: "WAPE pada backtest bergulir dibanding prakiraan naif musiman, ditambah porsi nilai aktual yang jatuh di dalam interval 80% dan 95%. Kedua angka itu masuk ke laporan."
+    ru: "WAPE в бэктестах на скользящих окнах по сравнению с сезонным наивным прогнозом, а также доля реальных значений, попавших в интервалы 80 % и 95 %. Обе цифры входят в отчёт."
 packages:
   - id: basic
-    name: { en: "Basic", es: "Básico", pt: "Básico", fr: "Basique", de: "Basis" }
+    name: { en: "Basic", es: "Básico", pt: "Básico", fr: "Basique", de: "Basis", zh: "基础版", ja: "ベーシック", ar: "أساسية", hi: "बेसिक", id: "Dasar", ru: "Базовый" }
     mxn: { amount: 8900 }
     usd: { amount: 500 }
     deliverables:
@@ -55,8 +97,14 @@ packages:
       pt: ["De 1 a 3 séries", "Linha de base + Prophet", "Backtesting", "Relatório"]
       fr: ["De 1 à 3 séries", "Référence + Prophet", "Backtesting", "Rapport"]
       de: ["1 bis 3 Zeitreihen", "Baseline + Prophet", "Backtesting", "Bericht"]
+      zh: ["1 至 3 个时间序列", "基线 + Prophet", "回测", "书面报告"]
+      ja: ["1〜3系列", "ベースライン + Prophet", "バックテスト", "報告書"]
+      ar: ["من 1 إلى 3 سلاسل", "خط أساس + Prophet", "اختبار رجعي", "تقرير مكتوب"]
+      hi: ["1 से 3 सीरीज़", "बेसलाइन + Prophet", "बैकटेस्टिंग", "लिखित रिपोर्ट"]
+      id: ["1 sampai 3 deret", "Baseline + Prophet", "Backtest", "Laporan tertulis"]
+      ru: ["От 1 до 3 рядов", "Базовая модель + Prophet", "Бэктестинг", "Письменный отчёт"]
   - id: standard
-    name: { en: "Standard", es: "Estándar", pt: "Padrão", fr: "Standard", de: "Standard" }
+    name: { en: "Standard", es: "Estándar", pt: "Padrão", fr: "Standard", de: "Standard", zh: "标准版", ja: "スタンダード", ar: "قياسية", hi: "स्टैंडर्ड", id: "Standar", ru: "Стандартный" }
     mxn: { amount: 19900 }
     usd: { amount: 1150 }
     deliverables:
@@ -65,8 +113,14 @@ packages:
       pt: ["Até 50 séries", "GBM ou modelo hierárquico", "Intervalos de previsão", "Dashboard"]
       fr: ["Jusqu’à 50 séries", "GBM ou modèle hiérarchique", "Intervalles de prévision", "Dashboard"]
       de: ["Bis zu 50 Zeitreihen", "GBM oder hierarchisches Modell", "Prognoseintervalle", "Dashboard"]
+      zh: ["最多 50 个时间序列", "梯度提升或层级模型", "预测区间", "仪表盘"]
+      ja: ["最大50系列", "勾配ブースティングまたは階層モデル", "予測区間", "ダッシュボード"]
+      ar: ["حتى 50 سلسلة", "نموذج gradient boosting أو نموذج هرمي", "فترات تنبؤ", "لوحة معلومات"]
+      hi: ["अधिकतम 50 सीरीज़", "ग्रेडिएंट बूस्टिंग या हायरार्किकल मॉडल", "पूर्वानुमान अंतराल", "डैशबोर्ड"]
+      id: ["Hingga 50 deret", "Gradient boosting atau model hierarkis", "Interval prediksi", "Dasbor"]
+      ru: ["До 50 рядов", "Градиентный бустинг или иерархическая модель", "Прогнозные интервалы", "Дашборд"]
   - id: operational
-    name: { en: "Operational", es: "Operativo", pt: "Operativo", fr: "Operativo", de: "Operativo" }
+    name: { en: "Operational", es: "Operativo", pt: "Operativo", fr: "Operativo", de: "Operativo", zh: "运营版", ja: "運用", ar: "تشغيلية", hi: "ऑपरेशनल", id: "Operasional", ru: "Операционный" }
     mxn: { amount: 34900, monthly: 2900 }
     usd: { amount: 1950, monthly: 170 }
     deliverables:
@@ -75,26 +129,50 @@ packages:
       pt: ["Pipeline automático", "Retreinamento programado", "Alertas de desvio"]
       fr: ["Pipeline automatique", "Réentraînement planifié", "Alertes de dérive"]
       de: ["Automatische Pipeline", "Geplantes Nachtrainieren", "Drift-Warnungen"]
+      zh: ["自动化数据管道", "定期重新训练", "漂移告警"]
+      ja: ["自動パイプライン", "定期的な再学習", "ドリフトのアラート"]
+      ar: ["خط معالجة تلقائي", "إعادة تدريب مجدولة", "تنبيهات انحراف البيانات"]
+      hi: ["ऑटोमैटिक पाइपलाइन", "शेड्यूल्ड रीट्रेनिंग", "ड्रिफ़्ट अलर्ट"]
+      id: ["Pipeline otomatis", "Pelatihan ulang terjadwal", "Peringatan pergeseran data"]
+      ru: ["Автоматический пайплайн", "Переобучение по расписанию", "Оповещения о дрейфе"]
 tools: ["Python", "Prophet", "statsforecast", "LightGBM", "scikit-learn", "Looker Studio"]
 faq:
-  - q: { en: "How much history do I need?", es: "¿Cuánto historial necesito?", pt: "De quanto histórico eu preciso?", fr: "De quel historique ai-je besoin ?", de: "Wie viel Historie brauche ich?" }
+  - q: { en: "How much history do I need?", es: "¿Cuánto historial necesito?", pt: "De quanto histórico eu preciso?", fr: "De quel historique ai-je besoin ?", de: "Wie viel Historie brauche ich?", zh: "我需要多少历史数据？", ja: "過去のデータはどれくらい必要ですか？", ar: "ما مقدار البيانات التاريخية الذي أحتاج إليه؟", hi: "मुझे कितना पुराना डेटा चाहिए?", id: "Seberapa panjang data historis yang saya butuhkan?", ru: "Сколько исторических данных мне нужно?" }
     a:
       en: "At least two full seasonal cycles, for example 24 months for monthly seasonality. With less I tell you in the audit and propose a baseline only."
       es: "Al menos dos ciclos estacionales completos, por ejemplo 24 meses si hay estacionalidad anual. Con menos te lo digo en la auditoría y propongo solo una línea base."
       pt: "Pelo menos dois ciclos sazonais completos, por exemplo 24 meses se houver sazonalidade anual. Com menos que isso, aviso você na auditoria e proponho apenas uma linha de base."
       fr: "Au moins deux cycles saisonniers complets, par exemple 24 mois en cas de saisonnalité annuelle. Avec moins, je vous le dis dans l’audit et je ne propose qu’un modèle de référence."
       de: "Mindestens zwei vollständige Saisonzyklen, etwa 24 Monate bei jährlicher Saisonalität. Bei weniger sage ich es Ihnen in der Prüfung und schlage nur eine Baseline vor."
-  - q: { en: "What if the model does not beat the baseline?", es: "¿Y si el modelo no le gana a la línea base?", pt: "E se o modelo não superar a linha de base?", fr: "Et si le modèle ne bat pas le modèle de référence ?", de: "Was, wenn das Modell die Baseline nicht schlägt?" }
+      zh: "至少两个完整的季节周期，例如存在年度季节性时需要 24 个月。如果不足，我会在检查数据时告诉你，并只建议做基线。"
+      ja: "季節の周期が少なくとも2回分必要です。たとえば、1年周期の季節性なら24か月分です。それに満たない場合は、データの点検時にお伝えし、ベースラインのみを提案します。"
+      ar: "دورتان موسميتان كاملتان على الأقل، مثل 24 شهرًا إذا كانت الموسمية سنوية. وإن كان المتاح أقل أخبرتك بذلك في التدقيق واقترحت خط أساس فقط."
+      hi: "कम से कम दो पूरे सीज़नल चक्र, जैसे सालाना सीज़नैलिटी हो तो 24 महीने। इससे कम हो तो मैं ऑडिट में बता देता हूँ और सिर्फ़ बेसलाइन का सुझाव देता हूँ।"
+      id: "Minimal dua siklus musiman penuh, misalnya 24 bulan untuk pola musiman tahunan. Jika kurang dari itu, saya memberitahukannya dalam audit dan hanya mengusulkan baseline."
+      ru: "Не менее двух полных сезонных циклов, например 24 месяца при годовой сезонности. Если данных меньше, я скажу об этом в аудите и предложу только базовую модель."
+  - q: { en: "What if the model does not beat the baseline?", es: "¿Y si el modelo no le gana a la línea base?", pt: "E se o modelo não superar a linha de base?", fr: "Et si le modèle ne bat pas le modèle de référence ?", de: "Was, wenn das Modell die Baseline nicht schlägt?", zh: "如果模型没有胜过基线怎么办？", ja: "モデルがベースラインに勝てなかったらどうなりますか？", ar: "ماذا لو لم يتفوق النموذج على خط الأساس؟", hi: "अगर मॉडल बेसलाइन से बेहतर न निकले तो?", id: "Bagaimana jika modelnya tidak mengungguli baseline?", ru: "Что, если модель не превзойдёт базовую?" }
     a:
       en: "The report says so and recommends the baseline. A model that does not earn its complexity does not ship."
       es: "El informe lo dice y recomienda la línea base. Un modelo que no justifica su complejidad no se entrega."
       pt: "O relatório diz isso e recomenda a linha de base. Um modelo que não justifica sua complexidade não é entregue."
       fr: "Le rapport l’indique et recommande le modèle de référence. Un modèle qui ne justifie pas sa complexité n’est pas livré."
       de: "Der Bericht sagt das und empfiehlt die Baseline. Ein Modell, das seine Komplexität nicht rechtfertigt, wird nicht ausgeliefert."
-  - q: { en: "Do I need to give you access to my systems?", es: "¿Tengo que darte acceso a mis sistemas?", pt: "Preciso dar acesso aos meus sistemas?", fr: "Dois-je vous donner accès à mes systèmes ?", de: "Muss ich Ihnen Zugriff auf meine Systeme geben?" }
+      zh: "报告会如实说明，并建议使用基线。复杂度没有换来回报的模型，不会交付。"
+      ja: "報告書にそのとおり記載し、ベースラインの使用を勧めます。複雑さに見合う成果のないモデルは納品しません。"
+      ar: "يذكر التقرير ذلك ويوصي بخط الأساس. والنموذج الذي لا يبرر تعقيده لا يُسلَّم."
+      hi: "रिपोर्ट यह साफ़ बताती है और बेसलाइन की सिफ़ारिश करती है। जो मॉडल अपनी जटिलता को सही न ठहरा सके, वह डिलीवर नहीं होता।"
+      id: "Laporannya akan menyatakan demikian dan merekomendasikan baseline. Model yang tidak sepadan dengan kerumitannya tidak diserahkan."
+      ru: "Отчёт прямо скажет об этом и порекомендует базовую. Модель, которая не оправдывает свою сложность, в работу не идёт."
+  - q: { en: "Do I need to give you access to my systems?", es: "¿Tengo que darte acceso a mis sistemas?", pt: "Preciso dar acesso aos meus sistemas?", fr: "Dois-je vous donner accès à mes systèmes ?", de: "Muss ich Ihnen Zugriff auf meine Systeme geben?", zh: "我需要向你开放系统访问权限吗？", ja: "自社システムへのアクセス権を渡す必要はありますか？", ar: "هل يلزم أن أمنحك الوصول إلى أنظمتي؟", hi: "क्या मुझे आपको अपने सिस्टम का एक्सेस देना होगा?", id: "Apakah saya perlu memberi Anda akses ke sistem saya?", ru: "Нужно ли давать вам доступ к моим системам?" }
     a:
       en: "No. A CSV or spreadsheet export is enough for Basic and Standard. Operational needs read access to the source."
       es: "No. Un CSV o una hoja exportada basta para Básico y Estándar. Operativo sí necesita acceso de lectura a la fuente."
       pt: "Não. Um CSV ou uma planilha exportada basta para o Básico e o Padrão. O Operativo precisa de acesso de leitura à fonte."
       fr: "Non. Un CSV ou une feuille de calcul exportée suffit pour Basique et Standard. Operativo, lui, a besoin d’un accès en lecture à la source."
       de: "Nein. Für Basis und Standard genügt ein CSV oder eine exportierte Tabelle. Operativo braucht Lesezugriff auf die Quelle."
+      zh: "不需要。基础版和标准版只要导出一份 CSV 或电子表格即可。运营版需要对数据源的读取权限。"
+      ja: "いいえ。ベーシックとスタンダードでは、CSVまたはスプレッドシートの書き出しで十分です。運用プランでは、データソースの読み取り権限が必要です。"
+      ar: "لا. يكفي ملف CSV أو جدول بيانات مصدَّر للباقتين الأساسية والقياسية. أما الباقة التشغيلية فتحتاج إلى صلاحية قراءة من المصدر."
+      hi: "नहीं। बेसिक और स्टैंडर्ड के लिए CSV या स्प्रेडशीट का एक्सपोर्ट काफ़ी है। ऑपरेशनल के लिए स्रोत का रीड एक्सेस चाहिए।"
+      id: "Tidak. Ekspor CSV atau spreadsheet sudah cukup untuk paket Dasar dan Standar. Paket Operasional memerlukan akses baca ke sumber data."
+      ru: "Нет. Для пакетов «Базовый» и «Стандартный» достаточно выгрузки в CSV или таблицу. Для «Операционного» нужен доступ к источнику на чтение."

@@ -47,7 +47,7 @@ const header = () => [
   '',
   ui.es['about.intro'],
   '',
-  `Also known as: Jalil, mrjalil, Jalil Muñoz, Mr Jalil. Website: ${ORIGIN}/ (English, Español, Português, Français, Deutsch).`,
+  `Also known as: Jalil, mrjalil, Jalil Muñoz, Mr Jalil. Website: ${ORIGIN}/ (English, Español, Português, Français, Deutsch, 中文, 日本語, العربية, हिन्दी, Indonesia, Русский).`,
 ];
 
 /** /llms.txt: breve. */

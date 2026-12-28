@@ -62,7 +62,7 @@ describe('404 por idioma', () => {
   const assets = {
     fetch: async (r: Request) => {
       const p = new URL(r.url).pathname;
-      const pages: Record<string, string> = { '/404': 'en404', '/pt/404/': 'pt404', '/de/404/': 'de404', '/es/404/': 'es404', '/fr/404/': 'fr404' };
+      const pages: Record<string, string> = { '/404': 'en404', '/pt/404/': 'pt404', '/de/404/': 'de404', '/es/404/': 'es404', '/fr/404/': 'fr404', '/ar/404/': 'ar404', '/id/404/': 'id404' };
       return p in pages ? new Response(pages[p], { status: 200, headers: { 'content-type': 'text/html' } }) : new Response('', { status: 404 });
     },
   };
@@ -72,6 +72,9 @@ describe('404 por idioma', () => {
     ['/de/services/nada', 'de404'],
     ['/es/x', 'es404'],
     ['/fr', 'fr404'],
+    ['/ar/nada', 'ar404'],
+    ['/id', 'id404'],
+    ['/idea', 'en404'],
     ['/portfolio', 'en404'],
   ])('%s → %s con estado 404', async (path, body) => {
     const r = await worker.fetch(new Request(`https://mrjalil.com${path}`), { ...env, ASSETS: assets });

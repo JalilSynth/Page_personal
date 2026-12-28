@@ -42,6 +42,10 @@ Los créditos de los sitios de muestra van aparte, en `/samples/credits` (`src/l
 | Astro | Astro | MIT | sitio |
 | Tailwind CSS | Tailwind Labs | MIT | estilos |
 | Saira, Saira Condensed (Fontsource) | Omnibus-Type | SIL OFL 1.1 | tipografía |
+| IBM Plex Sans Arabic, IBM Plex Sans Devanagari (Fontsource; TTF de Expo Google Fonts en el build) | IBM | SIL OFL 1.1 | tipografía en árabe e hindi, y sus tarjetas OG |
+| Sofia Sans, Sofia Sans Condensed (Fontsource) | Lettersoup | SIL OFL 1.1 | tipografía en ruso y sus tarjetas OG |
+| Noto Sans SC, Noto Sans JP (Fontsource) | Adobe, Google | SIL OFL 1.1 | tarjetas OG en chino y japonés (solo en el build) |
+| harfbuzzjs, bidi-js | HarfBuzz; Jason Johnston | MIT | composición de las tarjetas OG en árabe e hindi (solo en el build) |
 | three.js addons (GLTFLoader, PointerLockControls, OrbitControls, RoomEnvironment, decodificador meshopt) | three.js authors / Arseny Kapoulkine | MIT | visor de Inmuebles dinámicos |
 | Tiptap, ProseMirror y demás bibliotecas de `public/inkeleon/v1/app.js` | Tiptap GmbH, Marijn Haverbeke y otros | MIT (lista completa en `public/inkeleon/v1/THIRD_PARTY_NOTICES.txt`) | demo de Inkeleon |
 | KaTeX | KaTeX | MIT | ecuaciones de la demo de Inkeleon |

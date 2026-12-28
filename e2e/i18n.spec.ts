@@ -1,12 +1,12 @@
 /**
- * Sitio en 5 idiomas (plan docs/plans/2026-12-04-i18n-pt-fr-de.md): en cada idioma, inicio, contacto,
+ * Sitio en 11 idiomas (plan docs/plans/2026-12-04-i18n-pt-fr-de.md): en cada idioma, inicio, contacto,
  * services y una ficha tienen <html lang>, hreflang completo, canonical propio, axe AA sin violaciones y
  * nada desbordado. El selector de idioma funciona con teclado y lleva a la misma página.
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { htmlLang } from '../src/i18n/bundle';
-import { LANGS, type Lang } from '../src/i18n/ui';
+import { dir, htmlLang } from '../src/i18n/bundle';
+import { LANGS, languages, type Lang } from '../src/i18n/ui';
 
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const pre = (l: Lang) => (l === 'en' ? '' : `/${l}`);
@@ -18,6 +18,7 @@ for (const lang of LANGS) {
     test(`${path}: idioma, hreflang, canonical, axe y sin desborde`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('html')).toHaveAttribute('lang', htmlLang[lang]);
+      await expect(page.locator('html')).toHaveAttribute('dir', dir(lang));
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(LANGS.length + 1);
       await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', new RegExp(`mrjalil\\.com${p === '/' ? '/' : `${p.replace(/\/$/, '')}/`}$`));
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`mrjalil\\.com${path.replace(/\/$/, '') || '/'}/?$`));
@@ -39,7 +40,7 @@ test('selector de idioma: teclado, aria y misma página en el otro idioma', asyn
   await page.keyboard.press('Enter');
   await expect(sel).toHaveAttribute('open', '');
   const links = sel.getByRole('link');
-  await expect(links).toHaveText(['English', 'Español', 'Português', 'Français', 'Deutsch']);
+  await expect(links).toHaveText(LANGS.map((l) => languages[l]));
   await expect(sel.getByRole('link', { name: 'Deutsch' })).toHaveAttribute('aria-current', 'true');
   await page.keyboard.press('Escape');
   await expect(sel).not.toHaveAttribute('open', '');
@@ -66,9 +67,34 @@ test('Turnstile y formulario en el idioma de la página', async ({ page }) => {
 });
 
 test('404 en cada idioma existe y no se indexa', async ({ page }) => {
-  for (const l of ['es', 'pt', 'fr', 'de'] as const) {
+  for (const l of LANGS.filter((x) => x !== 'en')) {
     await page.goto(`/${l}/404/`);
     await expect(page.locator('html')).toHaveAttribute('lang', htmlLang[l]);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   }
+});
+
+test('árabe: se lee de derecha a izquierda, con su fuente, sin espaciado entre letras y con la cifra en orden', async ({ page }) => {
+  await page.goto('/ar/services/forecasting');
+  const h1 = page.locator('h1');
+  await expect(h1).toHaveCSS('direction', 'rtl');
+  await expect(h1).toHaveCSS('letter-spacing', /^(0px|normal)$/);
+  expect(await page.evaluate(() => document.fonts.ready.then(() => document.fonts.check("700 24px 'IBM Plex Sans Arabic'", 'مرحبا')))).toBe(true);
+  // El menú empieza a la derecha.
+  const box = await page.locator('header .brand').boundingBox();
+  expect(box!.x + box!.width).toBeGreaterThan(page.viewportSize()!.width * 0.6);
+  // «USD 500» se lee de izquierda a derecha dentro del texto en árabe.
+  await expect(page.locator('.amt:visible').first()).toHaveText(/\u2066USD [\d,]+\u2069/);
+});
+
+test('hindi y japonés: «desde» va después del precio', async ({ page }) => {
+  for (const [l, after] of [['hi', 'से शुरू'], ['ja', 'から']] as const) {
+    await page.goto(`/${l}/services/forecasting`);
+    await expect(page.locator('.price--lg .cur:visible').first()).toHaveText(new RegExp(`USD [\\d,]+\\s*${after}`));
+  }
+});
+
+test('el CV sin versión en el idioma lleva al de inglés y lo declara', async ({ page }) => {
+  await page.goto('/ja/about');
+  await expect(page.locator('a[href$="_CV_EN.pdf"]')).toHaveAttribute('hreflang', 'en');
 });

@@ -5,7 +5,7 @@
  */
 import { compact, bandPath, esc, linePath, niceTicks, scaleLinear } from './chart';
 import { SERIES_START, intervalOf, wape, type IntervalMethod, type Level, type LabResult, type ModelId } from './forecast';
-import { fill } from './text';
+import { fill, isolate } from './text';
 import type { FcLabels } from '../i18n/demos';
 
 export interface FcState {
@@ -165,7 +165,7 @@ export function readFcMonth(i: number, y: number[], lab: LabResult, s: FcState, 
     const fold = lab.model.folds.at(-1)!;
     const iv = intervalOf(fold, s.method);
     const [lo, hi] = s.level === 80 ? [iv.lo80, iv.hi80] : [iv.lo95, iv.hi95];
-    rows.push([L.forecast, fmt.num(fold.forecast.point[k]!)], [fill(L.interval, { n: s.level }), `${fmt.num(lo[k]!)} – ${fmt.num(hi[k]!)}`]);
+    rows.push([L.forecast, fmt.num(fold.forecast.point[k]!)], [fill(L.interval, { n: s.level }), isolate(`${fmt.num(lo[k]!)} – ${fmt.num(hi[k]!)}`, fmt.loc)]);
   }
   return rows;
 }

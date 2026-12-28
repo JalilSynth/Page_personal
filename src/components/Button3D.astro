@@ -137,19 +137,19 @@ const { href, type = 'button', variant = 'primary', external = false } = Astro.p
         var(--c) 48%,
         color-mix(in oklab, var(--c) 84%, black) 100%);
   }
-  /* Destello que barre la placa una vez al pasar el cursor. */
+  /* Destello que barre la placa una vez al pasar el cursor (en árabe, --sweep: -1, de derecha a izquierda). */
   .b3d__face::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
     background: linear-gradient(105deg, transparent 35%, color-mix(in oklab, white 45%, transparent) 50%, transparent 65%);
-    transform: translateX(-110%);
+    transform: translateX(calc(-110% * var(--sweep, 1)));
     pointer-events: none;
   }
   .b3d:hover .b3d__face::after,
   .b3d:focus-visible .b3d__face::after {
-    transform: translateX(110%);
+    transform: translateX(calc(110% * var(--sweep, 1)));
     transition: transform 650ms var(--ease-out);
   }
 
@@ -192,6 +192,6 @@ const { href, type = 'button', variant = 'primary', external = false } = Astro.p
   @media (prefers-reduced-motion: reduce) {
     .b3d { transform: none; transition: none; }
     .b3d__face, .b3d__shadow { transition: none; }
-    .b3d:hover .b3d__face::after, .b3d:focus-visible .b3d__face::after { transform: translateX(-110%); transition: none; }
+    .b3d:hover .b3d__face::after, .b3d:focus-visible .b3d__face::after { transform: translateX(calc(-110% * var(--sweep, 1))); transition: none; }
   }
 </style>

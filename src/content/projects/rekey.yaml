@@ -9,30 +9,60 @@ tagline:
   pt: "Migração para criptografia pós-quântica: encontra o que um computador quântico quebraria em código, certificados e configuração, ordena segundo a NIST IR 8547 e migra com um agente de IA."
   fr: "Migration vers la cryptographie post-quantique : repère ce qu’un ordinateur quantique casserait dans le code, les certificats et la configuration, le classe selon NIST IR 8547 et le migre avec un agent IA."
   de: "Migration zu Post-Quanten-Kryptografie: findet, was ein Quantencomputer in Code, Zertifikaten und Konfiguration brechen würde, ordnet es nach NIST IR 8547 und migriert es mit einem KI-Agenten."
+  zh: "后量子密码迁移：找出代码、证书和配置中会被量子计算机攻破的内容，按 NIST IR 8547 排序，并用 AI 智能体完成迁移。"
+  ja: "耐量子計算機暗号（PQC）への移行ツール。量子コンピューターに破られる暗号をコード、証明書、設定から見つけ、NIST IR 8547に基づいて優先順位を付け、AIエージェントで移行します。"
+  ar: "الانتقال إلى التشفير ما بعد الكمّي: يجد ما سيكسره الحاسوب الكمّي في الشيفرة والشهادات والإعدادات، ويرتّبه وفق NIST IR 8547، وينقله بمساعدة وكيل ذكاء اصطناعي."
+  hi: "पोस्ट-क्वांटम क्रिप्टोग्राफ़ी माइग्रेशन: कोड, सर्टिफ़िकेट और कॉन्फ़िग में वह सब ढूँढता है जिसे क्वांटम कंप्यूटर तोड़ देगा, NIST IR 8547 के हिसाब से उसे क्रम देता है और AI एजेंट से माइग्रेट करता है।"
+  id: "Migrasi kriptografi pascakuantum: menemukan apa yang akan dibobol komputer kuantum di kode, sertifikat, dan konfigurasi, mengurutkannya menurut NIST IR 8547, dan memigrasikannya dengan agen AI."
+  ru: "Переход на постквантовую криптографию: находит в коде, сертификатах и конфигурации то, что взломал бы квантовый компьютер, ранжирует находки по NIST IR 8547 и переводит код на новые алгоритмы с помощью ИИ-агента."
 problem:
   en: "RSA and elliptic-curve keys are spread across code, certificates and configuration files. Before migrating to post-quantum algorithms you have to find them all, decide what goes first, and change them without breaking the systems that already talk to them."
   es: "Las llaves RSA y de curva elíptica están regadas en el código, los certificados y la configuración. Antes de migrar a algoritmos post-cuánticos hay que encontrarlas todas, decidir qué va primero y cambiarlas sin romper los sistemas que ya hablan con ellas."
   pt: "As chaves RSA e de curva elíptica estão espalhadas pelo código, certificados e arquivos de configuração. Antes de migrar para algoritmos pós-quânticos é preciso encontrar todas, decidir o que vem primeiro e trocá-las sem quebrar os sistemas que já conversam com elas."
   fr: "Les clés RSA et à courbes elliptiques sont dispersées dans le code, les certificats et la configuration. Avant de migrer vers des algorithmes post-quantiques, il faut toutes les trouver, décider de l’ordre et les changer sans casser les systèmes qui dialoguent déjà avec elles."
   de: "RSA- und Elliptische-Kurven-Schlüssel sind über Code, Zertifikate und Konfiguration verstreut. Vor der Migration auf Post-Quanten-Algorithmen muss man sie alle finden, entscheiden, was zuerst kommt, und sie ändern, ohne die Systeme zu brechen, die schon mit ihnen sprechen."
+  zh: "RSA 和椭圆曲线密钥散布在代码、证书和配置文件中。在迁移到后量子算法之前，必须把它们全部找出来，决定先处理哪些，并在不破坏现有对接系统的前提下加以替换。"
+  ja: "RSAと楕円曲線の鍵は、コード、証明書、設定ファイルのあちこちに散らばっています。耐量子アルゴリズムへ移行するには、まずすべてを見つけ、何から着手するかを決め、すでに通信している相手のシステムを壊さずに置き換えなければなりません。"
+  ar: "مفاتيح RSA ومفاتيح المنحنيات الإهليلجية متناثرة في الشيفرة والشهادات وملفات الإعداد. وقبل الانتقال إلى خوارزميات التشفير ما بعد الكمّي يجب العثور عليها كلها، وتحديد ما يأتي أولًا، وتغييرها دون تعطيل الأنظمة التي تتخاطب بها بالفعل."
+  hi: "RSA और एलिप्टिक कर्व की कुंजियाँ कोड, सर्टिफ़िकेट और कॉन्फ़िगरेशन फ़ाइलों में बिखरी होती हैं। पोस्ट-क्वांटम एल्गोरिदम में माइग्रेट करने से पहले उन सबको ढूँढना, यह तय करना कि पहले क्या बदलेगा, और उन्हें इस तरह बदलना होता है कि उनसे जुड़े मौजूदा सिस्टम न टूटें।"
+  id: "Kunci RSA dan kurva eliptik tersebar di kode, sertifikat, dan file konfigurasi. Sebelum bermigrasi ke algoritma pascakuantum, Anda harus menemukan semuanya, menentukan mana yang didahulukan, dan menggantinya tanpa merusak sistem yang sudah berkomunikasi dengannya."
+  ru: "Ключи RSA и ключи на эллиптических кривых разбросаны по коду, сертификатам и файлам конфигурации. Прежде чем переходить на постквантовые алгоритмы, нужно найти их все, решить, что менять первым, и заменить, не сломав системы, которые уже с ними работают."
 approach:
   en: "A scanner builds a cryptographic bill of materials (CycloneDX CBOM) for Python, Java and Go and ranks each finding by NIST IR 8547. A LangGraph agent running local models with llama.cpp (gpt-oss-20b, Qwen3-4B) rewrites the code to ML-KEM and ML-DSA (FIPS 203 and 204). A draft is accepted only if it still works with the systems already deployed, not just with itself."
   es: "Un escáner arma la lista de materiales criptográficos (CBOM de CycloneDX) en Python, Java y Go y ordena cada hallazgo según NIST IR 8547. Un agente en LangGraph con modelos locales en llama.cpp (gpt-oss-20b, Qwen3-4B) reescribe el código a ML-KEM y ML-DSA (FIPS 203 y 204). Un borrador solo se acepta si sigue funcionando con los sistemas ya desplegados, no solo consigo mismo."
   pt: "Um scanner monta a lista de materiais criptográficos (CBOM do CycloneDX) em Python, Java e Go e ordena cada achado segundo a NIST IR 8547. Um agente em LangGraph com modelos locais no llama.cpp (gpt-oss-20b, Qwen3-4B) reescreve o código para ML-KEM e ML-DSA (FIPS 203 e 204). Um rascunho só é aceito se continuar funcionando com os sistemas já implantados, não só consigo mesmo."
   fr: "Un scanner construit l’inventaire cryptographique (CBOM CycloneDX) en Python, Java et Go et classe chaque constat selon NIST IR 8547. Un agent LangGraph avec des modèles locaux sous llama.cpp (gpt-oss-20b, Qwen3-4B) réécrit le code vers ML-KEM et ML-DSA (FIPS 203 et 204). Un brouillon n’est accepté que s’il fonctionne encore avec les systèmes déjà déployés, pas seulement avec lui-même."
   de: "Ein Scanner erstellt die kryptografische Stückliste (CycloneDX-CBOM) für Python, Java und Go und ordnet jeden Fund nach NIST IR 8547. Ein LangGraph-Agent mit lokalen Modellen in llama.cpp (gpt-oss-20b, Qwen3-4B) schreibt den Code auf ML-KEM und ML-DSA (FIPS 203 und 204) um. Ein Entwurf wird nur angenommen, wenn er mit den bereits ausgerollten Systemen weiter funktioniert, nicht nur mit sich selbst."
+  zh: "扫描器为 Python、Java 和 Go 生成密码物料清单（CycloneDX CBOM），并按 NIST IR 8547 对每项发现排序。一个 LangGraph 智能体通过 llama.cpp 运行本地模型（gpt-oss-20b、Qwen3-4B），把代码改写为 ML-KEM 和 ML-DSA（FIPS 203 和 204）。草稿只有在仍能与已部署的系统协同工作时才会被接受，仅能与自身配合是不够的。"
+  ja: "スキャナーがPython、Java、Goを対象に暗号部品表（CycloneDX CBOM）を作成し、検出した各項目にNIST IR 8547に基づいて優先順位を付けます。llama.cppで動くローカルモデル（gpt-oss-20b、Qwen3-4B）を使うLangGraphのエージェントが、コードをML-KEMとML-DSA（FIPS 203と204）に書き換えます。書き換え案は、それ自体で動くだけでなく、すでに稼働しているシステムとも引き続き連携できる場合にのみ採用されます。"
+  ar: "يبني ماسح قائمة مكونات التشفير (CycloneDX CBOM) لشيفرات Python وJava وGo ويرتّب كل ما يجده وفق NIST IR 8547. ثم يعيد وكيل LangGraph يستخدم نماذج محلية عبر llama.cpp (gpt-oss-20b, Qwen3-4B) كتابة الشيفرة إلى ML-KEM وML-DSA (FIPS 203, FIPS 204). ولا تُقبل المسودة إلا إذا ظلت تعمل مع الأنظمة المنشورة بالفعل، لا مع نفسها فقط."
+  hi: "एक स्कैनर Python, Java और Go के लिए क्रिप्टोग्राफ़िक बिल ऑफ़ मटीरियल (CycloneDX CBOM) बनाता है और हर फ़ाइंडिंग को NIST IR 8547 के हिसाब से क्रम देता है। llama.cpp से लोकल मॉडल (gpt-oss-20b, Qwen3-4B) चलाने वाला LangGraph एजेंट कोड को ML-KEM और ML-DSA (FIPS 203 और 204) में दोबारा लिखता है। ड्राफ़्ट तभी स्वीकार होता है जब वह सिर्फ़ खुद के साथ नहीं, बल्कि पहले से तैनात सिस्टम के साथ भी काम करता रहे।"
+  id: "Sebuah pemindai menyusun daftar komponen kriptografi (CBOM CycloneDX) untuk Python, Java, dan Go serta mengurutkan setiap temuan menurut NIST IR 8547. Agen LangGraph dengan model lokal di llama.cpp (gpt-oss-20b, Qwen3-4B) menulis ulang kodenya ke ML-KEM dan ML-DSA (FIPS 203 dan 204). Draf diterima hanya jika tetap bekerja dengan sistem yang sudah berjalan, bukan hanya dengan dirinya sendiri."
+  ru: "Сканер составляет перечень криптографических компонентов (CycloneDX CBOM) для Python, Java и Go и ранжирует каждую находку по NIST IR 8547. Агент на LangGraph с локальными моделями через llama.cpp (gpt-oss-20b, Qwen3-4B) переписывает код на ML-KEM и ML-DSA (FIPS 203 и 204). Черновик принимается, только если он по-прежнему работает с уже развёрнутыми системами, а не только сам с собой."
 results:
   en: "Detection: F1 0.94 (precision 0.99, recall 0.90) on the held-out half of the public groundtruth-pqc benchmark (Python, Java and Go). On 10 real open-source applications it finds 38 of 47 quantum-vulnerable uses. Agent with gpt-oss-20b on CPU: 20 of 20 migrations accepted, 15 on the first draft; with Qwen3-4B, 0 of 4. The compatibility test stops 24 of 24 faulty migrations prepared by the author; testing the new code only against itself stops none. The agent was measured on 4 small Python modules: it does not migrate whole systems or replace a security review."
   es: "Detección: F1 de 0.94 (precisión 0.99, recall 0.90) en la mitad reservada del benchmark público groundtruth-pqc (Python, Java y Go). En 10 aplicaciones reales de código abierto encuentra 38 de 47 usos vulnerables a cómputo cuántico. Agente con gpt-oss-20b en CPU: 20 de 20 migraciones aceptadas, 15 al primer borrador; con Qwen3-4B, 0 de 4. La prueba de compatibilidad detiene 24 de 24 migraciones defectuosas preparadas por el autor; probar el código nuevo solo consigo mismo no detiene ninguna. El agente se midió en 4 módulos pequeños de Python: no migra sistemas completos ni sustituye una revisión de seguridad."
   pt: "Detecção: F1 de 0,94 (precisão 0,99, recall 0,90) na metade reservada do benchmark público groundtruth-pqc (Python, Java e Go). Em 10 aplicações reais de código aberto encontra 38 de 47 usos vulneráveis à computação quântica. Agente com gpt-oss-20b em CPU: 20 de 20 migrações aceitas, 15 no primeiro rascunho; com Qwen3-4B, 0 de 4. O teste de compatibilidade barra 24 de 24 migrações defeituosas preparadas pelo autor; testar o código novo só consigo mesmo não barra nenhuma. O agente foi medido em 4 módulos pequenos de Python: não migra sistemas inteiros nem substitui uma revisão de segurança."
   fr: "Détection : F1 de 0,94 (précision 0,99, rappel 0,90) sur la moitié réservée du benchmark public groundtruth-pqc (Python, Java et Go). Sur 10 applications open source réelles, il trouve 38 des 47 usages vulnérables au calcul quantique. Agent avec gpt-oss-20b sur CPU : 20 migrations acceptées sur 20, dont 15 au premier brouillon ; avec Qwen3-4B, 0 sur 4. Le test de compatibilité bloque 24 des 24 migrations défectueuses préparées par l’auteur ; tester le nouveau code seulement contre lui-même n’en bloque aucune. L’agent a été mesuré sur 4 petits modules Python : il ne migre pas des systèmes entiers et ne remplace pas une revue de sécurité."
   de: "Erkennung: F1 0,94 (Präzision 0,99, Recall 0,90) auf der zurückgehaltenen Hälfte des öffentlichen Benchmarks groundtruth-pqc (Python, Java und Go). In 10 echten Open-Source-Anwendungen findet es 38 von 47 quantenanfälligen Stellen. Agent mit gpt-oss-20b auf CPU: 20 von 20 Migrationen angenommen, 15 beim ersten Entwurf; mit Qwen3-4B 0 von 4. Der Kompatibilitätstest stoppt 24 von 24 vom Autor präparierten fehlerhaften Migrationen; den neuen Code nur gegen sich selbst zu testen stoppt keine. Der Agent wurde an 4 kleinen Python-Modulen gemessen: Er migriert keine ganzen Systeme und ersetzt keine Sicherheitsprüfung."
+  zh: "检测：在公开基准 groundtruth-pqc 留出的一半数据（Python、Java 和 Go）上，F1 为 0.94（精确率 0.99，召回率 0.90）。在 10 个真实的开源应用中，47 处易受量子攻击的用法找出了 38 处。智能体在 CPU 上使用 gpt-oss-20b：20 次迁移中有 20 次被接受，其中 15 次首稿即通过；使用 Qwen3-4B 时，4 次中有 0 次被接受。由作者准备的 24 个有缺陷的迁移，兼容性测试拦下了全部 24 个；只让新代码与自身对测，则一个也拦不下。智能体是在 4 个小型 Python 模块上评测的：它不迁移整个系统，也不能代替安全审查。"
+  ja: "検出：公開ベンチマークgroundtruth-pqcのホールドアウトした半分（Python、Java、Go）で、F1は0.94（適合率0.99、再現率0.90）。実際のオープンソースアプリケーション10件では、量子コンピューターに対して脆弱な使用箇所47件のうち38件を見つけます。CPU上でgpt-oss-20bを使ったエージェントは、20件中20件の移行が採用され、うち15件は最初の案で採用されました。Qwen3-4Bでは4件中0件です。互換性テストは、作者が用意した欠陥のある移行24件をすべて（24件中24件）止めます。新しいコードをそれ自体とだけ照合するテストでは、1件も止められません。エージェントの測定に使ったのは、小規模なPythonモジュール4つです。システム全体を移行するものではなく、セキュリティレビューの代わりにもなりません。"
+  ar: "الكشف: F1 بقيمة 0.94، بدقة إيجابية (precision) قدرها 0.99 واستدعاء (recall) قدره 0.90، على النصف المحجوز من الاختبار المعياري العام groundtruth-pqc (بلغات Python وJava وGo). وعلى 10 تطبيقات حقيقية مفتوحة المصدر يجد 38 من 47 استخدامًا معرّضًا للخطر الكمّي. الوكيل بنموذج gpt-oss-20b على CPU: قُبلت 20 من 20 عملية نقل، منها 15 من المسودة الأولى؛ وبنموذج Qwen3-4B قُبلت 0 من 4. ويوقف اختبار التوافق 24 من 24 عملية نقل معيبة أعدّها المؤلف؛ أما اختبار الشيفرة الجديدة مع نفسها فقط فلا يوقف أيًا منها. وقيس الوكيل على 4 وحدات Python صغيرة: فهو لا ينقل أنظمة كاملة ولا يغني عن مراجعة أمنية."
+  hi: "डिटेक्शन: सार्वजनिक groundtruth-pqc बेंचमार्क (Python, Java और Go) के अलग रखे गए (held-out) आधे हिस्से पर F1 0.94 (प्रिसिज़न 0.99, रिकॉल 0.90)। 10 असली ओपन सोर्स एप्लिकेशन में यह 47 में से 38 क्वांटम-असुरक्षित उपयोग ढूँढता है। CPU पर gpt-oss-20b वाला एजेंट: 20 में से 20 माइग्रेशन स्वीकार, 15 पहले ही ड्राफ़्ट में; Qwen3-4B के साथ 4 में से 0। कंपैटिबिलिटी टेस्ट लेखक के तैयार किए 24 में से 24 खराब माइग्रेशन रोकता है; नए कोड को सिर्फ़ उसी के साथ परखने पर एक भी नहीं रुकता। एजेंट को 4 छोटे Python मॉड्यूल पर मापा गया: यह पूरे सिस्टम माइग्रेट नहीं करता और सुरक्षा समीक्षा की जगह नहीं लेता।"
+  id: "Deteksi: F1 0,94 (presisi 0,99, recall 0,90) pada separuh benchmark publik groundtruth-pqc yang disisihkan (Python, Java, dan Go). Pada 10 aplikasi sumber terbuka nyata, rekey menemukan 38 dari 47 penggunaan yang rentan terhadap komputer kuantum. Agen dengan gpt-oss-20b di CPU: 20 dari 20 migrasi diterima, 15 pada draf pertama; dengan Qwen3-4B, 0 dari 4. Uji kompatibilitas menghentikan 24 dari 24 migrasi cacat yang disiapkan pembuatnya; menguji kode baru hanya terhadap dirinya sendiri tidak menghentikan satu pun. Agen diukur pada 4 modul Python kecil: agen ini tidak memigrasikan sistem utuh dan tidak menggantikan tinjauan keamanan."
+  ru: "Обнаружение: F1 0,94, точность (precision) 0,99 и полнота (recall) 0,90 на отложенной половине открытого бенчмарка groundtruth-pqc (Python, Java и Go). В 10 реальных приложениях с открытым кодом находит 38 из 47 мест, уязвимых для квантового компьютера. Агент с gpt-oss-20b на CPU: принято 20 из 20 миграций, 15 с первого черновика; с Qwen3-4B — 0 из 4. Тест совместимости останавливает 24 из 24 ошибочных миграций, подготовленных автором; проверка нового кода только с самим собой не останавливает ни одной. Агент оценивался на 4 небольших модулях Python: он не переводит системы целиком и не заменяет проверку безопасности."
 state:
   en: "Public repo with CI. Different from Quantum Canary, which measures quantum risk in Bitcoin."
   es: "Repo público con CI. Es distinto de Quantum Canary, que mide el riesgo cuántico en Bitcoin."
   pt: "Repo público com CI. É diferente do Quantum Canary, que mede o risco quântico no Bitcoin."
   fr: "Dépôt public avec CI. Distinct de Quantum Canary, qui mesure le risque quantique sur Bitcoin."
   de: "Öffentliches Repo mit CI. Nicht zu verwechseln mit Quantum Canary, das das Quantenrisiko bei Bitcoin misst."
+  zh: "公开代码仓库，配有 CI。与衡量比特币量子风险的 Quantum Canary 不同。"
+  ja: "CI付きの公開リポジトリです。ビットコインの量子リスクを測定するQuantum Canaryとは別のプロジェクトです。"
+  ar: "مستودع عام مع CI. وهو غير مشروع Quantum Canary الذي يقيس الخطر الكمّي على Bitcoin."
+  hi: "CI के साथ सार्वजनिक रिपॉज़िटरी। यह Quantum Canary से अलग है, जो Bitcoin में क्वांटम जोखिम मापता है।"
+  id: "Repositori publik dengan CI. Berbeda dari Quantum Canary, yang mengukur risiko kuantum di Bitcoin."
+  ru: "Открытый репозиторий с CI. Не путать с Quantum Canary, который измеряет квантовый риск в Bitcoin."
 stack: [LangGraph, Python, Go, CycloneDX, NIST IR 8547, ML-KEM, ML-DSA, llama.cpp, gpt-oss-20b]
 links:
   - { kind: repo, url: 'https://github.com/JalilSynth/rekey-pqc-migration' }
@@ -44,10 +74,16 @@ evidence:
     pt: "F1 ao encontrar criptografia vulnerável"
     fr: "F1 pour repérer la cryptographie vulnérable"
     de: "F1 beim Finden anfälliger Kryptografie"
+    zh: "查找易受攻击密码算法的 F1"
+    ja: "脆弱な暗号を見つけるF1"
+    ar: "قيمة F1 في العثور على التشفير المعرّض للخطر"
+    hi: "असुरक्षित क्रिप्टोग्राफ़ी ढूँढने का F1"
+    id: "F1 dalam menemukan kriptografi rentan"
+    ru: "F1 поиска уязвимой криптографии"
   bars:
-    - { label: { en: Regex baseline, es: Baseline con regex, pt: Baseline com regex, fr: Baseline regex, de: Regex-Baseline }, value: 0.34 }
+    - { label: { en: Regex baseline, es: Baseline con regex, pt: Baseline com regex, fr: Baseline regex, de: Regex-Baseline, zh: "正则基线", ja: "正規表現ベースライン", ar: "خط أساس regex", hi: "Regex बेसलाइन", id: "Baseline regex", ru: "Рег. выражения (база)" }, value: 0.34 }
     - { label: CryptoScan (CSNP), value: 0.56 }
-    - { label: { en: Torvon (Java only), es: Torvon (solo Java), pt: Torvon (só Java), fr: Torvon (Java seul), de: Torvon (nur Java) }, value: 0.65, base: true }
+    - { label: { en: Torvon (Java only), es: Torvon (solo Java), pt: Torvon (só Java), fr: Torvon (Java seul), de: Torvon (nur Java), zh: "Torvon（仅 Java）", ja: "Torvon（Javaのみ）", ar: "Torvon (لغة Java فقط)", hi: "Torvon (सिर्फ़ Java)", id: "Torvon (hanya Java)", ru: "Torvon (только Java)" }, value: 0.65, base: true }
     - { label: rekey, value: 0.94, ours: true }
   source:
     en: "Held-out half of the public groundtruth-pqc benchmark (Python, Java and Go). Repo README."
@@ -55,6 +91,12 @@ evidence:
     pt: "Metade reservada do benchmark público groundtruth-pqc (Python, Java e Go). README do repo."
     fr: "Moitié réservée du benchmark public groundtruth-pqc (Python, Java et Go). README du dépôt."
     de: "Zurückgehaltene Hälfte des öffentlichen Benchmarks groundtruth-pqc (Python, Java und Go). README des Repos."
+    zh: "公开基准 groundtruth-pqc 留出的一半数据（Python、Java 和 Go）。仓库 README。"
+    ja: "公開ベンチマークgroundtruth-pqcのホールドアウトした半分（Python、Java、Go）。リポジトリのREADME。"
+    ar: "النصف المحجوز من الاختبار المعياري العام groundtruth-pqc (بلغات Python وJava وGo). ملف README في المستودع."
+    hi: "सार्वजनिक groundtruth-pqc बेंचमार्क (Python, Java और Go) का अलग रखा गया (held-out) आधा हिस्सा। रिपॉज़िटरी का README।"
+    id: "Separuh benchmark publik groundtruth-pqc yang disisihkan (Python, Java, dan Go). README repositori."
+    ru: "Отложенная половина открытого бенчмарка groundtruth-pqc (Python, Java и Go). README репозитория."
 quantum:
   group: pqc
   question:
@@ -63,6 +105,12 @@ quantum:
     pt: "Que criptografia um computador quântico quebraria, e como migrá-la sem quebrar o que já funciona?"
     fr: "Quelle cryptographie un ordinateur quantique casserait-il, et comment la migrer sans casser ce qui fonctionne déjà ?"
     de: "Welche Kryptografie würde ein Quantencomputer brechen, und wie migriert man sie, ohne Funktionierendes zu zerstören?"
+    zh: "量子计算机会攻破哪些密码算法？又该如何迁移，而不破坏已经正常运行的部分？"
+    ja: "量子コンピューターに破られる暗号はどれで、いま動いているものを壊さずに移行するにはどうすればよいのでしょうか？"
+    ar: "أي تشفير سيكسره الحاسوب الكمّي، وكيف يمكن نقله دون تعطيل ما يعمل بالفعل؟"
+    hi: "क्वांटम कंप्यूटर कौन सी क्रिप्टोग्राफ़ी तोड़ देगा, और जो पहले से चल रहा है उसे तोड़े बिना माइग्रेट कैसे करें?"
+    id: "Kriptografi mana yang akan dibobol komputer kuantum, dan bagaimana memigrasikannya tanpa merusak yang sudah berjalan?"
+    ru: "Какую криптографию взломал бы квантовый компьютер и как её заменить, не сломав то, что уже работает?"
   value: "0.94"
   metric:
     en: "F1 of the scanner on the held-out half of the benchmark"
@@ -70,18 +118,36 @@ quantum:
     pt: "F1 do scanner na metade reservada do benchmark"
     fr: "F1 du scanner sur la moitié réservée du benchmark"
     de: "F1 des Scanners auf der zurückgehaltenen Hälfte des Benchmarks"
+    zh: "扫描器在基准留出的一半数据上的 F1"
+    ja: "ベンチマークのホールドアウトした半分でのスキャナーのF1"
+    ar: "قيمة F1 للماسح على النصف المحجوز من الاختبار المعياري"
+    hi: "बेंचमार्क के अलग रखे गए (held-out) आधे हिस्से पर स्कैनर का F1"
+    id: "F1 pemindai pada separuh benchmark yang disisihkan"
+    ru: "F1 сканера на отложенной половине бенчмарка"
   result:
     en: "The scanner reached an F1 of 0.94 on the held-out half of a public benchmark. In 10 real applications it found 38 of 47 vulnerable items. The gate stopped 24 of 24 faulty migrations, written by me. With gpt-oss-20b, the AI agent got 20 of 20 migrations accepted."
     es: "El escáner logró un F1 de 0.94 en la mitad reservada de un benchmark público. En 10 aplicaciones reales encontró 38 de 47 elementos vulnerables. El control detuvo 24 de 24 migraciones defectuosas, escritas por mí. Con gpt-oss-20b, al agente de IA le aceptaron 20 de 20 migraciones."
     pt: "O scanner alcançou F1 de 0,94 na metade reservada de um benchmark público. Em 10 aplicações reais encontrou 38 de 47 itens vulneráveis. O controle barrou 24 de 24 migrações defeituosas, escritas por mim. Com gpt-oss-20b, o agente de IA teve 20 de 20 migrações aceitas."
     fr: "Le scanner atteint un F1 de 0,94 sur la moitié réservée d’un benchmark public. Dans 10 applications réelles, il trouve 38 éléments vulnérables sur 47. Le contrôle bloque 24 migrations défectueuses sur 24, écrites par moi. Avec gpt-oss-20b, l’agent IA obtient 20 migrations acceptées sur 20."
     de: "Der Scanner erreicht F1 0,94 auf der zurückgehaltenen Hälfte eines öffentlichen Benchmarks. In 10 echten Anwendungen fand er 38 von 47 anfälligen Stellen. Die Prüfung stoppte 24 von 24 fehlerhaften Migrationen, die ich selbst geschrieben habe. Mit gpt-oss-20b wurden 20 von 20 Migrationen des KI-Agenten angenommen."
+    zh: "扫描器在一个公开基准留出的一半数据上达到 0.94 的 F1。在 10 个真实应用中，47 处易受攻击的内容找出了 38 处。我编写的 24 个有缺陷的迁移，关卡拦下了全部 24 个。使用 gpt-oss-20b 时，AI 智能体的 20 次迁移中有 20 次被接受。"
+    ja: "スキャナーは、公開ベンチマークのホールドアウトした半分でF1 0.94に達しました。実際のアプリケーション10件では、脆弱な項目47件のうち38件を見つけました。ゲートは、私が書いた欠陥のある移行を24件中24件止めました。gpt-oss-20bを使ったAIエージェントでは、20件中20件の移行が採用されました。"
+    ar: "بلغ الماسح قيمة F1 قدرها 0.94 على النصف المحجوز من اختبار معياري عام. وفي 10 تطبيقات حقيقية وجد 38 من 47 عنصرًا معرّضًا للخطر. وأوقفت بوابة الفحص 24 من 24 عملية نقل معيبة كتبتُها بنفسي. وبنموذج gpt-oss-20b قُبلت لوكيل الذكاء الاصطناعي 20 من 20 عملية نقل."
+    hi: "एक सार्वजनिक बेंचमार्क के अलग रखे गए (held-out) आधे हिस्से पर स्कैनर का F1 0.94 रहा। 10 असली एप्लिकेशन में इसने 47 में से 38 असुरक्षित चीज़ें ढूँढीं। गेट ने मेरे लिखे 24 में से 24 खराब माइग्रेशन रोके। gpt-oss-20b के साथ AI एजेंट के 20 में से 20 माइग्रेशन स्वीकार हुए।"
+    id: "Pemindai mencapai F1 0,94 pada separuh benchmark publik yang disisihkan. Di 10 aplikasi nyata, pemindai menemukan 38 dari 47 elemen rentan. Gerbang pemeriksaan menghentikan 24 dari 24 migrasi cacat, yang saya tulis sendiri. Dengan gpt-oss-20b, 20 dari 20 migrasi buatan agen AI diterima."
+    ru: "Сканер достиг F1 0,94 на отложенной половине открытого бенчмарка. В 10 реальных приложениях он нашёл 38 из 47 уязвимых элементов. Контрольная проверка остановила 24 из 24 ошибочных миграций, написанных мной. С gpt-oss-20b у ИИ-агента приняли 20 из 20 миграций."
   limits:
     en: "The agent was measured on four small Python modules. “Accepted” means it passed this gate, not a security audit."
     es: "El agente se midió en cuatro módulos pequeños de Python. «Aceptada» quiere decir que pasó este control, no equivale a una auditoría de seguridad."
     pt: "O agente foi medido em quatro módulos pequenos de Python. «Aceita» quer dizer que passou neste controle, não equivale a uma auditoria de segurança."
     fr: "L’agent a été mesuré sur quatre petits modules Python. « Acceptée » veut dire qu’elle a passé ce contrôle, pas un audit de sécurité."
     de: "Der Agent wurde an vier kleinen Python-Modulen gemessen. „Angenommen“ heißt, dass die Migration diese Prüfung bestanden hat; ein Sicherheitsaudit ist das nicht."
+    zh: "智能体是在四个小型 Python 模块上评测的。“被接受”是指通过了这道关卡，不等于通过安全审计。"
+    ja: "エージェントは、小規模なPythonモジュール4つで測定しました。「採用」とは、このゲートを通過したという意味であり、セキュリティ監査に合格したという意味ではありません。"
+    ar: "قيس الوكيل على أربع وحدات Python صغيرة. وكلمة «مقبولة» تعني أنها اجتازت بوابة الفحص هذه، لا تدقيقًا أمنيًا."
+    hi: "एजेंट को चार छोटे Python मॉड्यूल पर मापा गया। “स्वीकार” का मतलब है कि माइग्रेशन इस गेट से पास हुआ, यह सुरक्षा ऑडिट नहीं है।"
+    id: "Agen diukur pada empat modul Python kecil. “Diterima” berarti lolos dari gerbang pemeriksaan ini, bukan lolos audit keamanan."
+    ru: "Агент оценивался на четырёх небольших модулях Python. «Принято» означает, что миграция прошла эту проверку, а не аудит безопасности."
   figures:
     - src: ../../assets/quantum/rekey-f1.png
       alt:
@@ -90,6 +156,12 @@ quantum:
         pt: "Gráfico de barras: F1 de dez scanners na metade reservada do groundtruth-pqc. rekey 0,94, o seguinte 0,65."
         fr: "Graphique à barres : F1 de dix scanners sur la moitié réservée de groundtruth-pqc. rekey 0,94, le suivant 0,65."
         de: "Balkendiagramm: F1 von zehn Scannern auf der zurückgehaltenen Hälfte von groundtruth-pqc. rekey 0,94, der nächste 0,65."
+        zh: "柱状图：十个扫描器在 groundtruth-pqc 留出的一半数据上的 F1。rekey 为 0.94，第二名为 0.65。"
+        ja: "棒グラフ。groundtruth-pqcのホールドアウトした半分での、10種のスキャナーのF1。rekeyは0.94、次点は0.65。"
+        ar: "رسم بياني بالأعمدة: قيمة F1 لعشرة ماسحات على النصف المحجوز من groundtruth-pqc. يبلغ rekey قيمة 0.94، والتالي له 0.65."
+        hi: "बार चार्ट: groundtruth-pqc के अलग रखे गए (held-out) आधे हिस्से पर दस स्कैनर का F1। rekey 0.94, उसके बाद वाला 0.65।"
+        id: "Grafik batang: F1 sepuluh pemindai pada separuh groundtruth-pqc yang disisihkan. rekey 0,94, peringkat berikutnya 0,65."
+        ru: "Столбчатая диаграмма: F1 десяти сканеров на отложенной половине groundtruth-pqc. У rekey 0,94, у следующего 0,65."
     - src: ../../assets/quantum/rekey-plan.png
       alt:
         en: "Migration plan that rekey generates for an example service: findings by priority, with file, use and replacement."
@@ -97,3 +169,9 @@ quantum:
         pt: "Plano de migração que o rekey gera para um serviço de exemplo: achados por prioridade, com arquivo, uso e substituição."
         fr: "Plan de migration que rekey génère pour un service d’exemple : constats par priorité, avec fichier, usage et remplacement."
         de: "Migrationsplan, den rekey für einen Beispieldienst erzeugt: Funde nach Priorität, mit Datei, Verwendung und Ersatz."
+        zh: "rekey 为一个示例服务生成的迁移计划：按优先级列出各项发现，附文件、用途和替代方案。"
+        ja: "rekeyがサンプルのサービス向けに生成した移行計画。優先度順の検出項目に、ファイル、用途、置き換え先を記載。"
+        ar: "خطة انتقال يولّدها rekey لخدمة توضيحية: ما عُثر عليه مرتّبًا حسب الأولوية، مع الملف والاستخدام والبديل."
+        hi: "एक उदाहरण सेवा के लिए rekey का बनाया माइग्रेशन प्लान: प्राथमिकता के क्रम में फ़ाइंडिंग, हर एक की फ़ाइल, उपयोग और विकल्प के साथ।"
+        id: "Rencana migrasi yang dihasilkan rekey untuk layanan contoh: temuan menurut prioritas, dengan file, penggunaan, dan penggantinya."
+        ru: "План миграции, который rekey создаёт для сервиса-примера: находки по приоритету с указанием файла, применения и замены."

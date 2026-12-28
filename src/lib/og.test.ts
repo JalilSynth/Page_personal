@@ -3,14 +3,15 @@ import sharp from 'sharp';
 import { LANGS, ui } from '../i18n/ui';
 import { samples } from './samples';
 import { OG_PAGES, ogCards, ogKey, ogSampleKey, ogUrl, firstClause } from './og';
-import { fit, measure, renderCardSvg, wrap, OG_W, OG_H, TITLE_W, SUB_W } from './og-render';
+import { fit, measure, renderCardSvg, upper, wrap, OG_W, OG_H, TITLE_W, SUB_W } from './og-render';
+import { visualRuns } from './og-shape';
 import { ogAssets } from './og-assets';
 
 const featured = Object.fromEntries(LANGS.map((l) => [l, ['GridForecast', 'Sentinel-X']])) as Record<(typeof LANGS)[number], string[]>;
 const cards = ogCards(featured);
 
 describe('tarjetas OG: qué hay', () => {
-  it('inicio y 7 páginas en los 5 idiomas, más una por cada sitio de muestra', () => {
+  it('inicio y 7 páginas en cada idioma, más una por cada sitio de muestra', () => {
     const keys = [...LANGS.flatMap((l) => [l, ...OG_PAGES.map((p) => `${l}/${p}`)]), ...samples.map((s) => ogSampleKey(s.slug))];
     expect(Object.keys(cards).sort()).toEqual(keys.sort());
     expect(Object.keys(cards)).toHaveLength(LANGS.length * 8 + samples.length);
@@ -66,21 +67,30 @@ describe('dibujo', () => {
   });
   it('ningún título ni subtítulo se trunca en ninguna tarjeta', () => {
     for (const [k, c] of Object.entries(cards)) {
-      const title = Array.isArray(c.title) ? c.title.map((s) => s.toLocaleUpperCase('es')) : c.title.toLocaleUpperCase('es');
+      const { fonts } = ogAssets(c.lang);
+      const bare = (s: string) => s.replace(/\s+/g, '');
+      const title = Array.isArray(c.title) ? c.title.map(upper) : upper(c.title);
       const T = fit(fonts.display, title, [112, 100, 88, 76, 64], TITLE_W, 2, 0.01);
-      expect(T.lines.join(' ').replace(/\s+/g, ' '), k).toBe([title].flat().join(' ').replace(/\s+/g, ' '));
+      expect(bare(T.lines.join(' ')), k).toBe(bare([title].flat().join(' ')));
       for (const l of T.lines) expect(measure(fonts.display, l, T.size, 0.01), k).toBeLessThanOrEqual(TITLE_W);
       const S = fit(fonts.body, c.subtitle, [32, 28, 24], SUB_W, 3);
-      expect(S.lines.join(' '), k).toBe(c.subtitle.replace(/\s+/g, ' '));
+      expect(bare(S.lines.join(' ')), k).toBe(bare(c.subtitle));
     }
   });
-  it('todas las letras existen en las fuentes (sin glifos vacíos)', () => {
-    const text = Object.values(cards).flatMap((c) => [c.eyebrow.toLocaleUpperCase('es'), [c.title].flat().join(' ').toLocaleUpperCase('es'), c.subtitle, c.footer]).join('');
-    for (const ch of new Set(text.replace(/\s/g, ''))) {
-      const cp = ch.codePointAt(0)!;
-      expect(fonts.display.some((f) => f.glyphForCodePoint(cp).id !== 0) || fonts.body.some((f) => f.glyphForCodePoint(cp).id !== 0), ch).toBe(true);
-      expect(fonts.body.some((f) => f.glyphForCodePoint(cp).id !== 0), `cuerpo: ${ch}`).toBe(true);
+  it('todas las letras existen en las fuentes de cada idioma (sin glifos vacíos)', () => {
+    for (const [k, c] of Object.entries(cards)) {
+      const { fonts } = ogAssets(c.lang);
+      const check = (chain: typeof fonts.body, text: string) => {
+        if (!Array.isArray(chain)) return expect(chain.covers(text), `${k}: ${text}`).toBe(true);
+        for (const ch of new Set(text.replace(/\s/g, ''))) expect(chain.some((f) => f.glyphForCodePoint(ch.codePointAt(0)!).id !== 0), `${k}: ${ch}`).toBe(true);
+      };
+      check(fonts.display, upper([c.title].flat().join(' ')));
+      check(fonts.body, `${upper(c.eyebrow)} ${c.subtitle} ${c.footer}`);
     }
+  });
+  it('árabe: lo latino y las cifras quedan en orden dentro del texto de derecha a izquierda', () => {
+    expect(visualRuns('أمن Quantum + AI هنا', true).map((r) => r.text.trim())).toEqual(['هنا', 'Quantum + AI', 'أمن']);
+    expect(visualRuns('abc', false)).toEqual([{ text: 'abc', rtl: false }]);
   });
   it('SVG con texto en trazos que sharp convierte en PNG de 1200×630', async () => {
     const svg = renderCardSvg(cards['es/projects']!, fonts, colors, ogAssets().scene);

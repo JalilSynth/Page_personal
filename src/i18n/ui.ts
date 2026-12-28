@@ -1,15 +1,23 @@
 import { pt } from './locales/pt';
 import { fr } from './locales/fr';
 import { de } from './locales/de';
+import { zh } from './locales/zh';
+import { ja } from './locales/ja';
+import { ar } from './locales/ar';
+import { hi } from './locales/hi';
+import { id } from './locales/id';
+import { ru } from './locales/ru';
 import { pythonYears } from '../lib/experience';
 
 /** Cada idioma en su propio nombre (selector de idioma). El orden es el del selector. */
-export const languages = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch' } as const;
+export const languages = {
+  en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch',
+  zh: '中文', ja: '日本語', ar: 'العربية', hi: 'हिन्दी', id: 'Indonesia', ru: 'Русский' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'en';
 export const LANGS = Object.keys(languages) as Lang[];
 /** Idiomas con prefijo /<lang>/ generados por src/pages/[lang]/ (el español tiene sus propias páginas en /es/). */
-export const EXTRA_LANGS = ['pt', 'fr', 'de'] as const satisfies readonly Lang[];
+export const EXTRA_LANGS = ['pt', 'fr', 'de', 'zh', 'ja', 'ar', 'hi', 'id', 'ru'] as const satisfies readonly Lang[];
 
 const en = {
     'meta.title': "Jalil Muñoz Robles · Physicist & AI Engineer | Quantum Machine Learning & Post-Quantum Security",
@@ -619,4 +627,4 @@ const es: UIDict = {
     '404.home': 'Volver al inicio',
 };
 
-export const ui: Record<Lang, UIDict> = { en, es, pt: pt.ui, fr: fr.ui, de: de.ui };
+export const ui: Record<Lang, UIDict> = { en, es, pt: pt.ui, fr: fr.ui, de: de.ui, zh: zh.ui, ja: ja.ui, ar: ar.ui, hi: hi.ui, id: id.ui, ru: ru.ui };

@@ -4,6 +4,7 @@
 @import '@fontsource/saira/latin-600.css';
 @import '@fontsource/saira-condensed/latin-600.css';
 @import '@fontsource/saira-condensed/latin-700.css';
+@import './idiomas.css';
 
 @layer base {
   html {

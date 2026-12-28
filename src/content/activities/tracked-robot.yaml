@@ -8,18 +8,36 @@ image:
     pt: Imagem de computador de um pequeno robô verde com esteiras pretas, rosto sorridente e um braço levantado.
     fr: Image de synthèse d’un petit robot vert à chenilles noires, au visage souriant et un bras levé.
     de: Computerbild eines kleinen grünen Roboters auf schwarzen Ketten, mit lächelndem Gesicht und einem erhobenen Arm.
+    zh: "电脑渲染图：一个绿色小机器人，黑色履带，面带笑容，举起一只手臂。"
+    ja: "黒い履帯を付けた小さな緑色のロボットのCG画像。笑顔で片腕を上げています。"
+    ar: "صورة مُصيَّرة بالحاسوب لروبوت أخضر صغير على جنازير سوداء، بوجه مبتسم وذراع مرفوعة."
+    hi: "काले क्रॉलर ट्रैक पर खड़े एक छोटे हरे रोबोट का कंप्यूटर रेंडर, मुस्कुराता चेहरा और एक हाथ ऊपर।"
+    id: "Render komputer sebuah robot hijau kecil dengan roda rantai hitam, berwajah tersenyum dan satu lengan terangkat."
+    ru: "Компьютерный рендер маленького зелёного робота на чёрных гусеницах, с улыбающимся лицом и поднятой рукой."
 question:
   en: Why does a robot on tracks sink less than the same robot on wheels?
   es: ¿Por qué un robot con orugas se hunde menos que el mismo robot con ruedas?
   pt: Por que um robô com esteiras afunda menos que o mesmo robô com rodas?
   fr: Pourquoi un robot à chenilles s’enfonce-t-il moins que le même robot à roues ?
   de: Warum sinkt ein Roboter auf Ketten weniger ein als derselbe Roboter auf Rädern?
+  zh: "同一个机器人，为什么装履带比装轮子陷得浅？"
+  ja: "履帯のロボットは、なぜ同じロボットに車輪を付けたものより沈みにくいのでしょうか？"
+  ar: "لماذا يغوص الروبوت ذو الجنازير أقل من الروبوت نفسه على عجلات؟"
+  hi: "क्रॉलर ट्रैक वाला रोबोट, पहियों वाले उसी रोबोट से कम क्यों धँसता है?"
+  id: "Mengapa robot beroda rantai tidak terbenam sedalam robot yang sama dengan roda biasa?"
+  ru: "Почему робот на гусеницах проваливается меньше, чем такой же робот на колёсах?"
 summary:
   en: Tracks spread the same weight over more ground. This robot has real ones, runs on a rubber band with no motors, and its hollow face seems to follow you. You can print it at home; the design hasn’t been tested in plastic yet.
   es: Las orugas reparten el mismo peso en más suelo. Este robot tiene orugas de verdad, se mueve con una liga, sin motores, y su cara hundida parece seguirte. Lo puedes imprimir en casa; el diseño aún no se ha probado en plástico.
   pt: As esteiras distribuem o mesmo peso por mais chão. Este robô tem esteiras de verdade, anda com um elástico, sem motores, e seu rosto côncavo parece seguir você. Dá para imprimir em casa; o projeto ainda não foi testado em plástico.
   fr: "Les chenilles répartissent le même poids sur plus de sol. Ce robot en a de vraies, avance grâce à un élastique, sans moteur, et son visage en creux semble vous suivre. Vous pouvez l’imprimer chez vous ; le modèle n’a pas encore été testé en plastique."
   de: Ketten verteilen dasselbe Gewicht auf mehr Boden. Dieser Roboter hat echte Ketten, fährt mit einem Gummiband statt mit Motoren, und sein nach innen gewölbtes Gesicht scheint Ihnen zu folgen. Sie können ihn zu Hause drucken; aus Kunststoff wurde er noch nicht getestet.
+  zh: "履带把同样的重量分散到更大的地面上。这个机器人装有真正的履带，靠一根橡皮筋驱动，没有电机，凹陷的脸看起来像在跟着你转。你可以在家打印它；这个设计尚未用塑料实物测试过。"
+  ja: "履帯は同じ重さをより広い地面に分散させます。このロボットの履帯は本物で、モーターなしの輪ゴム動力で走り、くぼんだ顔は見る人のほうを向いてくるように見えます。自宅で3Dプリントできますが、この設計はまだ樹脂で出力して試していません。"
+  ar: "توزّع الجنازير الوزن نفسه على مساحة أكبر من الأرض. ولهذا الروبوت جنازير حقيقية، ويتحرك بشريط مطاطي دون محركات، ويبدو وجهه المجوّف كأنه يتبعك. يمكنك طباعته في المنزل، لكن التصميم لم يُختبر بالبلاستيك بعد."
+  hi: "क्रॉलर ट्रैक उतने ही वज़न को ज़्यादा ज़मीन पर फैला देते हैं। इस रोबोट के ट्रैक असली हैं, यह बिना मोटर के रबर बैंड से चलता है, और इसका भीतर को धँसा चेहरा आपका पीछा करता लगता है। आप इसे घर पर प्रिंट कर सकते हैं; डिज़ाइन अभी प्लास्टिक में परखा नहीं गया है।"
+  id: "Roda rantai menyebarkan berat yang sama ke permukaan tanah yang lebih luas. Robot ini memakai roda rantai sungguhan, digerakkan karet gelang tanpa motor, dan wajahnya yang cekung seolah mengikuti Anda. Anda bisa mencetaknya di rumah; desainnya belum diuji dalam bentuk plastik."
+  ru: "Гусеницы распределяют тот же вес по большей площади. У этого робота они настоящие, он едет за счёт резинки, без моторов, а его вогнутое лицо словно следит за вами. Его можно напечатать дома; в пластике конструкция ещё не проверена."
 ready: true
 build: true
 name: Tracks or wheels
@@ -30,3 +48,9 @@ task:
   pt: Você calcula quanto cada um afunda e depois mede com uma bandeja de areia.
   fr: Vous calculez de combien chacun s’enfonce, puis vous le mesurez avec un bac de sable.
   de: Sie berechnen, wie tief jeder einsinkt, und messen es dann mit einer Schale Sand nach.
+  zh: "先计算两者各陷多深，再用一盘沙子实际测量。"
+  ja: "それぞれがどれだけ沈むかを計算し、砂を入れたトレーで実際に測ります。"
+  ar: "تحسب عمق غوص كل منهما، ثم تقيسه في صينية من الرمل."
+  hi: "आप हिसाब लगाते हैं कि हर रोबोट कितना धँसता है, फिर रेत की ट्रे से उसे मापते हैं।"
+  id: "Anda menghitung seberapa dalam masing-masing terbenam, lalu mengukurnya dengan sebaki pasir."
+  ru: "Вы рассчитываете, насколько глубоко проваливается каждый, а затем измеряете это с помощью лотка с песком."

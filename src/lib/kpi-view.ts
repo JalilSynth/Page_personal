@@ -20,7 +20,7 @@ import {
   type KpiData,
   type Totals,
 } from './kpi-data';
-import { fill } from './text';
+import { fill, isolate } from './text';
 import type { KpiLabels } from '../i18n/demos';
 
 export interface Fmt {
@@ -36,13 +36,15 @@ export function makeFmt(loc: string): Fmt {
   const pct = new Intl.NumberFormat(loc, { style: 'percent', maximumFractionDigits: 0 });
   const ratio = new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   // «$6,900 MXN» en ambos idiomas: código de moneda junto a la cifra, nunca «MX$».
-  return { loc, money: (v) => `$${num.format(v)} MXN`, num: (v) => num.format(v), pct: (v) => pct.format(v), ratio: (v) => `${ratio.format(v)}×` };
+  return { loc, money: (v) => isolate(`$${num.format(v)} MXN`, loc), num: (v) => num.format(v), pct: (v) => pct.format(v), ratio: (v) => isolate(`${ratio.format(v)}×`, loc) };
 }
 
 const periodName = (f: Filters, L: KpiLabels) => L[`p${f.period}` as 'p3m' | 'p6m' | 'p12m'];
 const channelName = (c: Channel, L: KpiLabels) => L[c];
-export const channelsText = (f: Filters, L: KpiLabels) =>
-  f.channels.length === CHANNELS.length ? L.allChannels : CHANNELS.filter((c) => f.channels.includes(c)).map((c) => channelName(c, L)).join(', ');
+/** Separador de listas del idioma: «، » en árabe, «、» en chino y japonés, «, » en los demás. */
+const listSep = (loc = '') => (loc.startsWith('ar') ? '، ' : /^(zh|ja)/.test(loc) ? '、' : ', ');
+export const channelsText = (f: Filters, L: KpiLabels, loc?: string) =>
+  f.channels.length === CHANNELS.length ? L.allChannels : CHANNELS.filter((c) => f.channels.includes(c)).map((c) => channelName(c, L)).join(listSep(loc));
 
 interface Delta {
   text: string; // «+12.3 %» o «+3.1 pts»
@@ -53,14 +55,14 @@ function pctDelta(cur: number | null, prev: number | null, loc: string): Delta |
   if (cur === null || prev === null || prev === 0) return null;
   const d = (cur - prev) / prev;
   const nf = new Intl.NumberFormat(loc, { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' });
-  return { text: nf.format(d), dir: Math.abs(d) < 0.0005 ? 'flat' : d > 0 ? 'up' : 'down' };
+  return { text: isolate(nf.format(d), loc), dir: Math.abs(d) < 0.0005 ? 'flat' : d > 0 ? 'up' : 'down' };
 }
 
 function ptsDelta(cur: number | null, prev: number | null, loc: string, unit: string): Delta | null {
   if (cur === null || prev === null) return null;
   const d = (cur - prev) * 100;
   const nf = new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero' });
-  return { text: `${nf.format(d)} ${unit}`, dir: Math.abs(d) < 0.05 ? 'flat' : d > 0 ? 'up' : 'down' };
+  return { text: `${isolate(nf.format(d), loc)} ${unit}`, dir: Math.abs(d) < 0.05 ? 'flat' : d > 0 ? 'up' : 'down' };
 }
 
 const ARROW = { up: '▲', down: '▼', flat: '■' } as const;
@@ -92,7 +94,7 @@ function sparkline(v: Array<number | null>): string {
 }
 
 /** «$7,273,658 MXN» con el código de moneda en chico. */
-const bigValue = (v: string) => esc(v).replace(/ MXN$/, ' <small>MXN</small>');
+const bigValue = (v: string) => esc(v).replace(/ MXN(\u2069?)$/, ' <small>MXN</small>$1');
 
 function figHtml(g: Fig, L: KpiLabels, prevLabel: string): string {
   const na = g.value === null;
@@ -140,7 +142,7 @@ export function renderSummary(data: KpiData, f: Filters, L: KpiLabels, fmt: Fmt)
   const r3 = retentionAt(data, f, 3, 'cur');
   return fill(L.summary, {
     period: periodName(f, L).toLowerCase(),
-    channels: channelsText(f, L),
+    channels: channelsText(f, L, fmt.loc),
     revenue: fmt.money(cur.revenue),
     revDir: d ? L[d.dir] : L.flat,
     revPct: d ? d.text.replace(/^[+-]/, '') : '',

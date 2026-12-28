@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { EXTRA_LANGS } from '../i18n/ui';
 import { handleContact, validate, parse, verifyTurnstile, TURNSTILE_HOSTNAME, type ContactEnv } from './contact';
 
 const env: ContactEnv = { TURNSTILE_SECRET: 'ts', RESEND_API_KEY: 'rk', CONTACT_TO: 'destino@example.com' };
@@ -170,7 +171,7 @@ describe('idiomas del formulario', () => {
     const { languages } = await import('../i18n/ui');
     expect(CONTACT_LANGS).toEqual(languages);
   });
-  it.each(['pt', 'fr', 'de'])('%s: redirige a /%s/contact/sent/ y el correo indica el idioma', async (lang) => {
+  it.each(EXTRA_LANGS)('%s: redirige a /%s/contact/sent/ y el correo indica el idioma', async (lang) => {
     const f = fakeFetch();
     const r = await handleContact(req(form({ lang })), env, f);
     expect(r.headers.get('location')).toBe(`/${lang}/contact/sent/`);
