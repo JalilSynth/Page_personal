@@ -12,7 +12,7 @@ Quien ve un reel puede repetir la idea con código. Plan: `docs/plans/2026-12-25
 
 ## Cómo sumar una actividad
 1. Copia un YAML de `src/content/activities/` con otro nombre: el nombre del archivo es el ancla (`/activities#nombre`).
-2. Llena `order`, `folder` (la carpeta en `jalilsynth-lab`, `serie/NN-nombre`), y `question` y `summary` en los 5 idiomas.
+2. Llena `order`, `added` (el día en que se suma, para el carrusel de lo más reciente), `folder` (la carpeta en `jalilsynth-lab`, `serie/NN-nombre`), y `question` y `summary` en los 5 idiomas.
 3. `reel` (con su portada vertical de 1080×1920 en `src/assets/activities/`) se agrega solo cuando el video ya es público en YouTube:
    este repositorio es público y el archivo lo revelaría.
 

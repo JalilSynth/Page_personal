@@ -1,0 +1,140 @@
+---
+/**
+ * Carrusel de lo más reciente (Actividades y Proyectos). Es una lista que se desliza con scroll-snap: sin JavaScript se
+ * recorre con el dedo, el trackpad o Tab. `src/scripts/recent.ts` agrega flechas, puntos, arrastre con ratón y avance automático.
+ * El orden de las láminas y cuántas son salen de src/lib/recent.ts. Todo usa propiedades lógicas: sirve igual de derecha a izquierda.
+ */
+import { Picture } from 'astro:assets';
+import { useT } from '../i18n/utils';
+import { intlLocale } from '../i18n/bundle';
+import type { Lang } from '../i18n/ui';
+import type { RecentSlide } from '../lib/recent';
+interface Props { lang: Lang; slides: RecentSlide[]; cta: string }
+const { lang, slides, cta } = Astro.props;
+const t = useT(lang);
+const day = new Intl.DateTimeFormat(intlLocale(lang), { dateStyle: 'medium', timeZone: 'UTC' });
+const tall = (s: RecentSlide) => !!s.image && s.image.src.height > s.image.src.width;
+const total = slides.length;
+---
+{total > 0 && (
+  <section class="recent" aria-labelledby="recent-h" data-recent>
+    <div class="top">
+      <h2 id="recent-h">{t('recent.title')}</h2>
+      {total > 1 && (
+        <div class="ctl">
+          <p class="hud count" dir="ltr" data-count><b>1</b> / {total}</p>
+          <button type="button" data-prev aria-label={t('recent.prev')}><svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+          <button type="button" class="toggle" data-toggle>
+            <span class="is-on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3v10M10.5 3v10" /></svg><span class="sr-only">{t('recent.pause')}</span></span>
+            <span class="is-off"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg><span class="sr-only">{t('recent.play')}</span></span>
+          </button>
+          <button type="button" data-next aria-label={t('recent.next')}><svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+        </div>
+      )}
+    </div>
+    <ol class="track" data-track>
+      {slides.map((s, i) => (
+        <li class:list={['slide plate', { 'slide--tall': tall(s) }]}>
+          {s.image ? (
+            <div class="media">
+              <Picture src={s.image.src} formats={['avif']} fallbackFormat="webp" widths={[360, 540, 720, 1080]} sizes="(min-width: 800px) 480px, 86vw" alt={s.image.alt} loading={i ? 'lazy' : 'eager'} />
+            </div>
+          ) : s.big ? (
+            <p class="media media--type"><span class="num">{s.big.value}</span><span class="metric">{s.big.metric}</span></p>
+          ) : (
+            <p class="media media--type" aria-hidden="true"><span class="num num--word">{s.label}</span></p>
+          )}
+          <div class="body">
+            <p class="hud meta"><span class="label">{s.label}</span><time datetime={s.added.toISOString().slice(0, 10)}>{day.format(s.added)}</time></p>
+            <h3><a href={s.href} data-slide-link>{s.title}</a></h3>
+            <p class="text">{s.text}</p>
+            <p class="cta" aria-hidden="true">{cta} <span class="arrow">→</span></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    {total > 1 && (
+      <div class="dots">
+        {slides.map((s, i) => <button type="button" data-dot aria-label={`${i + 1}. ${s.title}`} aria-current={i === 0 ? 'true' : undefined}><span class="bar"><span class="fill" data-fill /></span></button>)}
+      </div>
+    )}
+  </section>
+)}
+<script>
+  import { initRecent } from '../scripts/recent';
+  for (const el of document.querySelectorAll<HTMLElement>('[data-recent]')) initRecent(el);
+</script>
+<style>
+  .recent { margin-top: var(--space-12); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); min-height: 44px; margin-bottom: var(--space-4); }
+  .ctl { display: flex; align-items: center; gap: var(--space-2); }
+  .count { margin: 0; margin-inline-end: var(--space-2); font-variant-numeric: tabular-nums; }
+  .ctl button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; color: var(--color-text-2); border: 1px solid var(--color-line-strong); cursor: pointer; transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  .ctl button:hover { color: var(--color-text); border-color: var(--color-primary); }
+  .ctl svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.75; }
+  .is-off { display: none; }
+  .recent[data-paused] .is-off { display: block; }
+  .recent[data-paused] .is-on { display: none; }
+
+  .track { position: relative; display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+  .recent[data-ready] .track { scrollbar-width: none; }
+  .track[data-drag] { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+  .slide { position: relative; flex: 0 0 88%; display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always; transition: border-color var(--dur-mid) var(--ease-out); }
+  .slide:only-child { flex-basis: 100%; }
+  .slide:hover { border-color: var(--color-line-strong); }
+
+  .media { position: relative; flex: 1 0 auto; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-surface-2); border-bottom: 1px solid var(--color-line); }
+  .slide--tall .media { aspect-ratio: 1; }
+  .media :global(picture) { display: contents; }
+  .media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .media--type { min-height: max-content; display: flex; flex-direction: column; justify-content: center; gap: var(--space-3); padding: var(--space-6); }
+  .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 5vw, 5rem); line-height: 1; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .num--word { font-size: clamp(2.5rem, 1.75rem + 3vw, 4rem); text-transform: uppercase; overflow-wrap: anywhere; }
+  .metric { max-width: 34ch; color: var(--color-text-2); font-size: 0.9375rem; line-height: 1.45; }
+
+  .body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); }
+  .body p { margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+  .label { color: var(--color-accent); }
+  h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); line-height: 1.12; }
+  h3 a { color: var(--color-text); text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  h3 a:focus-visible { outline: none; }
+  h3 a:focus-visible::after { outline: 2px solid var(--color-focus); outline-offset: -6px; }
+  .text { max-width: var(--measure); color: var(--color-text-2); }
+  .body .cta { margin-top: auto; padding-top: var(--space-2); color: var(--color-primary); }
+  .slide:hover .cta { color: var(--color-text); }
+  span.arrow { display: inline-block; }
+  :global([dir='rtl']) .arrow { transform: scaleX(-1); }
+
+  .dots { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+  .dots button { flex: 0 1 3.5rem; min-width: 24px; height: 32px; padding: 0; display: grid; align-items: center; background: none; border: 0; cursor: pointer; }
+  .bar { display: block; height: 3px; background: var(--color-line-strong); }
+  .dots button:hover .bar { background: var(--color-text-2); }
+  .fill { display: block; height: 100%; background: var(--color-primary); transform: scaleX(0); transform-origin: left; }
+  :global([dir='rtl']) .fill { transform-origin: right; }
+  [aria-current='true'] .fill { transform: none; }
+
+  /* El avance automático es la animación de la barra: al terminar, el script pasa a la siguiente. Con movimiento reducido no existe. */
+  @media (prefers-reduced-motion: no-preference) {
+    .recent[data-live]:not([data-paused]) [aria-current='true'] .fill { animation: recent-fill 7s linear both; }
+    .recent:has(.track :focus-visible) [aria-current='true'] .fill { animation-play-state: paused; }
+    @media (hover: hover) { .recent:has(.track:hover) [aria-current='true'] .fill { animation-play-state: paused; } }
+    @keyframes recent-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .ctl .toggle { display: none; } }
+  @media (scripting: none) { .ctl, .dots { display: none; } }
+
+  /* Celular: la cuenta no cabe junto al título; queda para el lector de pantalla y la barra ya dice en cuál va. */
+  @media (max-width: 599px) { .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+  @media (min-width: 800px) {
+    .slide { flex-direction: row; min-height: 22rem; }
+    .slide:not(:only-child) { flex-basis: calc(100% - 5rem); }
+    .media, .slide--tall .media { flex: 0 0 44%; aspect-ratio: auto; border-bottom: 0; border-inline-end: 1px solid var(--color-line); }
+    .slide--tall .media { flex-basis: 19rem; }
+    .media--type { padding: var(--space-8); }
+    .body { flex: 1; justify-content: center; padding: var(--space-8); }
+    .body .cta { margin-top: 0; }
+  }
+</style>

@@ -6,9 +6,11 @@ import ProjectCard from '../components/ProjectCard.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import LeverExplainer from '../components/LeverExplainer.astro';
 import InkeleonFeature from '../components/InkeleonFeature.astro';
+import RecentCarousel from '../components/RecentCarousel.astro';
 import { useT, href } from '../i18n/utils';
-import { txs } from '../lib/services-schema';
-import { quantumFirst } from '../lib/quantum';
+import { tx, txs } from '../lib/services-schema';
+import { projectPage, quantumFirst } from '../lib/quantum';
+import { newest, type RecentSlide } from '../lib/recent';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,6 +22,22 @@ const all = everything.filter((p) => !p.data.quantum);
 // Casos de estudio: los que tienen evidencia medida contra un baseline (plan 2026-12-13-portafolio-nivel-2).
 const cases = all.filter((p) => p.data.evidence);
 const rest = all.filter((p) => !p.data.evidence);
+// Carrusel: lo último que se sumó, con los de Quantum + AI. Cada lámina lleva a la ficha, aquí o en su sección.
+const recent: RecentSlide[] = newest(everything).map((p) => {
+  const { quantum: q, evidence: ev, image, kind } = p.data;
+  const value = q?.value ?? ev?.value;
+  const metric = q?.value ? q.metric : ev?.metric;
+  return {
+    id: p.id,
+    href: `${q ? href(lang, projectPage(p)) : ''}#${p.id}`,
+    label: q ? t(`quantum.group.${q.group}`) : t(`kind.${kind}`),
+    added: p.data.added,
+    title: txs(p.data.title, lang),
+    text: tx(p.data.tagline, lang),
+    image: image && { src: image.src, alt: tx(image.alt, lang) },
+    big: value && metric ? { value: lang === 'en' || lang === 'es' ? value : value.replace('.', ','), metric: tx(metric, lang) } : undefined,
+  };
+});
 const KINDS = ['agents', 'mcp', 'ml', 'physics', 'web', 'content'] as const;
 const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
 ---
@@ -27,6 +45,8 @@ const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
   <div class="wrap page">
     <h1>{t('projects.title')}</h1>
     <p class="lead prose-ui">{t('projects.lead')}</p>
+
+    <RecentCarousel lang={lang} slides={recent} cta={t('recent.project')} />
 
     <nav class="qlink plate" aria-label={t('quantum.title')}>
       <a class="qlink__all" href={href(lang, '/quantum-ai')}>{t('quantum.title')} <span aria-hidden="true">→</span></a>
@@ -78,6 +98,11 @@ const kinds = KINDS.filter((k) => rest.some((p) => p.data.kind === k));
       const k = b.dataset.k;
       for (const o of box.querySelectorAll('button')) o.setAttribute('aria-pressed', String(o === b));
       for (const li of items) li.hidden = k !== 'all' && li.dataset.kind !== k;
+    });
+    // Una lámina del carrusel puede llevar a una tarjeta que el filtro tiene oculta: antes de saltar, se quita el filtro.
+    document.querySelector('[data-recent]')?.addEventListener('click', (e) => {
+      const hash = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')?.hash;
+      if (hash && document.getElementById(hash.slice(1))?.closest('li')?.hidden) box.querySelector<HTMLButtonElement>('[data-k="all"]')!.click();
     });
   }
 </script>

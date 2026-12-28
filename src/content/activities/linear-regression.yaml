@@ -1,4 +1,5 @@
 order: 1
+added: 2026-12-25
 folder: machine-learning/01-linear-regression
 question:
   en: If four datasets give the same line, do they tell the same story?

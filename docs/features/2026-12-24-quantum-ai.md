@@ -14,7 +14,7 @@ Que quien contrata para cómputo cuántico, migración post-cuántica o evaluaci
 1. Copia `src/content/projects/proofgap-mlkem.yaml` con otro nombre: el nombre del archivo es el ancla (`/quantum-ai#nombre`).
 2. Llena `quantum`: `group` (`pqc`, `qml` o `research`), `question`, `value` y `metric` (juntos, o ninguno), `result` y `limits`, en los 5 idiomas.
 3. Pon la gráfica en `src/assets/quantum/` y agrégala en `figures` con su `alt`.
-4. `order` decide el lugar dentro del grupo. Un grupo sin proyectos no aparece.
+4. `added` es el día en que se suma (carrusel de lo más reciente). `order` decide el lugar dentro del grupo. Un grupo sin proyectos no aparece.
 5. Suma el ancla en `e2e/quantum.spec.ts`.
 
 ## Archivos

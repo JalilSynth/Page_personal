@@ -2,10 +2,13 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ActivityCard from '../components/ActivityCard.astro';
+import RecentCarousel from '../components/RecentCarousel.astro';
 import { useT } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { ACTIVITY_SERIES, LAB_REPO, activitySeries } from '../lib/activities';
 import { pageDescription } from '../lib/meta';
+import { newest, type RecentSlide } from '../lib/recent';
+import { tx } from '../lib/services-schema';
 import { YOUTUBE_ORIGIN } from '../lib/youtube';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,6 +16,16 @@ const t = useT(lang);
 Astro.csp?.insertDirective(`frame-src ${YOUTUBE_ORIGIN}`); // los reels (YouTubeBox)
 const all = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
 const series = ACTIVITY_SERIES.map((id) => ({ id, items: all.filter((a) => activitySeries(a.data.folder) === id) })).filter((s) => s.items.length);
+// Carrusel: lo último que se sumó, aparte del orden de la página. Cada lámina baja a su tarjeta.
+const recent: RecentSlide[] = newest(all).map((a) => ({
+  id: a.id,
+  href: `#${a.id}`,
+  label: t(`activities.series.${activitySeries(a.data.folder)}`),
+  added: a.data.added,
+  title: tx(a.data.question, lang),
+  text: tx(a.data.summary, lang),
+  image: a.data.image ? { src: a.data.image.src, alt: tx(a.data.image.alt, lang) } : a.data.reel && { src: a.data.reel.cover, alt: '' },
+}));
 const steps = t('activities.steps');
 const bodies = t('activities.stepsBody');
 ---
@@ -20,6 +33,7 @@ const bodies = t('activities.stepsBody');
   <div class="wrap page">
     <h1>{t('activities.title')}</h1>
     <p class="lead prose-ui">{t('activities.lead')}</p>
+    <RecentCarousel lang={lang} slides={recent} cta={t('recent.activity')} />
     {series.map((s) => (
       <section aria-labelledby={`s-${s.id}`} data-series={s.id}>
         <h2 id={`s-${s.id}`}>{t(`activities.series.${s.id}`)}</h2>

@@ -5,10 +5,16 @@ import { serviceSchema, bilingual as t } from './lib/services-schema';
 import { QUANTUM_GROUPS } from './lib/quantum';
 import { ACTIVITY_FOLDER } from './lib/activities';
 
+/** Día en que se sumó al sitio (AAAA-MM-DD). Ordena los carruseles de lo más reciente (src/lib/recent.ts); sin él, el build falla. */
+const added = z.coerce.date();
+
 const projects = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/projects' }),
   schema: ({ image }) => z.object({
     order: z.number().int(),
+    added,
+    /** Imagen propia del proyecto; por ahora solo la usa el carrusel de lo más reciente. */
+    image: z.object({ src: image(), alt: t }).optional(),
     featured: z.boolean().default(false),
     /** Sección del inicio donde sale la tarjeta (con featured: true): ingeniería de IA o datos y riesgo. */
     home: z.enum(['ai', 'data']).optional(),
@@ -86,6 +92,7 @@ const activities = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/activities' }),
   schema: ({ image }) => z.object({
     order: z.number().int(),
+    added,
     /** Carpeta en jalilsynth-lab (serie/NN-nombre): de aquí salen la serie y los enlaces. */
     folder: z.string().regex(ACTIVITY_FOLDER),
     reel: z.object({ youtube: z.string().regex(/^[\w-]{11}$/), title: z.string(), cover: image() }).optional(),
