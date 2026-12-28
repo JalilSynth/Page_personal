@@ -169,7 +169,7 @@ export const fr: LocaleBundle = {
     "pqc.mail.body": "Votre message arrive au serveur par la même connexion que cette page. De là, il me parvient comme un e-mail ordinaire, sans chiffrement de bout en bout. N’y envoyez pas de secrets.",
     "pqc.note": "La réponse vient de Cloudflare, qui sert ce site, et décrit la connexion de cette vérification. Si votre entreprise ou votre antivirus inspecte le trafic, elle décrit la leur. Le résultat n’est pas conservé.",
     "activities.title": "Activités des reels",
-    "activities.lead": "Chaque reel éducatif de ma chaîne aura sa propre activité : vous reprenez l’idée centrale avec du code et vous la mettez à l’épreuve.",
+    "activities.lead": "Seuls les reels éducatifs de ma chaîne ont une activité : vous reprenez l’idée centrale avec du code et vous la mettez à l’épreuve.",
     "activities.series.robotics": "Robotique",
     "activities.series.quantum": "Calcul quantique",
     "activities.series.ai": "IA et programmation",

@@ -132,3 +132,4 @@
 - 2026-12-26 · actividades · «Tracks or wheels» (robot con orugas para imprimir) como primera actividad y serie «Robótica»; las tarjetas aceptan imagen y enlace a las piezas y los pasos.
 - 2026-12-27 · quantum-ai · Indicador en vivo de conexión post-cuántica, con lo que protege y lo que no, en los 5 idiomas. Ficha `docs/features/2026-12-27-indicador-post-cuantico.md`.
 - 2026-12-27 · quantum-ai · Tres proyectos nuevos: `iqp-spoof-audit` y `qml-preflight` (QML) y `vouchsafe` (seguridad post-cuántica), en los 5 idiomas, con sus gráficas y límites. Cifras copiadas de los README. Ficha `docs/features/2026-12-24-quantum-ai.md`.
+- 2026-12-27 · actividades · La introducción de Actividades dice que solo los reels educativos tienen actividad, en los 5 idiomas (también en la descripción para buscadores, la tarjeta para redes y `llms.txt`).
