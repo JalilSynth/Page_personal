@@ -37,7 +37,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base lang={lang} title={T.meta.title} description={T.meta.description} image={{ path: ogPath, alt: T.meta.ogAlt }} graphExtra={[jsonld]}>
   <div class="wrap page">
-    <p class="crumb"><a href={href(lang, '/services')}><span class="arrow">←</span> {t('services.back')}</a></p>
+    <p class="crumb"><a href={href(lang, '/services')}><span><span class="arrow">←</span> {t('services.back')}</span></a></p>
     <p class="eyebrow">{T.page.eyebrow}</p>
     <h1>{T.page.title}</h1>
     <p class="lead prose-ui">{T.page.lead}</p>

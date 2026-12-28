@@ -25,7 +25,7 @@ const contact = (pkgId?: string) => {
 ---
 <Base lang={lang} title={tx(d.title, lang)} description={tx(d.tagline, lang)}>
   <div class="wrap page">
-    <p class="crumb"><a href={href(lang, '/services')}><span class="arrow">←</span> {t('services.back')}</a></p>
+    <p class="crumb"><a href={href(lang, '/services')}><span><span class="arrow">←</span> {t('services.back')}</span></a></p>
     <p class="eyebrow">{t(`services.div.${d.division}`)}</p>
     <h1>{tx(d.title, lang)}</h1>
     <p class="lead prose-ui">{tx(d.tagline, lang)}</p>

@@ -183,7 +183,7 @@ const labels = {
           <h2 id={`home-${k.id}`}>{k.title}</h2>
           <p class="track-lead">{k.lead}</p>
         </div>
-        <a href={href(lang, '/projects')}>{t('home.allProjects')} <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={href(lang, '/projects')}><span>{t('home.allProjects')} <span class="arrow" aria-hidden="true">→</span></span></a>
       </div>
       <ul class="grid">
         {k.items.map((p) => <li><ProjectCard p={p} lang={lang} /></li>)}
@@ -219,13 +219,13 @@ const labels = {
   </section>
 
   <p class="wrap svc-line" data-services-line>
-    {t('home.servicesLine')} <a href={href(lang, '/services')}>{t('home.servicesLink')} <span class="arrow" aria-hidden="true">→</span></a>
+    {t('home.servicesLine')} <a href={href(lang, '/services')}><span>{t('home.servicesLink')} <span class="arrow" aria-hidden="true">→</span></span></a>
   </p>
 
   <section class="wrap block">
     <div class="head">
       <h2>{t('home.now')}</h2>
-      <a href={href(lang, '/now')}>{t('home.nowMore')} <span class="arrow" aria-hidden="true">→</span></a>
+      <a href={href(lang, '/now')}><span>{t('home.nowMore')} <span class="arrow" aria-hidden="true">→</span></span></a>
     </div>
     <ul class="now">{now.map((i) => <li>{i}</li>)}</ul>
   </section>
