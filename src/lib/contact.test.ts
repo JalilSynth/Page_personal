@@ -184,3 +184,78 @@ describe('idiomas del formulario', () => {
     expect(r.headers.get('location')).toBe('/contact/sent/');
   });
 });
+
+describe('endurecimiento (auditoría 2026-12-29)', () => {
+  const chunked = (body: string) => {
+    const bytes = new TextEncoder().encode(body);
+    let read = 0;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(c) {
+        if (read >= bytes.length) return c.close();
+        c.enqueue(bytes.slice(read, read + 4096));
+        read += 4096;
+      },
+    });
+    const init: RequestInit & { duplex: 'half' } = { method: 'POST', body: stream, duplex: 'half', headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded' } };
+    return { req: new Request('https://x.dev/api/contact', init), read: () => read };
+  };
+  const ok = new URLSearchParams({ name: 'Ada', email: 'ada@example.com', message: 'Hola, me interesa tu perfil.', 'cf-turnstile-response': 'tok' }).toString();
+
+  it('cuerpo sin Content-Length: acepta el normal y corta el enorme sin leerlo completo', async () => {
+    const f = fakeFetch();
+    expect((await handleContact(chunked(ok).req, env, f)).status).toBe(200);
+    const big = chunked(`${ok}&junk=${'z'.repeat(5_000_000)}`);
+    const r = await handleContact(big.req, env, f);
+    expect(r.status).toBe(413);
+    expect(big.read()).toBeLessThan(100_000);
+    expect(f).toHaveBeenCalledTimes(2); // solo el normal
+  });
+
+  it('acepta el mensaje más largo permitido en hindi, sin JS (9 bytes por letra)', async () => {
+    const body = new URLSearchParams([...form({ message: 'न'.repeat(5000), lang: 'hi' })] as [string, string][]);
+    const r = await handleContact(new Request('https://x.dev/api/contact', { method: 'POST', body }), env, fakeFetch());
+    expect(r.headers.get('location')).toBe('/hi/contact/sent/');
+  });
+
+  it('el límite de tasa corre antes de leer y cuenta también los envíos inválidos', async () => {
+    const limit = vi.fn(async () => ({ success: false }));
+    const bad = new Request('https://x.dev/api/contact', { method: 'POST', body: form({ name: '' }), headers: { referer: 'https://mrjalil.com/es/contact/' } });
+    const r = await handleContact(bad, { ...env, RATE_LIMIT: { limit } }, fakeFetch());
+    expect(limit).toHaveBeenCalledOnce();
+    expect(bad.bodyUsed).toBe(false);
+    expect(r.headers.get('location')).toBe('/es/contact/error/?e=rate');
+  });
+
+  it('si el límite de tasa falla, el formulario sigue (Turnstile protege)', async () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const r = await handleContact(req(form(), true), { ...env, RATE_LIMIT: { limit: async () => { throw new Error('x'); } } }, fakeFetch());
+    err.mockRestore();
+    expect(r.status).toBe(200);
+  });
+
+  it('en IPv6 la llave es la red /64', async () => {
+    const { rateKey } = await import('./contact');
+    expect(rateKey('2001:db8::1')).toBe(rateKey('2001:0db8:0:0:ffff::7'));
+    expect(rateKey('2001:db8:0:1::1')).not.toBe(rateKey('2001:db8::1'));
+    expect(rateKey('::1')).toBe('0:0:0:0::/64');
+    expect(rateKey('203.0.113.9')).toBe('203.0.113.9');
+    expect(rateKey(null)).toBe('anon');
+  });
+
+  it('rechaza controles y marcas de dirección en nombre y correo', () => {
+    for (const name of ['A\u0000B', 'A\u001b[31mB', 'A\u2028B', 'Ana \u202Egpj.exe', '\u200b']) expect(validate(parse(form({ name })))).toBe(false);
+    for (const email of ['a\u0000@b.com', 'a\u202e@b.com', 'a@b..com']) expect(validate(parse(form({ email })))).toBe(false);
+  });
+  it('acepta nombres reales en otros alfabetos, con ZWJ/ZWNJ', () => {
+    for (const name of ['क्\u200dषितिज', 'علی\u200cرضا', '李小龙', "Seán O'Brien-Muñoz"]) expect(validate(parse(form({ name })))).toBe(true);
+  });
+  it('limpia el mensaje sin tocar saltos de línea ni tabuladores', () => {
+    expect(parse(form({ message: 'uno\r\n\tdos\u0000\u202e tres' })).message).toBe('uno\n\tdos tres');
+  });
+
+  it('Turnstile y Resend llevan tiempo límite', async () => {
+    const f = fakeFetch();
+    await handleContact(req(form(), true), env, f);
+    for (const c of f.mock.calls) expect((c[1] as RequestInit).signal).toBeInstanceOf(AbortSignal);
+  });
+});

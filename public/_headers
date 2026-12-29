@@ -34,16 +34,25 @@
 /inkeleon/v1/*
   Cache-Control: public, max-age=31536000, immutable
 /samples/umbral-nori/v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /samples/tierra-alta/v1/*
   Cache-Control: public, max-age=31536000, immutable
 /models/cafecito/v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /models/tierra-alta/v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /inmuebles/v2/*
+  Cache-Control: public, max-age=31536000, immutable
 /models/grupo-basalto/v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /models/cafecito-menu/v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /samples/grupo-basalto/v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /samples/cafecito-menu/v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /samples/clinica-alba/v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /samples/clinica-alba/v2/*
   Cache-Control: public, max-age=31536000, immutable
 

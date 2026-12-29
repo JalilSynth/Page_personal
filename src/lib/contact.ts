@@ -2,8 +2,8 @@
  * Formulario de contacto (fase 1c): lógica pura del Worker, sin dependencias
  * de Cloudflare para poder probarla con Vitest.
  *
- * Flujo: POST /api/contact → honeypot → validación → Turnstile (servidor) →
- * Resend → 303 a /contact/sent (o /es/contact/sent). Con JS el formulario pide
+ * Flujo: POST /api/contact → límite de tasa → cuerpo (con tope de bytes) → honeypot →
+ * validación → Turnstile (servidor) → Resend → 303 a /contact/sent (o /es/contact/sent). Con JS el formulario pide
  * JSON y no recarga la página.
  *
  * El correo de destino (CONTACT_TO) y TURNSTILE_SECRET son secretos del Worker
@@ -48,6 +48,14 @@ export interface ContactEnv {
 
 export const LIMITS = { name: 100, email: 254, message: 5000, minMessage: 10 } as const;
 
+/**
+ * Tope del cuerpo, medido en bytes leídos: Content-Length puede faltar (chunked). Sin JS el formulario va
+ * codificado y cada letra hindi o china ocupa 9 bytes: 5,000 letras son 45 KB.
+ */
+export const MAX_BODY_BYTES = 60_000;
+const TURNSTILE_TIMEOUT_MS = 5_000;
+const RESEND_TIMEOUT_MS = 10_000;
+
 export type ContactError = 'invalid' | 'captcha' | 'rate' | 'send' | 'method';
 
 export interface ContactInput {
@@ -61,6 +69,13 @@ export interface ContactInput {
 
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 
+// Controles, separadores de línea y marcas de dirección (bidi): sirven para disfrazar el asunto o el
+// remitente en la bandeja de entrada. U+200C/U+200D quedan fuera: el hindi y el árabe los usan.
+const BIDI = '\\u061C\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069';
+const UNSAFE_LINE = new RegExp(`[\\p{Cc}\\u2028\\u2029${BIDI}]`, 'u');
+const UNSAFE_TEXT = new RegExp(`(?![\\n\\t])[\\p{Cc}${BIDI}]`, 'gu');
+const VISIBLE = /[\p{L}\p{N}]/u;
+
 export function parse(form: FormData): ContactInput {
   const s = (k: string) => {
     const v = form.get(k);
@@ -69,7 +84,7 @@ export function parse(form: FormData): ContactInput {
   return {
     name: s('name'),
     email: s('email'),
-    message: s('message'),
+    message: s('message').replace(/\r\n?/g, '\n').replace(UNSAFE_TEXT, '').trim(),
     lang: isContactLang(s('lang')) ? (s('lang') as ContactLang) : 'en',
     token: s('cf-turnstile-response'),
     honeypot: s('website'),
@@ -80,9 +95,12 @@ export function validate(i: ContactInput): boolean {
   return (
     i.name.length > 0 &&
     i.name.length <= LIMITS.name &&
-    !/[\r\n]/.test(i.name) &&
+    !UNSAFE_LINE.test(i.name) &&
+    VISIBLE.test(i.name) &&
     i.email.length <= LIMITS.email &&
     EMAIL.test(i.email) &&
+    !UNSAFE_LINE.test(i.email) &&
+    !i.email.includes('..') &&
     i.message.length >= LIMITS.minMessage &&
     i.message.length <= LIMITS.message
   );
@@ -104,7 +122,7 @@ export async function verifyTurnstile(
   body.set('response', token);
   if (ip) body.set('remoteip', ip);
   try {
-    const r = await f('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+    const r = await f('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body, signal: AbortSignal.timeout(TURNSTILE_TIMEOUT_MS) });
     const j = (await r.json()) as { success?: boolean; hostname?: string };
     return j.success === true && typeof j.hostname === 'string' && hostnames.includes(j.hostname);
   } catch {
@@ -127,6 +145,7 @@ export async function sendMail(i: ContactInput, env: ContactEnv, f: Fetch = fetc
     const key = await readSecret(env.RESEND_API_KEY);
     const r = await f('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         from: env.CONTACT_FROM ?? 'Sitio personal <onboarding@resend.dev>',
@@ -145,6 +164,59 @@ export async function sendMail(i: ContactInput, env: ContactEnv, f: Fetch = fetc
 const page = (lang: ContactLang, status: 'sent' | 'error', err?: ContactError) =>
   `${lang === 'en' ? '' : `/${lang}`}/contact/${status}/${err ? `?e=${err}` : ''}`;
 
+/** Lee el cuerpo y corta al pasar el tope; null si se pasó. */
+async function readBody(req: Request, max: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  if (Number(req.headers.get('content-length') ?? 0) > max) return null;
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const reader = (req.body as ReadableStream<Uint8Array> | null)?.getReader();
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const body = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) {
+    body.set(c, at);
+    at += c.byteLength;
+  }
+  return body;
+}
+
+/** Llave del límite de tasa. En IPv6 cuenta la red /64: una sola conexión trae miles de millones de direcciones. */
+export function rateKey(ip: string | null): string {
+  if (!ip) return 'anon';
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [head = '', tail] = ip.toLowerCase().split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = tail === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
+
+/** Si el límite de tasa falla se deja pasar: Turnstile sigue protegiendo el envío. */
+async function underLimit(env: ContactEnv, ip: string | null): Promise<boolean> {
+  if (!env.RATE_LIMIT) return true;
+  try {
+    return (await env.RATE_LIMIT.limit({ key: rateKey(ip) })).success;
+  } catch {
+    console.error('contact: RATE_LIMIT falló');
+    return true;
+  }
+}
+
+/** Idioma de la página que envió el formulario, para responder antes de leer el cuerpo. */
+function refererLang(req: Request): ContactLang {
+  const m = (req.headers.get('referer') ?? '').match(/^https?:\/\/[^/]+\/([a-z]{2})\//);
+  return m && isContactLang(m[1]!) ? m[1] : 'en';
+}
+
 export async function handleContact(req: Request, env: ContactEnv, f: Fetch = fetch): Promise<Response> {
   const wantsJson = (req.headers.get('accept') ?? '').includes('application/json');
   const reply = (lang: ContactLang, ok: boolean, err?: ContactError, status = ok ? 200 : 400) =>
@@ -154,22 +226,23 @@ export async function handleContact(req: Request, env: ContactEnv, f: Fetch = fe
 
   if (req.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
 
-  const len = Number(req.headers.get('content-length') ?? 0);
-  if (len > 20_000) return reply('en', false, 'invalid', 413);
+  const pageLang = refererLang(req);
+  const ip = req.headers.get('cf-connecting-ip');
+  if (!(await underLimit(env, ip))) return reply(pageLang, false, 'rate', 429);
 
   let form: FormData;
   try {
-    form = await req.formData();
+    const body = await readBody(req, MAX_BODY_BYTES);
+    if (!body) return reply(pageLang, false, 'invalid', 413);
+    form = await new Response(body, { headers: { 'content-type': req.headers.get('content-type') ?? '' } }).formData();
   } catch {
-    return reply('en', false, 'invalid');
+    return reply(pageLang, false, 'invalid');
   }
   const input = parse(form);
   // Honeypot lleno: respondemos como si se hubiera enviado y no mandamos nada.
   if (input.honeypot) return reply(input.lang, true);
   if (!validate(input)) return reply(input.lang, false, 'invalid');
 
-  const ip = req.headers.get('cf-connecting-ip');
-  if (env.RATE_LIMIT && !(await env.RATE_LIMIT.limit({ key: ip ?? 'anon' })).success) return reply(input.lang, false, 'rate', 429);
   if (!(await verifyTurnstile(input.token, env.TURNSTILE_SECRET, ip, f, env.TURNSTILE_HOSTNAME ? [env.TURNSTILE_HOSTNAME] : TURNSTILE_HOSTNAMES))) return reply(input.lang, false, 'captcha', 403);
   if (!(await sendMail(input, env, f))) return reply(input.lang, false, 'send', 502);
   return reply(input.lang, true);
