@@ -19,6 +19,17 @@ describe('cabeceras de las respuestas propias del Worker', () => {
   });
 });
 
+describe('http:// pasa a https://', () => {
+  it('301 en páginas, 308 en el formulario, y nada en local', async () => {
+    const page = await worker.fetch(new Request('http://mrjalil.com/es/contact/?a=1'), env);
+    expect([page.status, page.headers.get('location')]).toEqual([301, 'https://mrjalil.com/es/contact/?a=1']);
+    const post = await worker.fetch(new Request('http://mrjalil.com/api/contact', { method: 'POST', body: 'x' }), env);
+    expect([post.status, post.headers.get('location')]).toEqual([308, 'https://mrjalil.com/api/contact']);
+    expect((await worker.fetch(new Request('https://mrjalil.com/'), env)).status).toBe(200);
+    expect((await worker.fetch(new Request('http://localhost:8787/'), env)).status).toBe(200);
+  });
+});
+
 describe('public/_headers', () => {
   it('cada ruta tiene sus cabeceras (Cloudflare ignora en silencio las que no)', () => {
     const lines = readFileSync('public/_headers', 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'));

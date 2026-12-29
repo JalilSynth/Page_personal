@@ -1,13 +1,14 @@
 # Seguridad: auditoría completa (2026-12-29)
 
-Veredicto: **aprobado; nadie logró entrar**. Todo lo encontrado es de severidad baja y está corregido aquí.
+Veredicto: **aprobado; nadie logró entrar**. Un hallazgo medio (HTTP sin cifrar) y el resto bajos.
 Alcance: Worker, formulario, cabeceras, CSP, scripts del navegador, demos, dependencias, GitHub Actions e historial de git (234 commits).
-Pruebas sobre una copia local (workerd y Chromium), con Turnstile y Resend simulados. No cubre la configuración de Cloudflare ni el sitio en vivo.
+Pruebas sobre una copia local (workerd y Chromium, con Turnstile y Resend simulados) y, sin mandar correos ni cargar el servidor, sobre el sitio en vivo.
 
 ## Hallazgos corregidos
 
 | # | Severidad | Qué pasaba | Causa | Corrección |
 |---|---|---|---|---|
+| 0 | Media | `http://mrjalil.com` respondía la página sin pasar a HTTPS: en una red ajena se podía leer o cambiar, formulario incluido, en la primera visita | Ni Cloudflare ni el Worker redirigían | El Worker redirige las páginas y `/api/*`. Los archivos sueltos dependen de «Always Use HTTPS» en Cloudflare |
 | 1 | Baja | Un .docx de 150 KB tumbaba la pestaña de Inkeleon | Solo se medía el tamaño comprimido; adentro traía 100 MB | `src/lib/inkeleon/zip.ts` infla contando bytes y corta a 8 MB |
 | 2 | Baja | El formulario aceptaba cuerpos de 60 MB | El tope confiaba en `Content-Length`, que puede faltar | Se cuentan los bytes leídos; 413 al pasar 60 KB |
 | 3 | Baja | Los envíos inválidos no contaban para el límite de tasa | El límite corría después de leer y validar | Corre primero; en IPv6 cuenta la red /64 |
@@ -24,7 +25,12 @@ Pruebas sobre una copia local (workerd y Chromium), con Turnstile y Resend simul
 - Inyectar destinatarios o cabeceras en el correo; enviar sin Turnstile o con un token de otro dominio.
 - XSS por parámetros, hash, `localStorage`, pegado, .docx, .md y fórmulas, incluso con la CSP apagada.
 - Meter el sitio en un marco ajeno.
+- En vivo: archivos privados (404), formulario sin token o con token falso (403) y límite de tasa (429 al séptimo envío por la misma conexión).
 - Secretos: gitleaks sin fugas en todo el historial. `npm audit`: 0 en producción; 4 moderadas en `@gltf-transform/cli`, que solo se usa a mano para preparar modelos.
+
+## Pendiente en Cloudflare
+
+- Encender «Always Use HTTPS» y subir la versión mínima de TLS a 1.2.
 
 ## Riesgos aceptados
 

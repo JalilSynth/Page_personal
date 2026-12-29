@@ -3,7 +3,7 @@
  * wrangler.jsonc; imágenes, modelos, JS y demás archivos salen directo, sin invocarlo) para:
  *   - mandar www.mrjalil.com y personal.jalilsynth.workers.dev al dominio canónico
  *     https://mrjalil.com (misma ruta y query): 301 en GET/HEAD, 308 en los demás métodos
- *     (p. ej. POST /api/contact) para que el navegador repita el método y el cuerpo;
+ *     (p. ej. POST /api/contact) para que el navegador repita el método y el cuerpo; también http:// → https://;
  *   - /muestras y /muestras/* → 301 a /es/muestras/* (atajo en español);
  *   - POST /api/contact (fase 1c);
  *   - página 404 en el idioma de la ruta (/es/, /pt/, /fr/, /de/, /zh/, /ja/, /ar/, /hi/, /id/, /ru/; sin prefijo, inglés).
@@ -38,9 +38,13 @@ export function secured(res: Response, noStore = false): Response {
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
-/** Redirección al dominio canónico, o null si el host ya es el bueno (o es local / vista previa). */
+/**
+ * Redirección al dominio canónico con HTTPS, o null si ya está ahí (o es local / vista previa). El respaldo de
+ * http es por si «Always Use HTTPS» está apagado en Cloudflare. Con wrangler dev: `--host localhost`.
+ */
 export function canonicalRedirect(req: Request, url: URL): Response | null {
-  if (!REDIRECT_HOSTS.includes(url.hostname)) return null;
+  const insecure = url.protocol === 'http:' && url.hostname === new URL(CANONICAL_ORIGIN).hostname;
+  if (!insecure && !REDIRECT_HOSTS.includes(url.hostname)) return null;
   const status = req.method === 'GET' || req.method === 'HEAD' ? 301 : 308;
   return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, status);
 }
