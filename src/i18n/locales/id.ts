@@ -28,7 +28,7 @@ export const id: LocaleBundle = {
     "home.tour": "Situs ini dalam 3:41",
     "home.tourLead": "Siapa saya dan tur singkat isi situs ini: Quantum + AI, rumah 3D yang bisa Anda jelajahi, Inkeleon, dan lab peramalan.",
     "home.tourNote": "Videonya berbahasa Inggris, ada di YouTube, dan baru dimuat jika Anda menekannya.",
-    "home.tourChannel": "Kanal YouTube saya: @JalilSynth",
+    "home.tourChannel": "Kanal YouTube saya: @MRJalilSynth",
     "home.tourActivities": "Aktivitas dari reel saya",
     "home.tourPlay": "Tonton turnya",
     "home.tourFrame": "Video tur mrjalil.com di YouTube",
@@ -292,6 +292,8 @@ export const id: LocaleBundle = {
     "contact.prefill.package": "Paket",
     "footer.built": "Situs statis yang dibuat dengan Astro. Tanpa cookie, tanpa pelacakan.",
     "footer.credits": "Kredit",
+    "helyx.hide": "Sembunyikan Helyx",
+    "helyx.show": "Tampilkan Helyx",
     "404.title": "Sinyal hilang",
     "404.body": "Halaman ini berada di luar interval prediksi 95%. Halaman ini tidak ada atau sudah dipindahkan.",
     "404.home": "Kembali ke beranda"

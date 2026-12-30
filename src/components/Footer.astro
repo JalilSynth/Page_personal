@@ -14,8 +14,12 @@ const year = new Date().getFullYear();
       <li><a href={links.github} rel="me noopener">GitHub</a></li>
       {links.linkedin && <li><a href={links.linkedin} rel="me noopener">LinkedIn</a></li>}
       {links.youtube && <li><a href={links.youtube} rel="me noopener">YouTube</a></li>}
+      {links.instagram && <li><a href={links.instagram} rel="me noopener">Instagram</a></li>}
+      {links.tiktok && <li><a href={links.tiktok} rel="me noopener">TikTok</a></li>}
       {links.jaltus && <li><a href={links.jaltus} rel="me noopener">Jaltus</a></li>}
       <li><a href={href(Astro.props.lang, '/credits')}>{t('footer.credits')}</a></li>
+      <!-- Aparece con JS (src/scripts/helyx.ts): esconde o regresa a la gata de la esquina y lo recuerda. -->
+      <li><button type="button" class="gata" data-helyx-toggle data-hide={t('helyx.hide')} data-show={t('helyx.show')} hidden>{t('helyx.hide')}</button></li>
     </ul>
   </div>
 </footer>
@@ -23,5 +27,10 @@ const year = new Date().getFullYear();
   .foot { border-top: 1px solid var(--color-line); margin-top: var(--space-24); padding-block: var(--space-8); }
   .row { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; align-items: center; }
   ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); list-style: none; padding: 0; margin: 0; }
-  a { display: inline-flex; min-height: 44px; align-items: center; }
+  a, .gata { display: inline-flex; min-height: 44px; align-items: center; }
+  .gata { padding: 0; border: 0; background: none; color: var(--color-primary); font: inherit; cursor: pointer; }
+  .gata:hover { color: var(--color-text); }
+  .gata[hidden] { display: none; }
+  /* Al final de la página Helyx se sienta completa: este espacio es suyo y así no tapa los enlaces. */
+  @media (max-width: 1379px) { .foot { padding-bottom: 7.5rem; } }
 </style>

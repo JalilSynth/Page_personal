@@ -138,3 +138,6 @@
 - 2026-12-28 · contenido · Los cinco CV en PDF llevan la descripción nueva; los 7 años de Python pasan de Perfil a Habilidades. Una página cada uno, con texto seleccionable y fuentes incrustadas.
 - 2026-12-28 · contenido · CV en PDF en mandarín, japonés, árabe, hindi, indonesio y ruso; cada idioma enlaza al suyo y la etiqueta ya no dice que está en inglés. Una página cada uno, con texto seleccionable y fuentes incrustadas. Falta revisión nativa.
 - 2026-12-29 · seguridad · Auditoría con ataques a una copia local: nadie entró. Corregidos uno medio (HTTP sin pasar a HTTPS) y 7 bajos (formulario, CSP, cabeceras, .docx de Inkeleon) y 9 reglas de caché. Reporte `docs/security/2026-12-29-auditoria.md`.
+- 2026-12-29 · identidad · Logo del gato en encabezado, pestaña, íconos y tarjetas para redes (`/og/v4/`); el canal de YouTube pasa a `@MRJalilSynth`. Ficha `docs/features/2026-12-29-logo-gato.md`.
+- 2026-12-29 · mascota · Helyx en la esquina: sigue el cursor, reacciona al scroll, a los botones y a los clics (rueda o tira un zarpazo), se aparta si taparía algo y se puede esconder. Ficha `docs/features/2026-12-29-helyx.md`.
+- 2026-12-29 · contenido · Enlaces a Instagram y TikTok (`@mrjalilsynth`) junto al de YouTube: inicio, pie, Contacto, JSON-LD y `llms.txt`. Ficha `docs/features/2026-12-29-redes.md`.

@@ -21,7 +21,7 @@ Que quien contrata para cómputo cuántico, migración post-cuántica o evaluaci
 - `src/views/Quantum.astro`, `src/components/QuantumCard.astro`, `src/components/QuantumFeature.astro`, `src/lib/quantum.ts`
 - `src/content.config.ts` (`quantum`, `home`, `short`), `src/content/projects/*.yaml`, `src/assets/quantum/`
 - Años de Python: ya no se citan en el sitio desde 2026-12-27 (se quitó `src/lib/experience.ts`).
-- `src/lib/og.ts` y `src/pages/og/v3/`, `src/lib/jsonld.ts`, `src/lib/llms.ts`, `wrangler.jsonc`
+- `src/lib/og.ts` y `src/pages/og/v4/`, `src/lib/jsonld.ts`, `src/lib/llms.ts`, `wrangler.jsonc`
 - `public/cv/*.pdf`: son estáticos, así que hay que volver a generarlos cuando cambie la bio. Desde 2026-12-28 llevan la bio nueva, y los 7 años de Python van en Habilidades.
 
 ## Cómo probarla

@@ -28,7 +28,7 @@ export const de: LocaleBundle = {
     "home.tour": "Die Website in 3:41",
     "home.tourLead": "Wer ich bin und ein Rundgang durch das, was es hier gibt: Quantum + AI, ein begehbares 3D-Haus, Inkeleon und das Prognoselabor.",
     "home.tourNote": "Das Video ist auf Englisch, liegt auf YouTube und wird erst nach einem Klick geladen.",
-    "home.tourChannel": "Mein YouTube-Kanal: @JalilSynth",
+    "home.tourChannel": "Mein YouTube-Kanal: @MRJalilSynth",
     "home.tourActivities": "Übungen zu meinen Reels",
     "home.tourPlay": "Rundgang ansehen",
     "home.tourFrame": "Video-Rundgang durch mrjalil.com auf YouTube",
@@ -292,6 +292,8 @@ export const de: LocaleBundle = {
     "contact.prefill.package": "Paket",
     "footer.built": "Statische Website, gebaut mit Astro. Keine Cookies, kein Tracking.",
     "footer.credits": "Danksagungen",
+    "helyx.hide": "Helyx ausblenden",
+    "helyx.show": "Helyx einblenden",
     "404.title": "Signal verloren",
     "404.body": "Diese Seite liegt außerhalb des 95-%-Prognoseintervalls. Sie existiert nicht oder wurde verschoben.",
     "404.home": "Zurück zum Start"

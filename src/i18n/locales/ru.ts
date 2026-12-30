@@ -28,7 +28,7 @@ export const ru: LocaleBundle = {
     "home.tour": "Сайт за 3:41",
     "home.tourLead": "Кто я и что здесь есть: Quantum + AI, 3D-дом, по которому можно пройтись, Inkeleon и лаборатория прогнозов.",
     "home.tourNote": "Видео на английском, размещено на YouTube и загружается только после нажатия.",
-    "home.tourChannel": "Мой канал на YouTube: @JalilSynth",
+    "home.tourChannel": "Мой канал на YouTube: @MRJalilSynth",
     "home.tourActivities": "Задания к моим коротким видео",
     "home.tourPlay": "Смотреть обзор",
     "home.tourFrame": "Видеообзор сайта mrjalil.com на YouTube",
@@ -292,6 +292,8 @@ export const ru: LocaleBundle = {
     "contact.prefill.package": "Пакет",
     "footer.built": "Статический сайт на Astro. Без cookie и отслеживания.",
     "footer.credits": "Источники и лицензии",
+    "helyx.hide": "Скрыть Helyx",
+    "helyx.show": "Показать Helyx",
     "404.title": "Сигнал потерян",
     "404.body": "Эта страница оказалась за пределами 95-процентного прогнозного интервала. Она не существует или перемещена.",
     "404.home": "На главную"

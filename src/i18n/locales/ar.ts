@@ -28,7 +28,7 @@ export const ar: LocaleBundle = {
     "home.tour": "الموقع في 3:41",
     "home.tourLead": "من أنا، وجولة في محتوى الموقع: قسم Quantum + AI، ومنزل 3D يمكن التجول فيه، وInkeleon، ومختبر التنبؤ.",
     "home.tourNote": "الفيديو بالإنجليزية على YouTube، ولا يُحمَّل إلا عند الضغط عليه.",
-    "home.tourChannel": "قناتي @JalilSynth على YouTube",
+    "home.tourChannel": "قناتي @MRJalilSynth على YouTube",
     "home.tourActivities": "أنشطة من مقاطعي القصيرة",
     "home.tourPlay": "مشاهدة الجولة",
     "home.tourFrame": "جولة بالفيديو في موقع mrjalil.com على YouTube",
@@ -292,6 +292,8 @@ export const ar: LocaleBundle = {
     "contact.prefill.package": "الباقة",
     "footer.built": "موقع ثابت مبني باستخدام Astro. بلا ملفات تعريف ارتباط وبلا تتبّع.",
     "footer.credits": "المصادر والرخص",
+    "helyx.hide": "إخفاء Helyx",
+    "helyx.show": "إظهار Helyx",
     "404.title": "انقطعت الإشارة",
     "404.body": "وقعت هذه الصفحة خارج فترة التنبؤ بنسبة 95%. إما أنها غير موجودة أو أنها نُقلت.",
     "404.home": "العودة إلى الرئيسية"

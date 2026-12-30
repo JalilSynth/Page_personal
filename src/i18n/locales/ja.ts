@@ -28,7 +28,7 @@ export const ja: LocaleBundle = {
     "home.tour": "3:41でわかるこのサイト",
     "home.tourLead": "私の紹介と、このサイトの見どころです。Quantum + AI、中を歩ける3Dの家、Inkeleon、予測ラボを案内します。",
     "home.tourNote": "動画は英語で、YouTubeにあります。再生ボタンを押したときにだけ読み込まれます。",
-    "home.tourChannel": "YouTubeチャンネル：@JalilSynth",
+    "home.tourChannel": "YouTubeチャンネル：@MRJalilSynth",
     "home.tourActivities": "リール動画のアクティビティ",
     "home.tourPlay": "ツアーを見る",
     "home.tourFrame": "mrjalil.comの紹介動画（YouTube）",
@@ -292,6 +292,8 @@ export const ja: LocaleBundle = {
     "contact.prefill.package": "プラン",
     "footer.built": "Astroで作成した静的サイトです。Cookieもトラッキングも使用していません。",
     "footer.credits": "クレジット",
+    "helyx.hide": "Helyxを隠す",
+    "helyx.show": "Helyxを表示",
     "404.title": "信号が途絶えました",
     "404.body": "このページは95%予測区間の外に出てしまいました。存在しないか、移動しています。",
     "404.home": "ホームに戻る"

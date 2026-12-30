@@ -19,7 +19,9 @@ const profiles = () =>
   [
     links.linkedin && `- [LinkedIn](${links.linkedin})`,
     `- [GitHub](${links.github})`,
-    links.youtube && `- [YouTube · JalilSynth](${links.youtube})`,
+    links.youtube && `- [YouTube · @MRJalilSynth](${links.youtube})`,
+    links.instagram && `- [Instagram · @mrjalilsynth](${links.instagram})`,
+    links.tiktok && `- [TikTok · @mrjalilsynth](${links.tiktok})`,
     links.jaltus && `- [YouTube · Jaltus](${links.jaltus})`,
     links.workana && `- [Workana](${links.workana})`,
   ].filter(Boolean) as string[];

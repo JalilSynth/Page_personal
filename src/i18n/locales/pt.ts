@@ -28,7 +28,7 @@ export const pt: LocaleBundle = {
     "home.tour": "O site em 3:41",
     "home.tourLead": "Quem sou e um passeio pelo que há aqui: Quantum + AI, uma casa em 3D que você pode percorrer, o Inkeleon e o laboratório de previsão.",
     "home.tourNote": "O vídeo está em inglês, no YouTube, e só carrega se você clicar nele.",
-    "home.tourChannel": "Meu canal no YouTube: @JalilSynth",
+    "home.tourChannel": "Meu canal no YouTube: @MRJalilSynth",
     "home.tourActivities": "Atividades dos meus reels",
     "home.tourPlay": "Ver o tour",
     "home.tourFrame": "Tour em vídeo por mrjalil.com, no YouTube",
@@ -292,6 +292,8 @@ export const pt: LocaleBundle = {
     "contact.prefill.package": "Pacote",
     "footer.built": "Site estático feito com Astro. Sem cookies, sem rastreamento.",
     "footer.credits": "Créditos",
+    "helyx.hide": "Esconder a Helyx",
+    "helyx.show": "Mostrar a Helyx",
     "404.title": "Sinal perdido",
     "404.body": "Esta página caiu fora do intervalo de previsão de 95%. Ela não existe ou foi movida.",
     "404.home": "Voltar ao início"

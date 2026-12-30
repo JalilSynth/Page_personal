@@ -1,0 +1,72 @@
+---
+/**
+ * Helyx, la gata de Mr. Jalil, en la esquina de abajo (docs/features/2026-12-29-helyx.md).
+ * Sin JS no aparece nada. El HTML es solo el lienzo; el script llega después de `load`, en un momento ocioso.
+ * Decorativa y con aria-hidden: el control accesible para esconderla es el botón del pie (Footer.astro).
+ */
+import { useT } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = useT(Astro.props.lang);
+---
+<div class="helyx" data-helyx aria-hidden="true" hidden>
+  <div class="sube">
+    <span class="repisa"></span>
+    <canvas width="192" height="192"></canvas>
+    <span class="cuerpo" data-cuerpo></span>
+    <span class="cerrar" data-cerrar title={t('helyx.hide')}></span>
+  </div>
+</div>
+
+<script>
+  const host = document.querySelector<HTMLElement>('[data-helyx]');
+  if (host) {
+    const run = () => { import('../scripts/helyx').then((m) => m.montaHelyx(host)).catch(() => {}); };
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 3000 }) : setTimeout(run, 600));
+    if (document.readyState === 'complete') idle();
+    else addEventListener('load', idle, { once: true });
+  }
+</script>
+
+<style>
+  .helyx {
+    --s: 1; --baja: 0px;
+    position: fixed; bottom: 0; inset-inline-end: calc(-6px * var(--s)); z-index: 15;
+    overflow: clip; pointer-events: none; contain: layout;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .helyx[hidden] { display: none; }
+  .sube { position: absolute; inset: 0; transform: translateY(100%); }
+  .helyx:global(.lista) .sube { transform: translateY(var(--baja)); transition: transform 280ms var(--ease-out); }
+  /* Mientras llega: cae desde arriba de la ventana, así que su recuadro no la recorta. Entre pose y pose se desliza. */
+  .helyx:global(.entrando) { overflow: visible; }
+  .helyx:global(.entrando) .sube { transition: none; }
+  .helyx:global(.entrando) canvas { transition: transform 84ms linear; }
+  canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    /* Filo claro: su contorno y sus bigotes negros se pierden sobre el fondo casi negro del sitio. */
+    filter: drop-shadow(0 0 0.6px rgb(228 236 242 / 0.75)) drop-shadow(0 0 0.6px rgb(228 236 242 / 0.35));
+  }
+  /* La repisa donde se sienta: una línea de luz en la fila del piso. */
+  .repisa {
+    position: absolute; left: 18%; right: 0; top: calc(172px * var(--s)); height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-primary) 35%, var(--color-primary) 75%, transparent); opacity: 0.4;
+  }
+  /* Solo su cuerpo recibe clics; todo lo demás los deja pasar a la página. */
+  .cuerpo {
+    position: absolute; left: calc(50px * var(--s)); top: calc(74px * var(--s)); width: calc(122px * var(--s)); height: calc(98px * var(--s));
+    pointer-events: auto; cursor: pointer; touch-action: manipulation;
+  }
+  .helyx[data-vista='orejas'] .cuerpo, .helyx[data-vista='fuera'] .cuerpo { pointer-events: none; }
+  .cerrar {
+    position: absolute; right: calc(8px * var(--s)); top: calc(50px * var(--s) - 14px); width: 28px; height: 28px;
+    display: grid; place-items: center; border: 1px solid var(--color-line-strong); background: var(--color-surface); color: var(--color-text);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    opacity: 0; pointer-events: none; cursor: pointer; transition: opacity var(--dur-mid) var(--ease-out);
+  }
+  .cerrar::before { content: '×'; font: 600 1.125rem/1 var(--font-sans); }
+  .helyx[data-vista='entera']:global(.con-cerrar) .cerrar, .helyx[data-vista='entera'] .cuerpo:hover ~ .cerrar, .helyx[data-vista='entera'] .cerrar:hover { opacity: 1; pointer-events: auto; }
+  .cerrar:hover { border-color: var(--color-primary); }
+  @media (prefers-reduced-motion: reduce) { .helyx:global(.lista) .sube { transition: none; } }
+  @media print { .helyx { display: none; } }
+</style>

@@ -11,7 +11,7 @@ for (const lang of LANGS) {
     await page.goto(lang === 'en' ? '/' : `/${lang}/`);
     const features = await page.locator('main [data-feature]').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.feature));
     expect(features.slice(0, 2)).toEqual(['tour', 'quantum-ai']);
-    const channel = 'https://www.youtube.com/@JalilSynth';
+    const channel = 'https://www.youtube.com/@MRJalilSynth';
     await expect(page.locator('[data-feature="tour"]').getByRole('link', { name: ui[lang]['home.tourChannel'] })).toHaveAttribute('href', channel);
     await expect(page.locator(`.hero__plate a[href="${channel}"]`)).toBeVisible();
     const play = page.locator('[data-feature="tour"]').getByRole('link', { name: ui[lang]['home.tourPlay'] });
