@@ -14,6 +14,8 @@ const year = new Date().getFullYear();
       <li><a href={links.github} rel="me noopener">GitHub</a></li>
       {links.linkedin && <li><a href={links.linkedin} rel="me noopener">LinkedIn</a></li>}
       {links.youtube && <li><a href={links.youtube} rel="me noopener">YouTube</a></li>}
+      {links.instagram && <li><a href={links.instagram} rel="me noopener">Instagram</a></li>}
+      {links.tiktok && <li><a href={links.tiktok} rel="me noopener">TikTok</a></li>}
       {links.jaltus && <li><a href={links.jaltus} rel="me noopener">Jaltus</a></li>}
       <li><a href={href(Astro.props.lang, '/credits')}>{t('footer.credits')}</a></li>
       <!-- Aparece con JS (src/scripts/helyx.ts): esconde o regresa a la gata de la esquina y lo recuerda. -->

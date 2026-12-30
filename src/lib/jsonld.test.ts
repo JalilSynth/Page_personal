@@ -74,6 +74,7 @@ describe('JSON-LD del sitio', () => {
     expect(p.knowsLanguage).toEqual(['es', 'en', 'de']);
     expect(p.sameAs).toEqual(sameAs());
     expect(p.sameAs).toContain(links.github);
+    for (const red of [links.youtube, links.instagram, links.tiktok]) expect(p.sameAs).toContain(red);
     for (const u of p.sameAs as string[]) expect(u).toMatch(/^https:\/\//);
   });
 
