@@ -1,0 +1,17 @@
+name: Graba Helyx
+on: { push: { branches: [logo-y-helyx] } }
+permissions: { contents: read }
+concurrency: { group: prueba-helyx, cancel-in-progress: true }
+jobs:
+  graba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx astro build
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          (npx astro preview --port 4399 &) ; sleep 6
+          node .prueba/atrapa.mjs http://localhost:4399 1600 900
