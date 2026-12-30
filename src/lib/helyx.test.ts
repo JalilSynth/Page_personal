@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { ALTURAS, CUERPO, FILA, FRENTE, GIROS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara, zonaPara, type Mirada } from './helyx';
-import { HOJAS } from './helyx-hojas';
+import { ALTURAS, CUERPO, FILA, FPS, FRENTE, GIROS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara, zonaPara, type Mirada } from './helyx';
+import { GESTOS, HOJAS } from './helyx-hojas';
 
 describe('mirada', () => {
   it('mira hacia el cursor en cada dirección', () => {
@@ -112,7 +112,7 @@ it('cae desde fuera de la ventana y termina en su lugar', () => {
 
 it('cada hoja existe, cabe en la rejilla y su sostén está dentro de la acción', () => {
   for (const [n, h] of Object.entries(HOJAS)) {
-    expect(existsSync(`public/helyx/v2/${n}.webp`), n).toBe(true);
+    expect(existsSync(`public/helyx/v3/${n}.webp`), n).toBe(true);
     expect(h.x + h.w, n).toBeLessThanOrEqual(REJILLA);
     expect(h.y + h.h, n).toBeLessThanOrEqual(REJILLA);
     if ('hold' in h) expect(h.hold[1], n).toBeLessThanOrEqual(h.seq.length);
@@ -122,7 +122,7 @@ it('cada hoja existe, cabe en la rejilla y su sostén está dentro de la acción
 it('ninguna hoja trae un color fuera de su paleta ni orillas a medio borrar', async () => {
   const paleta = new Set(['0,0,0', '29,24,32', '41,40,50', '52,55,67', '67,70,82', '88,91,102', '253,237,213', '255,247,233', '242,211,179', '227,195,162', '204,165,130', '158,124,100', '128,128,128', '255,255,255', '110,17,28', '200,74,84', '250,130,132']);
   for (const n of Object.keys(HOJAS)) {
-    const { data } = await sharp(`public/helyx/v2/${n}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { data } = await sharp(`public/helyx/v3/${n}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     const mal = new Set<string>();
     for (let i = 0; i < data.length; i += 4) {
       const a = data[i + 3]!;
@@ -131,5 +131,18 @@ it('ninguna hoja trae un color fuera de su paleta ni orillas a medio borrar', as
       if (a !== 255 || !paleta.has(c)) mal.add(`${c},${a}`);
     }
     expect([...mal], n).toEqual([]);
+  }
+});
+
+it('la cola descansa entre gestos y la siesta sabe por dónde levantarse', () => {
+  const c = HOJAS.cola.seq;
+  for (const [ini, fin] of Object.values(GESTOS)) { expect(c[ini]).toBe(c[0]); expect(c[fin - 1]).toBe(c[0]); }
+  expect(HOJAS.aire.seq).toHaveLength(72); // 6 s por respiro a 12 poses por segundo
+  const { seq, sal } = HOJAS.dormir;
+  expect(sal).toHaveLength(seq.length);
+  for (let i = 0; i < seq.length; i++) { // despertarla nunca regresa ni se queda dando vueltas
+    let k = i, n = 0;
+    while (k < seq.length) { expect(sal[k]!).toBeGreaterThanOrEqual(k); k = sal[k]! + 1; n++; }
+    expect(n / FPS).toBeLessThan(3);
   }
 });

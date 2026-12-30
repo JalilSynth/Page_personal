@@ -11,9 +11,9 @@ import {
   CARA, CUERPO, FILA, FPS, FRENTE, OREJAS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara, zonaPara,
   type Mirada, type Vista, type Zona,
 } from '../lib/helyx';
-import { HOJAS, type Accion, type Hoja } from '../lib/helyx-hojas';
+import { GESTOS, HOJAS, type Accion, type Hoja } from '../lib/helyx-hojas';
 
-const RUTA = '/helyx/v2/';
+const RUTA = '/helyx/v3/';
 const DORMIR_MS = 30_000;
 const INTERACTIVO = 'a[href],button,input,select,textarea,summary,label,video,iframe,[role="button"],[tabindex]:not([tabindex="-1"])';
 
@@ -69,6 +69,10 @@ export function montaHelyx(host: HTMLElement): void {
   let tapa = false;
   let tapaOrejas = false;
   let tapaFoco = false;
+  // Lo que sigue vivo mientras está sentada: la respiración y la punta de la cola.
+  let aire = 0;
+  let gesto: { i: number; fin: number; ini: number } | null = null;
+  let proximo = FPS * 2;           // cuadros que faltan para el siguiente gesto de la cola
   const descanso = new Map<string, number>();
   const ahora = () => performance.now();
   /** Una reacción se repite solo después de `ms`: sorprende, no cansa. */
@@ -140,24 +144,55 @@ export function montaHelyx(host: HTMLElement): void {
   }
 
   // --- Dibujo --------------------------------------------------------------------------------------------
-  function pinta(n: Accion, i: number, respira: boolean): void {
+  function estampa(n: Accion, i: number): void {
     const img = listas.get(n);
     if (!img) return;
-    const clave = `${n}:${i}:${respira}`;
-    if (clave === pintado) return;
-    pintado = clave;
-    host.dataset.pose = `${n}:${i}`;
     const h: Hoja = HOJAS[n];
     const k = lienzo.width / REJILLA;
-    const sx = (i % h.cols) * h.w;
-    const sy = Math.floor(i / h.cols) * h.h;
+    ctx!.drawImage(img, (i % h.cols) * h.w, Math.floor(i / h.cols) * h.h, h.w, h.h, h.x * k, h.y * k, h.w * k, h.h * k);
+  }
+  /** Una pose de una acción: el dibujo completo, con su cola. */
+  function pinta(n: Accion, i: number): void {
+    const clave = `${n}:${i}`;
+    if (clave === pintado || !listas.has(n)) return;
+    pintado = clave;
+    host.dataset.pose = clave;
     ctx!.imageSmoothingEnabled = false;
     ctx!.clearRect(0, 0, lienzo.width, lienzo.height);
-    if (!respira) { ctx!.drawImage(img, sx, sy, h.w, h.h, h.x * k, h.y * k, h.w * k, h.h * k); return; }
-    // Respirar: lo que está arriba de la fila 150 baja un pixel; las patas no se mueven.
-    const corte = 150 - h.y;
-    ctx!.drawImage(img, sx, sy + corte, h.w, h.h - corte, h.x * k, 150 * k, h.w * k, (h.h - corte) * k);
-    ctx!.drawImage(img, sx, sy, h.w, corte, h.x * k, (h.y + 1) * k, h.w * k, corte * k);
+    estampa(n, i);
+  }
+  /** Sentada: la cola atrás, la cabeza hacia donde mira y encima el costado, que entra y sale al respirar. */
+  function pintaSentada(): void {
+    const cola = HOJAS.cola.seq[gesto?.i ?? 0]!;
+    const pecho = HOJAS.aire.seq[aire]!;
+    const cabeza = poseMirada(mirada);
+    const clave = `mirada:${cabeza}:${cola}:${pecho}`;
+    if (clave === pintado || !listas.has('mirada')) return;
+    pintado = clave;
+    host.dataset.pose = `mirada:${cabeza}`;
+    ctx!.imageSmoothingEnabled = false;
+    ctx!.clearRect(0, 0, lienzo.width, lienzo.height);
+    estampa('cola', cola);
+    estampa('mirada', cabeza);
+    estampa('aire', pecho);
+  }
+  /**
+   * Un cuadro de estar tranquila: respira cada 6 s y, de vez en cuando, mueve solo la punta de la cola y la deja quieta.
+   * Un gato tranquilo no mece la cola entera; eso es de gato molesto.
+   */
+  function vive(): void {
+    aire = (aire + 1) % HOJAS.aire.seq.length;
+    if (gesto) { if (++gesto.i >= gesto.fin) gesto = null; return; }
+    if (--proximo > 0) return;
+    const [ini, fin] = (['abre', 'abre', 'cierra', 'toque'] as const).map((k) => GESTOS[k])[Math.floor(Math.random() * 4)]!;
+    gesto = { i: ini, ini, fin };
+    proximo = Math.round(FPS * (1.3 + Math.random() * 2.9));
+  }
+  /** Antes de una acción regresa la cola a su lugar por el lado más corto; todas empiezan con ella en reposo. */
+  function recogeCola(): void {
+    if (!gesto) return;
+    gesto.i += gesto.i - gesto.ini < (gesto.fin - gesto.ini) / 2 ? -4 : 4;
+    if (gesto.i <= gesto.ini || gesto.i >= gesto.fin - 1) gesto = null;
   }
 
   // --- Acciones -------------------------------------------------------------------------------------------
@@ -170,7 +205,7 @@ export function montaHelyx(host: HTMLElement): void {
   const libre = () => !accion && !pendiente;
   function despierta(): void {
     ultimo = ahora();
-    if (accion?.n === 'dormir') accion.vueltas = 0;
+    if (accion?.n === 'dormir') accion.vueltas = 0; // tic la levanta desde donde va
   }
 
   /** Zona del cursor junto a ella; null si anda lejos o si no está sentada completa. */
@@ -189,8 +224,10 @@ export function montaHelyx(host: HTMLElement): void {
       const h: Hoja = HOJAS[accion.n];
       const deFrente = accion.n.startsWith('entra') || igual(mirada, FRENTE);
       // Antes de moverse regresa la cabeza al frente: todas las acciones empiezan en la misma pose.
-      if (accion.i === 0 && !deFrente) { mirada = paso(mirada, FRENTE); pinta('mirada', poseMirada(mirada), false); return; }
-      pinta(accion.n, h.seq[accion.i]!, false);
+      if (accion.i === 0 && !accion.n.startsWith('entra') && (!deFrente || gesto)) { mirada = paso(mirada, FRENTE); recogeCola(); pintaSentada(); return; }
+      // La despertaron: sentada, sigue sentada; a medio echarse, regresa por el mismo camino; dormida, primero abre el ojo.
+      if (h.sal && accion.vueltas === 0) accion.i = h.sal[accion.i]!;
+      pinta(accion.n, h.seq[accion.i]!);
       const d = h.d?.[accion.i];
       if (d) {
         const k = accion.n === 'entra-arriba' && accion.i < 12 ? estiraCaida(innerHeight, s) : 1;
@@ -198,7 +235,7 @@ export function montaHelyx(host: HTMLElement): void {
       }
       accion.i++;
       if (h.hold && accion.vueltas !== 0 && accion.i >= h.hold[1]) { accion.i = h.hold[0]; accion.vueltas--; }
-      if (accion.i >= h.seq.length) { const f = accion.fin; if (h.d) { lienzo.style.transform = ''; host.classList.remove('entrando'); } accion = null; mirada = FRENTE; f?.(); }
+      if (accion.i >= h.seq.length) { const f = accion.fin; if (h.d) { lienzo.style.transform = ''; host.classList.remove('entrando'); } accion = null; mirada = FRENTE; aire = 0; gesto = null; proximo = FPS * 2; f?.(); }
       return;
     }
     // El cursor anda cerca y ya lo vio un momento: lo intenta atrapar. Si se aleja, solo lo sigue con la cabeza.
@@ -215,7 +252,8 @@ export function montaHelyx(host: HTMLElement): void {
     else if (puntero && (puntero.tipo === 'mouse' || t - puntero.t < 2500)) meta = haciaDonde(puntero.x - c.x, puntero.y - c.y);
     else if (cuadro % (FPS * 5) === 0) meta = [FRENTE, { g: 1, a: 1 }, { g: 4, a: 2 }, { g: 2, a: 3 }][Math.floor(Math.random() * 4)]!;
     if (!igual(mirada, meta)) mirada = paso(mirada, meta);
-    pinta('mirada', poseMirada(mirada), Math.floor(cuadro / 9) % 2 === 1);
+    vive();
+    pintaSentada();
 
     if (t - ultimo > DORMIR_MS && vista !== 'fuera') haz('dormir', -1);
   }
@@ -260,8 +298,8 @@ export function montaHelyx(host: HTMLElement): void {
     const b = e.target.closest('main a[href], main button');
     if (!b) return;
     objetivo = { el: b, hasta: ahora() + 700 };
-    // Contacto, CV y los botones grandes: maúlla.
-    if (b.matches('[href*="contact"],[download],[href$=".pdf"]') && vista === 'entera' && toca('gusto', 25_000)) haz('maullar');
+    // Contacto, CV y los botones grandes: se pone feliz.
+    if (b.matches('[href*="contact"],[download],[href$=".pdf"]') && vista === 'entera' && toca('gusto', 25_000)) haz('feliz');
   });
   oye('focusin', (e) => {
     despierta();
@@ -303,7 +341,7 @@ export function montaHelyx(host: HTMLElement): void {
   function corre(): void {
     clearInterval(reloj);
     if (activa && !sinMover() && !document.hidden) reloj = window.setInterval(tic, 1000 / FPS);
-    else if (activa) { accion = null; lienzo.style.transform = ''; host.classList.remove('entrando'); mirada = FRENTE; pinta('mirada', poseMirada(FRENTE), false); reloj = document.hidden ? 0 : window.setInterval(revisa, 1500); }
+    else if (activa) { accion = null; lienzo.style.transform = ''; host.classList.remove('entrando'); mirada = FRENTE; aire = 0; gesto = null; pintaSentada(); reloj = document.hidden ? 0 : window.setInterval(revisa, 1500); }
   }
   document.addEventListener('visibilitychange', () => { ultimo = ahora(); corre(); });
   quieto.addEventListener('change', corre);
@@ -324,7 +362,7 @@ export function montaHelyx(host: HTMLElement): void {
     }
     host.hidden = false;
     mide();
-    trae('mirada').then(() => {
+    Promise.all([trae('mirada'), trae('cola'), trae('aire')]).then(() => {
       if (!activa) return;
       ultimo = ahora();
       pintado = '';
@@ -338,7 +376,7 @@ export function montaHelyx(host: HTMLElement): void {
         if (saluda && !sinMover()) scrollT = ahora() + 2200;
         vista = 'fuera';
         coloca();
-        pinta('mirada', poseMirada(FRENTE), false);
+        pintaSentada();
         void host.offsetWidth; // que la subida se anime desde abajo
         host.classList.add('lista');
         revisa();
@@ -353,7 +391,7 @@ export function montaHelyx(host: HTMLElement): void {
           host.classList.add('entrando', 'lista');
           accion = { n: llega, i: 0, vueltas: 0, fin: () => haz('saludar') };
           corre();
-        }).catch(() => { host.classList.add('lista'); pinta('mirada', poseMirada(FRENTE), false); corre(); });
+        }).catch(() => { host.classList.add('lista'); pintaSentada(); corre(); });
       }
       // Lo que pide un clic, ya a la mano; el resto baja cuando toque.
       setTimeout(() => {
