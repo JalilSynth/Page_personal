@@ -49,9 +49,9 @@ const fonts = demo === 'kpi' ? [kp400, kp800] : [fc400, fc800];
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale[lang]} />
     {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
   </head>
   <body class={`demo demo--${demo}`}>
     <a class="skip" href="#demo">{T.skip}</a>

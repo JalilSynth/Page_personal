@@ -1,7 +1,7 @@
 /**
  * Logo de Mr. Jalil: el gato de Schrödinger, mitad crema y mitad carbón (elegido por Jalil el 2026-12-29).
  * Es la única copia del trazo: la usan el encabezado (Logo.astro) y las tarjetas para redes (og-render.ts).
- * public/favicon.svg y los íconos PNG salen del mismo trazo (scripts/iconos.mjs). Nunca en espejo:
+ * public/favicon.svg y los demás íconos salen del mismo trazo (scripts/iconos.mjs). Nunca en espejo:
  * el círculo va del lado crema (izquierda) y la equis del lado carbón (derecha), también en árabe.
  */
 export const LOGO = { cream: '#fff1d6', coal: '#333c4d', ink: '#070b12' } as const;
@@ -19,6 +19,15 @@ export const logoShapes = (id: string): string =>
 const { x, y, w, h } = LOGO_BOX;
 export const logoViewBox = `${x} ${y} ${w} ${h}`;
 
-/** Logo suelto sobre una placa oscura redondeada: pestaña del navegador e íconos. */
-export const iconSvg = (radius = 18): string =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 7 86 86"><rect x="7" y="7" width="86" height="86" rx="${radius}" fill="${LOGO.ink}"/>${logoShapes('k')}</svg>`;
+/**
+ * Pestaña del navegador: solo el gato, sin fondo (pedido por Jalil el 2026-12-30). Cada mitad lleva una orilla fina del
+ * color de la otra: así el lado carbón se ve en una pestaña oscura y el crema en una clara.
+ */
+export const tabSvg = (): string => {
+  const mitad = (id: string, d: string, color: string) =>
+    `<clipPath id="${id}"><path d="${d}"/></clipPath><path clip-path="url(#${id})" d="${HEAD}" fill="none" stroke="${color}" stroke-width="8" stroke-linejoin="round"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - 4} ${y - 4} ${w + 8} ${h + 8}">${mitad('i', 'M0 0h50v110H0z', LOGO.coal)}${mitad('d', 'M50 0h50v110H50z', LOGO.cream)}${logoShapes('k')}</svg>`;
+};
+/** Ícono de inicio de iOS: ahí lo transparente se vuelve negro, así que lleva fondo de la marca. iOS redondea solo. */
+export const homeSvg = (): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 4 94 94"><path fill="#7fd0f7" d="M3 4h94v94H3z"/>${logoShapes('k')}</svg>`;
