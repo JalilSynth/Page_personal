@@ -1,0 +1,18 @@
+name: Revisa en vivo
+on: { push: { branches: [logo-y-helyx] } }
+permissions: { contents: read }
+jobs:
+  vivo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: |
+          G='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'; GI='Googlebot-Image/1.0'
+          for u in / /es/ /robots.txt '/favicon.ico?v=2' '/favicon.svg?v=2' '/apple-touch-icon.png?v=2' /favicon.ico /favicon.svg /favicon.png /icon.png /site.webmanifest /helyx/v4/mirada.webp /helyx/v3/mirada.webp; do for a in "$G" "$GI"; do echo "## $u | ${a:0:14}"; curl -s -A "$a" -o /tmp/x -D - "https://mrjalil.com$u" | grep -iE '^(HTTP|content-type|cache-control|x-robots|cf-mitigated|cf-cache)' | tr -d '\r'; sha256sum /tmp/x | cut -c1-12; done; done
+          curl -s -A "$G" https://mrjalil.com/ | grep -oE '<link rel="(icon|apple-touch-icon|shortcut icon|canonical|manifest)"[^>]*>|<meta name="robots"[^>]*>'
+          curl -s https://mrjalil.com/robots.txt | head -30; sha256sum public/favicon.ico public/favicon.svg public/apple-touch-icon.png
+          node .prueba/vivo.mjs
+          node .prueba/atrapa.mjs https://mrjalil.com 1600 900
