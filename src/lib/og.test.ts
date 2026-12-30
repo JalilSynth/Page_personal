@@ -55,7 +55,7 @@ describe('ogKey', () => {
     expect(ogKey(lang, path)).toBe(key);
     expect(cards[ogKey(lang, path)]).toBeDefined();
   });
-  it('URL pública', () => expect(ogUrl('es/samples/tierra-alta')).toBe('/og/v3/es/samples/tierra-alta.jpg'));
+  it('URL pública', () => expect(ogUrl('es/samples/tierra-alta')).toBe('/og/v4/es/samples/tierra-alta.jpg'));
 });
 
 describe('dibujo', () => {

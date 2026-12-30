@@ -28,7 +28,7 @@ export const id: LocaleBundle = {
     "home.tour": "Situs ini dalam 3:41",
     "home.tourLead": "Siapa saya dan tur singkat isi situs ini: Quantum + AI, rumah 3D yang bisa Anda jelajahi, Inkeleon, dan lab peramalan.",
     "home.tourNote": "Videonya berbahasa Inggris, ada di YouTube, dan baru dimuat jika Anda menekannya.",
-    "home.tourChannel": "Kanal YouTube saya: @JalilSynth",
+    "home.tourChannel": "Kanal YouTube saya: @MRJalilSynth",
     "home.tourActivities": "Aktivitas dari reel saya",
     "home.tourPlay": "Tonton turnya",
     "home.tourFrame": "Video tur mrjalil.com di YouTube",

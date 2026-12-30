@@ -12,7 +12,7 @@ const page = (kind: PageInfo['kind'], url = 'https://mrjalil.com/'): PageInfo =>
   description: 'Físico, científico de datos e ingeniero de ML/IA en Ciudad de México.',
   jobTitle: 'Físico, científico de datos e ingeniero de ML/IA',
   personDescription: 'Físico en Ciudad de México.',
-  image: 'https://mrjalil.com/og/v3/es.jpg',
+  image: 'https://mrjalil.com/og/v4/es.jpg',
 });
 
 type Node = Record<string, unknown> & { '@type'?: string; '@id'?: string };

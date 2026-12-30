@@ -28,7 +28,7 @@ export const zh: LocaleBundle = {
     "home.tour": "3 分 41 秒了解本站",
     "home.tourLead": "介绍我是谁，并带你浏览本站内容：Quantum + AI、一栋可以走进去看的 3D 房屋、Inkeleon 和预测实验室。",
     "home.tourNote": "视频为英文，托管在 YouTube 上，点击后才会加载。",
-    "home.tourChannel": "我的 YouTube 频道：@JalilSynth",
+    "home.tourChannel": "我的 YouTube 频道：@MRJalilSynth",
     "home.tourActivities": "短视频配套活动",
     "home.tourPlay": "观看导览",
     "home.tourFrame": "YouTube 上的 mrjalil.com 视频导览",

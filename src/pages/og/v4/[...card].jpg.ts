@@ -1,8 +1,8 @@
 /**
  * Tarjetas OG en JPEG (1200×630), una por página y por idioma, generadas en el build:
- * /og/v3/<lang>.jpg (inicio), /og/v3/<lang>/<página>.jpg y /og/v3/es/samples/<muestra>.jpg.
+ * /og/v4/<lang>.jpg (inicio), /og/v4/<lang>/<página>.jpg y /og/v4/es/samples/<muestra>.jpg.
  * Textos: src/lib/og.ts · dibujo: src/lib/og-render.ts · rasterizado: sharp (el mismo que usa astro:assets).
- * v3 (2026-12-24): titular nuevo. v2 (2026-12-15): fondo con la foto real de la escena y JPEG (~100 KB, cabe en el límite de WhatsApp);
+ * v4 (2026-12-29): logo del gato en el pie. v3 (2026-12-24): titular nuevo. v2 (2026-12-15): fondo con la foto real de la escena y JPEG (~100 KB, cabe en el límite de WhatsApp);
  * la carpeta nueva hace que WhatsApp, Facebook, etc. no reusen la imagen vieja que tenían guardada.
  */
 import type { APIRoute, GetStaticPaths } from 'astro';

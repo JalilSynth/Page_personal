@@ -47,7 +47,9 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, vi el sit
     <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="preload" href={b800} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={b400} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href={`${BASE}/llms.txt`} title="llms.txt (ejemplo)" />
     {jsonld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)} />)}
   </head>

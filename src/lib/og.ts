@@ -2,7 +2,7 @@
  * Tarjetas para redes (og:image / twitter:image) por página: qué dice cada una y en qué URL vive.
  * Solo textos que ya están en el sitio (diccionarios, colecciones y catálogo de muestras): nada
  * de afirmaciones nuevas. Las dibuja src/lib/og-render.ts y las sirve, ya en PNG, el endpoint
- * estático src/pages/og/v3/[...card].jpg.ts en el build. Plan: docs/plans/2026-12-12-mejoras-venta.md.
+ * estático src/pages/og/v4/[...card].jpg.ts en el build. Plan: docs/plans/2026-12-12-mejoras-venta.md.
  */
 import { ui, LANGS, type Lang } from '../i18n/ui';
 import { stripLang, href, samplesPath } from '../i18n/utils';
@@ -33,10 +33,10 @@ const NAME_LINES = ['Jalil', 'Muñoz Robles'];
 const domain = (path: string) => `mrjalil.com${path === '/' ? '' : path}`;
 
 /**
- * URL pública (ruta) de la tarjeta con esa clave. La carpeta es la versión (v3 desde 2026-12-24, titular
- * de Quantum ML y seguridad post-cuántica): las redes guardan la imagen por URL, así que un diseño nuevo va en carpeta nueva.
+ * URL pública (ruta) de la tarjeta con esa clave. La carpeta es la versión (v4 desde 2026-12-29, con el logo
+ * del gato en el pie): las redes guardan la imagen por URL, así que un diseño nuevo va en carpeta nueva.
  */
-export const ogUrl = (key: string): string => `/og/v3/${key}.jpg`;
+export const ogUrl = (key: string): string => `/og/v4/${key}.jpg`;
 
 /** Tipo MIME de una imagen OG por su extensión (las tarjetas son JPEG; una página puede pasar su PNG). */
 export const ogType = (path: string): string => (/\.png$/i.test(path) ? 'image/png' : 'image/jpeg');

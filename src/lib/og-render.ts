@@ -9,6 +9,7 @@
 import type { Font } from 'fontkitten';
 import type { OgCard } from './og';
 import type { Shaper } from './og-shape';
+import { logoShapes, logoViewBox } from './logo';
 
 export const OG_W = 1200;
 export const OG_H = 630;
@@ -99,6 +100,8 @@ export function fit(chain: FontChain, text: string | string[], sizes: number[], 
 export const TEXT_X = 80;
 export const TITLE_W = 640;
 export const SUB_W = 600;
+/** Lado del logo en el pie. */
+const LOGO_W = 56;
 /** Mayúsculas de la etiqueta y el título (con las reglas del español; en alfabetos sin mayúsculas no cambia nada). */
 export const upper = (s: string): string => s.toLocaleUpperCase('es');
 
@@ -126,8 +129,10 @@ export function renderCardSvg(card: OgCard, fonts: OgFonts, c: OgColors, scene?:
   const S = fit(fonts.body, card.subtitle, [32, 28, 24], SUB_W, 3);
   y += 28 + S.size * 1.05;
   S.lines.forEach((l, i) => parts.push(textPaths(fonts.body, l, S.size, X, y + i * S.size * 1.25, c.accent)));
-  // Pie
-  parts.push(textPaths(fonts.body, card.footer, 24, X, OG_H - 64, c.text2, 0.08));
+  // Pie: el logo y, a su lado, el dominio (de derecha a izquierda, el logo va a la derecha y no se voltea).
+  const rtl = X !== TEXT_X;
+  parts.push(`<svg x="${rtl ? X - LOGO_W : X}" y="${OG_H - 100}" width="${LOGO_W}" height="${LOGO_W}" viewBox="${logoViewBox}">${logoShapes('logo')}</svg>`);
+  parts.push(textPaths(fonts.body, card.footer, 24, rtl ? X - LOGO_W - 16 : X + LOGO_W + 16, OG_H - 64, c.text2, 0.08));
 
   const orbits = [70, 120, 175, 240, 320, 410].map((r) => `<ellipse cx="1010" cy="330" rx="${r}" ry="${(r * 0.42).toFixed(1)}"/>`).join('');
   const drawn = `<g fill="none" stroke="${c.line}" stroke-width="1.5">${orbits}</g>

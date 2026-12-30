@@ -1,0 +1,7 @@
+---
+/** Logo del gato (src/lib/logo.ts). Decorativo: el nombre va siempre al lado en texto. */
+import { logoShapes, logoViewBox } from '../lib/logo';
+interface Props { id?: string }
+const { id = 'logo' } = Astro.props;
+---
+<svg class="logo" viewBox={logoViewBox} width="30" height="30" aria-hidden="true" focusable="false" set:html={logoShapes(id)} />

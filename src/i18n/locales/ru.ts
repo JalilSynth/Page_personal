@@ -28,7 +28,7 @@ export const ru: LocaleBundle = {
     "home.tour": "Сайт за 3:41",
     "home.tourLead": "Кто я и что здесь есть: Quantum + AI, 3D-дом, по которому можно пройтись, Inkeleon и лаборатория прогнозов.",
     "home.tourNote": "Видео на английском, размещено на YouTube и загружается только после нажатия.",
-    "home.tourChannel": "Мой канал на YouTube: @JalilSynth",
+    "home.tourChannel": "Мой канал на YouTube: @MRJalilSynth",
     "home.tourActivities": "Задания к моим коротким видео",
     "home.tourPlay": "Смотреть обзор",
     "home.tourFrame": "Видеообзор сайта mrjalil.com на YouTube",

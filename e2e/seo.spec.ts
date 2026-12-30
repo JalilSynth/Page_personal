@@ -34,7 +34,7 @@ for (const lang of LANGS) {
 
     // tarjeta para redes: propia del idioma, 1200×630, JPEG servido (v2, foto de la escena)
     const img = await meta(page, 'meta[property="og:image"]');
-    expect(img).toBe(`https://mrjalil.com/og/v3/${lang}.jpg`);
+    expect(img).toBe(`https://mrjalil.com/og/v4/${lang}.jpg`);
     expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
     expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
     expect(await meta(page, 'meta[property="og:image:alt"]')).toBe(`Jalil Muñoz Robles · ${ui[lang]['home.subtitle']}`);
@@ -84,7 +84,7 @@ for (const lang of LANGS) {
     for (const [path, card] of pages) {
       await page.goto(`${pre(lang)}${path}`);
       const img = await meta(page, 'meta[property="og:image"]');
-      expect(img).toBe(`https://mrjalil.com/og/v3/${lang}/${card}.jpg`);
+      expect(img).toBe(`https://mrjalil.com/og/v4/${lang}/${card}.jpg`);
       expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
       expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
       expect((await meta(page, 'meta[property="og:image:alt"]'))?.length).toBeGreaterThan(10);
@@ -99,14 +99,14 @@ test('cada sitio de muestra lleva su tarjeta OG en todas sus páginas', async ({
   for (const s of samples) {
     await page.goto(s.url);
     const img = await meta(page, 'meta[property="og:image"]');
-    expect(img).toBe(`https://mrjalil.com/og/v3/es/samples/${s.slug}.jpg`);
+    expect(img).toBe(`https://mrjalil.com/og/v4/es/samples/${s.slug}.jpg`);
     expect(await meta(page, 'meta[name="twitter:image"]')).toBe(img);
     expect(await meta(page, 'meta[property="og:image:alt"]')).toContain(s.name);
     expect(await jpgSize(request, img!)).toEqual([1200, 630]);
   }
   // una subpágina usa la misma tarjeta que la portada de su muestra
   await page.goto('/es/muestras/tierra-alta/carrito');
-  expect(await meta(page, 'meta[property="og:image"]')).toBe('https://mrjalil.com/og/v3/es/samples/tierra-alta.jpg');
+  expect(await meta(page, 'meta[property="og:image"]')).toBe('https://mrjalil.com/og/v4/es/samples/tierra-alta.jpg');
 });
 
 test('las demás páginas tienen su WebPage sin apuntar a la persona', async ({ page }) => {

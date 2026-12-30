@@ -28,7 +28,7 @@ export const hi: LocaleBundle = {
     "home.tour": "3:41 में पूरी साइट",
     "home.tourLead": "मैं कौन हूँ और यहाँ क्या-क्या है, उसकी एक सैर: Quantum + AI, एक 3D घर जिसमें आप घूम सकते हैं, Inkeleon और पूर्वानुमान लैब।",
     "home.tourNote": "वीडियो अंग्रेज़ी में है और YouTube पर है। यह तभी लोड होता है जब आप इसे चलाएँ।",
-    "home.tourChannel": "मेरा YouTube चैनल: @JalilSynth",
+    "home.tourChannel": "मेरा YouTube चैनल: @MRJalilSynth",
     "home.tourActivities": "मेरी रीलों की गतिविधियाँ",
     "home.tourPlay": "टूर देखें",
     "home.tourFrame": "YouTube पर mrjalil.com का वीडियो टूर",
