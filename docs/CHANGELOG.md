@@ -141,3 +141,4 @@
 - 2026-12-29 · identidad · Logo del gato en encabezado, pestaña, íconos y tarjetas para redes (`/og/v4/`); el canal de YouTube pasa a `@MRJalilSynth`. Ficha `docs/features/2026-12-29-logo-gato.md`.
 - 2026-12-29 · mascota · Helyx en la esquina: sigue el cursor, reacciona al scroll, a los botones y a los clics (rueda o tira un zarpazo), se aparta si taparía algo y se puede esconder. Ficha `docs/features/2026-12-29-helyx.md`.
 - 2026-12-29 · contenido · Enlaces a Instagram y TikTok (`@mrjalilsynth`) junto al de YouTube: inicio, pie, Contacto, JSON-LD y `llms.txt`. Ficha `docs/features/2026-12-29-redes.md`.
+- 2026-12-30 · mascota · Se quitan los zarpazos de Helyx porque la pata se veía estirada; un clic la hace rodar mientras se dibujan otros. Ficha `docs/features/2026-12-29-helyx.md`.

@@ -4,11 +4,11 @@
  * vez que la va a usar. Es decorativa: aria-hidden, sin foco y sin capturar clics fuera de su cuerpo.
  *
  * Qué la hace reaccionar: el cursor o el dedo (lo sigue con la cabeza), bajar o subir por la página, pasar por un
- * botón, escribir en un campo, un clic en ella (rueda o tira un zarpazo al cursor), llegar al final y no hacer nada
+ * botón, escribir en un campo, un clic en ella (rueda), llegar al final y no hacer nada
  * por un rato (se duerme). Con `prefers-reduced-motion` se queda sentada y quieta.
  */
 import {
-  CARA, CUERPO, FILA, FPS, FRENTE, OREJAS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara, zarpazoHacia,
+  CARA, CUERPO, FILA, FPS, FRENTE, OREJAS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara,
   type Mirada, type Vista,
 } from '../lib/helyx';
 import { HOJAS, type Accion, type Hoja } from '../lib/helyx-hojas';
@@ -60,7 +60,6 @@ export function montaHelyx(host: HTMLElement): void {
   let ultimo = 0;                  // última señal de vida de la persona
   let scrollT = -1e9;
   let jugandoHasta = 0;
-  let caza = 0;                    // después de un clic, un rato persigue el cursor
   let cuadro = 0;
   let pintado = '';
   let reloj = 0;
@@ -133,7 +132,7 @@ export function montaHelyx(host: HTMLElement): void {
   }
   function acomoda(): void {
     const t = ahora();
-    const v = vistaPara({ tapa, tapaOrejas, tapaFoco, moviendo: t - scrollT < 900 && !sinMover(), jugando: t < jugandoHasta || (!!accion && /^(zarpa|rodar|enojada)/.test(accion.n)) });
+    const v = vistaPara({ tapa, tapaOrejas, tapaFoco, moviendo: t - scrollT < 900 && !sinMover(), jugando: t < jugandoHasta || (!!accion && /^(rodar|enojada)/.test(accion.n)) });
     if (v !== vista) { vista = v; coloca(); }
   }
 
@@ -170,10 +169,6 @@ export function montaHelyx(host: HTMLElement): void {
     ultimo = ahora();
     if (accion?.n === 'dormir') accion.vueltas = 0;
   }
-  function zarpazo(x: number, y: number): void {
-    const c = cara();
-    haz(zarpazoHacia(x - c.x, y - c.y));
-  }
 
   function tic(): void {
     cuadro++;
@@ -182,7 +177,7 @@ export function montaHelyx(host: HTMLElement): void {
     if (cuadro % 18 === 0) revisa(); else if (cuadro % 6 === 0) acomoda();
     if (accion) {
       const h: Hoja = HOJAS[accion.n];
-      const deFrente = /^(zarpa|entra)/.test(accion.n) || igual(mirada, FRENTE);
+      const deFrente = accion.n.startsWith('entra') || igual(mirada, FRENTE);
       // Antes de moverse regresa la cabeza al frente: todas las acciones empiezan en la misma pose.
       if (accion.i === 0 && !deFrente) { mirada = paso(mirada, FRENTE); pinta('mirada', poseMirada(mirada), false); return; }
       pinta(accion.n, h.seq[accion.i]!, false);
@@ -207,16 +202,11 @@ export function montaHelyx(host: HTMLElement): void {
     if (!igual(mirada, meta)) mirada = paso(mirada, meta);
     pinta('mirada', poseMirada(mirada), Math.floor(cuadro / 9) % 2 === 1);
 
-    if (caza > t && puntero && puntero.tipo === 'mouse' && t - puntero.t < 500) {
-      const d = Math.hypot(puntero.x - c.x, puntero.y - c.y);
-      if (d < 190 * s && toca('caza', 1300)) { jugandoHasta = Math.max(jugandoHasta, t + 1500); zarpazo(puntero.x, puntero.y); }
-    }
     if (t - ultimo > DORMIR_MS && vista !== 'fuera') haz('dormir', -1);
   }
 
   // --- Lo que hace la gente ---------------------------------------------------------------------------------
   let toques: number[] = [];
-  let rodo = Math.random() < 0.5;
   function clic(e: { clientX: number; clientY: number }): void {
     const t = ahora();
     // Asomada sobre un enlace o un botón, el toque es para él.
@@ -225,19 +215,17 @@ export function montaHelyx(host: HTMLElement): void {
     const dormida = accion?.n === 'dormir';
     despierta();
     jugandoHasta = t + 7000;
-    caza = t + 9000;
     acomoda();
     host.classList.add('con-cerrar');
     setTimeout(() => { if (ahora() >= jugandoHasta) host.classList.remove('con-cerrar'); }, 7100);
     toques = [...toques.filter((x) => t - x < 3500), t];
     const responde = () => {
       if (toques.length >= 5) { toques = []; haz('enojada', 1); return; }
-      rodo = !rodo;
-      if (rodo) haz('rodar', 1); else zarpazo(e.clientX, e.clientY);
+      haz('rodar', 1);
     };
-    // Dormida, primero despierta; si ya estaba tirando un zarpazo, contesta en cuanto acaba. Rodando no se le interrumpe.
+    // Dormida, primero despierta; si estaba llegando o saludando, contesta en cuanto acaba. Rodando no se le interrumpe.
     if (libre()) responde();
-    else if (accion && (dormida || accion.n.startsWith('zarpa') || /^(entra|saludar|maullar)/.test(accion.n))) accion.fin = responde;
+    else if (accion && (dormida || /^(entra|saludar|maullar)/.test(accion.n))) accion.fin = responde;
   }
 
   const senales = new AbortController();
@@ -247,10 +235,6 @@ export function montaHelyx(host: HTMLElement): void {
     puntero = { x: e.clientX, y: e.clientY, t: ahora(), tipo: e.pointerType };
     if (sinMover()) return;
     despierta();
-    if (e.pointerType !== 'mouse') return;
-    const c = cara();
-    // Si el cursor pasa rozándola, a veces no se aguanta.
-    if (vista === 'entera' && libre() && Math.hypot(e.clientX - c.x, e.clientY - c.y) < 95 * s && toca('roce', 14_000)) zarpazo(e.clientX, e.clientY);
   });
   oye('pointerdown', (e) => { puntero = { x: e.clientX, y: e.clientY, t: ahora(), tipo: e.pointerType }; despierta(); if (e.pointerType !== 'mouse') scrollT = Math.max(scrollT, ahora()); });
   document.addEventListener('pointerleave', () => { puntero = null; }, { signal: senales.signal });
@@ -356,7 +340,7 @@ export function montaHelyx(host: HTMLElement): void {
       }
       // Lo que pide un clic, ya a la mano; el resto baja cuando toque.
       setTimeout(() => {
-        if (activa && !sinMover() && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) for (const n of ['zarpa-izquierda', 'zarpa-arriba-izquierda', 'zarpa-derecha', 'zarpa-arriba-derecha', 'rodar'] as const) trae(n).catch(() => {});
+        if (activa && !sinMover() && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) trae('rodar').catch(() => {});
       }, 4000);
     }).catch(() => { host.hidden = true; });
   }
