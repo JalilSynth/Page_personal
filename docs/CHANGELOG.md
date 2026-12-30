@@ -143,3 +143,4 @@
 - 2026-12-29 · contenido · Enlaces a Instagram y TikTok (`@mrjalilsynth`) junto al de YouTube: inicio, pie, Contacto, JSON-LD y `llms.txt`. Ficha `docs/features/2026-12-29-redes.md`.
 - 2026-12-30 · mascota · Se quitan los zarpazos de Helyx porque la pata se veía estirada; un clic la hace rodar mientras se dibujan otros. Ficha `docs/features/2026-12-29-helyx.md`.
 - 2026-12-30 · identidad · La pestaña del navegador muestra solo el gato, sin fondo negro; dirección nueva (`?v=2`) para que no salga el guardado. Ficha `docs/features/2026-12-29-logo-gato.md`.
+- 2026-12-30 · helyx · Intenta atrapar el cursor con cada pata a tres alturas (seis animaciones en 2D); hojas sin manchas de color (`public/helyx/v2`); se quita «feliz». Ficha `docs/features/2026-12-29-helyx.md`.

@@ -34,6 +34,25 @@ export function paso(de: Mirada, a: Mirada): Mirada {
 export const igual = (p: Mirada, q: Mirada) => p.g === q.g && p.a === q.a;
 export const poseMirada = (m: Mirada) => m.a * GIROS + m.g;
 
+/** Atrapar el cursor: qué pata (lado de la pantalla: izquierda la crema, derecha la carbón) y a qué altura. */
+export type Lado = 'izq' | 'der';
+export type Altura = 'baja' | 'media' | 'alta';
+export interface Zona { lado: Lado; altura: Altura }
+/** Hasta dónde le interesa atraparlo, en la rejilla. Más lejos solo lo mira. */
+export const ALCANCE = { x0: 20, y0: 48, x1: 178, y1: 190 } as const;
+const MEDIO = 96;
+const ALTA_MEDIA = 106;
+const MEDIA_BAJA = 148;
+const MARGEN = 7;
+/** Zona del cursor en (x, y) de la rejilla. Cerca de una frontera se queda con la de `antes`, para no brincar entre dos. */
+export function zonaPara(x: number, y: number, antes: Zona | null = null): Zona | null {
+  if (x < ALCANCE.x0 || x > ALCANCE.x1 || y < ALCANCE.y0 || y > ALCANCE.y1) return null;
+  const m = MEDIO + (antes ? (antes.lado === 'izq' ? MARGEN : -MARGEN) : 0);
+  const am = ALTA_MEDIA + (antes ? (antes.altura === 'alta' ? MARGEN : -MARGEN) : 0);
+  const mb = MEDIA_BAJA + (antes ? (antes.altura === 'baja' ? -MARGEN : MARGEN) : 0);
+  return { lado: x < m ? 'izq' : 'der', altura: y < am ? 'alta' : y < mb ? 'media' : 'baja' };
+}
+
 /**
  * Cuánto se deja ver. `entera`: sentada, si no tapa nada. `asomada`: orejas y ojos, mientras la página se mueve.
  * `orejas`: solo las puntas, si debajo hay texto o botones. `fuera`: nada, si hasta las orejas taparían letras o si

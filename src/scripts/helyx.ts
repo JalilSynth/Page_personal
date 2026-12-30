@@ -4,16 +4,16 @@
  * vez que la va a usar. Es decorativa: aria-hidden, sin foco y sin capturar clics fuera de su cuerpo.
  *
  * Qué la hace reaccionar: el cursor o el dedo (lo sigue con la cabeza), bajar o subir por la página, pasar por un
- * botón, escribir en un campo, un clic en ella (rueda), llegar al final y no hacer nada
- * por un rato (se duerme). Con `prefers-reduced-motion` se queda sentada y quieta.
+ * botón, escribir en un campo, acercarle el cursor (lo intenta atrapar con la pata de ese lado), un clic en ella (rueda
+ * o lo atrapa), llegar al final y no hacer nada por un rato (se duerme). Con `prefers-reduced-motion` se queda sentada y quieta.
  */
 import {
-  CARA, CUERPO, FILA, FPS, FRENTE, OREJAS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara,
-  type Mirada, type Vista,
+  CARA, CUERPO, FILA, FPS, FRENTE, OREJAS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara, zonaPara,
+  type Mirada, type Vista, type Zona,
 } from '../lib/helyx';
 import { HOJAS, type Accion, type Hoja } from '../lib/helyx-hojas';
 
-const RUTA = '/helyx/v1/';
+const RUTA = '/helyx/v2/';
 const DORMIR_MS = 30_000;
 const INTERACTIVO = 'a[href],button,input,select,textarea,summary,label,video,iframe,[role="button"],[tabindex]:not([tabindex="-1"])';
 
@@ -60,6 +60,9 @@ export function montaHelyx(host: HTMLElement): void {
   let ultimo = 0;                  // última señal de vida de la persona
   let scrollT = -1e9;
   let jugandoHasta = 0;
+  let zona: Zona | null = null;    // dónde anda el cursor cerca de ella
+  let desde = 0;                   // desde cuándo anda cerca
+  let turno = 0;                   // un clic rueda, el siguiente atrapa
   let cuadro = 0;
   let pintado = '';
   let reloj = 0;
@@ -132,7 +135,7 @@ export function montaHelyx(host: HTMLElement): void {
   }
   function acomoda(): void {
     const t = ahora();
-    const v = vistaPara({ tapa, tapaOrejas, tapaFoco, moviendo: t - scrollT < 900 && !sinMover(), jugando: t < jugandoHasta || (!!accion && /^(rodar|enojada)/.test(accion.n)) });
+    const v = vistaPara({ tapa, tapaOrejas, tapaFoco, moviendo: t - scrollT < 900 && !sinMover(), jugando: t < jugandoHasta || (!!accion && /^(rodar|enojada|atrapa)/.test(accion.n)) });
     if (v !== vista) { vista = v; coloca(); }
   }
 
@@ -170,6 +173,13 @@ export function montaHelyx(host: HTMLElement): void {
     if (accion?.n === 'dormir') accion.vueltas = 0;
   }
 
+  /** Zona del cursor junto a ella; null si anda lejos o si no está sentada completa. */
+  function zonaDe(p: { x: number; y: number }, antes: Zona | null): Zona | null {
+    const r = host.getBoundingClientRect();
+    return zonaPara((p.x - r.left) / s, FILA.entera - (innerHeight - p.y) / s, antes);
+  }
+  const atrapa = (z: Zona) => haz(`atrapa-${z.lado}-${z.altura}`);
+
   function tic(): void {
     cuadro++;
     const t = ahora();
@@ -191,6 +201,11 @@ export function montaHelyx(host: HTMLElement): void {
       if (accion.i >= h.seq.length) { const f = accion.fin; if (h.d) { lienzo.style.transform = ''; host.classList.remove('entrando'); } accion = null; mirada = FRENTE; f?.(); }
       return;
     }
+    // El cursor anda cerca y ya lo vio un momento: lo intenta atrapar. Si se aleja, solo lo sigue con la cabeza.
+    const z = puntero?.tipo === 'mouse' && vista === 'entera' ? zonaDe(puntero, zona) : null;
+    if (z && !zona) desde = t;
+    zona = z;
+    if (zona && t - desde > 450 && t - puntero!.t < 6000 && libre() && toca('caza', 3500)) { atrapa(zona); return; }
     // Hacia dónde mira: lo que le llamó la atención, luego el movimiento de la página, luego el cursor.
     const c = cara();
     if (objetivo && t < objetivo.hasta && objetivo.el.isConnected) {
@@ -221,11 +236,13 @@ export function montaHelyx(host: HTMLElement): void {
     toques = [...toques.filter((x) => t - x < 3500), t];
     const responde = () => {
       if (toques.length >= 5) { toques = []; haz('enojada', 1); return; }
-      haz('rodar', 1);
+      const z = turno++ % 2 ? zonaDe({ x: e.clientX, y: e.clientY }, null) : null;
+      if (z) atrapa(z); else haz('rodar', 1);
+      descanso.set('caza', ahora() + 5000); // que no lo atrape apenas termina de contestar
     };
-    // Dormida, primero despierta; si estaba llegando o saludando, contesta en cuanto acaba. Rodando no se le interrumpe.
+    // Dormida, primero despierta; si estaba llegando, saludando o atrapando, contesta en cuanto acaba. Rodando no se le interrumpe.
     if (libre()) responde();
-    else if (accion && (dormida || /^(entra|saludar|maullar)/.test(accion.n))) accion.fin = responde;
+    else if (accion && (dormida || /^(entra|saludar|maullar|atrapa)/.test(accion.n))) accion.fin = responde;
   }
 
   const senales = new AbortController();
@@ -243,8 +260,8 @@ export function montaHelyx(host: HTMLElement): void {
     const b = e.target.closest('main a[href], main button');
     if (!b) return;
     objetivo = { el: b, hasta: ahora() + 700 };
-    // Contacto, CV y los botones grandes: le da gusto.
-    if (b.matches('[href*="contact"],[download],[href$=".pdf"]') && vista === 'entera' && toca('gusto', 25_000)) haz('feliz');
+    // Contacto, CV y los botones grandes: maúlla.
+    if (b.matches('[href*="contact"],[download],[href$=".pdf"]') && vista === 'entera' && toca('gusto', 25_000)) haz('maullar');
   });
   oye('focusin', (e) => {
     despierta();
@@ -269,7 +286,7 @@ export function montaHelyx(host: HTMLElement): void {
     clearTimeout(calma);
     calma = window.setTimeout(() => {
       revisa();
-      if (scrollY > 200 && innerHeight + scrollY >= document.documentElement.scrollHeight - 8 && toca('final', 60_000)) setTimeout(() => haz('feliz'), 350);
+      if (scrollY > 200 && innerHeight + scrollY >= document.documentElement.scrollHeight - 8 && toca('final', 60_000)) setTimeout(() => haz('saludar'), 350);
     }, 140);
     if (Math.floor(t / 150) !== Math.floor((t - 16) / 150)) revisa(); else acomoda();
   });
@@ -340,7 +357,9 @@ export function montaHelyx(host: HTMLElement): void {
       }
       // Lo que pide un clic, ya a la mano; el resto baja cuando toque.
       setTimeout(() => {
-        if (activa && !sinMover() && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) trae('rodar').catch(() => {});
+        if (!activa || sinMover() || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+        trae('rodar').catch(() => {});
+        if (matchMedia('(hover: hover)').matches) for (const l of ['izq', 'der'] as const) for (const a of ['baja', 'media', 'alta'] as const) trae(`atrapa-${l}-${a}`).catch(() => {});
       }, 4000);
     }).catch(() => { host.hidden = true; });
   }
@@ -348,9 +367,9 @@ export function montaHelyx(host: HTMLElement): void {
   cerrar.addEventListener('click', (e) => { e.stopPropagation(); cambia(false); });
   interruptor?.addEventListener('click', () => cambia(!activa));
 
-  // La primera página de la visita saluda; en las siguientes ya está sentada, y un mensaje enviado la pone feliz.
+  // La primera página de la visita saluda; en las siguientes ya está sentada, y con un mensaje enviado saluda.
   let nueva = true;
   try { nueva = !sessionStorage.getItem('mrjalil:helyx-vio'); sessionStorage.setItem('mrjalil:helyx-vio', '1'); } catch { /* sin almacenamiento */ }
   pon(!escondida(almacen), nueva);
-  if (activa && !nueva) setTimeout(() => { if (vista === 'entera' && libre()) haz(/\/contact\/sent/.test(location.pathname) ? 'feliz' : 'maullar'); }, 900);
+  if (activa && !nueva) setTimeout(() => { if (vista === 'entera' && libre()) haz(/\/contact\/sent/.test(location.pathname) ? 'saludar' : 'maullar'); }, 900);
 }

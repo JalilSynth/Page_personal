@@ -58,6 +58,26 @@ test('un clic en ella la hace rodar', async ({ page }) => {
   await expect.poll(async () => (await hizo()).at(-1), { timeout: 15_000 }).toBe('mirada');
 });
 
+test('si el cursor se le acerca lo intenta atrapar con la pata de ese lado; de lejos solo lo mira', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en celular no hay cursor');
+  await abre(page, '/about');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(gata(page)).toHaveAttribute('data-vista', 'entera');
+  await page.waitForTimeout(6500);
+  const c = (await gata(page).boundingBox())!;
+  const s = c.width / 192;
+  const abajo = page.viewportSize()!.height;
+  const en = (x: number, y: number) => [c.x + x * s, abajo - (190 - y) * s] as const; // de la rejilla a la ventana
+  for (const [x, y, n] of [[44, 128, 'atrapa-izq-media'], [150, 100, 'atrapa-der-alta'], [46, 164, 'atrapa-izq-baja']] as const) {
+    await page.mouse.move(...en(x, y), { steps: 3 });
+    await expect.poll(() => pose(page), { timeout: 9000, intervals: [60] }).toContain(n);
+    await page.mouse.move(80, 120);
+    await expect.poll(() => pose(page), { timeout: 6000 }).toMatch(/^mirada:/);
+  }
+  await page.waitForTimeout(5000);
+  expect(await pose(page)).toMatch(/^mirada:/);
+});
+
 for (const path of ['/', '/about', '/es/projects', '/de/quantum-ai', '/ar/activities', '/hi/services', '/contact', '/es/now']) {
   test(`no tapa texto ni botones en ${path}`, async ({ page }) => {
     test.setTimeout(60_000);
