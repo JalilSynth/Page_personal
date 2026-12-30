@@ -292,6 +292,8 @@ export const hi: LocaleBundle = {
     "contact.prefill.package": "पैकेज",
     "footer.built": "Astro से बनी स्टैटिक साइट। न कुकी, न ट्रैकिंग।",
     "footer.credits": "क्रेडिट",
+    "helyx.hide": "Helyx को छिपाएँ",
+    "helyx.show": "Helyx को दिखाएँ",
     "404.title": "सिग्नल खो गया",
     "404.body": "यह पेज 95% पूर्वानुमान अंतराल के बाहर निकल गया। यह या तो है ही नहीं, या कहीं और चला गया है।",
     "404.home": "होम पर वापस जाएँ"

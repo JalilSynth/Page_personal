@@ -292,6 +292,8 @@ export const pt: LocaleBundle = {
     "contact.prefill.package": "Pacote",
     "footer.built": "Site estático feito com Astro. Sem cookies, sem rastreamento.",
     "footer.credits": "Créditos",
+    "helyx.hide": "Esconder a Helyx",
+    "helyx.show": "Mostrar a Helyx",
     "404.title": "Sinal perdido",
     "404.body": "Esta página caiu fora do intervalo de previsão de 95%. Ela não existe ou foi movida.",
     "404.home": "Voltar ao início"

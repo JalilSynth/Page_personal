@@ -292,6 +292,8 @@ export const id: LocaleBundle = {
     "contact.prefill.package": "Paket",
     "footer.built": "Situs statis yang dibuat dengan Astro. Tanpa cookie, tanpa pelacakan.",
     "footer.credits": "Kredit",
+    "helyx.hide": "Sembunyikan Helyx",
+    "helyx.show": "Tampilkan Helyx",
     "404.title": "Sinyal hilang",
     "404.body": "Halaman ini berada di luar interval prediksi 95%. Halaman ini tidak ada atau sudah dipindahkan.",
     "404.home": "Kembali ke beranda"

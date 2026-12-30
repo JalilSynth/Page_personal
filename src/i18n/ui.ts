@@ -314,6 +314,8 @@ const en = {
 
     'footer.built': 'Static site built with Astro. No cookies, no tracking.',
     'footer.credits': 'Credits',
+    'helyx.hide': "Hide Helyx",
+    'helyx.show': "Show Helyx",
     '404.title': 'Signal lost',
     '404.body':
       'This page fell outside the 95% prediction interval. It does not exist, or it moved.',
@@ -620,6 +622,8 @@ const es: UIDict = {
 
     'footer.built': 'Sitio estático hecho con Astro. Sin cookies ni rastreo.',
     'footer.credits': 'Créditos',
+    'helyx.hide': "Esconder a Helyx",
+    'helyx.show': "Mostrar a Helyx",
     '404.title': 'Señal perdida',
     '404.body':
       'Esta página quedó fuera del intervalo de predicción del 95 %. No existe o se movió.',

@@ -292,6 +292,8 @@ export const ja: LocaleBundle = {
     "contact.prefill.package": "プラン",
     "footer.built": "Astroで作成した静的サイトです。Cookieもトラッキングも使用していません。",
     "footer.credits": "クレジット",
+    "helyx.hide": "Helyxを隠す",
+    "helyx.show": "Helyxを表示",
     "404.title": "信号が途絶えました",
     "404.body": "このページは95%予測区間の外に出てしまいました。存在しないか、移動しています。",
     "404.home": "ホームに戻る"

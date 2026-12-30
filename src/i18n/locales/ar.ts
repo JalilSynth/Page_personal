@@ -292,6 +292,8 @@ export const ar: LocaleBundle = {
     "contact.prefill.package": "الباقة",
     "footer.built": "موقع ثابت مبني باستخدام Astro. بلا ملفات تعريف ارتباط وبلا تتبّع.",
     "footer.credits": "المصادر والرخص",
+    "helyx.hide": "إخفاء Helyx",
+    "helyx.show": "إظهار Helyx",
     "404.title": "انقطعت الإشارة",
     "404.body": "وقعت هذه الصفحة خارج فترة التنبؤ بنسبة 95%. إما أنها غير موجودة أو أنها نُقلت.",
     "404.home": "العودة إلى الرئيسية"

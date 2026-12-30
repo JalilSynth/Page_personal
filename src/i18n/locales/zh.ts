@@ -292,6 +292,8 @@ export const zh: LocaleBundle = {
     "contact.prefill.package": "套餐",
     "footer.built": "用 Astro 构建的静态网站。无 Cookie，无跟踪。",
     "footer.credits": "致谢与来源",
+    "helyx.hide": "隐藏 Helyx",
+    "helyx.show": "显示 Helyx",
     "404.title": "信号丢失",
     "404.body": "这个页面落在了 95% 预测区间之外。它不存在，或者已经移走。",
     "404.home": "返回首页"

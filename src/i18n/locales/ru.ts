@@ -292,6 +292,8 @@ export const ru: LocaleBundle = {
     "contact.prefill.package": "Пакет",
     "footer.built": "Статический сайт на Astro. Без cookie и отслеживания.",
     "footer.credits": "Источники и лицензии",
+    "helyx.hide": "Скрыть Helyx",
+    "helyx.show": "Показать Helyx",
     "404.title": "Сигнал потерян",
     "404.body": "Эта страница оказалась за пределами 95-процентного прогнозного интервала. Она не существует или перемещена.",
     "404.home": "На главную"

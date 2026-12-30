@@ -292,6 +292,8 @@ export const de: LocaleBundle = {
     "contact.prefill.package": "Paket",
     "footer.built": "Statische Website, gebaut mit Astro. Keine Cookies, kein Tracking.",
     "footer.credits": "Danksagungen",
+    "helyx.hide": "Helyx ausblenden",
+    "helyx.show": "Helyx einblenden",
     "404.title": "Signal verloren",
     "404.body": "Diese Seite liegt außerhalb des 95-%-Prognoseintervalls. Sie existiert nicht oder wurde verschoben.",
     "404.home": "Zurück zum Start"

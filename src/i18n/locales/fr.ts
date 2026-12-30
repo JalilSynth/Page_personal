@@ -293,6 +293,8 @@ export const fr: LocaleBundle = {
     "contact.prefill.package": "Formule",
     "footer.built": "Site statique construit avec Astro. Sans cookies, sans suivi.",
     "footer.credits": "Crédits",
+    "helyx.hide": "Masquer Helyx",
+    "helyx.show": "Afficher Helyx",
     "404.title": "Signal perdu",
     "404.body": "Cette page est sortie de l’intervalle de prévision à 95 %. Elle n’existe pas, ou elle a été déplacée.",
     "404.home": "Retour à l’accueil"
