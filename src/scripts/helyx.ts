@@ -13,7 +13,7 @@ import {
 } from '../lib/helyx';
 import { GESTOS, HOJAS, type Accion, type Hoja } from '../lib/helyx-hojas';
 
-const RUTA = '/helyx/v3/';
+const RUTA = '/helyx/v4/';
 const DORMIR_MS = 30_000;
 const INTERACTIVO = 'a[href],button,input,select,textarea,summary,label,video,iframe,[role="button"],[tabindex]:not([tabindex="-1"])';
 

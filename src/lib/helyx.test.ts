@@ -112,7 +112,7 @@ it('cae desde fuera de la ventana y termina en su lugar', () => {
 
 it('cada hoja existe, cabe en la rejilla y su sostén está dentro de la acción', () => {
   for (const [n, h] of Object.entries(HOJAS)) {
-    expect(existsSync(`public/helyx/v3/${n}.webp`), n).toBe(true);
+    expect(existsSync(`public/helyx/v4/${n}.webp`), n).toBe(true);
     expect(h.x + h.w, n).toBeLessThanOrEqual(REJILLA);
     expect(h.y + h.h, n).toBeLessThanOrEqual(REJILLA);
     if ('hold' in h) expect(h.hold[1], n).toBeLessThanOrEqual(h.seq.length);
@@ -122,7 +122,7 @@ it('cada hoja existe, cabe en la rejilla y su sostén está dentro de la acción
 it('ninguna hoja trae un color fuera de su paleta ni orillas a medio borrar', async () => {
   const paleta = new Set(['0,0,0', '29,24,32', '41,40,50', '52,55,67', '67,70,82', '88,91,102', '253,237,213', '255,247,233', '242,211,179', '227,195,162', '204,165,130', '158,124,100', '128,128,128', '255,255,255', '110,17,28', '200,74,84', '250,130,132']);
   for (const n of Object.keys(HOJAS)) {
-    const { data } = await sharp(`public/helyx/v3/${n}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { data } = await sharp(`public/helyx/v4/${n}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     const mal = new Set<string>();
     for (let i = 0; i < data.length; i += 4) {
       const a = data[i + 3]!;

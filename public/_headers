@@ -29,7 +29,7 @@
 /backdrop/v1/*
   Cache-Control: public, max-age=31536000, immutable
 # Poses de Helyx (docs/features/2026-12-29-helyx.md).
-/helyx/v3/*
+/helyx/v4/*
   Cache-Control: public, max-age=31536000, immutable
 # Foto fija de la escena del hero (placeholder, scripts/hero-still.mjs).
 /hero/v1/*
