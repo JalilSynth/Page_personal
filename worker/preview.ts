@@ -7,7 +7,7 @@
  * Se borra con `npx wrangler delete --config wrangler.preview.jsonc` cuando Jalil apruebe o
  * descarte la vista previa.
  */
-import site from './index';
+import site, { secured } from './index';
 
 type SiteEnv = Parameters<typeof site.fetch>[1];
 
@@ -22,7 +22,7 @@ export function noindex(res: Response): Response {
 export default {
   async fetch(req: Request, env: SiteEnv): Promise<Response> {
     const url = new URL(req.url);
-    if (url.pathname.startsWith('/api/')) return noindex(new Response('Deshabilitado en la vista previa', { status: 503 }));
+    if (url.pathname.startsWith('/api/')) return noindex(secured(new Response('Deshabilitado en la vista previa', { status: 503 }), true));
     return noindex(await site.fetch(req, env));
   },
 };

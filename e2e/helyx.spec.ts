@@ -41,7 +41,7 @@ test('sigue el cursor con la cabeza', async ({ page, isMobile }) => {
   await expect.poll(() => pose(page)).toMatch(/^mirada:(2|3|4)$/);
 });
 
-test('un clic en ella la hace rodar o tirar un zarpazo', async ({ page }) => {
+test('un clic en ella la hace rodar', async ({ page }) => {
   await abre(page, '/about');
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(gata(page)).toHaveAttribute('data-vista', 'entera');
@@ -54,10 +54,8 @@ test('un clic en ella la hace rodar o tirar un zarpazo', async ({ page }) => {
   });
   const hizo = () => page.evaluate(() => (window as unknown as { hizo: string[] }).hizo);
   await gata(page).locator('[data-cuerpo]').click();
-  await expect.poll(async () => (await hizo()).some((n) => n === 'rodar' || n === 'zarpa'), { timeout: 10_000 }).toBe(true);
+  await expect.poll(async () => (await hizo()).includes('rodar'), { timeout: 10_000 }).toBe(true);
   await expect.poll(async () => (await hizo()).at(-1), { timeout: 15_000 }).toBe('mirada');
-  await gata(page).locator('[data-cuerpo]').click();
-  await expect.poll(async () => { const h = await hizo(); return h.includes('rodar') && h.includes('zarpa'); }, { timeout: 15_000 }).toBe(true);
 });
 
 for (const path of ['/', '/about', '/es/projects', '/de/quantum-ai', '/ar/activities', '/hi/services', '/contact', '/es/now']) {

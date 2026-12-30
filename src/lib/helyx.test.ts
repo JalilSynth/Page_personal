@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ALTURAS, CUERPO, FILA, FRENTE, GIROS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara, zarpazoHacia, type Mirada } from './helyx';
+import { ALTURAS, CUERPO, FILA, FRENTE, GIROS, REJILLA, escala, escondida, estiraCaida, guardaEscondida, haciaDonde, igual, paso, poseMirada, vistaPara, type Mirada } from './helyx';
 import { HOJAS } from './helyx-hojas';
 
 describe('mirada', () => {
@@ -35,13 +35,6 @@ describe('mirada', () => {
     expect(n).toBe(6);
     expect(poseMirada(FRENTE)).toBe(17);
   });
-});
-
-it('el zarpazo sale del lado del cursor: la pata crema a la izquierda y la negra a la derecha', () => {
-  expect(zarpazoHacia(-80, 10)).toBe('zarpa-izquierda');
-  expect(zarpazoHacia(-20, -60)).toBe('zarpa-arriba-izquierda');
-  expect(zarpazoHacia(60, 0)).toBe('zarpa-derecha');
-  expect(zarpazoHacia(10, -60)).toBe('zarpa-arriba-derecha');
 });
 
 describe('no estorba', () => {

@@ -3,7 +3,7 @@
  * wrangler.jsonc; imágenes, modelos, JS y demás archivos salen directo, sin invocarlo) para:
  *   - mandar www.mrjalil.com y personal.jalilsynth.workers.dev al dominio canónico
  *     https://mrjalil.com (misma ruta y query): 301 en GET/HEAD, 308 en los demás métodos
- *     (p. ej. POST /api/contact) para que el navegador repita el método y el cuerpo;
+ *     (p. ej. POST /api/contact) para que el navegador repita el método y el cuerpo; también http:// → https://;
  *   - /muestras y /muestras/* → 301 a /es/muestras/* (atajo en español);
  *   - POST /api/contact (fase 1c);
  *   - página 404 en el idioma de la ruta (/es/, /pt/, /fr/, /de/, /zh/, /ja/, /ar/, /hi/, /id/, /ru/; sin prefijo, inglés).
@@ -20,9 +20,31 @@ export const CANONICAL_ORIGIN = 'https://mrjalil.com';
 /** Hosts que se redirigen al canónico. */
 export const REDIRECT_HOSTS: readonly string[] = ['www.mrjalil.com', 'personal.jalilsynth.workers.dev'];
 
-/** Redirección al dominio canónico, o null si el host ya es el bueno (o es local / vista previa). */
+/**
+ * public/_headers solo cubre los assets. Lo que responde el Worker por su cuenta (redirecciones y /api/*)
+ * lleva estas; son respuestas sin página, así que la CSP no permite nada.
+ */
+export const WORKER_HEADERS: Readonly<Record<string, string>> = {
+  'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+};
+
+export function secured(res: Response, noStore = false): Response {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(WORKER_HEADERS)) headers.set(k, v);
+  if (noStore) headers.set('cache-control', 'no-store');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+/**
+ * Redirección al dominio canónico con HTTPS, o null si ya está ahí (o es local / vista previa). El respaldo de
+ * http es por si «Always Use HTTPS» está apagado en Cloudflare. Con wrangler dev: `--host localhost`.
+ */
 export function canonicalRedirect(req: Request, url: URL): Response | null {
-  if (!REDIRECT_HOSTS.includes(url.hostname)) return null;
+  const insecure = url.protocol === 'http:' && url.hostname === new URL(CANONICAL_ORIGIN).hostname;
+  if (!insecure && !REDIRECT_HOSTS.includes(url.hostname)) return null;
   const status = req.method === 'GET' || req.method === 'HEAD' ? 301 : 308;
   return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, status);
 }
@@ -56,9 +78,9 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     const redirect = canonicalRedirect(req, url) ?? muestrasRedirect(url);
-    if (redirect) return redirect;
-    if (url.pathname === '/api/contact') return handleContact(req, env);
-    if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
+    if (redirect) return secured(redirect);
+    if (url.pathname === '/api/contact') return secured(await handleContact(req, env), true);
+    if (url.pathname.startsWith('/api/')) return secured(new Response('Not found', { status: 404 }), true);
     return withNotFound(req, url, env.ASSETS);
   },
 };

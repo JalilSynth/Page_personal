@@ -1,5 +1,5 @@
 /**
- * Helyx, la gata de Mr. Jalil: reglas sin DOM (qué mira, cuánto se asoma, qué zarpazo tira).
+ * Helyx, la gata de Mr. Jalil: reglas sin DOM (qué mira y cuánto se asoma).
  * El dibujo y los eventos viven en src/scripts/helyx.ts. Todo se mide en la rejilla de 192 de sus poses:
  * piso en la fila 171, centro del cuerpo en la columna 96. Nunca se voltea: el tache es del lado carbón.
  */
@@ -33,13 +33,6 @@ export function paso(de: Mirada, a: Mirada): Mirada {
 }
 export const igual = (p: Mirada, q: Mirada) => p.g === q.g && p.a === q.a;
 export const poseMirada = (m: Mirada) => m.a * GIROS + m.g;
-
-export type Zarpazo = 'zarpa-izquierda' | 'zarpa-arriba-izquierda' | 'zarpa-derecha' | 'zarpa-arriba-derecha';
-/** La pata que alcanza mejor un punto a (dx, dy) px de su cara: la crema a la izquierda, la negra a la derecha. */
-export function zarpazoHacia(dx: number, dy: number): Zarpazo {
-  const arriba = dy < 0 && Math.abs(dy) > Math.abs(dx) * 0.6;
-  return `zarpa-${arriba ? 'arriba-' : ''}${dx < 0 ? 'izquierda' : 'derecha'}`;
-}
 
 /**
  * Cuánto se deja ver. `entera`: sentada, si no tapa nada. `asomada`: orejas y ojos, mientras la página se mueve.

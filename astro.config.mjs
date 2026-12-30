@@ -50,9 +50,20 @@ export default defineConfig({
   // Basis Universal en su worker ('wasm-unsafe-eval': solo WebAssembly, no eval de JS).
   // El worker se sirve desde el sitio: worker-src cae en script-src 'self'.
   // Cloudflare Web Analytics (2026-12-12): Cloudflare inyecta su beacon en el borde; se permite solo ese origen.
-  // Sin cookies ni datos personales; manda a cloudflareinsights.com (no hay connect-src que lo limite).
+  // Sin cookies ni datos personales; manda a cloudflareinsights.com o a /cdn-cgi/rum del propio sitio.
+  // default-src 'self' (2026-12-29): si algún día se cuela un script, no puede mandar datos a otro dominio.
+  // challenges.cloudflare.com es Turnstile. blob: y data: son de three.js (texturas de los GLB) y de las imágenes de Inkeleon. frame-src lo pone
+  // cada página que incrusta algo (insertDirective); aquí no, porque una directiva repetida se ignora.
   security: {
     csp: {
+      directives: [
+        "default-src 'self'",
+        "connect-src 'self' blob: data: https://cloudflareinsights.com https://challenges.cloudflare.com",
+        "img-src 'self' blob: data:",
+        "font-src 'self' data:",
+        "media-src 'self' blob:",
+        "worker-src 'self' blob:",
+      ],
       scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'", 'https://static.cloudflareinsights.com'] },
     },
   },

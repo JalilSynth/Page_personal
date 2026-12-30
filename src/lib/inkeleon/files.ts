@@ -4,7 +4,10 @@
  */
 import MarkdownIt from 'markdown-it';
 import { MAX_FILE_BYTES, Problem } from './clean';
+import { inflatesWithin } from './zip';
 
+/** Un .docx es un ZIP: 150 KB pueden inflarse a 100 MB y tumbar la pestaña. */
+const MAX_DOCX_BYTES = 8 * 1024 * 1024;
 const MAX_MARKDOWN_CHARS = 200_000;
 const refuse = (message: string) => new Problem(422, message);
 
@@ -42,6 +45,10 @@ export async function fileToHtml(file: File): Promise<string> {
   if (!file.size) throw refuse('The file is empty');
   const data = await file.arrayBuffer();
   if (extension !== '.docx') return extension === '.md' ? markdownToHtml(decode(data)) : textToHtml(decode(data));
+  const fits = await inflatesWithin(data, MAX_DOCX_BYTES).catch(() => {
+    throw refuse('This .docx file is damaged or is not a Word document');
+  });
+  if (!fits) throw refuse('This .docx file is too large once unpacked, the limit is 8 MB');
   const { default: mammoth } = await import('mammoth/mammoth.browser.min.js');
   try {
     const options = { styleMap: ['u => u'], convertImage: mammoth.images.imgElement(async () => ({ src: '' })) };
